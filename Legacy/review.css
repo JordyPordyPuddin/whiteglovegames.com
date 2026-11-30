@@ -1,0 +1,16 @@
+.checkin{margin:24px auto}
+.checkin label{font-weight:700;display:block;margin:16px 0 6px}
+.checkin .row{display:flex;gap:8px;flex-wrap:wrap}
+.checkin input{font:inherit;padding:12px 14px;border-radius:999px;border:1px solid #b9b19f;background:#fff;color:var(--ink);flex:1;min-width:200px}
+.checkin .btn{margin:0;cursor:pointer;font:inherit;font-weight:800}
+.checkin-msg{min-height:1.6em;margin:10px 0 0;font-weight:700;color:#8a2d12}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.ideas-wide{display:grid;gap:24px}
+.idea h3{margin:0 0 6px}
+.idea .pill{margin-right:4px}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:12px 0}
+.stills figure{margin:0}.stills img{border-radius:10px;background:#fff;border:1px solid #e4dfd2}
+.slots{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:14px 0 0;padding:12px 14px;border:1px dashed #c9c2b0;border-radius:10px;font-size:15px}
+.slots dt{font-weight:700}.slots dd{margin:0;color:var(--muted)}
+@media(max-width:520px){.slots{grid-template-columns:1fr}.slots dd{margin-bottom:6px}}
+.ideas .slots{grid-template-columns:1fr;gap:2px}.ideas .slots dd{margin-bottom:8px}
