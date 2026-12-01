@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="km-intro-open">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
-    <meta name="description" content="KingMaker, a table game from White Glove Games." />
+    <meta name="description" content="When the ailing king leaves no heir, who will fight their way to the empty throne? KingMaker is a family game for 2–12 players (best with 3–6), Ages 12+, played free in your browser around one table." />
     <title>KingMaker · White Glove Games</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/kingmaker/manifest.webmanifest" />
     <meta name="theme-color" content="#15171c" />
+    <meta property="og:title" content="KingMaker · White Glove Games" />
+    <meta property="og:description" content="When the ailing king leaves no heir, who will fight their way to the empty throne? Play free in your browser. 2–12 players, best with 3–6. Ages 12+." />
+    <meta property="og:image" content="https://whiteglovegames.com/assets/img/kingmaker-table.jpg" />
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #15171c; font-family: system-ui, sans-serif; }
       canvas { display: block; }
@@ -22,11 +26,143 @@
         #km-status { bottom: max(12px, env(safe-area-inset-bottom, 0px)); font-size: 14px; }
         #km-progress { width: min(64vw, 220px); margin-top: 8px; }
       }
+
+      /* Consumer intro overlay — all rules are scoped so they cannot restyle the live client. */
+      #km-intro-shell { display: none; }
+      html.km-intro-open,
+      html.km-intro-open body {
+        height: auto !important;
+        min-height: 100%;
+        overflow: auto !important;
+        background: #faf6ee;
+      }
+      html.km-intro-open canvas {
+        position: fixed !important;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      html.km-intro-open #km-title,
+      html.km-intro-open #km-status,
+      html.km-intro-open #wg-hud-root {
+        visibility: hidden !important;
+      }
+      html.km-intro-open #km-intro-shell {
+        display: block;
+        position: relative;
+        z-index: 10000;
+        background: #faf6ee;
+        color: #1f1a12;
+        font: 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      }
+      #km-intro-shell * { box-sizing: border-box; }
+      #km-intro-shell img { max-width: 100%; height: auto; display: block; }
+      #km-intro-shell picture { display: block; }
+      #km-intro-shell a { color: #2F3A12; }
+      #km-intro-shell a:hover { color: #4F5C20; }
+      #km-intro-shell :focus-visible { outline: 3px solid #E08A4A; outline-offset: 2px; }
+      #km-intro-shell .skip { position: absolute; left: -999px; top: 8px; background: #1f1a12; color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 9; }
+      #km-intro-shell .skip:focus { left: 8px; }
+      #km-intro-shell .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      #km-intro-shell header.site { background: #1f1a12; color: #fff; position: sticky; top: 0; z-index: 5; }
+      #km-intro-shell header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+      #km-intro-shell .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+      #km-intro-shell .brand img { width: 36px; height: 36px; }
+      #km-intro-shell nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; flex-wrap: wrap; }
+      #km-intro-shell nav a { color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 8px; display: block; }
+      #km-intro-shell nav a:hover,
+      #km-intro-shell nav a[aria-current=page] { background: rgba(255,255,255,.14); }
+      #km-intro-shell .menu-btn { display: none; background: none; border: 2px solid #fff; color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; }
+      @media (max-width: 760px) {
+        #km-intro-shell .menu-btn { display: block; }
+        #km-intro-shell nav { display: none; position: absolute; left: 0; right: 0; top: 64px; background: #1f1a12; padding: 8px 20px 16px; }
+        #km-intro-shell nav.open { display: block; }
+        #km-intro-shell nav ul { flex-direction: column; }
+      }
+      #km-intro-shell .intro-hero { padding: 36px 0 24px; }
+      #km-intro-shell .intro-layout { display: grid; gap: 28px; align-items: center; }
+      @media (min-width: 860px) {
+        #km-intro-shell .intro-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; }
+      }
+      #km-intro-shell .table-still { border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+      #km-intro-shell h1 { margin: 0 0 10px; font-size: clamp(28px, 4.6vw, 44px); line-height: 1.15; }
+      #km-intro-shell .facts-line { color: #5d665f; font-weight: 600; margin: 0 0 1em; }
+      #km-intro-shell .btn { display: inline-block; background: #E08A4A; color: #1f1a12; font-weight: 800; text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 0; margin: 6px 8px 0 0; cursor: pointer; font: inherit; }
+      #km-intro-shell .btn:hover { color: #1f1a12; filter: brightness(1.05); }
+      #km-intro-shell .helper { font-size: .95em; color: #5d665f; margin: .5em 0 0; max-width: 36rem; }
+      #km-intro-shell .intro-copy { margin: 1.1em 0 0; }
+      #km-intro-shell .rules { background: #efeedd; padding: 48px 0; }
+      #km-intro-shell .rules h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 30px); }
+      #km-intro-shell .rules .narrow { max-width: 720px; }
+      #km-intro-shell footer { background: #1f1a12; color: #cfd6cf; padding: 28px 0; font-size: 15px; }
+      #km-intro-shell footer a { color: #fff; }
     </style>
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var join = q.get("join");
+        var host = q.get("host");
+        if ((join && join.length) || host === "1") {
+          location.replace("/kingmaker/online.html" + location.search + location.hash);
+          return;
+        }
+        var game = q.get("game");
+        if (game === "play" || game === "setup" || q.has("lobby") || location.hash === "#play") {
+          document.documentElement.classList.remove("km-intro-open");
+        }
+      })();
+    </script>
     <script type="module" crossorigin src="/kingmaker/assets/main-CRf4ado8.js"></script>
     <link rel="modulepreload" crossorigin href="/kingmaker/assets/telemetry-BsGzandX.js">
   </head>
   <body>
+    <div id="km-intro-shell">
+      <a class="skip" href="#km-intro">Skip to content</a>
+      <header class="site">
+        <div class="wrap">
+          <a class="brand" href="/"><img src="/assets/img/glove.svg" alt="" width="36" height="36">White Glove Games</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="km-intro-nav">Menu</button>
+          <nav id="km-intro-nav" aria-label="Main">
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/kingmaker/" aria-current="page">KingMaker</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main id="km-intro">
+        <div class="intro-hero">
+          <div class="wrap intro-layout">
+            <div>
+              <h1>When the ailing king leaves no heir, who will fight their way to the empty throne?</h1>
+              <p class="facts-line">2–12 players · Best with 3–6 · Ages 12+ · Play free in your browser</p>
+              <p><a class="btn" id="km-enter" href="#play">Play free now</a></p>
+              <p class="helper">Play in your browser, around one table. Early build—we're improving it fast. No account needed. Ages 12+.</p>
+              <p class="intro-copy">About six of you can play at once—or as few as 2, or as many as 12—around one table, in your browser, for free. KingMaker is a family game that isn't kid-friendly: mischievous, a little wicked, for grown-ups and older kids at the same table, Ages 12+, where the characters scheme and backstab—but nothing goes R-rated. When the ailing king leaves no heir, you court the city's six factions—the Army, the People, the Church, the Aristocracy, the Merchants, and the Underground—and race your pip along a crown-shaped track toward the throne, until someone reaches it, or ten skulls show and the player in the lead is crowned.</p>
+            </div>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/kingmaker-table.webp">
+              <img src="/assets/img/kingmaker-table.jpg" alt="The KingMaker table: a crown-shaped track, faction banners, and white-gloved hands at the near edge." class="table-still" width="1920" height="1080">
+            </picture>
+          </div>
+        </div>
+        <section class="rules">
+          <div class="wrap narrow">
+            <h2>How to play in 60 seconds</h2>
+            <p>Each round, you play deeds: any number of minor deeds plus one Major deed, or one Super Deed. Those deeds help you court the city's six factions—the Army, the People, the Church, the Aristocracy, the Merchants, and the Underground.</p>
+            <p>Favor pays Crowns, and each Crown moves your pip one step along the crown-shaped track. Reach the throne first, and you win. If ten skulls show before then, finish the round, and the player in the lead is crowned.</p>
+            <p>That's the whole race. Sit about six at a table (or anywhere from 2 to 12), deal the characters, and start.</p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="wrap">
+          <p>© 2026 White Glove Games.</p>
+          <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p>
+        </div>
+      </footer>
+    </div>
     <div id="km-title">KingMaker · White Glove Games</div>
     <div id="km-status" aria-live="polite" aria-busy="true">
       <div id="km-status-line">Loading KingMaker…</div>
@@ -38,5 +174,33 @@
       </div>
     </div>
     <div id="wg-hud-root"></div>
+    <script>
+      (function () {
+        var shell = document.getElementById("km-intro-shell");
+        var btn = document.querySelector("#km-intro-shell .menu-btn");
+        var nav = document.getElementById("km-intro-nav");
+        function enter() {
+          document.documentElement.classList.remove("km-intro-open");
+          if (shell) shell.hidden = true;
+          if (location.hash !== "#play") {
+            history.replaceState(null, "", location.pathname + location.search + "#play");
+          }
+          window.dispatchEvent(new Event("resize"));
+        }
+        if (!document.documentElement.classList.contains("km-intro-open") && shell) {
+          shell.hidden = true;
+        }
+        document.getElementById("km-enter") && document.getElementById("km-enter").addEventListener("click", function (e) {
+          e.preventDefault();
+          enter();
+        });
+        if (btn && nav) {
+          btn.addEventListener("click", function () {
+            var open = nav.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
