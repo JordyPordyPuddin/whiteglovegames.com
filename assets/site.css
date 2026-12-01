@@ -40,7 +40,7 @@ footer{background:var(--ink);color:#cfd6cf;padding:28px 0;font-size:15px}
 footer a{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Homepage: one full-bleed game image + Play button; a second image can drop in beside it. */
+/* Homepage: full-bleed game images, each with its Play button (two side by side on wide screens, stacked on phones). */
 main.stage{display:flex;flex-direction:column;padding:0;min-height:0}
 .games{
   flex:1 1 auto;

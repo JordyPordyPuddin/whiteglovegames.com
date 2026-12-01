@@ -1,0 +1,26 @@
+{
+ "id": "hedge_yellow",
+ "slice_w": 56,
+ "slice_d": 10,
+ "slices": 26,
+ "layer_step_px": 1,
+ "atlas_w": 1456,
+ "atlas_h": 10,
+ "pivot": [
+  28.0,
+  5.0
+ ],
+ "outline": "#14240f",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "row": 0,
+   "contacts": [
+    {}
+   ]
+  }
+ }
+}

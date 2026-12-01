@@ -1,0 +1,171 @@
+{
+ "gnome_yellow": {
+  "v": "8421e1c723",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "gnumb_yellow": {
+  "v": "f7bed20a34",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "hedge_yellow": {
+  "v": "aaddc949f9",
+  "slices": 26,
+  "footprint": [
+   56,
+   10
+  ],
+  "atlas": [
+   1456,
+   10
+  ],
+  "placeholder": true
+ },
+ "gnome_green": {
+  "v": "c4b6021884",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "gnumb_green": {
+  "v": "67b8ad3dd0",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "hedge_green": {
+  "v": "b43c150225",
+  "slices": 26,
+  "footprint": [
+   56,
+   10
+  ],
+  "atlas": [
+   1456,
+   10
+  ],
+  "placeholder": true
+ },
+ "gnome_blue": {
+  "v": "21353d2434",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "gnumb_blue": {
+  "v": "ed9668274c",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "hedge_blue": {
+  "v": "76bc5d1f06",
+  "slices": 26,
+  "footprint": [
+   56,
+   10
+  ],
+  "atlas": [
+   1456,
+   10
+  ],
+  "placeholder": true
+ },
+ "gnome_red": {
+  "v": "4aabdab17e",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "gnumb_red": {
+  "v": "c3ad24addd",
+  "slices": 72,
+  "footprint": [
+   24,
+   24
+  ],
+  "atlas": [
+   1728,
+   888
+  ],
+  "placeholder": true
+ },
+ "hedge_red": {
+  "v": "2b17575180",
+  "slices": 26,
+  "footprint": [
+   56,
+   10
+  ],
+  "atlas": [
+   1456,
+   10
+  ],
+  "placeholder": true
+ },
+ "seed": {
+  "v": "cfc0025faa",
+  "slices": 16,
+  "footprint": [
+   12,
+   12
+  ],
+  "atlas": [
+   192,
+   12
+  ],
+  "placeholder": true
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "seed",
+ "slice_w": 12,
+ "slice_d": 12,
+ "slices": 16,
+ "layer_step_px": 1,
+ "atlas_w": 192,
+ "atlas_h": 12,
+ "pivot": [
+  6.0,
+  6.0
+ ],
+ "outline": "#3a2608",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "row": 0,
+   "contacts": [
+    {}
+   ]
+  }
+ }
+}
