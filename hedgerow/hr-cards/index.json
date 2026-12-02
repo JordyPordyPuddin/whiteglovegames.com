@@ -1,6 +1,31 @@
 {
   "w": 504,
   "h": 704,
-  "faces": {},
+  "faces": {
+    "yellow": "yellow.png",
+    "green": "green.png",
+    "blue": "blue.png",
+    "red": "red.png",
+    "a": "a.png",
+    "b": "b.png",
+    "c": "c.png",
+    "d": "d.png",
+    "e": "e.png",
+    "f": "f.png",
+    "1": "1.png",
+    "2": "2.png",
+    "3": "3.png",
+    "4": "4.png",
+    "5": "5.png",
+    "6": "6.png",
+    "foe_shift": "foe_shift.png",
+    "seed_shift": "seed_shift.png",
+    "prune": "prune.png",
+    "hinge": "hinge.png",
+    "salto": "salto.png",
+    "password": "password.png",
+    "sprint": "sprint.png",
+    "growth_spurt": "growth_spurt.png"
+  },
   "back": null
 }

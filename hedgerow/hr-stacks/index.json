@@ -167,5 +167,681 @@
    12
   ],
   "placeholder": true
+ },
+ "walls/wall_hedges_panel": {
+  "v": "c658e09076",
+  "slices": 26,
+  "footprint": [
+   45,
+   12
+  ],
+  "atlas": [
+   1170,
+   12
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_cap": {
+  "v": "730b28cc13",
+  "slices": 26,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   416,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_straight": {
+  "v": "79b13b9518",
+  "slices": 26,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   416,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_corner": {
+  "v": "6e4469ca50",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_t_junction": {
+  "v": "c81e62afad",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_hub": {
+  "v": "b6829aef4d",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_pier": {
+  "v": "e2acb48067",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_hedges_stylized_cap": {
+  "v": "94407dcf8d",
+  "slices": 52,
+  "footprint": [
+   20,
+   20
+  ],
+  "atlas": [
+   1040,
+   20
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_panel": {
+  "v": "6ae475e08b",
+  "slices": 26,
+  "footprint": [
+   45,
+   12
+  ],
+  "atlas": [
+   1170,
+   12
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_cap": {
+  "v": "80f5edd855",
+  "slices": 26,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   416,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_straight": {
+  "v": "d7a613620a",
+  "slices": 26,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   416,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_corner": {
+  "v": "b06c7f8158",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_t_junction": {
+  "v": "40f31eb8c9",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_hub": {
+  "v": "fbf12096e6",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_pier": {
+  "v": "29c1869da4",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_wrought_iron_stylized_cap": {
+  "v": "a2967e6c12",
+  "slices": 56,
+  "footprint": [
+   20,
+   20
+  ],
+  "atlas": [
+   1120,
+   160
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_panel": {
+  "v": "e78dafd467",
+  "slices": 24,
+  "footprint": [
+   45,
+   12
+  ],
+  "atlas": [
+   1080,
+   12
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_cap": {
+  "v": "f3db40f25a",
+  "slices": 24,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   384,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_straight": {
+  "v": "fc2d249923",
+  "slices": 24,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   384,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_corner": {
+  "v": "3bce8d88ee",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_t_junction": {
+  "v": "234ac448e1",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_hub": {
+  "v": "ce9ba6c31f",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_pier": {
+  "v": "a4b6118770",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_marble_stylized_cap": {
+  "v": "bc9eaa1d68",
+  "slices": 46,
+  "footprint": [
+   28,
+   28
+  ],
+  "atlas": [
+   1288,
+   224
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_panel": {
+  "v": "d817aa512e",
+  "slices": 24,
+  "footprint": [
+   45,
+   12
+  ],
+  "atlas": [
+   1080,
+   12
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_cap": {
+  "v": "845ec9bf02",
+  "slices": 24,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   384,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_straight": {
+  "v": "8013d2d1dc",
+  "slices": 24,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   384,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_corner": {
+  "v": "ee8e5bb213",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_t_junction": {
+  "v": "2f0fc520c3",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_hub": {
+  "v": "7155b8df6f",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_pier": {
+  "v": "1b3e7a1552",
+  "slices": 28,
+  "footprint": [
+   16,
+   16
+  ],
+  "atlas": [
+   448,
+   16
+  ],
+  "tint": true
+ },
+ "walls/wall_stonework_stylized_cap": {
+  "v": "b3bfa237d4",
+  "slices": 48,
+  "footprint": [
+   20,
+   20
+  ],
+  "atlas": [
+   960,
+   20
+  ],
+  "tint": true
+ },
+ "gnome_parts/body_base": {
+  "v": "c319bc9c20",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/nose_bulbous": {
+  "v": "46c247622d",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/nose_button": {
+  "v": "986687c418",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/nose_long": {
+  "v": "57dc4a0df0",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/nose_gnumb": {
+  "v": "c14c2223b3",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hair_braids": {
+  "v": "4be71e4a76",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hair_short": {
+  "v": "84ff0c6373",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hair_tuft": {
+  "v": "f4956ff9fc",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hair_curls": {
+  "v": "a9c0e7da27",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/beard_full": {
+  "v": "23052d2429",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/beard_braided": {
+  "v": "d62cdd475d",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/beard_forked": {
+  "v": "74498ebe99",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/beard_tufty": {
+  "v": "583385c5e1",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/beard_short": {
+  "v": "aa487d3525",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_pointed": {
+  "v": "e9d6991032",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_drooped": {
+  "v": "6aaca61eb3",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_ribboned": {
+  "v": "394ae40f14",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_bent": {
+  "v": "5611cd214e",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_stocking": {
+  "v": "ae5a258734",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
+ },
+ "gnome_parts/hat_short": {
+  "v": "49b0813326",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   1184
+  ],
+  "tint": true
  }
 }

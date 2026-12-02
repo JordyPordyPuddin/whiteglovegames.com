@@ -1,0 +1,24 @@
+{
+ "id": "walls/wall_hedges_stylized_cap",
+ "slice_w": 20,
+ "slice_d": 20,
+ "slices": 52,
+ "layer_step_px": 1,
+ "atlas_w": 1040,
+ "atlas_h": 20,
+ "pivot": [
+  10.0,
+  10.0
+ ],
+ "outline": "#10200c",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "row": 0,
+   "contacts": []
+  }
+ }
+}

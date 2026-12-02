@@ -50,6 +50,7 @@ main.stage{display:flex;flex-direction:column;padding:0;min-height:0}
 }
 @media(min-width:800px){
   .games:has(> :nth-child(2)){grid-template-columns:1fr 1fr}
+  .games:has(> :nth-child(3)){grid-template-columns:1fr 1fr 1fr}
 }
 .game{position:relative;display:block;min-height:inherit;background:#1f1a12;color:inherit}
 .game picture,.game > img{position:absolute;inset:0}

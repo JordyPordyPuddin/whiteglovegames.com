@@ -1,0 +1,24 @@
+{
+ "id": "walls/wall_marble_stylized_cap",
+ "slice_w": 28,
+ "slice_d": 28,
+ "slices": 46,
+ "layer_step_px": 1,
+ "atlas_w": 1288,
+ "atlas_h": 224,
+ "pivot": [
+  14.0,
+  14.0
+ ],
+ "outline": "#3a3428",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "row": 0,
+   "contacts": []
+  }
+ }
+}

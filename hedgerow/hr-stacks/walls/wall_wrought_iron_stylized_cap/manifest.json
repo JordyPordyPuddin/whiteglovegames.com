@@ -1,0 +1,24 @@
+{
+ "id": "walls/wall_wrought_iron_stylized_cap",
+ "slice_w": 20,
+ "slice_d": 20,
+ "slices": 56,
+ "layer_step_px": 1,
+ "atlas_w": 1120,
+ "atlas_h": 160,
+ "pivot": [
+  10.0,
+  10.0
+ ],
+ "outline": "#0c0c10",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "row": 0,
+   "contacts": []
+  }
+ }
+}

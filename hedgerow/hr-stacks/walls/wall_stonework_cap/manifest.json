@@ -1,0 +1,24 @@
+{
+ "id": "walls/wall_stonework_cap",
+ "slice_w": 16,
+ "slice_d": 16,
+ "slices": 24,
+ "layer_step_px": 1,
+ "atlas_w": 384,
+ "atlas_h": 16,
+ "pivot": [
+  8.0,
+  8.0
+ ],
+ "outline": "#1e1c18",
+ "px_per_in": 28,
+ "anims": {
+  "idle": {
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "row": 0,
+   "contacts": []
+  }
+ }
+}
