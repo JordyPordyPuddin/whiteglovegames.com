@@ -1,0 +1,1624 @@
+{
+ "board_4x4": [
+  [
+   {
+    "tile": "08_twin_cap_pass",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "04_sealed_cap_pass",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "12_grand_gate_plaza",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "02_sealed_cap_curve",
+    "rot_cw_deg": 270
+   }
+  ],
+  [
+   {
+    "tile": "16_sealed_gate_fork",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "10_brass_overpass",
+    "rot_cw_deg": 90
+   },
+   {
+    "tile": "11_sealed_bastion",
+    "rot_cw_deg": 180
+   },
+   {
+    "tile": "03_sealed_cap_bypass",
+    "rot_cw_deg": 90
+   }
+  ],
+  [
+   {
+    "tile": "05_sealed_corner",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "13_corner_caps",
+    "rot_cw_deg": 270
+   },
+   {
+    "tile": "07_corner_split",
+    "rot_cw_deg": 0
+   },
+   {
+    "tile": "01_gatehouse_cap",
+    "rot_cw_deg": 270
+   }
+  ],
+  [
+   {
+    "tile": "14_corner_gate_fork",
+    "rot_cw_deg": 90
+   },
+   {
+    "tile": "15_crossed_causeway",
+    "rot_cw_deg": 90
+   },
+   {
+    "tile": "09_twin_cap_gate",
+    "rot_cw_deg": 90
+   },
+   {
+    "tile": "06_gatehouse_corner",
+    "rot_cw_deg": 180
+   }
+  ]
+ ],
+ "internal_seams": 24,
+ "passed": 24,
+ "all_ok": true,
+ "every_tile_used_once": true,
+ "tiles_ts": "packages/legacy-v2/src/tiles.ts (read-only)",
+ "engine_contract": [
+  {
+   "id": "01_gatehouse_cap",
+   "engine_id": "gatehouse-cap",
+   "art_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "02_sealed_cap_curve",
+   "engine_id": "sealed-cap-curve",
+   "art_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     1,
+     2
+    ],
+    [
+     0
+    ],
+    [
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "03_sealed_cap_bypass",
+   "engine_id": "sealed-cap-bypass",
+   "art_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "04_sealed_cap_pass",
+   "engine_id": "sealed-cap-pass",
+   "art_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     1,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "05_sealed_corner",
+   "engine_id": "sealed-corner",
+   "art_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "06_gatehouse_corner",
+   "engine_id": "gatehouse-corner",
+   "art_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "07_corner_split",
+   "engine_id": "corner-split",
+   "art_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "08_twin_cap_pass",
+   "engine_id": "twin-cap-pass",
+   "art_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     1,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "09_twin_cap_gate",
+   "engine_id": "twin-cap-gate",
+   "art_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "10_brass_overpass",
+   "engine_id": "brass-overpass",
+   "art_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "art_over": [
+    0,
+    2
+   ],
+   "engine_over": 0,
+   "art_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "11_sealed_bastion",
+   "engine_id": "sealed-bastion",
+   "art_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "12_grand_gate_plaza",
+   "engine_id": "grand-gate-plaza",
+   "art_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "13_corner_caps",
+   "engine_id": "corner-caps",
+   "art_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "14_corner_gate_fork",
+   "engine_id": "corner-gate-fork",
+   "art_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "engine_cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "15_crossed_causeway",
+   "engine_id": "crossed-causeway",
+   "art_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "art_over": [
+    0,
+    2
+   ],
+   "engine_over": 0,
+   "art_cities": [
+    [
+     0,
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  },
+  {
+   "id": "16_sealed_gate_fork",
+   "engine_id": "sealed-gate-fork",
+   "art_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "engine_edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "art_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "art_over": null,
+   "engine_over": null,
+   "art_cities": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "engine_cities": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "turn": 0,
+   "matches_tiles_ts": true
+  }
+ ],
+ "engine_contract_all_ok": true,
+ "rule": "codes match (CR<->CR, FR<->FR); road centre at t=0.50 (256 +- 1.5 px) both sides; equal widths (44 street / 38 lane); CR seams carry 2 shared turret halves each side",
+ "seams": [
+  {
+   "a": {
+    "cell": [
+     0,
+     0
+    ],
+    "tile": "08_twin_cap_pass",
+    "side": "E",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     0,
+     1
+    ],
+    "tile": "04_sealed_cap_pass",
+    "side": "W",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     0
+    ],
+    "tile": "08_twin_cap_pass",
+    "side": "S",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     1,
+     0
+    ],
+    "tile": "16_sealed_gate_fork",
+    "side": "N",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     1
+    ],
+    "tile": "04_sealed_cap_pass",
+    "side": "E",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     0,
+     2
+    ],
+    "tile": "12_grand_gate_plaza",
+    "side": "W",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     1
+    ],
+    "tile": "04_sealed_cap_pass",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     1,
+     1
+    ],
+    "tile": "10_brass_overpass",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     2
+    ],
+    "tile": "12_grand_gate_plaza",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     0,
+     3
+    ],
+    "tile": "02_sealed_cap_curve",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     2
+    ],
+    "tile": "12_grand_gate_plaza",
+    "side": "S",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     1,
+     2
+    ],
+    "tile": "11_sealed_bastion",
+    "side": "N",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     0,
+     3
+    ],
+    "tile": "02_sealed_cap_curve",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     1,
+     3
+    ],
+    "tile": "03_sealed_cap_bypass",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     0
+    ],
+    "tile": "16_sealed_gate_fork",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     1,
+     1
+    ],
+    "tile": "10_brass_overpass",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     0
+    ],
+    "tile": "16_sealed_gate_fork",
+    "side": "S",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     2,
+     0
+    ],
+    "tile": "05_sealed_corner",
+    "side": "N",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     1
+    ],
+    "tile": "10_brass_overpass",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     1,
+     2
+    ],
+    "tile": "11_sealed_bastion",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     1
+    ],
+    "tile": "10_brass_overpass",
+    "side": "S",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     2,
+     1
+    ],
+    "tile": "13_corner_caps",
+    "side": "N",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     2
+    ],
+    "tile": "11_sealed_bastion",
+    "side": "E",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     1,
+     3
+    ],
+    "tile": "03_sealed_cap_bypass",
+    "side": "W",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     2
+    ],
+    "tile": "11_sealed_bastion",
+    "side": "S",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     2,
+     2
+    ],
+    "tile": "07_corner_split",
+    "side": "N",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     1,
+     3
+    ],
+    "tile": "03_sealed_cap_bypass",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     2,
+     3
+    ],
+    "tile": "01_gatehouse_cap",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     0
+    ],
+    "tile": "05_sealed_corner",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     2,
+     1
+    ],
+    "tile": "13_corner_caps",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     0
+    ],
+    "tile": "05_sealed_corner",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     3,
+     0
+    ],
+    "tile": "14_corner_gate_fork",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     1
+    ],
+    "tile": "13_corner_caps",
+    "side": "E",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     2,
+     2
+    ],
+    "tile": "07_corner_split",
+    "side": "W",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     1
+    ],
+    "tile": "13_corner_caps",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     3,
+     1
+    ],
+    "tile": "15_crossed_causeway",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     2
+    ],
+    "tile": "07_corner_split",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     2,
+     3
+    ],
+    "tile": "01_gatehouse_cap",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     2
+    ],
+    "tile": "07_corner_split",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     3,
+     2
+    ],
+    "tile": "09_twin_cap_gate",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     2,
+     3
+    ],
+    "tile": "01_gatehouse_cap",
+    "side": "S",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "b": {
+    "cell": [
+     3,
+     3
+    ],
+    "tile": "06_gatehouse_corner",
+    "side": "N",
+    "code": "FR",
+    "road_centre": 256.0,
+    "road_width": 38
+   },
+   "shared_turrets": null,
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     3,
+     0
+    ],
+    "tile": "14_corner_gate_fork",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     3,
+     1
+    ],
+    "tile": "15_crossed_causeway",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     3,
+     1
+    ],
+    "tile": "15_crossed_causeway",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     3,
+     2
+    ],
+    "tile": "09_twin_cap_gate",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "a": {
+    "cell": [
+     3,
+     2
+    ],
+    "tile": "09_twin_cap_gate",
+    "side": "E",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "b": {
+    "cell": [
+     3,
+     3
+    ],
+    "tile": "06_gatehouse_corner",
+    "side": "W",
+    "code": "CR",
+    "road_centre": 256.0,
+    "road_width": 44
+   },
+   "shared_turrets": [
+    2,
+    2
+   ],
+   "ok": true
+  }
+ ]
+}

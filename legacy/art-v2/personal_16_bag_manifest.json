@@ -30,7 +30,50 @@
    "iso": "tiles_personal_12/01_gatehouse_cap_iso.png",
    "zones": "tiles_personal_12/01_gatehouse_cap_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/01_gatehouse_cap_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/01_gatehouse_cap_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/01_gatehouse_cap_height.png",
+   "full_stack": "personal_stacks/01_gatehouse_cap_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/01_gatehouse_cap_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1081591,
+   "full_stack_lossless_bytes": 5645150,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 2,
@@ -61,7 +104,52 @@
    "iso": "tiles_personal_12/02_sealed_cap_curve_iso.png",
    "zones": "tiles_personal_12/02_sealed_cap_curve_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_height.png",
+   "full_stack": "personal_stacks/02_sealed_cap_curve_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/02_sealed_cap_curve_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1105924,
+   "full_stack_lossless_bytes": 5768536,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      1,
+      2
+     ],
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 3,
@@ -90,7 +178,50 @@
    "iso": "tiles_personal_12/03_sealed_cap_bypass_iso.png",
    "zones": "tiles_personal_12/03_sealed_cap_bypass_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_height.png",
+   "full_stack": "personal_stacks/03_sealed_cap_bypass_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/03_sealed_cap_bypass_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 952310,
+   "full_stack_lossless_bytes": 4898328,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      0
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 4,
@@ -125,7 +256,52 @@
    "iso": "tiles_personal_topology_flip/04_sealed_cap_pass_iso.png",
    "zones": "tiles_personal_topology_flip/04_sealed_cap_pass_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_height.png",
+   "full_stack": "personal_stacks/04_sealed_cap_pass_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/04_sealed_cap_pass_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1090479,
+   "full_stack_lossless_bytes": 5670266,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      1,
+      3
+     ],
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 5,
@@ -154,7 +330,51 @@
    "iso": "tiles_personal_12/05_sealed_corner_iso.png",
    "zones": "tiles_personal_12/05_sealed_corner_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/05_sealed_corner_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/05_sealed_corner_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/05_sealed_corner_height.png",
+   "full_stack": "personal_stacks/05_sealed_corner_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/05_sealed_corner_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1034427,
+   "full_stack_lossless_bytes": 5273788,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 6,
@@ -183,7 +403,51 @@
    "iso": "tiles_personal_12/06_gatehouse_corner_iso.png",
    "zones": "tiles_personal_12/06_gatehouse_corner_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/06_gatehouse_corner_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/06_gatehouse_corner_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/06_gatehouse_corner_height.png",
+   "full_stack": "personal_stacks/06_gatehouse_corner_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/06_gatehouse_corner_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1114096,
+   "full_stack_lossless_bytes": 5808986,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 7,
@@ -212,7 +476,51 @@
    "iso": "tiles_personal_12/07_corner_split_iso.png",
    "zones": "tiles_personal_12/07_corner_split_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/07_corner_split_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/07_corner_split_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/07_corner_split_height.png",
+   "full_stack": "personal_stacks/07_corner_split_stack.png",
+   "full_stack_layers": 51,
+   "layers": 51,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/07_corner_split_stack_lossless.png",
+   "full_stack_strip_px": [
+    26112,
+    512
+   ],
+   "full_stack_bytes": 960904,
+   "full_stack_lossless_bytes": 4981955,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 127.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 8,
@@ -243,7 +551,55 @@
    "iso": "tiles_personal_12/08_twin_cap_pass_iso.png",
    "zones": "tiles_personal_12/08_twin_cap_pass_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/08_twin_cap_pass_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/08_twin_cap_pass_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/08_twin_cap_pass_height.png",
+   "full_stack": "personal_stacks/08_twin_cap_pass_stack.png",
+   "full_stack_layers": 43,
+   "layers": 43,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/08_twin_cap_pass_stack_lossless.png",
+   "full_stack_strip_px": [
+    22016,
+    512
+   ],
+   "full_stack_bytes": 1007277,
+   "full_stack_lossless_bytes": 5058736,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 107.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      1,
+      3
+     ],
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 9,
@@ -279,18 +635,64 @@
    "iso": "tiles_personal_topology_flip/09_twin_cap_gate_iso.png",
    "zones": "tiles_personal_topology_flip/09_twin_cap_gate_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_height.png",
+   "full_stack": "personal_stacks/09_twin_cap_gate_stack.png",
+   "full_stack_layers": 44,
+   "layers": 44,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/09_twin_cap_gate_stack_lossless.png",
+   "full_stack_strip_px": [
+    22528,
+    512
+   ],
+   "full_stack_bytes": 978878,
+   "full_stack_lossless_bytes": 5000757,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 110.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 10,
    "id": "10_brass_overpass",
    "engine_id": "brass-overpass",
-   "status": "KEEP (untouched)",
+   "status": "KEEP slot, RE-ORIENTED to Forest on W (3 Dec 2026, matches tiles.ts at turn 0)",
    "edges": [
     "CR",
     "CR",
-    "FR",
-    "CR"
+    "CR",
+    "FR"
    ],
    "road_connections": [
     [
@@ -308,18 +710,63 @@
    "iso": "tiles_personal_12/10_brass_overpass_iso.png",
    "zones": "tiles_personal_12/10_brass_overpass_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/10_brass_overpass_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/10_brass_overpass_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/10_brass_overpass_height.png",
+   "full_stack": "personal_stacks/10_brass_overpass_stack.png",
+   "full_stack_layers": 47,
+   "layers": 47,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/10_brass_overpass_stack_lossless.png",
+   "full_stack_strip_px": [
+    24064,
+    512
+   ],
+   "full_stack_bytes": 782981,
+   "full_stack_lossless_bytes": 3844922,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 117.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "over": 0,
+    "cities": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": 0
   },
   {
    "slot": 11,
    "id": "11_sealed_bastion",
    "engine_id": "sealed-bastion",
-   "status": "KEEP (untouched)",
+   "status": "KEEP slot, RE-ORIENTED to Forest on W (3 Dec 2026, matches tiles.ts at turn 0)",
    "edges": [
     "CR",
     "CR",
-    "FR",
-    "CR"
+    "CR",
+    "FR"
    ],
    "road_connections": [
     [
@@ -339,18 +786,65 @@
    "iso": "tiles_personal_12/11_sealed_bastion_iso.png",
    "zones": "tiles_personal_12/11_sealed_bastion_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/11_sealed_bastion_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/11_sealed_bastion_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/11_sealed_bastion_height.png",
+   "full_stack": "personal_stacks/11_sealed_bastion_stack.png",
+   "full_stack_layers": 42,
+   "layers": 42,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/11_sealed_bastion_stack_lossless.png",
+   "full_stack_strip_px": [
+    21504,
+    512
+   ],
+   "full_stack_bytes": 859759,
+   "full_stack_lossless_bytes": 4432300,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 105.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      3
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 12,
    "id": "12_grand_gate_plaza",
    "engine_id": "grand-gate-plaza",
-   "status": "KEEP (untouched)",
+   "status": "KEEP slot, RE-ORIENTED to Forest on W (3 Dec 2026, matches tiles.ts at turn 0)",
    "edges": [
     "CR",
     "CR",
-    "FR",
-    "CR"
+    "CR",
+    "FR"
    ],
    "road_connections": [
     [
@@ -366,7 +860,50 @@
    "iso": "tiles_personal_12/12_grand_gate_plaza_iso.png",
    "zones": "tiles_personal_12/12_grand_gate_plaza_zones.png",
    "ground_stack": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_height.png"
+   "heightmap": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_height.png",
+   "full_stack": "personal_stacks/12_grand_gate_plaza_stack.png",
+   "full_stack_layers": 46,
+   "layers": 46,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/12_grand_gate_plaza_stack_lossless.png",
+   "full_stack_strip_px": [
+    23552,
+    512
+   ],
+   "full_stack_bytes": 831503,
+   "full_stack_lossless_bytes": 4226735,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 115.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 13,
@@ -404,7 +941,55 @@
    "iso": "tiles_personal_topology_flip/13_corner_caps_iso.png",
    "zones": "tiles_personal_topology_flip/13_corner_caps_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_height.png",
+   "full_stack": "personal_stacks/13_corner_caps_stack.png",
+   "full_stack_layers": 52,
+   "layers": 52,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/13_corner_caps_stack_lossless.png",
+   "full_stack_strip_px": [
+    26624,
+    512
+   ],
+   "full_stack_bytes": 1118680,
+   "full_stack_lossless_bytes": 5733375,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 130.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 14,
@@ -440,7 +1025,53 @@
    "iso": "tiles_personal_topology_flip/14_corner_gate_fork_iso.png",
    "zones": "tiles_personal_topology_flip/14_corner_gate_fork_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_height.png",
+   "full_stack": "personal_stacks/14_corner_gate_fork_stack.png",
+   "full_stack_layers": 52,
+   "layers": 52,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/14_corner_gate_fork_stack_lossless.png",
+   "full_stack_strip_px": [
+    26624,
+    512
+   ],
+   "full_stack_bytes": 1012213,
+   "full_stack_lossless_bytes": 5182882,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 130.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   },
   {
    "slot": 15,
@@ -474,7 +1105,51 @@
    "iso": "tiles_personal_topology_flip/15_crossed_causeway_iso.png",
    "zones": "tiles_personal_topology_flip/15_crossed_causeway_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_height.png",
+   "full_stack": "personal_stacks/15_crossed_causeway_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/15_crossed_causeway_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1016037,
+   "full_stack_lossless_bytes": 5041618,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "over": 0,
+    "cities": [
+     [
+      0,
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": 0
   },
   {
    "slot": 16,
@@ -511,7 +1186,78 @@
    "iso": "tiles_personal_topology_flip/16_sealed_gate_fork_iso.png",
    "zones": "tiles_personal_topology_flip/16_sealed_gate_fork_zones.png",
    "ground_stack": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_height.png"
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_height.png",
+   "full_stack": "personal_stacks/16_sealed_gate_fork_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/16_sealed_gate_fork_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1015995,
+   "full_stack_lossless_bytes": 5137332,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   }
- ]
+ ],
+ "full_height_stacks": {
+  "spec": {
+   "layout": "one horizontal PNG strip per tile: N frames of 512 x 512 px RGBA left -> right, layer 0 (ground) FIRST = bottom_to_top, exactly like seats_16 hero stacks",
+   "frame_px": 512,
+   "frame_size_px": [
+    512,
+    512
+   ],
+   "layer_height_px": 2.5,
+   "pitch": "(layer_height_px * side) / 512 per layer (engine LAYER_PX = 2.5); draw each layer twice (+0, +gap/2) like the ground stacks (halfStep)",
+   "layer_order": "bottom_to_top",
+   "rotation": "authored at rot 0 (light baked upper-left); the engine turns the stack with the tile (turn 0, no graph rotate)",
+   "painted": "every frame carries its own pre-lit painted RGB + alpha (trees, walls, towers, roofs, bridge, ground relief): do NOT repaint from the topdown (no paintLayersFrom)",
+   "ground_frames": "frames 0-8 are the 9 relief/ground layers (same z as ground_stacks/*_ground.png, painted in topdown colours); frames 9+ are objects",
+   "alpha": "straight alpha; alphaTest 0.25 is fine; transparent texels carry RGB 0",
+   "web": "`full_stack` = 256-colour RGBA palette PNG, ~1 MB/tile (PSNR vs lossless in each tile row); `full_stack_lossless` = exact RGBA",
+   "source": "tools/personal_full_stacks.py (frames = the layer list tiles_personal_*/<id>_iso.png is rendered from; verified pixel-identical iso)"
+  },
+  "manifest": "personal_stacks/personal_stacks_manifest.json",
+  "note": "`ground_stack` (9 frames) is unchanged; `full_stack` is the full-height replacement (already painted: skip paintLayersFrom). All 16 tiles load at turn 0.",
+  "total_web_bytes": 15963054,
+  "total_lossless_bytes": 81705666
+ },
+ "archive_full_stacks": "_superseded_personal_full_stacks_2026-12-03/"
 }

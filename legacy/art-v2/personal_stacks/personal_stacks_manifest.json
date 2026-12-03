@@ -1,0 +1,1095 @@
+{
+ "spec": {
+  "layout": "one horizontal PNG strip per tile: N frames of 512 x 512 px RGBA left -> right, layer 0 (ground) FIRST = bottom_to_top, exactly like seats_16 hero stacks",
+  "frame_px": 512,
+  "frame_size_px": [
+   512,
+   512
+  ],
+  "layer_height_px": 2.5,
+  "pitch": "(layer_height_px * side) / 512 per layer (engine LAYER_PX = 2.5); draw each layer twice (+0, +gap/2) like the ground stacks (halfStep)",
+  "layer_order": "bottom_to_top",
+  "rotation": "authored at rot 0 (light baked upper-left); the engine turns the stack with the tile (turn 0, no graph rotate)",
+  "painted": "every frame carries its own pre-lit painted RGB + alpha (trees, walls, towers, roofs, bridge, ground relief): do NOT repaint from the topdown (no paintLayersFrom)",
+  "ground_frames": "frames 0-8 are the 9 relief/ground layers (same z as ground_stacks/*_ground.png, painted in topdown colours); frames 9+ are objects",
+  "alpha": "straight alpha; alphaTest 0.25 is fine; transparent texels carry RGB 0",
+  "web": "`full_stack` = 256-colour RGBA palette PNG, ~1 MB/tile (PSNR vs lossless in each tile row); `full_stack_lossless` = exact RGBA",
+  "source": "tools/personal_full_stacks.py (frames = the layer list tiles_personal_*/<id>_iso.png is rendered from; verified pixel-identical iso)"
+ },
+ "tiles": [
+  {
+   "slot": 1,
+   "id": "01_gatehouse_cap",
+   "engine_id": "gatehouse-cap",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ]
+   ],
+   "full_stack": "personal_stacks/01_gatehouse_cap_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/01_gatehouse_cap_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1081591,
+   "full_stack_lossless_bytes": 5645150,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/01_gatehouse_cap_ground.png",
+   "topdown": "tiles_personal_12/01_gatehouse_cap_topdown.png",
+   "iso": "tiles_personal_12/01_gatehouse_cap_iso.png",
+   "psnr_web_vs_lossless_db": 39.43,
+   "mean_abs_rgb_err_visible": 4.19,
+   "web_sha256": "86d396bd81c9243e21e43fd83cfbe6e718fa3cfb4a0406e22b4496db1f9a3f9c",
+   "lossless_sha256": "0a516ebd9762c55ccb37fdc36ec53dc89b38216e94abef430ec1aa2b16cb488d",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 2,
+   "id": "02_sealed_cap_curve",
+   "engine_id": "sealed-cap-curve",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E",
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     0
+    ],
+    [
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ]
+   ],
+   "full_stack": "personal_stacks/02_sealed_cap_curve_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/02_sealed_cap_curve_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1105924,
+   "full_stack_lossless_bytes": 5768536,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_ground.png",
+   "topdown": "tiles_personal_12/02_sealed_cap_curve_topdown.png",
+   "iso": "tiles_personal_12/02_sealed_cap_curve_iso.png",
+   "psnr_web_vs_lossless_db": 39.3,
+   "mean_abs_rgb_err_visible": 4.24,
+   "web_sha256": "6d79d9ce406bbf5c182ee59c6d932fcf15bf85b936542cd801bcabf3adac5fc7",
+   "lossless_sha256": "2165b7973e64548ddfd5203fae5f7e83c54db7144ab2c99f4eddb2c39d3b19c8",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 3,
+   "id": "03_sealed_cap_bypass",
+   "engine_id": "sealed-cap-bypass",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ]
+   ],
+   "full_stack": "personal_stacks/03_sealed_cap_bypass_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/03_sealed_cap_bypass_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 952310,
+   "full_stack_lossless_bytes": 4898328,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png",
+   "topdown": "tiles_personal_12/03_sealed_cap_bypass_topdown.png",
+   "iso": "tiles_personal_12/03_sealed_cap_bypass_iso.png",
+   "psnr_web_vs_lossless_db": 40.27,
+   "mean_abs_rgb_err_visible": 4.19,
+   "web_sha256": "f8f259929c9164c0d0e4a0cde7263efe54c452e597f3c1be9c31457c6d1e8822",
+   "lossless_sha256": "5a54db0ee27a671591e4920cd9a5b481663388e24e75b80bd48e21f32ba6885e",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 4,
+   "id": "04_sealed_cap_pass",
+   "engine_id": "sealed-cap-pass",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "E",
+     "W"
+    ],
+    [
+     "N"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     1,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ]
+   ],
+   "full_stack": "personal_stacks/04_sealed_cap_pass_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/04_sealed_cap_pass_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1090479,
+   "full_stack_lossless_bytes": 5670266,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png",
+   "topdown": "tiles_personal_topology_flip/04_sealed_cap_pass_topdown.png",
+   "iso": "tiles_personal_topology_flip/04_sealed_cap_pass_iso.png",
+   "psnr_web_vs_lossless_db": 39.28,
+   "mean_abs_rgb_err_visible": 4.19,
+   "web_sha256": "a0c3535e7ad3fbce1c40e7ee2db7f88e9304264a67dac86167f55d0de9f98c44",
+   "lossless_sha256": "e70c2a7f568ff2fb049263453ee12ed63f1b81e2902ab6f331b109f08157e4f9",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 5,
+   "id": "05_sealed_corner",
+   "engine_id": "sealed-corner",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "full_stack": "personal_stacks/05_sealed_corner_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/05_sealed_corner_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1034427,
+   "full_stack_lossless_bytes": 5273788,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "ground_stack": "tiles_personal_12/ground_stacks/05_sealed_corner_ground.png",
+   "topdown": "tiles_personal_12/05_sealed_corner_topdown.png",
+   "iso": "tiles_personal_12/05_sealed_corner_iso.png",
+   "psnr_web_vs_lossless_db": 39.45,
+   "mean_abs_rgb_err_visible": 4.5,
+   "web_sha256": "60132a1b11581812d8e8ddd1b90b3bfd3ad3808dcc5a9ae431cf8ec51d21c60a",
+   "lossless_sha256": "b0177853c579e34ad7c9bdacc681f1b6cc62a2e93ee1f03e7de6e8df4749d47a",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 6,
+   "id": "06_gatehouse_corner",
+   "engine_id": "gatehouse-corner",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "full_stack": "personal_stacks/06_gatehouse_corner_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/06_gatehouse_corner_stack_lossless.png",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 1114096,
+   "full_stack_lossless_bytes": 5808986,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/06_gatehouse_corner_ground.png",
+   "topdown": "tiles_personal_12/06_gatehouse_corner_topdown.png",
+   "iso": "tiles_personal_12/06_gatehouse_corner_iso.png",
+   "psnr_web_vs_lossless_db": 39.03,
+   "mean_abs_rgb_err_visible": 4.36,
+   "web_sha256": "3d5c024f6c72cf9d71791eaae6390f4b2df559e6f5b4a703a2d068ae3aeaf0f1",
+   "lossless_sha256": "31794014b821ae43d2340e87c584b57280bfacec856f9c157d7dcb7e819b6275",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 7,
+   "id": "07_corner_split",
+   "engine_id": "corner-split",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "W"
+    ],
+    [
+     "E",
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1
+    ]
+   ],
+   "full_stack": "personal_stacks/07_corner_split_stack.png",
+   "full_stack_layers": 51,
+   "layers": 51,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/07_corner_split_stack_lossless.png",
+   "full_stack_strip_px": [
+    26112,
+    512
+   ],
+   "full_stack_bytes": 960904,
+   "full_stack_lossless_bytes": 4981955,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 127.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/07_corner_split_ground.png",
+   "topdown": "tiles_personal_12/07_corner_split_topdown.png",
+   "iso": "tiles_personal_12/07_corner_split_iso.png",
+   "psnr_web_vs_lossless_db": 39.77,
+   "mean_abs_rgb_err_visible": 4.44,
+   "web_sha256": "09d631f5423890d85d52b6f4cf3bfe29366c2014d2d31f9501d346f767fd5876",
+   "lossless_sha256": "95e24b54c8508a345dd97a15a3bfceb3000d2047903f64c92067a0ed18cbff46",
+   "iso_match_max_abs_diff_vs_preview": 1.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 8,
+   "id": "08_twin_cap_pass",
+   "engine_id": "twin-cap-pass",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     1,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/08_twin_cap_pass_stack.png",
+   "full_stack_layers": 43,
+   "layers": 43,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/08_twin_cap_pass_stack_lossless.png",
+   "full_stack_strip_px": [
+    22016,
+    512
+   ],
+   "full_stack_bytes": 1007277,
+   "full_stack_lossless_bytes": 5058736,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 107.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/08_twin_cap_pass_ground.png",
+   "topdown": "tiles_personal_12/08_twin_cap_pass_topdown.png",
+   "iso": "tiles_personal_12/08_twin_cap_pass_iso.png",
+   "psnr_web_vs_lossless_db": 38.96,
+   "mean_abs_rgb_err_visible": 4.41,
+   "web_sha256": "280d443f1b4cf192b955d568d344b8f00e4b2857ea88669596cc6f9304ad575a",
+   "lossless_sha256": "9e9efd1ce2d9838382ac22101d1f8fe190646a01e4c5cfd9d65a0db769caf454",
+   "iso_match_max_abs_diff_vs_preview": 1.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 9,
+   "id": "09_twin_cap_gate",
+   "engine_id": "twin-cap-gate",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ],
+    [
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/09_twin_cap_gate_stack.png",
+   "full_stack_layers": 44,
+   "layers": 44,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/09_twin_cap_gate_stack_lossless.png",
+   "full_stack_strip_px": [
+    22528,
+    512
+   ],
+   "full_stack_bytes": 978878,
+   "full_stack_lossless_bytes": 5000757,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 110.0,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_ground.png",
+   "topdown": "tiles_personal_topology_flip/09_twin_cap_gate_topdown.png",
+   "iso": "tiles_personal_topology_flip/09_twin_cap_gate_iso.png",
+   "psnr_web_vs_lossless_db": 38.9,
+   "mean_abs_rgb_err_visible": 4.51,
+   "web_sha256": "26b87e68b0e8c57d001f71d5cfe610bcd956072367d950ecc6723e13e25f094d",
+   "lossless_sha256": "2d43a8751bd994042ecf529eaaeba6c166e6dfb5d274363628d67e4d2f1d0f74",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 10,
+   "id": "10_brass_overpass",
+   "engine_id": "brass-overpass",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "over": 0,
+   "over_group": [
+    "N",
+    "S"
+   ],
+   "cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/10_brass_overpass_stack.png",
+   "full_stack_layers": 47,
+   "layers": 47,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/10_brass_overpass_stack_lossless.png",
+   "full_stack_strip_px": [
+    24064,
+    512
+   ],
+   "full_stack_bytes": 782981,
+   "full_stack_lossless_bytes": 3844922,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 117.5,
+   "ground_stack": "tiles_personal_12/ground_stacks/10_brass_overpass_ground.png",
+   "topdown": "tiles_personal_12/10_brass_overpass_topdown.png",
+   "iso": "tiles_personal_12/10_brass_overpass_iso.png",
+   "psnr_web_vs_lossless_db": 40.35,
+   "mean_abs_rgb_err_visible": 4.39,
+   "web_sha256": "a7a9bf5fc270250010015aadd52405fe8314cd8928bf02074881c7bc3e598830",
+   "lossless_sha256": "130810f2c5323f2d883dc5ceeba9bc7e30f4beb8d29f28f237f8c059d4a452f7",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 11,
+   "id": "11_sealed_bastion",
+   "engine_id": "sealed-bastion",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "W"
+    ],
+    [
+     "E"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/11_sealed_bastion_stack.png",
+   "full_stack_layers": 42,
+   "layers": 42,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/11_sealed_bastion_stack_lossless.png",
+   "full_stack_strip_px": [
+    21504,
+    512
+   ],
+   "full_stack_bytes": 859759,
+   "full_stack_lossless_bytes": 4432300,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 105.0,
+   "ground_stack": "tiles_personal_12/ground_stacks/11_sealed_bastion_ground.png",
+   "topdown": "tiles_personal_12/11_sealed_bastion_topdown.png",
+   "iso": "tiles_personal_12/11_sealed_bastion_iso.png",
+   "psnr_web_vs_lossless_db": 39.41,
+   "mean_abs_rgb_err_visible": 4.54,
+   "web_sha256": "e353b47b7ca8cec4ef1a836aabe3a2a19bdb4d9df814467ab5ff8c62931863a2",
+   "lossless_sha256": "e21a98c538747978a8658c5f40d261c7914d17327836559ba6658b5618d462a4",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 12,
+   "id": "12_grand_gate_plaza",
+   "engine_id": "grand-gate-plaza",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/12_grand_gate_plaza_stack.png",
+   "full_stack_layers": 46,
+   "layers": 46,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/12_grand_gate_plaza_stack_lossless.png",
+   "full_stack_strip_px": [
+    23552,
+    512
+   ],
+   "full_stack_bytes": 831503,
+   "full_stack_lossless_bytes": 4226735,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 115.0,
+   "ground_stack": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png",
+   "topdown": "tiles_personal_12/12_grand_gate_plaza_topdown.png",
+   "iso": "tiles_personal_12/12_grand_gate_plaza_iso.png",
+   "psnr_web_vs_lossless_db": 39.66,
+   "mean_abs_rgb_err_visible": 4.68,
+   "web_sha256": "dce2b30f3334c4661f81cce6db95f637cf851d582070f9b1681fbb714d84b404",
+   "lossless_sha256": "07b0bebbeb556f89579d0c5426e867b94dc4f96120a1e39d72af2403ef02fee3",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 13,
+   "id": "13_corner_caps",
+   "engine_id": "corner-caps",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "S",
+     "W"
+    ],
+    [
+     "N"
+    ],
+    [
+     "E"
+    ]
+   ],
+   "groups": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "full_stack": "personal_stacks/13_corner_caps_stack.png",
+   "full_stack_layers": 52,
+   "layers": 52,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/13_corner_caps_stack_lossless.png",
+   "full_stack_strip_px": [
+    26624,
+    512
+   ],
+   "full_stack_bytes": 1118680,
+   "full_stack_lossless_bytes": 5733375,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 130.0,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_ground.png",
+   "topdown": "tiles_personal_topology_flip/13_corner_caps_topdown.png",
+   "iso": "tiles_personal_topology_flip/13_corner_caps_iso.png",
+   "psnr_web_vs_lossless_db": 39.8,
+   "mean_abs_rgb_err_visible": 4.19,
+   "web_sha256": "89c137f2798a9d3d88b17ef372020742ced599a692213bd17c69b775bfb8ebd2",
+   "lossless_sha256": "a602dc94e30c0612e51e44d5c15e1c8c93759da325620b26922f2f630ae4925c",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 14,
+   "id": "14_corner_gate_fork",
+   "engine_id": "corner-gate-fork",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "E",
+     "S",
+     "W"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "groups": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "full_stack": "personal_stacks/14_corner_gate_fork_stack.png",
+   "full_stack_layers": 52,
+   "layers": 52,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/14_corner_gate_fork_stack_lossless.png",
+   "full_stack_strip_px": [
+    26624,
+    512
+   ],
+   "full_stack_bytes": 1012213,
+   "full_stack_lossless_bytes": 5182882,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 130.0,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_ground.png",
+   "topdown": "tiles_personal_topology_flip/14_corner_gate_fork_topdown.png",
+   "iso": "tiles_personal_topology_flip/14_corner_gate_fork_iso.png",
+   "psnr_web_vs_lossless_db": 39.8,
+   "mean_abs_rgb_err_visible": 4.36,
+   "web_sha256": "048b7ce08c8be2e7763b8272375d5b77b5b33d72bc5adfb2135e5746df63cf8c",
+   "lossless_sha256": "6cc60b6985875b3820587476b20a1671a3c4dc103b686cb0d14b039089de46ff",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 15,
+   "id": "15_crossed_causeway",
+   "engine_id": "crossed-causeway",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "over": 0,
+   "over_group": [
+    "N",
+    "S"
+   ],
+   "cities": [
+    [
+     0,
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/15_crossed_causeway_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/15_crossed_causeway_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1016037,
+   "full_stack_lossless_bytes": 5041618,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_ground.png",
+   "topdown": "tiles_personal_topology_flip/15_crossed_causeway_topdown.png",
+   "iso": "tiles_personal_topology_flip/15_crossed_causeway_iso.png",
+   "psnr_web_vs_lossless_db": 39.37,
+   "mean_abs_rgb_err_visible": 4.41,
+   "web_sha256": "6979615a77375358c95eed2571cc7601202468e29c733ee63ab0be3326d1f0cf",
+   "lossless_sha256": "02f5c4842f3965d50926be209d64144bc822d0a5a7e8fe86c9d650b92d306b9f",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  },
+  {
+   "slot": 16,
+   "id": "16_sealed_gate_fork",
+   "engine_id": "sealed-gate-fork",
+   "turn": 0,
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "over": null,
+   "over_group": null,
+   "cities": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "full_stack": "personal_stacks/16_sealed_gate_fork_stack.png",
+   "full_stack_layers": 48,
+   "layers": 48,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_lossless": "personal_stacks/lossless/16_sealed_gate_fork_stack_lossless.png",
+   "full_stack_strip_px": [
+    24576,
+    512
+   ],
+   "full_stack_bytes": 1015995,
+   "full_stack_lossless_bytes": 5137332,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 120.0,
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_ground.png",
+   "topdown": "tiles_personal_topology_flip/16_sealed_gate_fork_topdown.png",
+   "iso": "tiles_personal_topology_flip/16_sealed_gate_fork_iso.png",
+   "psnr_web_vs_lossless_db": 39.39,
+   "mean_abs_rgb_err_visible": 4.5,
+   "web_sha256": "a2e4e38dbdef2fb8b057a894e24913e39abcf6f3605db50f63a40872886b9db2",
+   "lossless_sha256": "c8d1aae4640a0e36036f519d5a245284867686bcd8b0101047c0bf358b6c538a",
+   "iso_match_max_abs_diff_vs_preview": 0.0,
+   "matches_tiles_ts": true
+  }
+ ],
+ "total_web_bytes": 15963054,
+ "total_lossless_bytes": 81705666
+}
