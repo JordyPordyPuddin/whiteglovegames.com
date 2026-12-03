@@ -1,0 +1,990 @@
+{
+  "schema": "km-diorama/1",
+  "px_per_in": 28,
+  "layer_step_px": 1,
+  "voxel_m": 0.0009071428571428571,
+  "audio": "hooks-only",
+  "stacks": [
+    {
+      "tint": "monuments/encampment_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_encampment",
+      "kind": "monument",
+      "file": "monuments/encampment.png",
+      "slice_w": 140,
+      "slice_d": 80,
+      "slices": 43,
+      "pivot": [
+        70.0,
+        40.0
+      ],
+      "skirt_layers": 5,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Encampment"
+      },
+      "atlas_w": 6020,
+      "atlas_h": 80
+    },
+    {
+      "tint": "monuments/market_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_market",
+      "kind": "monument",
+      "file": "monuments/market.png",
+      "slice_w": 80,
+      "slice_d": 90,
+      "slices": 30,
+      "pivot": [
+        40.0,
+        45.0
+      ],
+      "skirt_layers": 9,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Market"
+      },
+      "atlas_w": 2400,
+      "atlas_h": 90
+    },
+    {
+      "tint": "monuments/stadium_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_stadium",
+      "kind": "monument",
+      "file": "monuments/stadium.png",
+      "slice_w": 120,
+      "slice_d": 80,
+      "slices": 47,
+      "pivot": [
+        60.0,
+        40.0
+      ],
+      "skirt_layers": 9,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Stadium"
+      },
+      "atlas_w": 5640,
+      "atlas_h": 80
+    },
+    {
+      "tint": "monuments/thieves_alley_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_thieves_alley",
+      "kind": "monument",
+      "file": "monuments/thieves_alley.png",
+      "slice_w": 44,
+      "slice_d": 140,
+      "slices": 36,
+      "pivot": [
+        22.0,
+        70.0
+      ],
+      "skirt_layers": 8,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Thieves Alley"
+      },
+      "atlas_w": 1584,
+      "atlas_h": 140
+    },
+    {
+      "tint": "monuments/cathedral_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_cathedral",
+      "kind": "monument",
+      "file": "monuments/cathedral.png",
+      "slice_w": 88,
+      "slice_d": 130,
+      "slices": 41,
+      "pivot": [
+        44.0,
+        65.0
+      ],
+      "skirt_layers": 12,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Cathedral"
+      },
+      "atlas_w": 3608,
+      "atlas_h": 130
+    },
+    {
+      "tint": "monuments/promenade_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "monument_promenade",
+      "kind": "monument",
+      "file": "monuments/promenade.png",
+      "slice_w": 130,
+      "slice_d": 72,
+      "slices": 32,
+      "pivot": [
+        65.0,
+        36.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Promenade"
+      },
+      "atlas_w": 4160,
+      "atlas_h": 72
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_army",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_army.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        0,
+        24
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Encampment"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_merchants",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_merchants.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        0,
+        -29
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Market"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_people",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_people.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        0,
+        24
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Stadium"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_underground",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_underground.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        0,
+        -52
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Thieves Alley"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_church",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_church.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        0,
+        53
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Cathedral"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gonfalon_stand_aristocracy",
+      "kind": "gonfalon_stand",
+      "file": "gonfalons/stand_aristocracy.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 6,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        -49,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "monument",
+        "monument": "Promenade"
+      },
+      "atlas_w": 72,
+      "atlas_h": 12
+    },
+    {
+      "tint": "wall/span_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": 32,
+      "placeholder": false,
+      "version": "2",
+      "id": "wall_span",
+      "kind": "wall_span",
+      "file": "wall/span.png",
+      "slice_w": 32,
+      "slice_d": 18,
+      "slices": 85,
+      "pivot": [
+        16.0,
+        9.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "wall"
+      },
+      "atlas_w": 2720,
+      "atlas_h": 18
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "wall_joiner_tower",
+      "kind": "wall_joiner",
+      "file": "wall/joiner_tower.png",
+      "slice_w": 18,
+      "slice_d": 18,
+      "slices": 85,
+      "pivot": [
+        9.0,
+        9.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "wall"
+      },
+      "atlas_w": 1530,
+      "atlas_h": 18
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "wall_end_west_cut",
+      "kind": "wall_end",
+      "file": "wall/end_west_cut.png",
+      "slice_w": 8,
+      "slice_d": 18,
+      "slices": 85,
+      "pivot": [
+        4.0,
+        9.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "wall"
+      },
+      "atlas_w": 680,
+      "atlas_h": 18
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "wall_end_south_headland",
+      "kind": "wall_end",
+      "file": "wall/end_south_headland.png",
+      "slice_w": 18,
+      "slice_d": 18,
+      "slices": 85,
+      "pivot": [
+        9.0,
+        9.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "wall"
+      },
+      "atlas_w": 1530,
+      "atlas_h": 18
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "gatehouse",
+      "kind": "gatehouse",
+      "file": "wall/gatehouse.png",
+      "slice_w": 101,
+      "slice_d": 45,
+      "slices": 96,
+      "pivot": [
+        50.5,
+        22.5
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "wall"
+      },
+      "atlas_w": 9696,
+      "atlas_h": 45
+    },
+    {
+      "tint": "cliff/face_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": 32,
+      "placeholder": false,
+      "version": "2",
+      "id": "cliff_face",
+      "kind": "cliff",
+      "file": "cliff/face.png",
+      "slice_w": 32,
+      "slice_d": 12,
+      "slices": 72,
+      "pivot": [
+        16.0,
+        6.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "cliff"
+      },
+      "atlas_w": 2304,
+      "atlas_h": 12
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": 16,
+      "placeholder": false,
+      "version": "2",
+      "id": "cliff_corner",
+      "kind": "cliff",
+      "file": "cliff/corner.png",
+      "slice_w": 16,
+      "slice_d": 16,
+      "slices": 72,
+      "pivot": [
+        8.0,
+        8.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "cliff"
+      },
+      "atlas_w": 1152,
+      "atlas_h": 16
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "castle_keep",
+      "kind": "castle_keep",
+      "file": "castle/keep.png",
+      "slice_w": 198,
+      "slice_d": 67,
+      "slices": 44,
+      "pivot": [
+        99.0,
+        33.5
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        70,
+        0
+      ],
+      "anchor": {
+        "type": "castle"
+      },
+      "atlas_w": 8712,
+      "atlas_h": 67
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": 32,
+      "placeholder": false,
+      "version": "2",
+      "id": "castle_courtyard_wall",
+      "kind": "castle_courtyard",
+      "file": "castle/courtyard_wall.png",
+      "slice_w": 32,
+      "slice_d": 6,
+      "slices": 4,
+      "pivot": [
+        16.0,
+        3.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        70,
+        0
+      ],
+      "anchor": {
+        "type": "castle"
+      },
+      "atlas_w": 128,
+      "atlas_h": 6
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": 32,
+      "placeholder": false,
+      "version": "2",
+      "id": "castle_steps",
+      "kind": "castle_steps",
+      "file": "castle/steps.png",
+      "slice_w": 99,
+      "slice_d": 32,
+      "slices": 72,
+      "pivot": [
+        49.5,
+        16.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "castle"
+      },
+      "atlas_w": 7128,
+      "atlas_h": 32
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "throne",
+      "kind": "throne",
+      "file": "castle/throne.png",
+      "slice_w": 24,
+      "slice_d": 22,
+      "slices": 40,
+      "pivot": [
+        12.0,
+        11.0
+      ],
+      "skirt_layers": 0,
+      "anchor_offset": [
+        0,
+        70,
+        0
+      ],
+      "anchor": {
+        "type": "castle"
+      },
+      "atlas_w": 960,
+      "atlas_h": 22
+    },
+    {
+      "tint": "houses/lot_s_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_s",
+      "kind": "house",
+      "file": "houses/lot_s.png",
+      "slice_w": 24,
+      "slice_d": 24,
+      "slices": 48,
+      "pivot": [
+        12.0,
+        12.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_s"
+      },
+      "atlas_w": 1152,
+      "atlas_h": 24
+    },
+    {
+      "tint": "houses/lot_s_b_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_s_b",
+      "kind": "house",
+      "file": "houses/lot_s_b.png",
+      "slice_w": 24,
+      "slice_d": 24,
+      "slices": 45,
+      "pivot": [
+        12.0,
+        12.0
+      ],
+      "skirt_layers": 10,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_s"
+      },
+      "atlas_w": 1080,
+      "atlas_h": 24
+    },
+    {
+      "tint": "houses/lot_m_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_m",
+      "kind": "house",
+      "file": "houses/lot_m.png",
+      "slice_w": 32,
+      "slice_d": 32,
+      "slices": 50,
+      "pivot": [
+        16.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_m"
+      },
+      "atlas_w": 1600,
+      "atlas_h": 32
+    },
+    {
+      "tint": "houses/lot_m_b_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_m_b",
+      "kind": "house",
+      "file": "houses/lot_m_b.png",
+      "slice_w": 32,
+      "slice_d": 32,
+      "slices": 39,
+      "pivot": [
+        16.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_m"
+      },
+      "atlas_w": 1248,
+      "atlas_h": 32
+    },
+    {
+      "tint": "houses/lot_l_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_l",
+      "kind": "house",
+      "file": "houses/lot_l.png",
+      "slice_w": 48,
+      "slice_d": 32,
+      "slices": 54,
+      "pivot": [
+        24.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_l"
+      },
+      "atlas_w": 2592,
+      "atlas_h": 32
+    },
+    {
+      "tint": "houses/lot_l_b_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_l_b",
+      "kind": "house",
+      "file": "houses/lot_l_b.png",
+      "slice_w": 48,
+      "slice_d": 32,
+      "slices": 54,
+      "pivot": [
+        24.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_l"
+      },
+      "atlas_w": 2592,
+      "atlas_h": 32
+    },
+    {
+      "tint": "houses/lot_corner_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_corner",
+      "kind": "house",
+      "file": "houses/lot_corner.png",
+      "slice_w": 32,
+      "slice_d": 32,
+      "slices": 54,
+      "pivot": [
+        16.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_corner"
+      },
+      "atlas_w": 1728,
+      "atlas_h": 32
+    },
+    {
+      "tint": "houses/lot_block_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "house_lot_block",
+      "kind": "house",
+      "file": "houses/lot_block.png",
+      "slice_w": 64,
+      "slice_d": 48,
+      "slices": 51,
+      "pivot": [
+        32.0,
+        24.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_block"
+      },
+      "atlas_w": 3264,
+      "atlas_h": 48
+    },
+    {
+      "tint": null,
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "2",
+      "id": "prop_well",
+      "kind": "prop",
+      "file": "props/well.png",
+      "slice_w": 12,
+      "slice_d": 12,
+      "slices": 14,
+      "pivot": [
+        6.0,
+        6.0
+      ],
+      "skirt_layers": 2,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_s"
+      },
+      "atlas_w": 168,
+      "atlas_h": 12
+    }
+  ]
+}

@@ -584,264 +584,1568 @@
   ],
   "tint": true
  },
- "gnome_parts/body_base": {
-  "v": "c319bc9c20",
-  "slices": 58,
+ "balloon_parts/beard_braided": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "3c5f0a20b7"
  },
- "gnome_parts/nose_bulbous": {
-  "v": "46c247622d",
-  "slices": 58,
+ "balloon_parts/beard_forked": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "4e8371d882"
  },
- "gnome_parts/nose_button": {
-  "v": "986687c418",
-  "slices": 58,
+ "balloon_parts/beard_full": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "98b12cd2a3"
  },
- "gnome_parts/nose_long": {
-  "v": "57dc4a0df0",
-  "slices": 58,
+ "balloon_parts/beard_short": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "0889bf39fc"
  },
- "gnome_parts/nose_gnumb": {
-  "v": "c14c2223b3",
-  "slices": 58,
+ "balloon_parts/beard_stache": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "0afd1d3e3e"
  },
- "gnome_parts/hair_braids": {
-  "v": "4be71e4a76",
-  "slices": 58,
+ "balloon_parts/body_apron_dress": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "c4e48ef388"
  },
- "gnome_parts/hair_short": {
-  "v": "84ff0c6373",
-  "slices": 58,
+ "balloon_parts/body_base": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "b2858800ca"
  },
- "gnome_parts/hair_tuft": {
-  "v": "f4956ff9fc",
-  "slices": 58,
+ "balloon_parts/body_pinafore_shawl": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "d140fc447b"
  },
- "gnome_parts/hair_curls": {
-  "v": "a9c0e7da27",
-  "slices": 58,
+ "balloon_parts/body_vest_suspenders": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "d629acd10e"
  },
- "gnome_parts/beard_full": {
-  "v": "23052d2429",
-  "slices": 58,
+ "balloon_parts/gnumb_base": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "1bd7a50875"
  },
- "gnome_parts/beard_braided": {
-  "v": "d62cdd475d",
-  "slices": 58,
+ "balloon_parts/gnumb_beard": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "ddaa8f40fe"
  },
- "gnome_parts/beard_forked": {
-  "v": "74498ebe99",
-  "slices": 58,
+ "balloon_parts/gnumb_skin": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "1e7b52edb7"
  },
- "gnome_parts/beard_tufty": {
-  "v": "583385c5e1",
-  "slices": 58,
+ "balloon_parts/hair_bob": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "93868de9f1"
  },
- "gnome_parts/beard_short": {
-  "v": "aa487d3525",
-  "slices": 58,
+ "balloon_parts/hair_braids": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "f46e65d96d"
  },
- "gnome_parts/hat_pointed": {
-  "v": "e9d6991032",
-  "slices": 58,
+ "balloon_parts/hair_buns": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "ceba162695"
  },
- "gnome_parts/hat_drooped": {
-  "v": "6aaca61eb3",
-  "slices": 58,
+ "balloon_parts/hair_cropped": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "446ec91204"
  },
- "gnome_parts/hat_ribboned": {
-  "v": "394ae40f14",
-  "slices": 58,
+ "balloon_parts/hair_curls": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "f63e26fd0e"
  },
- "gnome_parts/hat_bent": {
-  "v": "5611cd214e",
-  "slices": 58,
+ "balloon_parts/hair_ponytail": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "6bf11344ad"
  },
- "gnome_parts/hat_stocking": {
-  "v": "ae5a258734",
-  "slices": 58,
+ "balloon_parts/hair_tufts": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
-  "atlas": [
-   1856,
-   1184
-  ],
-  "tint": true
+  "slices": 58,
+  "tint": true,
+  "v": "f9b8a3433d"
  },
- "gnome_parts/hat_short": {
-  "v": "49b0813326",
-  "slices": 58,
+ "balloon_parts/hair_waves": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
   "footprint": [
    32,
    32
   ],
+  "slices": 58,
+  "tint": true,
+  "v": "51810afdbc"
+ },
+ "balloon_parts/hat_acorn": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
   "atlas": [
    1856,
-   1184
+   416
   ],
-  "tint": true
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "9be82bc46b"
+ },
+ "balloon_parts/hat_bonnet": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "7e492825fd"
+ },
+ "balloon_parts/hat_flower_crown": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "953c88a007"
+ },
+ "balloon_parts/hat_jester": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "78907b93a2"
+ },
+ "balloon_parts/hat_kerchief": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "eb1cb10ea5"
+ },
+ "balloon_parts/hat_mushroom": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "8223a18dcb"
+ },
+ "balloon_parts/hat_pointed": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "1958cfb083"
+ },
+ "balloon_parts/hat_sunhat": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "8a95b34fa5"
+ },
+ "balloon_parts/nose_bulbous": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "5b902f86f3"
+ },
+ "balloon_parts/nose_button": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "27ad071395"
+ },
+ "balloon_parts/nose_dainty": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "3e33a471ba"
+ },
+ "balloon_parts/nose_gnumb": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "058344ee5f"
+ },
+ "balloon_parts/nose_heart": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "50397c65a6"
+ },
+ "balloon_parts/nose_long": {
+  "anim": {
+   "bank_left": [
+    8
+   ],
+   "bank_right": [
+    9
+   ],
+   "coil": [
+    1,
+    2,
+    3
+   ],
+   "fps": {
+    "coil": 18,
+    "halt": 14,
+    "sprint": 16
+   },
+   "halt": [
+    10,
+    11,
+    12
+   ],
+   "idle": [
+    0
+   ],
+   "rows": 13,
+   "sprint": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "atlas": [
+   1856,
+   416
+  ],
+  "footprint": [
+   32,
+   32
+  ],
+  "slices": 58,
+  "tint": true,
+  "v": "6435ae0035"
  }
 }

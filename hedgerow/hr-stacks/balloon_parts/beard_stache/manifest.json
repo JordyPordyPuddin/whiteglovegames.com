@@ -1,0 +1,66 @@
+{
+ "id": "balloon_parts/beard_stache",
+ "slice_w": 32,
+ "slice_d": 32,
+ "slices": 58,
+ "layer_step_px": 1,
+ "atlas_w": 1856,
+ "atlas_h": 416,
+ "pivot": [
+  16.0,
+  16.0
+ ],
+ "outline": "#1a120a",
+ "px_per_in": 28,
+ "tint": true,
+ "source": "balloon_workflow_v2",
+ "anim": {
+  "rows": 13,
+  "idle": [
+   0
+  ],
+  "coil": [
+   1,
+   2,
+   3
+  ],
+  "sprint": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "bank_left": [
+   8
+  ],
+  "bank_right": [
+   9
+  ],
+  "halt": [
+   10,
+   11,
+   12
+  ],
+  "fps": {
+   "coil": 18,
+   "sprint": 16,
+   "halt": 14
+  }
+ },
+ "row_names": [
+  "idle",
+  "coil 1",
+  "coil 2",
+  "coil 3",
+  "sprint 1",
+  "sprint 2",
+  "sprint 3",
+  "sprint 4",
+  "bank L",
+  "bank R",
+  "halt 1 (skid)",
+  "halt 2 (rebound)",
+  "halt 3 (settle)"
+ ],
+ "tint_domain": "hair"
+}
