@@ -1,0 +1,30 @@
+[
+ {
+  "colour": "crimson",
+  "ink": "#b0202e",
+  "pattern": "stripes",
+  "contrast_on_white": 6.79,
+  "file": "marks/pennant_crimson_stripes.png"
+ },
+ {
+  "colour": "azure",
+  "ink": "#1d5aa6",
+  "pattern": "dots",
+  "contrast_on_white": 6.85,
+  "file": "marks/pennant_azure_dots.png"
+ },
+ {
+  "colour": "gold",
+  "ink": "#8a5a00",
+  "pattern": "chevrons",
+  "contrast_on_white": 5.93,
+  "file": "marks/pennant_gold_chevrons.png"
+ },
+ {
+  "colour": "violet",
+  "ink": "#5f2f99",
+  "pattern": "checks",
+  "contrast_on_white": 8.92,
+  "file": "marks/pennant_violet_checks.png"
+ }
+]

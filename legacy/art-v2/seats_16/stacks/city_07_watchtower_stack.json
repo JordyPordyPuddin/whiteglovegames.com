@@ -1,0 +1,84 @@
+{
+ "id": "city_07_watchtower_blender",
+ "seat": "city_07_watchtower",
+ "slices": 150,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 45.0,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  76800,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 149,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  206,
+  206
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch1/city_07_watchtower.blend",
+ "built_by": "blender/seats_batch1/build_city_seats_b1.py (seats_b1_defs.py) -> tools/seats_batch1_stack.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; surface shading from smoothed-occupancy normals, key light upper-left (kit LX,LY), AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 629140,
+ "stack": "seats_16/stacks/city_07_watchtower_stack.png",
+ "base_stack": "seats_16/stacks/city_07_watchtower_base_stack.png",
+ "splits": {
+  "city_07_lantern": {
+   "band": "crown_blaze/beacon_beams/crown_halo origin",
+   "kind": "open_crown",
+   "layers": [
+    112,
+    128
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "octagon_apothem": 30,
+   "path": "seats_16/stacks/splits/city_07_lantern_stack.png",
+   "frame_px": [
+    512,
+    512
+   ],
+   "frames": 17,
+   "layer_offset": 112,
+   "strip_px": [
+    8704,
+    512
+   ],
+   "validation": {
+    "texels": 12304,
+    "layers_measured": [
+     112,
+     128
+    ],
+    "layers_spec": [
+     112,
+     128
+    ],
+    "outside_band_texels": 0,
+    "foreign_texels_in_band": 0,
+    "frames": 17,
+    "layer_offset": 112,
+    "max_octagon_measure": 28.99,
+    "copper_texels_inside_lantern_band": 0,
+    "spire_cone_layers": [
+     129,
+     146
+    ],
+    "open_side_fraction_L113_120": 0.918,
+    "lit_texels_inside_lantern": 6732,
+    "lantern_top_visible_fraction": 0.424
+   }
+  }
+ },
+ "recombine_exact": true
+}

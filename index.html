@@ -6,53 +6,74 @@
   <title>White Glove Games</title>
   <meta name="description" content="White Glove Games">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/wgb/fonts/wgb-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/wgb/glove.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/wgb/home.css">
+  <link rel="stylesheet" href="./assets/wgb/banner.css">
+  <link rel="stylesheet" href="./assets/wgb/carousel.css">
   <meta property="og:title" content="White Glove Games">
   <meta property="og:description" content="White Glove Games">
   <meta property="og:image" content="https://whiteglovegames.com/assets/img/kingmaker-table.jpg">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="./assets/img/glove.svg" alt="" width="36" height="36">White Glove Games</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav id="nav" aria-label="Main">
-        <ul>
-        <li><a href="./" aria-current="page">Home</a></li>
-        <li><a href="./kingmaker/">KingMaker</a></li>
-        <li><a href="./hedgerow/">HedgeRow</a></li>
-        <li><a href="./legacy/">Legacy</a></li>
-        <li><a href="./about/">About</a></li>
-        <li><a href="./contact/">Contact</a></li>
+<body class="home">
+  <a class="skip" href="#games">Skip to the games</a>
+  <main id="main">
+    <section class="wgb" aria-label="White Glove Games">
+      <div class="wgb-backdrop"></div>
+      <div class="wgb-stage">
+        <canvas class="wgb-desk" aria-hidden="true"></canvas>
+        <div class="wgb-glove" aria-hidden="true">
+          <div class="wgb-glove-mover">
+            <img src="./assets/wgb/glove.webp" alt="" width="542" height="962" decoding="async" draggable="false">
+            <span class="wgb-twinkle"><i class="ray h"></i><i class="ray v"></i><i class="ray d1"></i><i class="ray d2"></i><i class="core"></i></span>
+          </div>
+        </div>
+        <h1 class="wgb-title" aria-label="White Glove Games">
+          <span class="wgb-line" aria-hidden="true"><span class="wgb-line-mover">White Glove</span></span>
+          <span class="wgb-line" aria-hidden="true"><span class="wgb-line-mover">Games</span></span>
+        </h1>
+      </div>
+    </section>
+    <section class="wgc" id="games" aria-roledescription="carousel" aria-label="Games">
+      <div class="wgc-viewport" tabindex="0" aria-live="polite">
+        <ul class="wgc-track">
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-game="kingmaker">
+          <picture>
+            <source type="image/webp" srcset="./assets/img/kingmaker-table.webp">
+            <img src="./assets/img/kingmaker-table.jpg" alt="" width="1920" height="1080" draggable="false">
+          </picture>
+          <div class="wgc-actions">
+            <a class="wgc-btn" href="./kingmaker/">KingMaker</a>
+            <a class="wgc-btn play" href="./table/?game=kingmaker">Play Now</a>
+          </div>
+        </li>
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-game="hedgerow">
+          <picture>
+            <source type="image/webp" srcset="./assets/img/hedgerow-table.webp">
+            <img src="./assets/img/hedgerow-table.jpg" alt="" width="1920" height="1080" fetchpriority="low" draggable="false">
+          </picture>
+          <div class="wgc-actions">
+            <a class="wgc-btn" href="./hedgerow/">HedgeRow</a>
+            <a class="wgc-btn play" href="./table/?game=hedgerow">Play Now</a>
+          </div>
+        </li>
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-game="legacy">
+          <picture>
+            <source type="image/webp" srcset="./assets/img/legacy-table.webp">
+            <img src="./assets/img/legacy-table.jpg" alt="" width="1920" height="1080" fetchpriority="low" draggable="false">
+          </picture>
+          <div class="wgc-actions">
+            <a class="wgc-btn" href="./legacy/">Legacy</a>
+            <a class="wgc-btn play" href="./table/?game=legacy">Play Now</a>
+          </div>
+        </li>
         </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="stage">
-    <div class="games">
-      <a class="game" href="./kingmaker/">
-        <picture>
-          <source type="image/webp" srcset="./assets/img/kingmaker-table.webp">
-          <img src="./assets/img/kingmaker-table.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-        </picture>
-        <span class="btn">Play KingMaker</span>
-      </a>
-      <a class="game" href="./hedgerow/">
-        <picture>
-          <source type="image/webp" srcset="./assets/img/hedgerow-table.webp">
-          <img src="./assets/img/hedgerow-table.jpg" alt="" width="1920" height="1080">
-        </picture>
-        <span class="btn">Play HedgeRow</span>
-      </a>
-      <a class="game" href="./legacy/">
-        <picture>
-          <source type="image/webp" srcset="./assets/img/legacy-table.webp">
-          <img src="./assets/img/legacy-table.jpg" alt="" width="1920" height="1080">
-        </picture>
-        <span class="btn">Play Legacy</span>
-      </a>
-    </div>
+      </div>
+      <button class="wgc-arrow wgc-prev" type="button" aria-label="Previous game">&#8249;</button>
+      <button class="wgc-arrow wgc-next" type="button" aria-label="Next game">&#8250;</button>
+      <div class="wgc-dots" role="tablist" aria-label="Choose a game"><button class="wgc-dot" type="button" role="tab" aria-label="KingMaker" aria-selected="true"></button><button class="wgc-dot" type="button" role="tab" aria-label="HedgeRow" aria-selected="false"></button><button class="wgc-dot" type="button" role="tab" aria-label="Legacy" aria-selected="false"></button></div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
@@ -60,6 +81,11 @@
       <p><a href="./about/">About</a> · <a href="./contact/">Contact</a> · <a href="./privacy/">Privacy Policy</a> · <a href="./kingmaker/rules/">KingMaker Rules</a> · <a href="./hedgerow/rules/">HedgeRow Rules</a> · <a href="./legacy/rules/">Legacy Rules</a></p>
     </div>
   </footer>
-  <script src="./assets/site.js" defer></script>
+  <script type="module">
+    import { initBanner } from "./assets/wgb/banner.js";
+    import { initCarousel } from "./assets/wgb/carousel.js";
+    initBanner(document.querySelector(".wgb"));
+    initCarousel(document.querySelector(".wgc"));
+  </script>
 </body>
 </html>

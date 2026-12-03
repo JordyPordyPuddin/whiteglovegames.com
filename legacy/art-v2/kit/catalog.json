@@ -1,0 +1,977 @@
+{
+ "placeholder_block_in": true,
+ "edge_order": "N,E,S,W",
+ "edge_types": {
+  "CR": "city + street at t 0.5",
+  "FR": "forest + path at t 0.5"
+ },
+ "legal_joins": [
+  "CR-CR",
+  "FR-FR"
+ ],
+ "rotation": "edgeAt(rot, d) = edges[(d - rot) % 4], PNG rotated clockwise",
+ "connections_note": "sides in one list are joined by one road; overpass roads cross without meeting; dead_ends are sides whose road stops inside the tile",
+ "pennants": "none baked; flat player pennants in marks/",
+ "tiles": [
+  {
+   "id": "clockwork_market",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Clockwork Market",
+   "note": "brass orrery pavilion and market plaza",
+   "file": "tiles/central/city/clockwork_market.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "bell_church",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Bell Church",
+   "note": "verdigris belfry on a cross plan, amber stained glass",
+   "file": "tiles/central/city/bell_church.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "high_court",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The High Court",
+   "note": "domed brass-ribbed rotunda, colonnade and porticos",
+   "file": "tiles/central/city/high_court.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "brass_mint",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Brass Mint",
+   "note": "fortified coining hall, glowing gold furnace vents",
+   "file": "tiles/central/city/brass_mint.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "steam_foundry",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Steam Foundry",
+   "note": "twin copper smokestacks, amber forge grate, pipes",
+   "file": "tiles/central/city/steam_foundry.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "guild_hall",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Guild Hall",
+   "note": "timber-and-copper hall, lit skylight, courtyard",
+   "file": "tiles/central/city/guild_hall.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "watchtower",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Watchtower",
+   "note": "stone-and-brass beacon tower, glowing amber lens",
+   "file": "tiles/central/city/watchtower.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "tollhouse",
+   "category": "central_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Tollhouse",
+   "note": "four-arched brass gatehouse and weighbridges on the crossroads",
+   "file": "tiles/central/city/tollhouse.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mana_pool",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Mana Pool",
+   "note": "turquoise-and-amber spring ringed by brass conduits",
+   "file": "tiles/central/forest/mana_pool.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "white_stags_meadow",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "White Stag's Meadow",
+   "note": "misty luminous glade, pale glowing stag shrine",
+   "file": "tiles/central/forest/white_stags_meadow.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "hollow_oak",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Hollow Oak",
+   "note": "ancient hollow trunk, amber lantern-lit core, roots",
+   "file": "tiles/central/forest/hollow_oak.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "whispering_spring",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Whispering Spring",
+   "note": "terraced mossy pools, teal-amber cascades",
+   "file": "tiles/central/forest/whispering_spring.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "toadstool_ring",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Toadstool Ring",
+   "note": "fairy ring of glowing spotted toadstools and small teal fungi in a scalloped spruce glade",
+   "file": "tiles/central/forest/toadstool_ring.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "root_bridge",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Root Bridge",
+   "note": "woven living roots over a glowing mana-teal brook",
+   "file": "tiles/central/forest/root_bridge.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "moonstone_ring",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Moonstone Ring",
+   "note": "pale-blue standing stones linked by brass rings",
+   "file": "tiles/central/forest/moonstone_ring.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "elder_bramble",
+   "category": "central_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "The Elder Bramble",
+   "note": "gnarled glowing thorn arches, amber fireflies",
+   "file": "tiles/central/forest/elder_bramble.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "forest_double_curve",
+   "category": "personal_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Forest Double Curve",
+   "note": "two lantern paths bending round opposite corners",
+   "file": "tiles/personal/forest_double_curve.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "forest_t_deadend",
+   "category": "personal_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "S"
+   ],
+   "title": "Forest T, Shrine",
+   "note": "N, E and W meet; S path ends at a lantern shrine",
+   "file": "tiles/personal/forest_t_deadend.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "forest_straight_deadends",
+   "category": "personal_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ]
+   ],
+   "dead_ends": [
+    "E",
+    "W"
+   ],
+   "title": "Forest Straight, Glades",
+   "note": "N-S path; E and W paths end in small glades",
+   "file": "tiles/personal/forest_straight_deadends.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "forest_hub",
+   "category": "personal_forest",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Forest Crossroads",
+   "note": "four paths meet at a lantern ring",
+   "file": "tiles/personal/forest_hub.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "city_overpass",
+   "category": "personal_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "City Overpass",
+   "note": "N-S viaduct over the E-W street",
+   "file": "tiles/personal/city_overpass.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "city_double_curve",
+   "category": "personal_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "City Double Curve",
+   "note": "two curved streets with small plazas",
+   "file": "tiles/personal/city_double_curve.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "city_t_deadend",
+   "category": "personal_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "S"
+   ],
+   "title": "City T, Courtyard",
+   "note": "N, E and W meet; S street ends in a lanterned courtyard",
+   "file": "tiles/personal/city_t_deadend.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "city_straight_deadends",
+   "category": "personal_city",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ]
+   ],
+   "dead_ends": [
+    "E",
+    "W"
+   ],
+   "title": "City Straight, Cul-de-sacs",
+   "note": "N-S street; E and W streets end in cul-de-sacs",
+   "file": "tiles/personal/city_straight_deadends.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_1edge_t",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "S"
+   ],
+   "title": "Walled Edge, Gate T",
+   "note": "N street leaves the walled city by a gate and meets the E-W forest path; S path ends at a shrine",
+   "file": "tiles/personal/walled_1edge_t.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_1edge_curve",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "E",
+     "S"
+    ]
+   ],
+   "dead_ends": [
+    "N",
+    "W"
+   ],
+   "title": "Walled Edge, Courtyard",
+   "note": "N street ends in a walled courtyard; E-S forest curve; W path ends in a glade",
+   "file": "tiles/personal/walled_1edge_curve.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_link",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Walled Corner, Linked",
+   "note": "N-E street inside the diagonal wall; S-W forest curve outside",
+   "file": "tiles/personal/walled_2edge_corner_link.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_gate",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S"
+    ]
+   ],
+   "dead_ends": [
+    "W"
+   ],
+   "title": "Walled Corner, Gatehouse",
+   "note": "N-E street inside the diagonal wall, gatehouse to the S forest path; W path ends in a glade",
+   "file": "tiles/personal/walled_2edge_corner_gate.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_opposite",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "N",
+    "S"
+   ],
+   "title": "Walled Opposite Edges",
+   "note": "two walled city edges (N and S), each street ends in a courtyard; E-W forest lane between",
+   "file": "tiles/personal/walled_2edge_opposite.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_3edge_gate",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Walled Three Edges, Gate",
+   "note": "N, E and W streets meet inside the walls; a gatehouse lets the S forest path in",
+   "file": "tiles/personal/walled_3edge_gate.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_3edge_sealed",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "CR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "S"
+   ],
+   "title": "Walled Three Edges, Sealed",
+   "note": "N, E and W streets meet inside the walls; the S forest path ends at a sealed brass portcullis",
+   "file": "tiles/personal/walled_3edge_sealed.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_band_overpass",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Walled Band Overpass",
+   "note": "city street on a viaduct N-S over the E-W forest lane",
+   "file": "tiles/personal/walled_2edge_band_overpass.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_plaza",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Corner Plaza",
+   "note": "N and E streets and the S and W forest lanes all meet in one open paved plaza just inside the corner wall; the two lanes enter through gates",
+   "file": "tiles/walled_2edge_corner_plaza.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_crossroads",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Corner Crossroads",
+   "note": "N-S street-and-lane and E-W street-and-lane cross at grade on a paved crossing pad with four boundary stones; they do not join and there is no bridge",
+   "file": "tiles/walled_2edge_corner_crossroads.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_2edge_opposite_crossroads",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [],
+   "title": "Crossed Causeway",
+   "note": "the N-S city street runs through the walled belt; the E-W forest lane passes through a gate in each wall and crosses the street at grade on a paved crossing pad; they do not join",
+   "file": "tiles/walled_2edge_opposite_crossroads.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "walled_3edge_fork",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "S"
+    ]
+   ],
+   "dead_ends": [
+    "W"
+   ],
+   "title": "Sealed Fork",
+   "note": "N, E and S streets meet in a T-junction inside the walls; the W forest lane ends in an open sandy cul-de-sac with a light stone stop and never crosses the wall",
+   "file": "tiles/walled_3edge_fork.png",
+   "size": [
+    512,
+    512
+   ]
+  }
+ ]
+}

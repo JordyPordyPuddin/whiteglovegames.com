@@ -1,0 +1,35 @@
+{
+  "id": "forest_03_hollow_oak",
+  "slices": 137,
+  "layer_height_m": 0.3,
+  "layer_height_px": 2.5,
+  "height_m": 41.1,
+  "frame_px": [
+    512,
+    512
+  ],
+  "strip_px": [
+    70144,
+    512
+  ],
+  "tile_m": 87.04,
+  "meters_per_pixel": 0.17,
+  "blender": "4.2.3 LTS",
+  "engine": "BLENDER_EEVEE_NEXT",
+  "samples_slice": 12,
+  "gtao_distance_m": 3.5,
+  "camera": "orthographic top-down, clip band = 0.3 m/layer, ortho_scale = 87.04 m",
+  "fill": "3D surface voxelize + exterior flood-fill; interiors inpainted from EEVEE surface shading",
+  "note": "Major-Oak wide squat bole + split-open teal cleft + hanging moss; no leaves",
+  "stack": "seats_16/stacks/forest_03_hollow_oak_stack.png",
+  "footprint_px": [
+    411,
+    403
+  ],
+  "footprint_m": [
+    69.9,
+    68.5
+  ],
+  "locked": true,
+  "locked_at": "2026-12-01T17:22:00-08:00"
+}

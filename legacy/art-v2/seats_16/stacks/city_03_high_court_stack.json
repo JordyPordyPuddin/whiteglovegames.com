@@ -1,0 +1,66 @@
+{
+ "id": "city_03_high_court_blender",
+ "seat": "city_03_high_court",
+ "slices": 95,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 28.5,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  48640,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 94,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  312,
+  312
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch2/city_03_high_court.blend",
+ "built_by": "blender/seats_batch2/build_city_seats_b2.py (seats_b2_defs.py) -> tools/seats_batch1_stack.py via tools/seats_batch2.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 1449360,
+ "stack": "seats_16/stacks/city_03_high_court_stack.png",
+ "base_stack": "seats_16/stacks/city_03_high_court_stack.png",
+ "splits": {},
+ "sprite_splits": {},
+ "bands": {
+  "dome_sun_sweep": [
+   38,
+   78
+  ],
+  "cupola_lantern": [
+   80,
+   86
+  ],
+  "dome_r": 70,
+  "cupola_r": 10
+ },
+ "measured": {
+  "dome_layers": [
+   38,
+   77
+  ],
+  "dome_max_r": 71.14,
+  "cupola_layers": [
+   80,
+   86
+  ],
+  "cupola_max_r": 9.3,
+  "colonnade_columns_at_L10": 24,
+  "finial_layers": [
+   91,
+   94
+  ]
+ },
+ "recombine_exact": true,
+ "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)"
+}

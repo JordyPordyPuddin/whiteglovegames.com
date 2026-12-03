@@ -1,0 +1,274 @@
+{
+ "id": "city_06_guild_hall_blender",
+ "seat": "city_06_guild_hall",
+ "slices": 100,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 30.0,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  51200,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 99,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  226,
+  184
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch1/city_06_guild_hall.blend",
+ "built_by": "blender/seats_batch1/build_city_seats_b1.py (seats_b1_defs.py) -> tools/seats_batch1_stack.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; surface shading from smoothed-occupancy normals, key light upper-left (kit LX,LY), AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 1165859,
+ "stack": "seats_16/stacks/city_06_guild_hall_stack.png",
+ "base_stack": "seats_16/stacks/city_06_guild_hall_base_stack.png",
+ "splits": {
+  "city_06_banners": {
+   "band": "guild_banners",
+   "kind": "cloth",
+   "layers": [
+    17,
+    25
+   ],
+   "instances": [
+    {
+     "x": 196,
+     "region": [
+      197,
+      358,
+      205,
+      362
+     ],
+     "index": 0,
+     "path": "seats_16/stacks/splits/city_06_banners_0_strip.png",
+     "frame_px": [
+      8,
+      4
+     ],
+     "origin_px": [
+      197,
+      358
+     ],
+     "frames": 9,
+     "layer_offset": 17,
+     "texels": 92,
+     "texels_outside_region": 0,
+     "layers_measured": [
+      17,
+      25
+     ],
+     "xy_measured": [
+      197,
+      359,
+      205,
+      361
+     ],
+     "lost_in_crop": 0
+    },
+    {
+     "x": 228,
+     "region": [
+      229,
+      358,
+      237,
+      362
+     ],
+     "index": 1,
+     "path": "seats_16/stacks/splits/city_06_banners_1_strip.png",
+     "frame_px": [
+      8,
+      4
+     ],
+     "origin_px": [
+      229,
+      358
+     ],
+     "frames": 9,
+     "layer_offset": 17,
+     "texels": 78,
+     "texels_outside_region": 0,
+     "layers_measured": [
+      17,
+      25
+     ],
+     "xy_measured": [
+      229,
+      359,
+      237,
+      361
+     ],
+     "lost_in_crop": 0
+    },
+    {
+     "x": 284,
+     "region": [
+      285,
+      358,
+      293,
+      362
+     ],
+     "index": 2,
+     "path": "seats_16/stacks/splits/city_06_banners_2_strip.png",
+     "frame_px": [
+      8,
+      4
+     ],
+     "origin_px": [
+      285,
+      358
+     ],
+     "frames": 9,
+     "layer_offset": 17,
+     "texels": 87,
+     "texels_outside_region": 0,
+     "layers_measured": [
+      17,
+      25
+     ],
+     "xy_measured": [
+      285,
+      359,
+      293,
+      361
+     ],
+     "lost_in_crop": 0
+    },
+    {
+     "x": 316,
+     "region": [
+      317,
+      358,
+      325,
+      362
+     ],
+     "index": 3,
+     "path": "seats_16/stacks/splits/city_06_banners_3_strip.png",
+     "frame_px": [
+      8,
+      4
+     ],
+     "origin_px": [
+      317,
+      358
+     ],
+     "frames": 9,
+     "layer_offset": 17,
+     "texels": 78,
+     "texels_outside_region": 0,
+     "layers_measured": [
+      17,
+      25
+     ],
+     "xy_measured": [
+      317,
+      359,
+      325,
+      361
+     ],
+     "lost_in_crop": 0
+    }
+   ],
+   "path": "seats_16/stacks/splits/city_06_banners_stack.png",
+   "frame_px": [
+    512,
+    512
+   ],
+   "frames": 9,
+   "layer_offset": 17,
+   "strip_px": [
+    4608,
+    512
+   ],
+   "validation": {
+    "texels": 335,
+    "layers_measured": [
+     17,
+     25
+    ],
+    "layers_spec": [
+     17,
+     25
+    ],
+    "outside_band_texels": 0,
+    "foreign_texels_in_band": 0,
+    "frames": 9,
+    "layer_offset": 17,
+    "instances": [
+     {
+      "index": 0,
+      "texels": 92,
+      "texels_outside_region": 0,
+      "layers_measured": [
+       17,
+       25
+      ],
+      "xy_measured": [
+       197,
+       359,
+       205,
+       361
+      ],
+      "lost_in_crop": 0
+     },
+     {
+      "index": 1,
+      "texels": 78,
+      "texels_outside_region": 0,
+      "layers_measured": [
+       17,
+       25
+      ],
+      "xy_measured": [
+       229,
+       359,
+       237,
+       361
+      ],
+      "lost_in_crop": 0
+     },
+     {
+      "index": 2,
+      "texels": 87,
+      "texels_outside_region": 0,
+      "layers_measured": [
+       17,
+       25
+      ],
+      "xy_measured": [
+       285,
+       359,
+       293,
+       361
+      ],
+      "lost_in_crop": 0
+     },
+     {
+      "index": 3,
+      "texels": 78,
+      "texels_outside_region": 0,
+      "layers_measured": [
+       17,
+       25
+      ],
+      "xy_measured": [
+       317,
+       359,
+       325,
+       361
+      ],
+      "lost_in_crop": 0
+     }
+    ]
+   }
+  }
+ },
+ "recombine_exact": true
+}

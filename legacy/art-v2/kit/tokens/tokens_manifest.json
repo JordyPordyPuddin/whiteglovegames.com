@@ -1,0 +1,207 @@
+{
+ "placeholder_block_in": true,
+ "format": "horizontal strip, 16 layers x 64x64 px = 1024x64, layer 0 (bottom) at x=0, layer 15 (top) at x=960, transparent background",
+ "three_js_hint": "draw layer i as a 64x64 quad (or plane) lifted by i * layer_height (suggest 1.5-2 px at 64 px scale), same rotation for all layers",
+ "lighting": "overhead, baked: layers brighten bottom to top",
+ "gold": "polished metallic gold (5:52 PM): ramp #fff6d1 -> #f2c14e -> #c88a22 -> #5e390b, key glint upper-left, bounce highlight on the opposite rim, fine milling on the rim sides, token_coin is a classic minted gold coin (reeded edge, raised double rim, beaded ring, recessed field with diagonal glint, embossed crown and laurel, no plus); token_card is a cream card with a bold spruce plus edged in gold; token_hold is a gold padlock clamped on a cream card; embossed gold icons on buy (balance scale)/star, gold bezel on every face, player markers are simple cylinder pawns (r 22 px, chamfered top and bottom, gold trim rings at layers 2 and 12) with the colour + pattern on the side wall and flat top cap; marker_gold_chevrons uses polished gold chevrons with deep bronze #4a2c06 grooves",
+ "tokens": [
+  {
+   "id": "token_coin",
+   "file": "tokens/sprite_stacks/token_coin.png",
+   "kind": "effect",
+   "effect": "+Money",
+   "emblem": "minted gold coin: crown and laurel relief, beaded ring, reeded edge",
+   "rim_material": "brass",
+   "glow": "#ffd27a",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_drop",
+   "file": "tokens/sprite_stacks/token_drop.png",
+   "kind": "effect",
+   "effect": "+Mana",
+   "emblem": "mana drop",
+   "rim_material": "spruce",
+   "glow": "#7ff0e0",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_card",
+   "file": "tokens/sprite_stacks/token_card.png",
+   "kind": "effect",
+   "effect": "+Draw",
+   "emblem": "cream card with a bold spruce + edged in gold",
+   "rim_material": "wood",
+   "glow": "#ffd27a",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_trash",
+   "file": "tokens/sprite_stacks/token_trash.png",
+   "kind": "effect",
+   "effect": "Trash",
+   "emblem": "bin",
+   "rim_material": "stone",
+   "glow": "#f2a93b",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_buy",
+   "file": "tokens/sprite_stacks/token_buy.png",
+   "kind": "effect",
+   "effect": "+Buy",
+   "emblem": "merchant balance scale",
+   "rim_material": "copper",
+   "glow": "#ffd27a",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_hold",
+   "file": "tokens/sprite_stacks/token_hold.png",
+   "kind": "effect",
+   "effect": "Hold",
+   "emblem": "gold padlock clamped on a cream card",
+   "rim_material": "iron",
+   "glow": "#7ff0e0",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "token_star",
+   "file": "tokens/sprite_stacks/token_star.png",
+   "kind": "effect",
+   "effect": "+Points",
+   "emblem": "star",
+   "rim_material": "verdigris",
+   "glow": "#ffd27a",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "marker_crimson_stripes",
+   "file": "tokens/sprite_stacks/marker_crimson_stripes.png",
+   "kind": "player_marker",
+   "shape": "cylinder pawn, chamfered top and bottom, gold trim rings",
+   "colour": "crimson",
+   "pattern": "stripes",
+   "ink": "#b0202e",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "marker_azure_dots",
+   "file": "tokens/sprite_stacks/marker_azure_dots.png",
+   "kind": "player_marker",
+   "shape": "cylinder pawn, chamfered top and bottom, gold trim rings",
+   "colour": "azure",
+   "pattern": "dots",
+   "ink": "#1d5aa6",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "marker_gold_chevrons",
+   "file": "tokens/sprite_stacks/marker_gold_chevrons.png",
+   "kind": "player_marker",
+   "shape": "cylinder pawn, chamfered top and bottom, gold trim rings",
+   "colour": "gold",
+   "pattern": "chevrons",
+   "ink": "#8a5a00",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  },
+  {
+   "id": "marker_violet_checks",
+   "file": "tokens/sprite_stacks/marker_violet_checks.png",
+   "kind": "player_marker",
+   "shape": "cylinder pawn, chamfered top and bottom, gold trim rings",
+   "colour": "violet",
+   "pattern": "checks",
+   "ink": "#5f2f99",
+   "layers": 16,
+   "layer_px": [
+    64,
+    64
+   ],
+   "strip_px": [
+    1024,
+    64
+   ]
+  }
+ ]
+}

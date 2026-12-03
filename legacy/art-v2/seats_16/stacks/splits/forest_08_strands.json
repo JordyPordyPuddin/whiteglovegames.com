@@ -1,0 +1,72 @@
+{
+ "piece": "forest_08_strands",
+ "parent": "forest_08_elder_bramble",
+ "wind": {
+  "class": "hanging_light",
+  "parent": "forest_08_elder_bramble",
+  "meta": "seats_16/stacks/splits/forest_08_strands.json"
+ },
+ "alphaCutoff": 0.12,
+ "parentLayers": 81,
+ "sub_stack": "seats_16/stacks/splits/forest_08_strands_stack.png",
+ "layer_offset": 2,
+ "frames": 36,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  18432,
+  512
+ ],
+ "instances": {
+  "path": "seats_16/stacks/splits/forest_08_strands_instances.bin",
+  "dtype": "float32",
+  "floats_per_texel": 11,
+  "count": 6132,
+  "layout": [
+   "x = px + 0.5 - 256",
+   "z = py + 0.5 - 256",
+   "layer",
+   "r",
+   "g",
+   "b",
+   "a",
+   "attachLayer (strand top texel; its parent limb texel is attachLayer + 1)",
+   "k = (attachLayer - layer) / hangLayers",
+   "hangLayers",
+   "strandPhase"
+  ],
+  "same_layout_as": "/workspace/legacy-global-anim/hollow-oak-breeze/v2/moss_instances.bin"
+ },
+ "validation": {
+  "strands_defined": 680,
+  "strand_texels": 6132,
+  "texels_without_strand": 0,
+  "strands_visible": 541,
+  "strands_attached_to_parent_texel": 541,
+  "attach_fraction": 1.0,
+  "strands_with_occlusion_gaps": 0,
+  "overlap_with_base_texels": 0,
+  "hang_layers_min_max_mean": [
+   1,
+   22,
+   11.33
+  ],
+  "layers": [
+   2,
+   37
+  ],
+  "instances": 6132,
+  "k_range": [
+   0.0,
+   1.0
+  ],
+  "pruned_before_export": {
+   "strands_pruned": 34,
+   "texels_pruned": 312,
+   "rule": "unattached top texel or occlusion gap"
+  },
+  "recombine_exact": true
+ }
+}

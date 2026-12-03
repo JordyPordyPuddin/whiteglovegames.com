@@ -1,0 +1,292 @@
+{
+ "id": "forest_08_elder_bramble_blender",
+ "seat": "forest_08_elder_bramble",
+ "slices": 81,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 24.3,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  41472,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 80,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  300,
+  323
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch3/forest_08_elder_bramble.blend",
+ "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
+ "open_columns": 0,
+ "voxels": 1009690,
+ "stack": "seats_16/stacks/forest_08_elder_bramble_stack.png",
+ "base_stack": "seats_16/stacks/forest_08_elder_bramble_base_stack.png",
+ "splits": {
+  "forest_08_strands": {
+   "kind": "hanging_light",
+   "band": "vine_curtains",
+   "spec": "vine-curtain strands strip for hanging_light (curtains static in the fallback)",
+   "path": "seats_16/stacks/splits/forest_08_strands_stack.png",
+   "frames": 36,
+   "layer_offset": 2,
+   "frame_px": [
+    512,
+    512
+   ],
+   "strip_px": [
+    18432,
+    512
+   ],
+   "instances": "seats_16/stacks/splits/forest_08_strands_instances.bin",
+   "meta": "seats_16/stacks/splits/forest_08_strands.json",
+   "wind_class": "hanging_light",
+   "alphaCutoff": 0.12,
+   "validation": {
+    "strands_defined": 680,
+    "strand_texels": 6132,
+    "texels_without_strand": 0,
+    "strands_visible": 541,
+    "strands_attached_to_parent_texel": 541,
+    "attach_fraction": 1.0,
+    "strands_with_occlusion_gaps": 0,
+    "overlap_with_base_texels": 0,
+    "hang_layers_min_max_mean": [
+     1,
+     22,
+     11.33
+    ],
+    "layers": [
+     2,
+     37
+    ],
+    "instances": 6132,
+    "k_range": [
+     0.0,
+     1.0
+    ],
+    "pruned_before_export": {
+     "strands_pruned": 34,
+     "texels_pruned": 312,
+     "rule": "unattached top texel or occlusion gap"
+    },
+    "recombine_exact": true
+   }
+  }
+ },
+ "bands": {
+  "centre": [
+   250,
+   264
+  ],
+  "lantern_heart": [
+   250,
+   264,
+   30
+  ],
+  "lantern_heart_audit": [
+   26,
+   36
+  ],
+  "briar_canopy": [
+   8,
+   81
+  ],
+  "blossoms": [
+   [
+    30,
+    40,
+    76.1
+   ],
+   [
+    75,
+    160,
+    65.19
+   ],
+   [
+    95,
+    290,
+    56.0
+   ],
+   [
+    60,
+    200,
+    70.08
+   ],
+   [
+    105,
+    20,
+    49.77
+   ],
+   [
+    45,
+    330,
+    73.65
+   ],
+   [
+    85,
+    100,
+    61.04
+   ],
+   [
+    110,
+    240,
+    46.06
+   ],
+   [
+    40,
+    120,
+    74.59
+   ],
+   [
+    70,
+    260,
+    66.99
+   ]
+  ]
+ },
+ "measured": {
+  "lantern_heart_layers": [
+   26,
+   35
+  ],
+  "lantern_heart_in_audit_L26_36": true,
+  "blossoms": [
+   {
+    "ra": [
+     30,
+     40
+    ],
+    "texels": 115,
+    "mean_layer": 76.4,
+    "spec_z": 76.1,
+    "centroid_offset_px": 1.5
+   },
+   {
+    "ra": [
+     75,
+     160
+    ],
+    "texels": 117,
+    "mean_layer": 65.1,
+    "spec_z": 65.2,
+    "centroid_offset_px": 3.1
+   },
+   {
+    "ra": [
+     95,
+     290
+    ],
+    "texels": 127,
+    "mean_layer": 55.7,
+    "spec_z": 56.0,
+    "centroid_offset_px": 0.9
+   },
+   {
+    "ra": [
+     60,
+     200
+    ],
+    "texels": 123,
+    "mean_layer": 70.5,
+    "spec_z": 70.1,
+    "centroid_offset_px": 2.8
+   },
+   {
+    "ra": [
+     105,
+     20
+    ],
+    "texels": 126,
+    "mean_layer": 49.1,
+    "spec_z": 49.8,
+    "centroid_offset_px": 3.3
+   },
+   {
+    "ra": [
+     45,
+     330
+    ],
+    "texels": 120,
+    "mean_layer": 73.3,
+    "spec_z": 73.7,
+    "centroid_offset_px": 1.3
+   },
+   {
+    "ra": [
+     85,
+     100
+    ],
+    "texels": 137,
+    "mean_layer": 59.0,
+    "spec_z": 61.0,
+    "centroid_offset_px": 0.6
+   },
+   {
+    "ra": [
+     110,
+     240
+    ],
+    "texels": 123,
+    "mean_layer": 47.8,
+    "spec_z": 46.1,
+    "centroid_offset_px": 2.3
+   },
+   {
+    "ra": [
+     40,
+     120
+    ],
+    "texels": 122,
+    "mean_layer": 74.4,
+    "spec_z": 74.6,
+    "centroid_offset_px": 2.1
+   },
+   {
+    "ra": [
+     70,
+     260
+    ],
+    "texels": 125,
+    "mean_layer": 64.8,
+    "spec_z": 67.0,
+    "centroid_offset_px": 3.3
+   }
+  ],
+  "canopy_layers": [
+   0,
+   80
+  ],
+  "thorn_texels": 3621,
+  "arch_lantern_layers": [
+   [
+    33,
+    36
+   ],
+   [
+    29,
+    32
+   ],
+   [
+    26,
+    30
+   ],
+   [
+    36,
+    40
+   ]
+  ]
+ },
+ "recombine_exact": true,
+ "stack_sha1": "56e8f57d9df9ba73",
+ "stack_role": "rest composite (hero + vine strands at rest) - for static board renders",
+ "base_role": "hero without strands - pass as setSeatHero layers (hanging_light draws the strands)"
+}

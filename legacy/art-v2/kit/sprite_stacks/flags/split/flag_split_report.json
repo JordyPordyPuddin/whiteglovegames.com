@@ -1,0 +1,134 @@
+{
+  "flag_crimson_stripes": {
+    "layers": "kit/sprite_stacks/flags/flag_crimson_stripes.png",
+    "pole": "kit/sprite_stacks/flags/split/flag_crimson_stripes_pole.png",
+    "cloth": "kit/sprite_stacks/flags/split/flag_crimson_stripes_cloth.png",
+    "frames": 44,
+    "frame_px": [
+      128,
+      128
+    ],
+    "strip_px": [
+      5632,
+      128
+    ],
+    "pivot": [
+      52,
+      64
+    ],
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_max_x": 94,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true,
+    "rule_violations": 0
+  },
+  "flag_gold_chevrons": {
+    "layers": "kit/sprite_stacks/flags/flag_gold_chevrons.png",
+    "pole": "kit/sprite_stacks/flags/split/flag_gold_chevrons_pole.png",
+    "cloth": "kit/sprite_stacks/flags/split/flag_gold_chevrons_cloth.png",
+    "frames": 44,
+    "frame_px": [
+      128,
+      128
+    ],
+    "strip_px": [
+      5632,
+      128
+    ],
+    "pivot": [
+      52,
+      64
+    ],
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_max_x": 94,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true,
+    "rule_violations": 0
+  },
+  "flag_violet_checks": {
+    "layers": "kit/sprite_stacks/flags/flag_violet_checks.png",
+    "pole": "kit/sprite_stacks/flags/split/flag_violet_checks_pole.png",
+    "cloth": "kit/sprite_stacks/flags/split/flag_violet_checks_cloth.png",
+    "frames": 44,
+    "frame_px": [
+      128,
+      128
+    ],
+    "strip_px": [
+      5632,
+      128
+    ],
+    "pivot": [
+      52,
+      64
+    ],
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_max_x": 94,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true,
+    "rule_violations": 0
+  },
+  "flag_azure_dots": {
+    "layers": "kit/sprite_stacks/flags/flag_azure_dots.png",
+    "pole": "kit/sprite_stacks/flags/split/flag_azure_dots_pole.png",
+    "cloth": "kit/sprite_stacks/flags/split/flag_azure_dots_cloth.png",
+    "frames": 44,
+    "frame_px": [
+      128,
+      128
+    ],
+    "strip_px": [
+      5632,
+      128
+    ],
+    "pivot": [
+      52,
+      64
+    ],
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_max_x": 94,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true,
+    "rule_violations": 0
+  }
+}

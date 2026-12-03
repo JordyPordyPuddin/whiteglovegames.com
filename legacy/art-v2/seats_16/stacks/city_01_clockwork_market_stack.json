@@ -1,0 +1,163 @@
+{
+ "id": "city_01_clockwork_market_blender",
+ "seat": "city_01_clockwork_market",
+ "slices": 76,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 22.8,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  38912,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 75,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  216,
+  216
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch1/city_01_clockwork_market.blend",
+ "built_by": "blender/seats_batch1/build_city_seats_b1.py (seats_b1_defs.py) -> tools/seats_batch1_stack.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; surface shading from smoothed-occupancy normals, key light upper-left (kit LX,LY), AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 912104,
+ "stack": "seats_16/stacks/city_01_clockwork_market_stack.png",
+ "base_stack": "seats_16/stacks/city_01_clockwork_market_base_stack.png",
+ "splits": {
+  "city_01_dome": {
+   "band": "orrery_dome",
+   "kind": "yaw",
+   "layers": [
+    24,
+    56
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "radius": 72,
+   "fallback": "orrery_sweep",
+   "path": "seats_16/stacks/splits/city_01_dome_stack.png",
+   "frame_px": [
+    512,
+    512
+   ],
+   "frames": 33,
+   "layer_offset": 24,
+   "strip_px": [
+    16896,
+    512
+   ],
+   "validation": {
+    "texels": 332200,
+    "layers_measured": [
+     24,
+     55
+    ],
+    "layers_spec": [
+     24,
+     56
+    ],
+    "outside_band_texels": 0,
+    "foreign_texels_in_band": 0,
+    "frames": 33,
+    "layer_offset": 24,
+    "max_radius_px": 71.54
+   }
+  },
+  "city_01_spire": {
+   "band": "spire_crown",
+   "kind": "yaw",
+   "layers": [
+    56,
+    75
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "radius": 16,
+   "path": "seats_16/stacks/splits/city_01_spire_stack.png",
+   "frame_px": [
+    512,
+    512
+   ],
+   "frames": 20,
+   "layer_offset": 56,
+   "strip_px": [
+    10240,
+    512
+   ],
+   "validation": {
+    "texels": 6188,
+    "layers_measured": [
+     57,
+     75
+    ],
+    "layers_spec": [
+     56,
+     75
+    ],
+    "outside_band_texels": 0,
+    "foreign_texels_in_band": 0,
+    "frames": 20,
+    "layer_offset": 56,
+    "max_radius_px": 15.18
+   }
+  },
+  "city_01_gear": {
+   "band": "ground_gear",
+   "kind": "yaw",
+   "layers": [
+    0,
+    3
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "ring": [
+    84,
+    92
+   ],
+   "path": "seats_16/stacks/splits/city_01_gear_stack.png",
+   "frame_px": [
+    512,
+    512
+   ],
+   "frames": 4,
+   "layer_offset": 0,
+   "strip_px": [
+    2048,
+    512
+   ],
+   "validation": {
+    "texels": 11536,
+    "layers_measured": [
+     0,
+     3
+    ],
+    "layers_spec": [
+     0,
+     3
+    ],
+    "outside_band_texels": 0,
+    "foreign_texels_in_band": 0,
+    "frames": 4,
+    "layer_offset": 0,
+    "radius_px_measured": [
+     84.57,
+     91.36
+    ]
+   }
+  }
+ },
+ "recombine_exact": true
+}

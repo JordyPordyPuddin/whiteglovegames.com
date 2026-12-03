@@ -1,0 +1,83 @@
+{
+ "id": "city_04_brass_mint_blender",
+ "seat": "city_04_brass_mint",
+ "slices": 76,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 22.8,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  38912,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 75,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  300,
+  300
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch2/city_04_brass_mint.blend",
+ "built_by": "blender/seats_batch2/build_city_seats_b2.py (seats_b2_defs.py) -> tools/seats_batch1_stack.py via tools/seats_batch2.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 980690,
+ "stack": "seats_16/stacks/city_04_brass_mint_stack.png",
+ "base_stack": "seats_16/stacks/city_04_brass_mint_stack.png",
+ "splits": {},
+ "sprite_splits": {},
+ "bands": {
+  "coin_dome_strike": [
+   40,
+   62
+  ],
+  "dome_r": 30,
+  "oculus": 62,
+  "tower_windows": [
+   8,
+   34
+  ],
+  "moat_grates": [
+   0,
+   2
+  ],
+  "stack_mouths": 74
+ },
+ "measured": {
+  "dome_layers": [
+   40,
+   62
+  ],
+  "dome_max_r": 31.22,
+  "oculus_glow_layers": [
+   60,
+   62
+  ],
+  "stack_216_296_mouth_layers": [
+   70,
+   74
+  ],
+  "stack_216_296_top_layer": 75,
+  "stack_296_296_mouth_layers": [
+   70,
+   74
+  ],
+  "stack_296_296_top_layer": 75,
+  "tower_window_layers": [
+   8,
+   32
+  ],
+  "moat_grate_layers": [
+   0,
+   1
+  ]
+ },
+ "recombine_exact": true,
+ "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)"
+}

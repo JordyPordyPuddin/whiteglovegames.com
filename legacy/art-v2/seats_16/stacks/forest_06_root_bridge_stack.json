@@ -1,0 +1,81 @@
+{
+ "id": "forest_06_root_bridge_blender",
+ "seat": "forest_06_root_bridge",
+ "slices": 96,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 28.8,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  49152,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 95,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  391,
+  393
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch3/forest_06_root_bridge.blend",
+ "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
+ "open_columns": 0,
+ "voxels": 498780,
+ "stack": "seats_16/stacks/forest_06_root_bridge_stack.png",
+ "base_stack": "seats_16/stacks/forest_06_root_bridge_stack.png",
+ "splits": {},
+ "bands": {
+  "hub_glow": [
+   256,
+   256,
+   30
+  ],
+  "root_vein_wave": [
+   0,
+   96
+  ],
+  "root_creak": [
+   40,
+   96
+  ],
+  "brook_flow": [
+   0,
+   4
+  ],
+  "top": 95
+ },
+ "measured": {
+  "hub_lantern_layers": [
+   27,
+   33
+  ],
+  "hub_glow_L30_present": true,
+  "brook_layers": [
+   0,
+   1
+  ],
+  "vein_layers": [
+   24,
+   95
+  ],
+  "timber_deck_layers": [
+   2,
+   28
+  ],
+  "vault_tops": [
+   93,
+   89,
+   95,
+   91
+  ]
+ },
+ "recombine_exact": true,
+ "stack_sha1": "eb87b67ed1af7c7f"
+}

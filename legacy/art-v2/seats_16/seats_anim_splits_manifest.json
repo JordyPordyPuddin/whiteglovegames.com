@@ -1,0 +1,3252 @@
+{
+ "spec": [
+  "/workspace/legacy-global-anim/seat-animations/SEAT_ANIMATIONS_SPEC.md (sections 2.1, 9)",
+  "/workspace/legacy-global-anim/seat-animations/seat_anim_manifest.json",
+  "/workspace/legacy-global-anim/GLOBAL_ANIMATIONS_SPEC.md (1.3.3 flags)",
+  "skin.ts setSeatHero / setFlagStack (feature/legacy-global-anim-v1-2)"
+ ],
+ "generated": "2026-12-02 23:25 PT",
+ "units": {
+  "layer_px": 2.5,
+  "layer_m": 0.3,
+  "px_m": 0.17,
+  "tile_px": 512
+ },
+ "strip_format": "horizontal strip of N frames, bottom layer first (skin.ts sliceStrip(strip, n, w, h)); paths relative to art/legacy-v2/",
+ "setSeatHero": {
+  "city_01_clockwork_market": {
+   "call": "setSeatHero('city_01_clockwork_market', { layers, splits: { 'city_01_dome': true, 'city_01_spire': true, 'city_01_gear': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_01_clockwork_market_stack.png",
+    "frames": 76,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     38912,
+     512
+    ],
+    "note": "full composite (hero + every split) - the stack to pass as `layers`"
+   },
+   "base_layers": {
+    "path": "seats_16/stacks/city_01_clockwork_market_base_stack.png",
+    "frames": 76,
+    "note": "hero minus split texels, for renderers that draw split sub-stacks themselves"
+   },
+   "splits": {
+    "city_01_dome": true,
+    "city_01_spire": true,
+    "city_01_gear": true
+   },
+   "split_stacks": {
+    "city_01_dome": {
+     "band": "orrery_dome",
+     "kind": "yaw",
+     "layers": [
+      24,
+      56
+     ],
+     "pivot": [
+      256,
+      256
+     ],
+     "radius": 72,
+     "fallback": "orrery_sweep",
+     "path": "seats_16/stacks/splits/city_01_dome_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 33,
+     "layer_offset": 24,
+     "strip_px": [
+      16896,
+      512
+     ]
+    },
+    "city_01_spire": {
+     "band": "spire_crown",
+     "kind": "yaw",
+     "layers": [
+      56,
+      75
+     ],
+     "pivot": [
+      256,
+      256
+     ],
+     "radius": 16,
+     "path": "seats_16/stacks/splits/city_01_spire_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 20,
+     "layer_offset": 56,
+     "strip_px": [
+      10240,
+      512
+     ]
+    },
+    "city_01_gear": {
+     "band": "ground_gear",
+     "kind": "yaw",
+     "layers": [
+      0,
+      3
+     ],
+     "pivot": [
+      256,
+      256
+     ],
+     "ring": [
+      84,
+      92
+     ],
+     "path": "seats_16/stacks/splits/city_01_gear_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 4,
+     "layer_offset": 0,
+     "strip_px": [
+      2048,
+      512
+     ]
+    }
+   },
+   "validation": {
+    "top_occupied_layer": 75,
+    "spec_layers": 76,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "splits": {
+     "city_01_dome": {
+      "texels": 332200,
+      "layers_measured": [
+       24,
+       55
+      ],
+      "layers_spec": [
+       24,
+       56
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 33,
+      "layer_offset": 24,
+      "max_radius_px": 71.54
+     },
+     "city_01_spire": {
+      "texels": 6188,
+      "layers_measured": [
+       57,
+       75
+      ],
+      "layers_spec": [
+       56,
+       75
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 20,
+      "layer_offset": 56,
+      "max_radius_px": 15.18
+     },
+     "city_01_gear": {
+      "texels": 11536,
+      "layers_measured": [
+       0,
+       3
+      ],
+      "layers_spec": [
+       0,
+       3
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 4,
+      "layer_offset": 0,
+      "radius_px_measured": [
+       84.57,
+       91.36
+      ]
+     }
+    }
+   }
+  },
+  "city_02_bell_church": {
+   "call": "setSeatHero('city_02_bell_church', { layers, splits: { 'city_02_bells': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_02_bell_church_base_stack.png",
+    "frames": 134,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     68608,
+     512
+    ],
+    "note": "hero WITHOUT bells/booms - the seat_anims emitters draw those sprites"
+   },
+   "splits": {
+    "city_02_bells": true
+   },
+   "split_stacks": {},
+   "sprite_strips": {
+    "city_02_bells": {
+     "kind": "bell",
+     "emitter": "belfry_bells",
+     "spec": "optional 4 bronze bell sprites (8 px, 6 layers) as their own strip",
+     "path": "seats_16/stacks/splits/city_02_bells_strip.png",
+     "strip_px": [
+      192,
+      8
+     ],
+     "layout": "4 bells x 6 frames (8x8 px), bell-major, frames bottom (lip) first",
+     "frame_px": [
+      8,
+      8
+     ],
+     "frames_per_bell": 6,
+     "pivot_px": [
+      4.0,
+      4.0
+     ],
+     "hang_pivot_layer": 5,
+     "anchor_layer": 54,
+     "swing": "seat_anims emBell: rot about the crown (idle +-2.5 deg, peal +-20 deg)",
+     "instances": [
+      {
+       "index": 0,
+       "emitter": [
+        283.0,
+        256.0,
+        54,
+        0
+       ],
+       "path": "seats_16/stacks/splits/city_02_bells_0_strip.png",
+       "frame_px": [
+        8,
+        8
+       ],
+       "frames": 6,
+       "strip_px": [
+        48,
+        8
+       ],
+       "origin_px": [
+        279,
+        252
+       ],
+       "layer_offset": 54,
+       "pivot_px": [
+        4.0,
+        4.0
+       ],
+       "hang_pivot_layer": 5,
+       "texels": 152,
+       "lost_in_crop": 0,
+       "layers_measured": [
+        54,
+        59
+       ],
+       "xy_measured": [
+        279,
+        252,
+        287,
+        260
+       ],
+       "foreign_texels_in_box": 0,
+       "clearance_px_to_hero_L54_59": 9.0
+      },
+      {
+       "index": 1,
+       "emitter": [
+        229.0,
+        256.0,
+        54,
+        180
+       ],
+       "path": "seats_16/stacks/splits/city_02_bells_1_strip.png",
+       "frame_px": [
+        8,
+        8
+       ],
+       "frames": 6,
+       "strip_px": [
+        48,
+        8
+       ],
+       "origin_px": [
+        225,
+        252
+       ],
+       "layer_offset": 54,
+       "pivot_px": [
+        4.0,
+        4.0
+       ],
+       "hang_pivot_layer": 5,
+       "texels": 152,
+       "lost_in_crop": 0,
+       "layers_measured": [
+        54,
+        59
+       ],
+       "xy_measured": [
+        225,
+        252,
+        233,
+        260
+       ],
+       "foreign_texels_in_box": 0,
+       "clearance_px_to_hero_L54_59": 9.0
+      },
+      {
+       "index": 2,
+       "emitter": [
+        256.0,
+        283.0,
+        54,
+        90
+       ],
+       "path": "seats_16/stacks/splits/city_02_bells_2_strip.png",
+       "frame_px": [
+        8,
+        8
+       ],
+       "frames": 6,
+       "strip_px": [
+        48,
+        8
+       ],
+       "origin_px": [
+        252,
+        279
+       ],
+       "layer_offset": 54,
+       "pivot_px": [
+        4.0,
+        4.0
+       ],
+       "hang_pivot_layer": 5,
+       "texels": 152,
+       "lost_in_crop": 0,
+       "layers_measured": [
+        54,
+        59
+       ],
+       "xy_measured": [
+        252,
+        279,
+        260,
+        287
+       ],
+       "foreign_texels_in_box": 0,
+       "clearance_px_to_hero_L54_59": 9.0
+      },
+      {
+       "index": 3,
+       "emitter": [
+        256.0,
+        229.0,
+        54,
+        270
+       ],
+       "path": "seats_16/stacks/splits/city_02_bells_3_strip.png",
+       "frame_px": [
+        8,
+        8
+       ],
+       "frames": 6,
+       "strip_px": [
+        48,
+        8
+       ],
+       "origin_px": [
+        252,
+        225
+       ],
+       "layer_offset": 54,
+       "pivot_px": [
+        4.0,
+        4.0
+       ],
+       "hang_pivot_layer": 5,
+       "texels": 152,
+       "lost_in_crop": 0,
+       "layers_measured": [
+        54,
+        59
+       ],
+       "xy_measured": [
+        252,
+        225,
+        260,
+        233
+       ],
+       "foreign_texels_in_box": 0,
+       "clearance_px_to_hero_L54_59": 9.0
+      }
+     ]
+    }
+   },
+   "bands": {
+    "stained_glass_breath": [
+     6,
+     22
+    ],
+    "belfry_glow": [
+     50,
+     59
+    ],
+    "finial_glint": 131,
+    "spire_top": 130
+   },
+   "validation": {
+    "top_occupied_layer": 133,
+    "spec_layers": 134,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "measured": {
+     "stained_glass_layers": [
+      6,
+      35
+     ],
+     "stained_glass_outside_L6_22_excluding_rose": 0,
+     "rose_windows_layers": [
+      25,
+      35
+     ],
+     "belfry_louvre_open_fraction_L50_59": 0.998,
+     "belfry_lit_layers": [
+      50,
+      59
+     ],
+     "spire_layers": [
+      64,
+      129
+     ],
+     "finial_layers": [
+      130,
+      133
+     ]
+    }
+   },
+   "rest_layers": {
+    "path": "seats_16/stacks/city_02_bell_church_stack.png",
+    "frames": 134,
+    "note": "base + sprites at the emitter rest pose (board renders); restamp check exact"
+   }
+  },
+  "city_03_high_court": {
+   "call": "setSeatHero('city_03_high_court', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_03_high_court_stack.png",
+    "frames": 95,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     48640,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "sprite_strips": {},
+   "bands": {
+    "dome_sun_sweep": [
+     38,
+     78
+    ],
+    "cupola_lantern": [
+     80,
+     86
+    ],
+    "dome_r": 70,
+    "cupola_r": 10
+   },
+   "validation": {
+    "top_occupied_layer": 94,
+    "spec_layers": 95,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "measured": {
+     "dome_layers": [
+      38,
+      77
+     ],
+     "dome_max_r": 71.14,
+     "cupola_layers": [
+      80,
+      86
+     ],
+     "cupola_max_r": 9.3,
+     "colonnade_columns_at_L10": 24,
+     "finial_layers": [
+      91,
+      94
+     ]
+    }
+   }
+  },
+  "city_04_brass_mint": {
+   "call": "setSeatHero('city_04_brass_mint', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_04_brass_mint_stack.png",
+    "frames": 76,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     38912,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "sprite_strips": {},
+   "bands": {
+    "coin_dome_strike": [
+     40,
+     62
+    ],
+    "dome_r": 30,
+    "oculus": 62,
+    "tower_windows": [
+     8,
+     34
+    ],
+    "moat_grates": [
+     0,
+     2
+    ],
+    "stack_mouths": 74
+   },
+   "validation": {
+    "top_occupied_layer": 75,
+    "spec_layers": 76,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "measured": {
+     "dome_layers": [
+      40,
+      62
+     ],
+     "dome_max_r": 31.22,
+     "oculus_glow_layers": [
+      60,
+      62
+     ],
+     "stack_216_296_mouth_layers": [
+      70,
+      74
+     ],
+     "stack_216_296_top_layer": 75,
+     "stack_296_296_mouth_layers": [
+      70,
+      74
+     ],
+     "stack_296_296_top_layer": 75,
+     "tower_window_layers": [
+      8,
+      32
+     ],
+     "moat_grate_layers": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "city_05_steam_foundry": {
+   "call": "setSeatHero('city_05_steam_foundry', { layers, splits: { 'city_05_hoist': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_05_steam_foundry_stack.png",
+    "frames": 119,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     60928,
+     512
+    ],
+    "note": "full composite (hero + every split) - the stack to pass as `layers`"
+   },
+   "base_layers": {
+    "path": "seats_16/stacks/city_05_steam_foundry_base_stack.png",
+    "frames": 119,
+    "note": "hero minus split texels, for renderers that draw split sub-stacks themselves"
+   },
+   "splits": {
+    "city_05_hoist": true
+   },
+   "split_stacks": {
+    "city_05_hoist": {
+     "band": "gantry_hoist",
+     "kind": "shuttle",
+     "layers": [
+      20,
+      30
+     ],
+     "region": [
+      404,
+      226,
+      424,
+      246
+     ],
+     "axis": [
+      1,
+      0
+     ],
+     "amp": 26,
+     "path": "seats_16/stacks/splits/city_05_hoist_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 11,
+     "layer_offset": 20,
+     "strip_px": [
+      5632,
+      512
+     ]
+    }
+   },
+   "validation": {
+    "top_occupied_layer": 118,
+    "spec_layers": 119,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "splits": {
+     "city_05_hoist": {
+      "texels": 1454,
+      "layers_measured": [
+       20,
+       30
+      ],
+      "layers_spec": [
+       20,
+       30
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 11,
+      "layer_offset": 20,
+      "xy_measured": [
+       406,
+       227,
+       422,
+       245
+      ],
+      "shuttle_sweep_foreign_texels": 0
+     }
+    }
+   }
+  },
+  "city_06_guild_hall": {
+   "call": "setSeatHero('city_06_guild_hall', { layers, splits: { 'city_06_banners': true, 'city_06_vane': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_06_guild_hall_stack.png",
+    "frames": 100,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     51200,
+     512
+    ],
+    "note": "full composite (hero + every split) - the stack to pass as `layers`"
+   },
+   "base_layers": {
+    "path": "seats_16/stacks/city_06_guild_hall_base_stack.png",
+    "frames": 100,
+    "note": "hero minus split texels, for renderers that draw split sub-stacks themselves"
+   },
+   "splits": {
+    "city_06_banners": true,
+    "city_06_vane": true
+   },
+   "split_stacks": {
+    "city_06_banners": {
+     "band": "guild_banners",
+     "kind": "cloth",
+     "layers": [
+      17,
+      25
+     ],
+     "instances": [
+      {
+       "x": 196,
+       "region": [
+        197,
+        358,
+        205,
+        362
+       ],
+       "index": 0,
+       "path": "seats_16/stacks/splits/city_06_banners_0_strip.png",
+       "frame_px": [
+        8,
+        4
+       ],
+       "origin_px": [
+        197,
+        358
+       ],
+       "frames": 9,
+       "layer_offset": 17,
+       "texels": 92,
+       "texels_outside_region": 0,
+       "layers_measured": [
+        17,
+        25
+       ],
+       "xy_measured": [
+        197,
+        359,
+        205,
+        361
+       ],
+       "lost_in_crop": 0
+      },
+      {
+       "x": 228,
+       "region": [
+        229,
+        358,
+        237,
+        362
+       ],
+       "index": 1,
+       "path": "seats_16/stacks/splits/city_06_banners_1_strip.png",
+       "frame_px": [
+        8,
+        4
+       ],
+       "origin_px": [
+        229,
+        358
+       ],
+       "frames": 9,
+       "layer_offset": 17,
+       "texels": 78,
+       "texels_outside_region": 0,
+       "layers_measured": [
+        17,
+        25
+       ],
+       "xy_measured": [
+        229,
+        359,
+        237,
+        361
+       ],
+       "lost_in_crop": 0
+      },
+      {
+       "x": 284,
+       "region": [
+        285,
+        358,
+        293,
+        362
+       ],
+       "index": 2,
+       "path": "seats_16/stacks/splits/city_06_banners_2_strip.png",
+       "frame_px": [
+        8,
+        4
+       ],
+       "origin_px": [
+        285,
+        358
+       ],
+       "frames": 9,
+       "layer_offset": 17,
+       "texels": 87,
+       "texels_outside_region": 0,
+       "layers_measured": [
+        17,
+        25
+       ],
+       "xy_measured": [
+        285,
+        359,
+        293,
+        361
+       ],
+       "lost_in_crop": 0
+      },
+      {
+       "x": 316,
+       "region": [
+        317,
+        358,
+        325,
+        362
+       ],
+       "index": 3,
+       "path": "seats_16/stacks/splits/city_06_banners_3_strip.png",
+       "frame_px": [
+        8,
+        4
+       ],
+       "origin_px": [
+        317,
+        358
+       ],
+       "frames": 9,
+       "layer_offset": 17,
+       "texels": 78,
+       "texels_outside_region": 0,
+       "layers_measured": [
+        17,
+        25
+       ],
+       "xy_measured": [
+        317,
+        359,
+        325,
+        361
+       ],
+       "lost_in_crop": 0
+      }
+     ],
+     "path": "seats_16/stacks/splits/city_06_banners_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 9,
+     "layer_offset": 17,
+     "strip_px": [
+      4608,
+      512
+     ]
+    }
+   },
+   "validation": {
+    "top_occupied_layer": 99,
+    "spec_layers": 100,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "splits": {
+     "city_06_banners": {
+      "texels": 335,
+      "layers_measured": [
+       17,
+       25
+      ],
+      "layers_spec": [
+       17,
+       25
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 9,
+      "layer_offset": 17,
+      "instances": [
+       {
+        "index": 0,
+        "texels": 92,
+        "texels_outside_region": 0,
+        "layers_measured": [
+         17,
+         25
+        ],
+        "xy_measured": [
+         197,
+         359,
+         205,
+         361
+        ],
+        "lost_in_crop": 0
+       },
+       {
+        "index": 1,
+        "texels": 78,
+        "texels_outside_region": 0,
+        "layers_measured": [
+         17,
+         25
+        ],
+        "xy_measured": [
+         229,
+         359,
+         237,
+         361
+        ],
+        "lost_in_crop": 0
+       },
+       {
+        "index": 2,
+        "texels": 87,
+        "texels_outside_region": 0,
+        "layers_measured": [
+         17,
+         25
+        ],
+        "xy_measured": [
+         285,
+         359,
+         293,
+         361
+        ],
+        "lost_in_crop": 0
+       },
+       {
+        "index": 3,
+        "texels": 78,
+        "texels_outside_region": 0,
+        "layers_measured": [
+         17,
+         25
+        ],
+        "xy_measured": [
+         317,
+         359,
+         325,
+         361
+        ],
+        "lost_in_crop": 0
+       }
+      ]
+     },
+     "city_06_vane": {
+      "baked_stack_frames": 100,
+      "baked_top_occupied_layer": 99,
+      "baked_finial_layers": [
+       96,
+       97,
+       98,
+       99
+      ],
+      "baked_texels_above_L99": 0,
+      "baked_arm_texels_L97_99_outside_finial": 0,
+      "vane_layers": [
+       100,
+       108
+      ],
+      "hub_layer": 104,
+      "texels": 250,
+      "length_px": 30,
+      "plate_height_layers": 7,
+      "plate_height_kit_px": 12.4,
+      "width_px": 10,
+      "head_tip_x": 30,
+      "tail_x": 1,
+      "mast_L100_101_on_pivot_axis_only": true,
+      "overlap_with_baked": 0,
+      "pivot_columns_continuous_L97_to_L104": true
+     }
+    }
+   },
+   "sprite_strips": {
+    "city_06_vane": {
+     "kind": "vane",
+     "emitter": "turret_weathervane",
+     "spec": "SEAT_ANIMATIONS_SPEC.md 3.2 + split table: optional city_06_vane (custom vane art replacing the generated brass arrow)",
+     "path": "seats_16/stacks/splits/city_06_vane_stack.png",
+     "strip": "seats_16/stacks/splits/city_06_vane_strip.png",
+     "aliases": [
+      "seats_16/stacks/splits/city_06_vane.png",
+      "seats_16/stacks/splits/city_06_vane_stack.png"
+     ],
+     "aliases_byte_identical": true,
+     "strip_px": [
+      320,
+      12
+     ],
+     "frame_px": [
+      32,
+      12
+     ],
+     "frames": 10,
+     "layer_offset": 100,
+     "hub_layer": 104,
+     "hub_world": [
+      256,
+      196
+     ],
+     "origin_px": [
+      240,
+      190
+     ],
+     "pivot_px": [
+      16.0,
+      6.0
+     ],
+     "facing": "+x (arrow head right) at yaw 0; runtime yaws the frames about pivot_px by the vane heading psi",
+     "layout": "10 frames (L100-L109) of 32 x 12 px, bottom first; frame-local x right = head, y = tile-local +y",
+     "parts": "L100-103 gold mast (2x2 at the pivot, yaw-invariant); L103-105 gold hub ball; L104 brass arm x1-30 + crossed horizontal arrow head (barbed, x24-30) and traditional swept-back arrow fletching (x1-9, horizontal L104 + vertical L102-106) with copper shaft collars; gold hub finial spire L106-108",
+     "baked": "city_06_guild_hall stack (layers) unchanged: gold finial ball L97-98 + spike L99 stay baked, no arm in the stack, so the runtime never double-draws",
+     "replaces": "generated arm / arrow head / tail fin particles (slots 0-2); the compass rose (slot 3, layer -3) is still drawn by the emitter",
+     "instances": [
+      {
+       "index": 0,
+       "emitter": [
+        256,
+        196,
+        104,
+        0
+       ],
+       "path": "seats_16/stacks/splits/city_06_vane_strip.png",
+       "origin_px": [
+        240,
+        190
+       ],
+       "layer_offset": 100,
+       "frames": 10,
+       "frame_px": [
+        32,
+        12
+       ],
+       "pivot_px": [
+        16.0,
+        6.0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "city_07_watchtower": {
+   "call": "setSeatHero('city_07_watchtower', { layers, splits: { 'city_07_lantern': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_07_watchtower_stack.png",
+    "frames": 150,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     76800,
+     512
+    ],
+    "note": "full composite (hero + every split) - the stack to pass as `layers`"
+   },
+   "base_layers": {
+    "path": "seats_16/stacks/city_07_watchtower_base_stack.png",
+    "frames": 150,
+    "note": "hero minus split texels, for renderers that draw split sub-stacks themselves"
+   },
+   "splits": {
+    "city_07_lantern": true
+   },
+   "split_stacks": {
+    "city_07_lantern": {
+     "band": "crown_blaze/beacon_beams/crown_halo origin",
+     "kind": "open_crown",
+     "layers": [
+      112,
+      128
+     ],
+     "pivot": [
+      256,
+      256
+     ],
+     "octagon_apothem": 30,
+     "path": "seats_16/stacks/splits/city_07_lantern_stack.png",
+     "frame_px": [
+      512,
+      512
+     ],
+     "frames": 17,
+     "layer_offset": 112,
+     "strip_px": [
+      8704,
+      512
+     ]
+    }
+   },
+   "validation": {
+    "top_occupied_layer": 149,
+    "spec_layers": 150,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "splits": {
+     "city_07_lantern": {
+      "texels": 12304,
+      "layers_measured": [
+       112,
+       128
+      ],
+      "layers_spec": [
+       112,
+       128
+      ],
+      "outside_band_texels": 0,
+      "foreign_texels_in_band": 0,
+      "frames": 17,
+      "layer_offset": 112,
+      "max_octagon_measure": 28.99,
+      "copper_texels_inside_lantern_band": 0,
+      "spire_cone_layers": [
+       129,
+       146
+      ],
+      "open_side_fraction_L113_120": 0.918,
+      "lit_texels_inside_lantern": 6732,
+      "lantern_top_visible_fraction": 0.424
+     }
+    }
+   }
+  },
+  "city_08_tollhouse": {
+   "call": "setSeatHero('city_08_tollhouse', { layers, splits: { 'city_08_booms': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/city_08_tollhouse_base_stack.png",
+    "frames": 80,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     40960,
+     512
+    ],
+    "note": "hero WITHOUT bells/booms - the seat_anims emitters draw those sprites"
+   },
+   "splits": {
+    "city_08_booms": true
+   },
+   "split_stacks": {},
+   "sprite_strips": {
+    "city_08_booms": {
+     "kind": "boom",
+     "emitter": "toll_booms",
+     "spec": "optional striped boom-arm strip (40 x 3 px, 2 layers)",
+     "path": "seats_16/stacks/splits/city_08_booms_strip.png",
+     "strip_px": [
+      320,
+      3
+     ],
+     "layout": "4 arms x 2 frames (40x3 px), arm-major, frames bottom first; x = 0 at the hinge, +x along the arm",
+     "frame_px": [
+      40,
+      3
+     ],
+     "frames_per_arm": 2,
+     "pivot_px": [
+      0.0,
+      1.5
+     ],
+     "anchor_layer": 6,
+     "parts": "x0-5 iron counterweight hub over the hinge, x6-36 yellow/black 4 px hazard stripes, x37-39 red tip",
+     "lift": "seat_anims emBoom: rot about the hinge up to 78 deg",
+     "instances": [
+      {
+       "index": 0,
+       "emitter": [
+        366.0,
+        278.0,
+        6,
+        -90
+       ],
+       "path": "seats_16/stacks/splits/city_08_booms_0_strip.png",
+       "frame_px": [
+        40,
+        3
+       ],
+       "frames": 2,
+       "strip_px": [
+        80,
+        3
+       ],
+       "layer_offset": 6,
+       "pivot_px": [
+        0.0,
+        1.5
+       ],
+       "hinge_world": [
+        366.0,
+        278.0
+       ],
+       "texels": 240,
+       "lost_in_cut": 0,
+       "layers_measured": [
+        6,
+        7
+       ],
+       "xy_measured": [
+        365,
+        238,
+        368,
+        278
+       ],
+       "foreign_texels_in_cells": 0,
+       "lift_sweep_foreign_texels_L6_30": 0,
+       "hinge_offset_px": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "index": 1,
+       "emitter": [
+        234.0,
+        366.0,
+        6,
+        0
+       ],
+       "path": "seats_16/stacks/splits/city_08_booms_1_strip.png",
+       "frame_px": [
+        40,
+        3
+       ],
+       "frames": 2,
+       "strip_px": [
+        80,
+        3
+       ],
+       "layer_offset": 6,
+       "pivot_px": [
+        0.0,
+        1.5
+       ],
+       "hinge_world": [
+        234.0,
+        366.0
+       ],
+       "texels": 240,
+       "lost_in_cut": 0,
+       "layers_measured": [
+        6,
+        7
+       ],
+       "xy_measured": [
+        234,
+        365,
+        274,
+        368
+       ],
+       "foreign_texels_in_cells": 0,
+       "lift_sweep_foreign_texels_L6_30": 0,
+       "hinge_offset_px": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "index": 2,
+       "emitter": [
+        146.0,
+        234.0,
+        6,
+        90
+       ],
+       "path": "seats_16/stacks/splits/city_08_booms_2_strip.png",
+       "frame_px": [
+        40,
+        3
+       ],
+       "frames": 2,
+       "strip_px": [
+        80,
+        3
+       ],
+       "layer_offset": 6,
+       "pivot_px": [
+        0.0,
+        1.5
+       ],
+       "hinge_world": [
+        146.0,
+        234.0
+       ],
+       "texels": 240,
+       "lost_in_cut": 0,
+       "layers_measured": [
+        6,
+        7
+       ],
+       "xy_measured": [
+        145,
+        234,
+        148,
+        274
+       ],
+       "foreign_texels_in_cells": 0,
+       "lift_sweep_foreign_texels_L6_30": 0,
+       "hinge_offset_px": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "index": 3,
+       "emitter": [
+        278.0,
+        146.0,
+        6,
+        180
+       ],
+       "path": "seats_16/stacks/splits/city_08_booms_3_strip.png",
+       "frame_px": [
+        40,
+        3
+       ],
+       "frames": 2,
+       "strip_px": [
+        80,
+        3
+       ],
+       "layer_offset": 6,
+       "pivot_px": [
+        0.0,
+        1.5
+       ],
+       "hinge_world": [
+        278.0,
+        146.0
+       ],
+       "texels": 240,
+       "lost_in_cut": 0,
+       "layers_measured": [
+        6,
+        7
+       ],
+       "xy_measured": [
+        238,
+        145,
+        278,
+        148
+       ],
+       "foreign_texels_in_cells": 0,
+       "lift_sweep_foreign_texels_L6_30": 0,
+       "hinge_offset_px": [
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    }
+   },
+   "bands": {
+    "arch_passages": [
+     0,
+     22
+    ],
+    "keep_windows": [
+     26,
+     42
+    ],
+    "passage_lamps": 12,
+    "finials": 79
+   },
+   "validation": {
+    "top_occupied_layer": 79,
+    "spec_layers": 80,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      44
+     ],
+     "E": [
+      256.0,
+      44
+     ],
+     "S": [
+      256.0,
+      44
+     ],
+     "W": [
+      256.0,
+      44
+     ]
+    },
+    "measured": {
+     "passage_floor_occupied_L1_plus": 0,
+     "passage_clear_layers": [
+      1,
+      16
+     ],
+     "arch_crown_layer_centreline": 21,
+     "keep_window_layers": [
+      27,
+      39
+     ],
+     "passage_lamp_layers": [
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     "tower_326_186_top_layer": 79,
+     "tower_186_326_top_layer": 79
+    }
+   },
+   "rest_layers": {
+    "path": "seats_16/stacks/city_08_tollhouse_stack.png",
+    "frames": 80,
+    "note": "base + sprites at the emitter rest pose (board renders); restamp check exact"
+   }
+  },
+  "forest_01_mana_pool": {
+   "call": "setSeatHero('forest_01_mana_pool', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_01_mana_pool_stack.png",
+    "frames": 76,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     38912,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "bands": {
+    "rune_climb_points": [
+     [
+      367.74,
+      298.12,
+      32
+     ],
+     [
+      307.05,
+      347.21,
+      32
+     ],
+     [
+      214.1,
+      365.19,
+      32
+     ],
+     [
+      167.03,
+      312.46,
+      32
+     ],
+     [
+      142.6,
+      225.17,
+      32
+     ],
+     [
+      203.48,
+      160.33,
+      32
+     ],
+     [
+      301.74,
+      131.11,
+      32
+     ]
+    ],
+    "rune_stone_tallest": 75,
+    "pool_caustics": [
+     0,
+     8
+    ],
+    "springhead_glow": 24,
+    "pool_rings_centre": [
+     260,
+     250
+    ]
+   },
+   "validation": {
+    "top_occupied_layer": 75,
+    "spec_layers": 76,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 224,
+      "max_abs": 2,
+      "seam_row_differing": 0,
+      "seam_row_max_abs": 0
+     },
+     "vs_archived_dec1_render": {
+      "differing": 21772,
+      "max_abs": 204,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 224,
+     "max_abs": 2,
+     "interior_changed": 112659
+    },
+    "measured": {
+     "rune_stones": [
+      {
+       "xy": [
+        367.7,
+        298.1
+       ],
+       "top": 67,
+       "rune_layers": [
+        8,
+        58
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        307.1,
+        347.2
+       ],
+       "top": 73,
+       "rune_layers": [
+        9,
+        64
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        214.1,
+        365.2
+       ],
+       "top": 60,
+       "rune_layers": [
+        8,
+        52
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        167.0,
+        312.5
+       ],
+       "top": 75,
+       "rune_layers": [
+        9,
+        66
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        142.6,
+        225.2
+       ],
+       "top": 63,
+       "rune_layers": [
+        8,
+        54
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        203.5,
+        160.3
+       ],
+       "top": 71,
+       "rune_layers": [
+        9,
+        62
+       ],
+       "rune_at_L32": true
+      },
+      {
+       "xy": [
+        301.7,
+        131.1
+       ],
+       "top": 56,
+       "rune_layers": [
+        9,
+        47
+       ],
+       "rune_at_L32": true
+      }
+     ],
+     "rune_stone_tallest_top": 75,
+     "pool_caustics_layers": [
+      0,
+      1
+     ],
+     "pool_rings_centre_260_250_on_mana_L0": true,
+     "pool_rings_centre_dist_to_basin_edge_px": 11.0,
+     "pool_centroid": [
+      268.4,
+      241.8
+     ],
+     "springhead_crystal_layers": [
+      16,
+      24
+     ],
+     "springhead_glow_L24_present": true
+    },
+    "splits": {}
+   }
+  },
+  "forest_04_whispering_spring": {
+   "call": "setSeatHero('forest_04_whispering_spring', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_04_whispering_spring_stack.png",
+    "frames": 87,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     44544,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "bands": {
+    "grotto_centre": [
+     250,
+     260
+    ],
+    "springhead": [
+     242,
+     250,
+     78
+    ],
+    "cascade_fall": [
+     6,
+     80
+    ],
+    "springhead_breath": [
+     74,
+     80
+    ],
+    "pools_r86_angles": [
+     6,
+     98,
+     186,
+     276
+    ],
+    "crossings_r86": [
+     0,
+     90,
+     180,
+     270
+    ],
+    "top": 86
+   },
+   "validation": {
+    "top_occupied_layer": 86,
+    "spec_layers": 87,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 0,
+      "max_abs": 0,
+      "seam_row_differing": 0,
+      "seam_row_max_abs": 0
+     },
+     "vs_archived_dec1_render": {
+      "differing": 26088,
+      "max_abs": 213,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 0,
+     "max_abs": 0,
+     "interior_changed": 57769
+    },
+    "measured": {
+     "springhead_layers": [
+      74,
+      78
+     ],
+     "springhead_centroid": [
+      242.0,
+      250.0
+     ],
+     "cascade_layers": [
+      6,
+      80
+     ],
+     "pools_r86": [
+      458,
+      454,
+      352,
+      249
+     ],
+     "crossing_root_arch_tops_r86": [
+      28,
+      28,
+      28,
+      28
+     ],
+     "grotto_interior_open_texels_L3_10": 2074,
+     "grotto_interior_columns": 269,
+     "grotto_roof_texels_above_L27": 10192
+    },
+    "splits": {}
+   }
+  },
+  "forest_05_toadstool_ring": {
+   "call": "setSeatHero('forest_05_toadstool_ring', { layers, splits: { 'forest_05_cap_ids': true }, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_05_toadstool_ring_stack.png",
+    "frames": 74,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     37888,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {
+    "forest_05_cap_ids": true
+   },
+   "split_stacks": {
+    "forest_05_cap_ids": {
+     "kind": "id_map",
+     "band": "gill_breath",
+     "spec": "cap id map for per-cap gill glow (one shared gill sequence)",
+     "path": "seats_16/stacks/splits/forest_05_cap_ids_stack.png",
+     "frames": 74,
+     "frame_px": [
+      512,
+      512
+     ],
+     "strip_px": [
+      37888,
+      512
+     ],
+     "layer_offset": 0,
+     "encoding": "R = cap id 1..13 (index into gill_points order; baby toadstools carry their giant's id), G = part (1 stem, 2 cap, 3 gill, 4 wart), B = 0, A = 255 on toadstool texels, 0 elsewhere",
+     "usage": "same frames/registration as `layers`; the gill_breath sequence lights texels with G==3 (and optionally G==2 underside) of id i at its own phase; no texels are removed from `layers`"
+    }
+   },
+   "bands": {
+    "gill_points": [
+     [
+      -96,
+      -22,
+      48
+     ],
+     [
+      -72,
+      20,
+      26
+     ],
+     [
+      -114,
+      40,
+      34
+     ],
+     [
+      -50,
+      -76,
+      22
+     ],
+     [
+      28,
+      -102,
+      62
+     ],
+     [
+      68,
+      -74,
+      30
+     ],
+     [
+      94,
+      -38,
+      24
+     ],
+     [
+      108,
+      26,
+      44
+     ],
+     [
+      72,
+      62,
+      58
+     ],
+     [
+      44,
+      98,
+      28
+     ],
+     [
+      -18,
+      116,
+      20
+     ],
+     [
+      8,
+      74,
+      36
+     ],
+     [
+      -86,
+      86,
+      18
+     ]
+    ],
+    "cap_radii": [
+     26,
+     14,
+     18,
+     12,
+     32,
+     16,
+     13,
+     24,
+     30,
+     15,
+     11,
+     18,
+     11
+    ],
+    "cap_nod": [
+     10,
+     74
+    ],
+    "top": 73
+   },
+   "validation": {
+    "top_occupied_layer": 73,
+    "spec_layers": 74,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 0,
+      "max_abs": 0,
+      "seam_row_differing": 0,
+      "seam_row_max_abs": 0
+     },
+     "vs_archived_dec1_render": {
+      "differing": 21141,
+      "max_abs": 221,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 0,
+     "max_abs": 0,
+     "interior_changed": 85747
+    },
+    "measured": {},
+    "splits": {
+     "forest_05_cap_ids": {
+      "ids_present": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "cap_gill_texels": 168146,
+      "cap_gill_texels_without_id": 0,
+      "id_texels_not_on_toadstool": 0,
+      "recolour_check_alpha_equal_on_id_texels": true,
+      "per_cap": [
+       {
+        "id": 1,
+        "spec": [
+         -96,
+         -22,
+         48
+        ],
+        "cap_r": 26,
+        "gill_layers": [
+         1,
+         48
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.71,
+        "gill_texels": 2597,
+        "texels_total": 30813,
+        "id_layers": [
+         0,
+         60
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 2,
+        "spec": [
+         -72,
+         20,
+         26
+        ],
+        "cap_r": 14,
+        "gill_layers": [
+         1,
+         26
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.47,
+        "gill_texels": 899,
+        "texels_total": 8285,
+        "id_layers": [
+         0,
+         37
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 3,
+        "spec": [
+         -114,
+         40,
+         34
+        ],
+        "cap_r": 18,
+        "gill_layers": [
+         1,
+         34
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.63,
+        "gill_texels": 1260,
+        "texels_total": 13653,
+        "id_layers": [
+         0,
+         45
+        ],
+        "stem_base_offset_px": 0.09
+       },
+       {
+        "id": 4,
+        "spec": [
+         -50,
+         -76,
+         22
+        ],
+        "cap_r": 12,
+        "gill_layers": [
+         3,
+         22
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.65,
+        "gill_texels": 626,
+        "texels_total": 5869,
+        "id_layers": [
+         0,
+         33
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 5,
+        "spec": [
+         28,
+         -102,
+         62
+        ],
+        "cap_r": 32,
+        "gill_layers": [
+         2,
+         62
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.75,
+        "gill_texels": 3795,
+        "texels_total": 48876,
+        "id_layers": [
+         0,
+         73
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 6,
+        "spec": [
+         68,
+         -74,
+         30
+        ],
+        "cap_r": 16,
+        "gill_layers": [
+         2,
+         30
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 1.19,
+        "gill_texels": 1083,
+        "texels_total": 10895,
+        "id_layers": [
+         0,
+         41
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 7,
+        "spec": [
+         94,
+         -38,
+         24
+        ],
+        "cap_r": 13,
+        "gill_layers": [
+         2,
+         24
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.51,
+        "gill_texels": 745,
+        "texels_total": 7058,
+        "id_layers": [
+         0,
+         35
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 8,
+        "spec": [
+         108,
+         26,
+         44
+        ],
+        "cap_r": 24,
+        "gill_layers": [
+         1,
+         44
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.6,
+        "gill_texels": 2252,
+        "texels_total": 25786,
+        "id_layers": [
+         0,
+         55
+        ],
+        "stem_base_offset_px": 0.04
+       },
+       {
+        "id": 9,
+        "spec": [
+         72,
+         62,
+         58
+        ],
+        "cap_r": 30,
+        "gill_layers": [
+         2,
+         58
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.75,
+        "gill_texels": 3402,
+        "texels_total": 42744,
+        "id_layers": [
+         0,
+         69
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 10,
+        "spec": [
+         44,
+         98,
+         28
+        ],
+        "cap_r": 15,
+        "gill_layers": [
+         5,
+         28
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.49,
+        "gill_texels": 954,
+        "texels_total": 9341,
+        "id_layers": [
+         0,
+         40
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 11,
+        "spec": [
+         -18,
+         116,
+         20
+        ],
+        "cap_r": 11,
+        "gill_layers": [
+         2,
+         20
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.9,
+        "gill_texels": 574,
+        "texels_total": 5104,
+        "id_layers": [
+         0,
+         32
+        ],
+        "stem_base_offset_px": 0.52
+       },
+       {
+        "id": 12,
+        "spec": [
+         8,
+         74,
+         36
+        ],
+        "cap_r": 18,
+        "gill_layers": [
+         4,
+         36
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.11,
+        "gill_texels": 1271,
+        "texels_total": 13870,
+        "id_layers": [
+         0,
+         48
+        ],
+        "stem_base_offset_px": 0.0
+       },
+       {
+        "id": 13,
+        "spec": [
+         -86,
+         86,
+         18
+        ],
+        "cap_r": 11,
+        "gill_layers": [
+         5,
+         18
+        ],
+        "spec_h_in_gill_layers": true,
+        "gill_centroid_offset_from_cap_centre_px": 0.42,
+        "gill_texels": 522,
+        "texels_total": 4903,
+        "id_layers": [
+         0,
+         29
+        ],
+        "stem_base_offset_px": 0.08
+       }
+      ],
+      "frames_equal_hero": 74,
+      "id_alpha_subset_of_hero_alpha": true
+     }
+    }
+   }
+  },
+  "forest_06_root_bridge": {
+   "call": "setSeatHero('forest_06_root_bridge', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_06_root_bridge_stack.png",
+    "frames": 96,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     49152,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "bands": {
+    "hub_glow": [
+     256,
+     256,
+     30
+    ],
+    "root_vein_wave": [
+     0,
+     96
+    ],
+    "root_creak": [
+     40,
+     96
+    ],
+    "brook_flow": [
+     0,
+     4
+    ],
+    "top": 95
+   },
+   "validation": {
+    "top_occupied_layer": 95,
+    "spec_layers": 96,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 1831,
+      "max_abs": 1,
+      "seam_row_differing": 0,
+      "seam_row_max_abs": 0
+     },
+     "vs_archived_dec1_render": {
+      "differing": 21854,
+      "max_abs": 199,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 1831,
+     "max_abs": 1,
+     "interior_changed": 85057
+    },
+    "measured": {
+     "hub_lantern_layers": [
+      27,
+      33
+     ],
+     "hub_glow_L30_present": true,
+     "brook_layers": [
+      0,
+      1
+     ],
+     "vein_layers": [
+      24,
+      95
+     ],
+     "timber_deck_layers": [
+      2,
+      28
+     ],
+     "vault_tops": [
+      93,
+      89,
+      95,
+      91
+     ]
+    },
+    "splits": {}
+   }
+  },
+  "forest_07_moonstone_ring": {
+   "call": "setSeatHero('forest_07_moonstone_ring', { layers, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_07_moonstone_ring_stack.png",
+    "frames": 108,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     55296,
+     512
+    ],
+    "note": "full hero stack"
+   },
+   "splits": {},
+   "split_stacks": {},
+   "bands": {
+    "stone_angles": [
+     0.38,
+     0.62,
+     2.0,
+     2.42,
+     2.68,
+     3.55,
+     4.0,
+     4.28,
+     5.15,
+     5.7
+    ],
+    "stone_radii": [
+     112,
+     116,
+     108,
+     118,
+     114,
+     110,
+     120,
+     116,
+     108,
+     122
+    ],
+    "moon_glints_z": [
+     92,
+     96,
+     78,
+     100,
+     104,
+     84,
+     88,
+     90,
+     72,
+     80
+    ],
+    "rune_procession": 50,
+    "altar": [
+     288,
+     264
+    ],
+    "altar_breath": [
+     0,
+     10
+    ],
+    "trilithons": [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "crescent_top": 107
+   },
+   "validation": {
+    "top_occupied_layer": 107,
+    "spec_layers": 108,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 0,
+      "max_abs": 0,
+      "seam_row_differing": 0,
+      "seam_row_max_abs": 0
+     },
+     "vs_archived_dec1_render": {
+      "differing": 17969,
+      "max_abs": 211,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 0,
+     "max_abs": 0,
+     "interior_changed": 96989
+    },
+    "measured": {
+     "stones": [
+      {
+       "i": 0,
+       "xy": [
+        360.0,
+        297.5
+       ],
+       "stone_top": 92,
+       "glint_z": 92,
+       "runes_L50": 8
+      },
+      {
+       "i": 1,
+       "xy": [
+        350.4,
+        323.4
+       ],
+       "stone_top": 96,
+       "glint_z": 96,
+       "runes_L50": 10
+      },
+      {
+       "i": 2,
+       "xy": [
+        211.1,
+        354.2
+       ],
+       "stone_top": 78,
+       "glint_z": 78,
+       "runes_L50": 7
+      },
+      {
+       "i": 3,
+       "xy": [
+        167.4,
+        333.9
+       ],
+       "stone_top": 100,
+       "glint_z": 100,
+       "runes_L50": 7
+      },
+      {
+       "i": 4,
+       "xy": [
+        153.9,
+        306.8
+       ],
+       "stone_top": 104,
+       "glint_z": 104,
+       "runes_L50": 7
+      },
+      {
+       "i": 5,
+       "xy": [
+        155.0,
+        212.3
+       ],
+       "stone_top": 84,
+       "glint_z": 84,
+       "runes_L50": 7
+      },
+      {
+       "i": 6,
+       "xy": [
+        177.6,
+        165.2
+       ],
+       "stone_top": 88,
+       "glint_z": 88,
+       "runes_L50": 9
+      },
+      {
+       "i": 7,
+       "xy": [
+        207.4,
+        150.7
+       ],
+       "stone_top": 90,
+       "glint_z": 90,
+       "runes_L50": 10
+      },
+      {
+       "i": 8,
+       "xy": [
+        301.8,
+        158.2
+       ],
+       "stone_top": 72,
+       "glint_z": 72,
+       "runes_L50": 8
+      },
+      {
+       "i": 9,
+       "xy": [
+        357.8,
+        188.8
+       ],
+       "stone_top": 80,
+       "glint_z": 80,
+       "runes_L50": 8
+      }
+     ],
+     "stone_top_eq_glint": true,
+     "crescent_layers": [
+      104,
+      107
+     ],
+     "altar_layers": [
+      0,
+      10
+     ],
+     "altar_orb_layers": [
+      9,
+      10
+     ],
+     "rune_texels_L50": 80
+    },
+    "splits": {}
+   }
+  },
+  "forest_08_elder_bramble": {
+   "call": "setSeatHero('forest_08_elder_bramble', { layers, splits: { 'forest_08_strands': true }, moss: strands })",
+   "layers": {
+    "path": "seats_16/stacks/forest_08_elder_bramble_base_stack.png",
+    "frames": 81,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     41472,
+     512
+    ],
+    "note": "hero WITHOUT vine strands - hanging_light draws forest_08_strands"
+   },
+   "splits": {
+    "forest_08_strands": true
+   },
+   "split_stacks": {
+    "forest_08_strands": {
+     "kind": "hanging_light",
+     "band": "vine_curtains",
+     "spec": "vine-curtain strands strip for hanging_light (curtains static in the fallback)",
+     "path": "seats_16/stacks/splits/forest_08_strands_stack.png",
+     "frames": 36,
+     "layer_offset": 2,
+     "frame_px": [
+      512,
+      512
+     ],
+     "strip_px": [
+      18432,
+      512
+     ],
+     "instances": "seats_16/stacks/splits/forest_08_strands_instances.bin",
+     "meta": "seats_16/stacks/splits/forest_08_strands.json",
+     "wind_class": "hanging_light",
+     "alphaCutoff": 0.12
+    }
+   },
+   "bands": {
+    "centre": [
+     250,
+     264
+    ],
+    "lantern_heart": [
+     250,
+     264,
+     30
+    ],
+    "lantern_heart_audit": [
+     26,
+     36
+    ],
+    "briar_canopy": [
+     8,
+     81
+    ],
+    "blossoms": [
+     [
+      30,
+      40,
+      76.1
+     ],
+     [
+      75,
+      160,
+      65.19
+     ],
+     [
+      95,
+      290,
+      56.0
+     ],
+     [
+      60,
+      200,
+      70.08
+     ],
+     [
+      105,
+      20,
+      49.77
+     ],
+     [
+      45,
+      330,
+      73.65
+     ],
+     [
+      85,
+      100,
+      61.04
+     ],
+     [
+      110,
+      240,
+      46.06
+     ],
+     [
+      40,
+      120,
+      74.59
+     ],
+     [
+      70,
+      260,
+      66.99
+     ]
+    ]
+   },
+   "validation": {
+    "top_occupied_layer": 80,
+    "spec_layers": 81,
+    "open_columns": 0,
+    "recombine_exact": true,
+    "road_check_ok": true,
+    "road_profile": {
+     "N": [
+      256.0,
+      38
+     ],
+     "E": [
+      256.0,
+      38
+     ],
+     "S": [
+      256.0,
+      38
+     ],
+     "W": [
+      256.0,
+      38
+     ]
+    },
+    "outer16_vs_archived": {
+     "size": [
+      512,
+      512
+     ],
+     "ring_px": 16,
+     "ring_pixels": 31744,
+     "vs_todays_code_tile": {
+      "differing": 937,
+      "max_abs": 1,
+      "seam_row_differing": 37,
+      "seam_row_max_abs": 1
+     },
+     "vs_archived_dec1_render": {
+      "differing": 15902,
+      "max_abs": 188,
+      "note": "the code tile itself re-rendered today differs from the Dec 1 render by the same amount (later forest ground/dressing passes); vs_todays_code_tile isolates the hero swap"
+     },
+     "differing": 937,
+     "max_abs": 1,
+     "interior_changed": 85822
+    },
+    "measured": {
+     "lantern_heart_layers": [
+      26,
+      35
+     ],
+     "lantern_heart_in_audit_L26_36": true,
+     "blossoms": [
+      {
+       "ra": [
+        30,
+        40
+       ],
+       "texels": 115,
+       "mean_layer": 76.4,
+       "spec_z": 76.1,
+       "centroid_offset_px": 1.5
+      },
+      {
+       "ra": [
+        75,
+        160
+       ],
+       "texels": 117,
+       "mean_layer": 65.1,
+       "spec_z": 65.2,
+       "centroid_offset_px": 3.1
+      },
+      {
+       "ra": [
+        95,
+        290
+       ],
+       "texels": 127,
+       "mean_layer": 55.7,
+       "spec_z": 56.0,
+       "centroid_offset_px": 0.9
+      },
+      {
+       "ra": [
+        60,
+        200
+       ],
+       "texels": 123,
+       "mean_layer": 70.5,
+       "spec_z": 70.1,
+       "centroid_offset_px": 2.8
+      },
+      {
+       "ra": [
+        105,
+        20
+       ],
+       "texels": 126,
+       "mean_layer": 49.1,
+       "spec_z": 49.8,
+       "centroid_offset_px": 3.3
+      },
+      {
+       "ra": [
+        45,
+        330
+       ],
+       "texels": 120,
+       "mean_layer": 73.3,
+       "spec_z": 73.7,
+       "centroid_offset_px": 1.3
+      },
+      {
+       "ra": [
+        85,
+        100
+       ],
+       "texels": 137,
+       "mean_layer": 59.0,
+       "spec_z": 61.0,
+       "centroid_offset_px": 0.6
+      },
+      {
+       "ra": [
+        110,
+        240
+       ],
+       "texels": 123,
+       "mean_layer": 47.8,
+       "spec_z": 46.1,
+       "centroid_offset_px": 2.3
+      },
+      {
+       "ra": [
+        40,
+        120
+       ],
+       "texels": 122,
+       "mean_layer": 74.4,
+       "spec_z": 74.6,
+       "centroid_offset_px": 2.1
+      },
+      {
+       "ra": [
+        70,
+        260
+       ],
+       "texels": 125,
+       "mean_layer": 64.8,
+       "spec_z": 67.0,
+       "centroid_offset_px": 3.3
+      }
+     ],
+     "canopy_layers": [
+      0,
+      80
+     ],
+     "thorn_texels": 3621,
+     "arch_lantern_layers": [
+      [
+       33,
+       36
+      ],
+      [
+       29,
+       32
+      ],
+      [
+       26,
+       30
+      ],
+      [
+       36,
+       40
+      ]
+     ]
+    },
+    "splits": {
+     "forest_08_strands": {
+      "strands_defined": 680,
+      "strand_texels": 6132,
+      "texels_without_strand": 0,
+      "strands_visible": 541,
+      "strands_attached_to_parent_texel": 541,
+      "attach_fraction": 1.0,
+      "strands_with_occlusion_gaps": 0,
+      "overlap_with_base_texels": 0,
+      "hang_layers_min_max_mean": [
+       1,
+       22,
+       11.33
+      ],
+      "layers": [
+       2,
+       37
+      ],
+      "instances": 6132,
+      "k_range": [
+       0.0,
+       1.0
+      ],
+      "pruned_before_export": {
+       "strands_pruned": 34,
+       "texels_pruned": 312,
+       "rule": "unattached top texel or occlusion gap"
+      },
+      "recombine_exact": true
+     }
+    }
+   },
+   "rest_layers": {
+    "path": "seats_16/stacks/forest_08_elder_bramble_stack.png",
+    "frames": 81,
+    "note": "hero + strands at rest (board renders); restamp check exact"
+   },
+   "moss": {
+    "wind_class": "hanging_light",
+    "alphaCutoff": 0.12,
+    "meta": "seats_16/stacks/splits/forest_08_strands.json",
+    "instances": "seats_16/stacks/splits/forest_08_strands_instances.bin",
+    "sub_stack": "seats_16/stacks/splits/forest_08_strands_stack.png"
+   }
+  }
+ },
+ "setFlagStack": {
+  "flag_crimson_stripes": {
+   "call": "setFlagStack('flag_crimson_stripes', { layers, cloth, pole })",
+   "layers": "kit/sprite_stacks/flags/flag_crimson_stripes.png",
+   "pole": "kit/sprite_stacks/flags/split/flag_crimson_stripes_pole.png",
+   "cloth": "kit/sprite_stacks/flags/split/flag_crimson_stripes_cloth.png",
+   "frames": 44,
+   "frame_px": [
+    128,
+    128
+   ],
+   "strip_px": [
+    5632,
+    128
+   ],
+   "pivot": [
+    52,
+    64
+   ],
+   "rule": "pole = x<55 or layer<29; cloth = x>=55 and layer>=29 (GLOBAL 1.3.3)",
+   "wind_classes": [
+    "flag_pole",
+    "flag_cloth"
+   ],
+   "validation": {
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "rule_violations": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true
+   }
+  },
+  "flag_gold_chevrons": {
+   "call": "setFlagStack('flag_gold_chevrons', { layers, cloth, pole })",
+   "layers": "kit/sprite_stacks/flags/flag_gold_chevrons.png",
+   "pole": "kit/sprite_stacks/flags/split/flag_gold_chevrons_pole.png",
+   "cloth": "kit/sprite_stacks/flags/split/flag_gold_chevrons_cloth.png",
+   "frames": 44,
+   "frame_px": [
+    128,
+    128
+   ],
+   "strip_px": [
+    5632,
+    128
+   ],
+   "pivot": [
+    52,
+    64
+   ],
+   "rule": "pole = x<55 or layer<29; cloth = x>=55 and layer>=29 (GLOBAL 1.3.3)",
+   "wind_classes": [
+    "flag_pole",
+    "flag_cloth"
+   ],
+   "validation": {
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "rule_violations": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true
+   }
+  },
+  "flag_violet_checks": {
+   "call": "setFlagStack('flag_violet_checks', { layers, cloth, pole })",
+   "layers": "kit/sprite_stacks/flags/flag_violet_checks.png",
+   "pole": "kit/sprite_stacks/flags/split/flag_violet_checks_pole.png",
+   "cloth": "kit/sprite_stacks/flags/split/flag_violet_checks_cloth.png",
+   "frames": 44,
+   "frame_px": [
+    128,
+    128
+   ],
+   "strip_px": [
+    5632,
+    128
+   ],
+   "pivot": [
+    52,
+    64
+   ],
+   "rule": "pole = x<55 or layer<29; cloth = x>=55 and layer>=29 (GLOBAL 1.3.3)",
+   "wind_classes": [
+    "flag_pole",
+    "flag_cloth"
+   ],
+   "validation": {
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "rule_violations": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true
+   }
+  },
+  "flag_azure_dots": {
+   "call": "setFlagStack('flag_azure_dots', { layers, cloth, pole })",
+   "layers": "kit/sprite_stacks/flags/flag_azure_dots.png",
+   "pole": "kit/sprite_stacks/flags/split/flag_azure_dots_pole.png",
+   "cloth": "kit/sprite_stacks/flags/split/flag_azure_dots_cloth.png",
+   "frames": 44,
+   "frame_px": [
+    128,
+    128
+   ],
+   "strip_px": [
+    5632,
+    128
+   ],
+   "pivot": [
+    52,
+    64
+   ],
+   "rule": "pole = x<55 or layer<29; cloth = x>=55 and layer>=29 (GLOBAL 1.3.3)",
+   "wind_classes": [
+    "flag_pole",
+    "flag_cloth"
+   ],
+   "validation": {
+    "recombine_exact": true,
+    "overlap_texels": 0,
+    "rule_violations": 0,
+    "cloth_texels": 1304,
+    "pole_texels": 758,
+    "cloth_min_layer": 29,
+    "cloth_max_layer": 41,
+    "cloth_min_x": 55,
+    "cloth_len_kpx": 40,
+    "cloth_components": 1,
+    "hoist_edge_layers_covered": "13/13",
+    "pole_column_layers": "44/44",
+    "pole_top_layer": 43,
+    "finial_above_cloth": true
+   }
+  }
+ },
+ "note_batch3": "forest_03_hollow_oak (locked, its own Hollow Oak pipeline) and forest_02_white_stags_meadow (untouched) are not listed here. forest_05_cap_ids is an id map (no texels removed); forest_08_strands is subtracted from `layers` and rides hanging_light (GLOBAL 1.3.2)."
+}

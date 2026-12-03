@@ -1,0 +1,457 @@
+{
+ "id": "forest_05_toadstool_ring_blender",
+ "seat": "forest_05_toadstool_ring",
+ "slices": 74,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 22.2,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  37888,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 73,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  268,
+  270
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch3/forest_05_toadstool_ring.blend",
+ "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
+ "open_columns": 0,
+ "voxels": 324427,
+ "stack": "seats_16/stacks/forest_05_toadstool_ring_stack.png",
+ "base_stack": "seats_16/stacks/forest_05_toadstool_ring_stack.png",
+ "splits": {
+  "forest_05_cap_ids": {
+   "kind": "id_map",
+   "band": "gill_breath",
+   "spec": "cap id map for per-cap gill glow (one shared gill sequence)",
+   "path": "seats_16/stacks/splits/forest_05_cap_ids_stack.png",
+   "frames": 74,
+   "frame_px": [
+    512,
+    512
+   ],
+   "strip_px": [
+    37888,
+    512
+   ],
+   "layer_offset": 0,
+   "encoding": "R = cap id 1..13 (index into gill_points order; baby toadstools carry their giant's id), G = part (1 stem, 2 cap, 3 gill, 4 wart), B = 0, A = 255 on toadstool texels, 0 elsewhere",
+   "usage": "same frames/registration as `layers`; the gill_breath sequence lights texels with G==3 (and optionally G==2 underside) of id i at its own phase; no texels are removed from `layers`",
+   "validation": {
+    "ids_present": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "cap_gill_texels": 168146,
+    "cap_gill_texels_without_id": 0,
+    "id_texels_not_on_toadstool": 0,
+    "recolour_check_alpha_equal_on_id_texels": true,
+    "per_cap": [
+     {
+      "id": 1,
+      "spec": [
+       -96,
+       -22,
+       48
+      ],
+      "cap_r": 26,
+      "gill_layers": [
+       1,
+       48
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.71,
+      "gill_texels": 2597,
+      "texels_total": 30813,
+      "id_layers": [
+       0,
+       60
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 2,
+      "spec": [
+       -72,
+       20,
+       26
+      ],
+      "cap_r": 14,
+      "gill_layers": [
+       1,
+       26
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.47,
+      "gill_texels": 899,
+      "texels_total": 8285,
+      "id_layers": [
+       0,
+       37
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 3,
+      "spec": [
+       -114,
+       40,
+       34
+      ],
+      "cap_r": 18,
+      "gill_layers": [
+       1,
+       34
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.63,
+      "gill_texels": 1260,
+      "texels_total": 13653,
+      "id_layers": [
+       0,
+       45
+      ],
+      "stem_base_offset_px": 0.09
+     },
+     {
+      "id": 4,
+      "spec": [
+       -50,
+       -76,
+       22
+      ],
+      "cap_r": 12,
+      "gill_layers": [
+       3,
+       22
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.65,
+      "gill_texels": 626,
+      "texels_total": 5869,
+      "id_layers": [
+       0,
+       33
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 5,
+      "spec": [
+       28,
+       -102,
+       62
+      ],
+      "cap_r": 32,
+      "gill_layers": [
+       2,
+       62
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.75,
+      "gill_texels": 3795,
+      "texels_total": 48876,
+      "id_layers": [
+       0,
+       73
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 6,
+      "spec": [
+       68,
+       -74,
+       30
+      ],
+      "cap_r": 16,
+      "gill_layers": [
+       2,
+       30
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 1.19,
+      "gill_texels": 1083,
+      "texels_total": 10895,
+      "id_layers": [
+       0,
+       41
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 7,
+      "spec": [
+       94,
+       -38,
+       24
+      ],
+      "cap_r": 13,
+      "gill_layers": [
+       2,
+       24
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.51,
+      "gill_texels": 745,
+      "texels_total": 7058,
+      "id_layers": [
+       0,
+       35
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 8,
+      "spec": [
+       108,
+       26,
+       44
+      ],
+      "cap_r": 24,
+      "gill_layers": [
+       1,
+       44
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.6,
+      "gill_texels": 2252,
+      "texels_total": 25786,
+      "id_layers": [
+       0,
+       55
+      ],
+      "stem_base_offset_px": 0.04
+     },
+     {
+      "id": 9,
+      "spec": [
+       72,
+       62,
+       58
+      ],
+      "cap_r": 30,
+      "gill_layers": [
+       2,
+       58
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.75,
+      "gill_texels": 3402,
+      "texels_total": 42744,
+      "id_layers": [
+       0,
+       69
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 10,
+      "spec": [
+       44,
+       98,
+       28
+      ],
+      "cap_r": 15,
+      "gill_layers": [
+       5,
+       28
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.49,
+      "gill_texels": 954,
+      "texels_total": 9341,
+      "id_layers": [
+       0,
+       40
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 11,
+      "spec": [
+       -18,
+       116,
+       20
+      ],
+      "cap_r": 11,
+      "gill_layers": [
+       2,
+       20
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.9,
+      "gill_texels": 574,
+      "texels_total": 5104,
+      "id_layers": [
+       0,
+       32
+      ],
+      "stem_base_offset_px": 0.52
+     },
+     {
+      "id": 12,
+      "spec": [
+       8,
+       74,
+       36
+      ],
+      "cap_r": 18,
+      "gill_layers": [
+       4,
+       36
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.11,
+      "gill_texels": 1271,
+      "texels_total": 13870,
+      "id_layers": [
+       0,
+       48
+      ],
+      "stem_base_offset_px": 0.0
+     },
+     {
+      "id": 13,
+      "spec": [
+       -86,
+       86,
+       18
+      ],
+      "cap_r": 11,
+      "gill_layers": [
+       5,
+       18
+      ],
+      "spec_h_in_gill_layers": true,
+      "gill_centroid_offset_from_cap_centre_px": 0.42,
+      "gill_texels": 522,
+      "texels_total": 4903,
+      "id_layers": [
+       0,
+       29
+      ],
+      "stem_base_offset_px": 0.08
+     }
+    ],
+    "frames_equal_hero": 74,
+    "id_alpha_subset_of_hero_alpha": true
+   }
+  }
+ },
+ "bands": {
+  "gill_points": [
+   [
+    -96,
+    -22,
+    48
+   ],
+   [
+    -72,
+    20,
+    26
+   ],
+   [
+    -114,
+    40,
+    34
+   ],
+   [
+    -50,
+    -76,
+    22
+   ],
+   [
+    28,
+    -102,
+    62
+   ],
+   [
+    68,
+    -74,
+    30
+   ],
+   [
+    94,
+    -38,
+    24
+   ],
+   [
+    108,
+    26,
+    44
+   ],
+   [
+    72,
+    62,
+    58
+   ],
+   [
+    44,
+    98,
+    28
+   ],
+   [
+    -18,
+    116,
+    20
+   ],
+   [
+    8,
+    74,
+    36
+   ],
+   [
+    -86,
+    86,
+    18
+   ]
+  ],
+  "cap_radii": [
+   26,
+   14,
+   18,
+   12,
+   32,
+   16,
+   13,
+   24,
+   30,
+   15,
+   11,
+   18,
+   11
+  ],
+  "cap_nod": [
+   10,
+   74
+  ],
+  "top": 73
+ },
+ "measured": {},
+ "recombine_exact": true,
+ "stack_sha1": "7564c4c9ff9b43c6",
+ "note": "cap ids are a metadata map, not a subtraction: `layers` is the full composite"
+}

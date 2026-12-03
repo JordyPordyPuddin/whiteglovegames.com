@@ -1,0 +1,93 @@
+{
+ "kind": "vane",
+ "emitter": "turret_weathervane",
+ "spec": "SEAT_ANIMATIONS_SPEC.md 3.2 + split table: optional city_06_vane (custom vane art replacing the generated brass arrow)",
+ "path": "seats_16/stacks/splits/city_06_vane_stack.png",
+ "strip": "seats_16/stacks/splits/city_06_vane_strip.png",
+ "aliases": [
+  "seats_16/stacks/splits/city_06_vane.png",
+  "seats_16/stacks/splits/city_06_vane_stack.png"
+ ],
+ "aliases_byte_identical": true,
+ "strip_px": [
+  320,
+  12
+ ],
+ "frame_px": [
+  32,
+  12
+ ],
+ "frames": 10,
+ "layer_offset": 100,
+ "hub_layer": 104,
+ "hub_world": [
+  256,
+  196
+ ],
+ "origin_px": [
+  240,
+  190
+ ],
+ "pivot_px": [
+  16.0,
+  6.0
+ ],
+ "facing": "+x (arrow head right) at yaw 0; runtime yaws the frames about pivot_px by the vane heading psi",
+ "layout": "10 frames (L100-L109) of 32 x 12 px, bottom first; frame-local x right = head, y = tile-local +y",
+ "parts": "L100-103 gold mast (2x2 at the pivot, yaw-invariant); L103-105 gold hub ball; L104 brass arm x1-30 + crossed horizontal arrow head (barbed, x24-30) and traditional swept-back arrow fletching (x1-9, horizontal L104 + vertical L102-106) with copper shaft collars; gold hub finial spire L106-108",
+ "baked": "city_06_guild_hall stack (layers) unchanged: gold finial ball L97-98 + spike L99 stay baked, no arm in the stack, so the runtime never double-draws",
+ "replaces": "generated arm / arrow head / tail fin particles (slots 0-2); the compass rose (slot 3, layer -3) is still drawn by the emitter",
+ "instances": [
+  {
+   "index": 0,
+   "emitter": [
+    256,
+    196,
+    104,
+    0
+   ],
+   "path": "seats_16/stacks/splits/city_06_vane_strip.png",
+   "origin_px": [
+    240,
+    190
+   ],
+   "layer_offset": 100,
+   "frames": 10,
+   "frame_px": [
+    32,
+    12
+   ],
+   "pivot_px": [
+    16.0,
+    6.0
+   ]
+  }
+ ],
+ "validation": {
+  "baked_stack_frames": 100,
+  "baked_top_occupied_layer": 99,
+  "baked_finial_layers": [
+   96,
+   97,
+   98,
+   99
+  ],
+  "baked_texels_above_L99": 0,
+  "baked_arm_texels_L97_99_outside_finial": 0,
+  "vane_layers": [
+   100,
+   108
+  ],
+  "hub_layer": 104,
+  "texels": 250,
+  "length_px": 30,
+  "plate_height_layers": 7,
+  "plate_height_kit_px": 12.4,
+  "width_px": 10,
+  "head_tip_x": 30,
+  "tail_x": 1,
+  "mast_L100_101_on_pivot_axis_only": true,
+  "overlap_with_baked": 0,
+  "pivot_columns_continuous_L97_to_L104": true
+ }
+}

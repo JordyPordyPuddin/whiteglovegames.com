@@ -1,0 +1,7 @@
+/* Front page chrome: dark studio, quiet footer. */
+body.home{background:#0b0504;color:#e9dcc6}
+body.home main{flex:1 0 auto}
+body.home footer{background:#080303;color:#9d8f7c;border-top:1px solid rgba(255,226,196,.08);padding:22px 0 26px;font-size:14px}
+body.home footer a{color:#cdbfa8;text-decoration:none}
+body.home footer a:hover{color:#fff;text-decoration:underline}
+body.home .skip{background:#f0c27a;color:#1c0e04}

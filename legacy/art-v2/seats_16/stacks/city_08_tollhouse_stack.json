@@ -1,0 +1,308 @@
+{
+ "id": "city_08_tollhouse_blender",
+ "seat": "city_08_tollhouse",
+ "slices": 80,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 24.0,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  40960,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 79,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  224,
+  224
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch2/city_08_tollhouse.blend",
+ "built_by": "blender/seats_batch2/build_city_seats_b2.py (seats_b2_defs.py) -> tools/seats_batch1_stack.py via tools/seats_batch2.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, material patterns; emissives unlit",
+ "open_columns": 0,
+ "voxels": 731692,
+ "stack": "seats_16/stacks/city_08_tollhouse_stack.png",
+ "base_stack": "seats_16/stacks/city_08_tollhouse_base_stack.png",
+ "splits": {},
+ "sprite_splits": {
+  "city_08_booms": {
+   "kind": "boom",
+   "emitter": "toll_booms",
+   "spec": "optional striped boom-arm strip (40 x 3 px, 2 layers)",
+   "path": "seats_16/stacks/splits/city_08_booms_strip.png",
+   "strip_px": [
+    320,
+    3
+   ],
+   "layout": "4 arms x 2 frames (40x3 px), arm-major, frames bottom first; x = 0 at the hinge, +x along the arm",
+   "frame_px": [
+    40,
+    3
+   ],
+   "frames_per_arm": 2,
+   "pivot_px": [
+    0.0,
+    1.5
+   ],
+   "anchor_layer": 6,
+   "parts": "x0-5 iron counterweight hub over the hinge, x6-36 yellow/black 4 px hazard stripes, x37-39 red tip",
+   "lift": "seat_anims emBoom: rot about the hinge up to 78 deg",
+   "instances": [
+    {
+     "index": 0,
+     "emitter": [
+      366.0,
+      278.0,
+      6,
+      -90
+     ],
+     "path": "seats_16/stacks/splits/city_08_booms_0_strip.png",
+     "frame_px": [
+      40,
+      3
+     ],
+     "frames": 2,
+     "strip_px": [
+      80,
+      3
+     ],
+     "layer_offset": 6,
+     "pivot_px": [
+      0.0,
+      1.5
+     ],
+     "hinge_world": [
+      366.0,
+      278.0
+     ],
+     "texels": 240,
+     "lost_in_cut": 0,
+     "layers_measured": [
+      6,
+      7
+     ],
+     "xy_measured": [
+      365,
+      238,
+      368,
+      278
+     ],
+     "foreign_texels_in_cells": 0,
+     "lift_sweep_foreign_texels_L6_30": 0,
+     "hinge_offset_px": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "index": 1,
+     "emitter": [
+      234.0,
+      366.0,
+      6,
+      0
+     ],
+     "path": "seats_16/stacks/splits/city_08_booms_1_strip.png",
+     "frame_px": [
+      40,
+      3
+     ],
+     "frames": 2,
+     "strip_px": [
+      80,
+      3
+     ],
+     "layer_offset": 6,
+     "pivot_px": [
+      0.0,
+      1.5
+     ],
+     "hinge_world": [
+      234.0,
+      366.0
+     ],
+     "texels": 240,
+     "lost_in_cut": 0,
+     "layers_measured": [
+      6,
+      7
+     ],
+     "xy_measured": [
+      234,
+      365,
+      274,
+      368
+     ],
+     "foreign_texels_in_cells": 0,
+     "lift_sweep_foreign_texels_L6_30": 0,
+     "hinge_offset_px": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "index": 2,
+     "emitter": [
+      146.0,
+      234.0,
+      6,
+      90
+     ],
+     "path": "seats_16/stacks/splits/city_08_booms_2_strip.png",
+     "frame_px": [
+      40,
+      3
+     ],
+     "frames": 2,
+     "strip_px": [
+      80,
+      3
+     ],
+     "layer_offset": 6,
+     "pivot_px": [
+      0.0,
+      1.5
+     ],
+     "hinge_world": [
+      146.0,
+      234.0
+     ],
+     "texels": 240,
+     "lost_in_cut": 0,
+     "layers_measured": [
+      6,
+      7
+     ],
+     "xy_measured": [
+      145,
+      234,
+      148,
+      274
+     ],
+     "foreign_texels_in_cells": 0,
+     "lift_sweep_foreign_texels_L6_30": 0,
+     "hinge_offset_px": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "index": 3,
+     "emitter": [
+      278.0,
+      146.0,
+      6,
+      180
+     ],
+     "path": "seats_16/stacks/splits/city_08_booms_3_strip.png",
+     "frame_px": [
+      40,
+      3
+     ],
+     "frames": 2,
+     "strip_px": [
+      80,
+      3
+     ],
+     "layer_offset": 6,
+     "pivot_px": [
+      0.0,
+      1.5
+     ],
+     "hinge_world": [
+      278.0,
+      146.0
+     ],
+     "texels": 240,
+     "lost_in_cut": 0,
+     "layers_measured": [
+      6,
+      7
+     ],
+     "xy_measured": [
+      238,
+      145,
+      278,
+      148
+     ],
+     "foreign_texels_in_cells": 0,
+     "lift_sweep_foreign_texels_L6_30": 0,
+     "hinge_offset_px": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ },
+ "bands": {
+  "arch_passages": [
+   0,
+   22
+  ],
+  "keep_windows": [
+   26,
+   42
+  ],
+  "passage_lamps": 12,
+  "finials": 79
+ },
+ "measured": {
+  "passage_floor_occupied_L1_plus": 0,
+  "passage_clear_layers": [
+   1,
+   16
+  ],
+  "arch_crown_layer_centreline": 21,
+  "keep_window_layers": [
+   27,
+   39
+  ],
+  "passage_lamp_layers": [
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    12
+   ]
+  ],
+  "tower_326_186_top_layer": 79,
+  "tower_186_326_top_layer": 79
+ },
+ "stack_role": "rest composite (hero + bells/booms at the emitter rest pose) - for static board renders",
+ "base_role": "hero without bells/booms - pass as setSeatHero layers (the emitters draw the sprites)",
+ "recombine_exact": true
+}

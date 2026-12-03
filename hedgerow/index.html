@@ -1,16 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
-    <title>HedgeRow · White Glove Games</title>
-    <meta name="theme-color" content="#16261a" />
-    <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/hedgerow/assets/index-BeyZBMLe.js"></script>
-    <link rel="stylesheet" crossorigin href="/hedgerow/assets/index-CnRFQPlH.css">
-  </head>
-  <body>
-    <div id="hr-status" aria-live="polite"><div class="spin"></div></div>
-    <div id="hr-hud"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HedgeRow · White Glove Games</title>
+  <meta name="description" content="HedgeRow, a table game from White Glove Games.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/wgb/game.css">
+  <meta property="og:title" content="HedgeRow · White Glove Games">
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hedgerow-table.jpg">
+  <script>if(/[?&]room=/i.test(location.search))location.replace("/table/"+location.search)</script>
+</head>
+<body class="gp">
+  <header class="gp-top">
+    <a class="gp-back" href="/">&larr; White Glove Games</a>
+    <a class="gp-rules" href="/hedgerow/rules/">Rules</a>
+  </header>
+  <main id="main">
+    <section class="gp-hero">
+      <picture><source type="image/webp" srcset="/assets/img/hedgerow-table.webp"><img src="/assets/img/hedgerow-table.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <div class="gp-hero-in">
+        <h1>HedgeRow</h1>
+        <a class="gp-play" href="/table/?game=hedgerow">Play</a>
+      </div>
+    </section>
+    <section class="gp-shots" aria-label="HedgeRow screens">
+      <ul>
+          <li><img src="/assets/img/hedgerow-overview.jpg" alt="" width="1600" height="900" loading="eager"></li>
+          <li><img src="/assets/img/hedgerow-corner.jpg" alt="" width="1600" height="900" loading="lazy"></li>
+          <li><img src="/assets/img/hedgerow-seat.jpg" alt="" width="1600" height="900" loading="lazy"></li>
+      </ul>
+    </section>
+    <section class="gp-news" aria-labelledby="news">
+      <h2 id="news">News &amp; Release Notes</h2>
+        <article class="gp-note"><h3><time datetime="2026-12-02">Dec 2, 2026</time></h3><ul><li>Play opens the shared table in solo mode, straight into HedgeRow's Game Setup. The Online switch on the table makes a room code for friends.</li><li>Game Setup: 2 to 4 seats, Gnumb fill for empty seats, seeds to win, and a gnome customizer for each player.</li><li>Refreshed card faces, and walls that take their shape from their neighbours, with end caps for each of the four wall types.</li><li>Online tables: every device sits at its own seat, and opponents' gloves move live.</li></ul></article>
+        <article class="gp-note"><h3><time datetime="2026-11-30">Nov 30, 2026</time></h3><ul><li>HedgeRow v0.1: a 104-card deck, eight action cards, 2d6 moves, and Gnumbs as computer players.</li></ul></article>
+    </section>
+    <nav class="gp-links" aria-label="HedgeRow">
+      <a class="gp-play" href="/table/?game=hedgerow">Play</a>
+      <a href="/hedgerow/rules/">HedgeRow Rules</a>
+      <a href="/">Back to White Glove Games</a>
+    </nav>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 White Glove Games.</p>
+      <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/legacy/rules/">Legacy Rules</a></p>
+    </div>
+  </footer>
+</body>
 </html>

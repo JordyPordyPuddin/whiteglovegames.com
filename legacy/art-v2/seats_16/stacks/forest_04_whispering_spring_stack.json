@@ -1,0 +1,97 @@
+{
+ "id": "forest_04_whispering_spring_blender",
+ "seat": "forest_04_whispering_spring",
+ "slices": 87,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 26.1,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  44544,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 86,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  338,
+  337
+ ],
+ "blender": "4.2.3 LTS",
+ "blend": "blender/seats_batch3/forest_04_whispering_spring.blend",
+ "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
+ "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
+ "open_columns": 0,
+ "voxels": 705147,
+ "stack": "seats_16/stacks/forest_04_whispering_spring_stack.png",
+ "base_stack": "seats_16/stacks/forest_04_whispering_spring_stack.png",
+ "splits": {},
+ "bands": {
+  "grotto_centre": [
+   250,
+   260
+  ],
+  "springhead": [
+   242,
+   250,
+   78
+  ],
+  "cascade_fall": [
+   6,
+   80
+  ],
+  "springhead_breath": [
+   74,
+   80
+  ],
+  "pools_r86_angles": [
+   6,
+   98,
+   186,
+   276
+  ],
+  "crossings_r86": [
+   0,
+   90,
+   180,
+   270
+  ],
+  "top": 86
+ },
+ "measured": {
+  "springhead_layers": [
+   74,
+   78
+  ],
+  "springhead_centroid": [
+   242.0,
+   250.0
+  ],
+  "cascade_layers": [
+   6,
+   80
+  ],
+  "pools_r86": [
+   458,
+   454,
+   352,
+   249
+  ],
+  "crossing_root_arch_tops_r86": [
+   28,
+   28,
+   28,
+   28
+  ],
+  "grotto_interior_open_texels_L3_10": 2074,
+  "grotto_interior_columns": 269,
+  "grotto_roof_texels_above_L27": 10192
+ },
+ "recombine_exact": true,
+ "stack_sha1": "e8ca1ec6be004d71"
+}
