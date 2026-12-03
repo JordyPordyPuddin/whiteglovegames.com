@@ -1,0 +1,517 @@
+{
+ "spec": "Legacy v2 personal bag, 16 unique tiles after the 3 Dec 2026 topology flip (Forest-connected / City-dead-end). 512 px, rot 0, N,E,S,W; CR street 44 px / FR lane 38 px at t=0.50; 9-layer ground stacks, z=0 on a 24 px edge. Unflagged.",
+ "archive": "_superseded_topology_flip_2026-12-03/",
+ "board_16_seams": "24/24",
+ "tiles": [
+  {
+   "slot": 1,
+   "id": "01_gatehouse_cap",
+   "engine_id": "gatehouse-cap",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/01_gatehouse_cap_topdown.png",
+   "iso": "tiles_personal_12/01_gatehouse_cap_iso.png",
+   "zones": "tiles_personal_12/01_gatehouse_cap_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/01_gatehouse_cap_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/01_gatehouse_cap_height.png"
+  },
+  {
+   "slot": 2,
+   "id": "02_sealed_cap_curve",
+   "engine_id": "sealed-cap-curve",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E",
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/02_sealed_cap_curve_topdown.png",
+   "iso": "tiles_personal_12/02_sealed_cap_curve_iso.png",
+   "zones": "tiles_personal_12/02_sealed_cap_curve_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/02_sealed_cap_curve_height.png"
+  },
+  {
+   "slot": 3,
+   "id": "03_sealed_cap_bypass",
+   "engine_id": "sealed-cap-bypass",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/03_sealed_cap_bypass_topdown.png",
+   "iso": "tiles_personal_12/03_sealed_cap_bypass_iso.png",
+   "zones": "tiles_personal_12/03_sealed_cap_bypass_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_height.png"
+  },
+  {
+   "slot": 4,
+   "id": "04_sealed_cap_pass",
+   "engine_id": "sealed-cap-pass",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "E",
+     "W"
+    ],
+    [
+     "N"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "cities": [
+    [
+     "N"
+    ]
+   ],
+   "kit_png": "tiles/walled_1edge_cap_pass.png",
+   "topdown": "tiles_personal_topology_flip/04_sealed_cap_pass_topdown.png",
+   "iso": "tiles_personal_topology_flip/04_sealed_cap_pass_iso.png",
+   "zones": "tiles_personal_topology_flip/04_sealed_cap_pass_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_height.png"
+  },
+  {
+   "slot": 5,
+   "id": "05_sealed_corner",
+   "engine_id": "sealed-corner",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/05_sealed_corner_topdown.png",
+   "iso": "tiles_personal_12/05_sealed_corner_iso.png",
+   "zones": "tiles_personal_12/05_sealed_corner_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/05_sealed_corner_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/05_sealed_corner_height.png"
+  },
+  {
+   "slot": 6,
+   "id": "06_gatehouse_corner",
+   "engine_id": "gatehouse-corner",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/06_gatehouse_corner_topdown.png",
+   "iso": "tiles_personal_12/06_gatehouse_corner_iso.png",
+   "zones": "tiles_personal_12/06_gatehouse_corner_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/06_gatehouse_corner_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/06_gatehouse_corner_height.png"
+  },
+  {
+   "slot": 7,
+   "id": "07_corner_split",
+   "engine_id": "corner-split",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "W"
+    ],
+    [
+     "E",
+     "S"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/07_corner_split_topdown.png",
+   "iso": "tiles_personal_12/07_corner_split_iso.png",
+   "zones": "tiles_personal_12/07_corner_split_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/07_corner_split_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/07_corner_split_height.png"
+  },
+  {
+   "slot": 8,
+   "id": "08_twin_cap_pass",
+   "engine_id": "twin-cap-pass",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/08_twin_cap_pass_topdown.png",
+   "iso": "tiles_personal_12/08_twin_cap_pass_iso.png",
+   "zones": "tiles_personal_12/08_twin_cap_pass_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/08_twin_cap_pass_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/08_twin_cap_pass_height.png"
+  },
+  {
+   "slot": 9,
+   "id": "09_twin_cap_gate",
+   "engine_id": "twin-cap-gate",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "kit_png": "tiles/walled_2edge_twin_cap_gate.png",
+   "topdown": "tiles_personal_topology_flip/09_twin_cap_gate_topdown.png",
+   "iso": "tiles_personal_topology_flip/09_twin_cap_gate_iso.png",
+   "zones": "tiles_personal_topology_flip/09_twin_cap_gate_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_height.png"
+  },
+  {
+   "slot": 10,
+   "id": "10_brass_overpass",
+   "engine_id": "brass-overpass",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "CR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/10_brass_overpass_topdown.png",
+   "iso": "tiles_personal_12/10_brass_overpass_iso.png",
+   "zones": "tiles_personal_12/10_brass_overpass_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/10_brass_overpass_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/10_brass_overpass_height.png"
+  },
+  {
+   "slot": 11,
+   "id": "11_sealed_bastion",
+   "engine_id": "sealed-bastion",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "CR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "W"
+    ],
+    [
+     "E"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/11_sealed_bastion_topdown.png",
+   "iso": "tiles_personal_12/11_sealed_bastion_iso.png",
+   "zones": "tiles_personal_12/11_sealed_bastion_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/11_sealed_bastion_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/11_sealed_bastion_height.png"
+  },
+  {
+   "slot": 12,
+   "id": "12_grand_gate_plaza",
+   "engine_id": "grand-gate-plaza",
+   "status": "KEEP (untouched)",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "CR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_12/12_grand_gate_plaza_topdown.png",
+   "iso": "tiles_personal_12/12_grand_gate_plaza_iso.png",
+   "zones": "tiles_personal_12/12_grand_gate_plaza_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_height.png"
+  },
+  {
+   "slot": 13,
+   "id": "13_corner_caps",
+   "engine_id": "corner-caps",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "S",
+     "W"
+    ],
+    [
+     "N"
+    ],
+    [
+     "E"
+    ]
+   ],
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "E"
+    ]
+   ],
+   "kit_png": "tiles/walled_2edge_corner_caps.png",
+   "topdown": "tiles_personal_topology_flip/13_corner_caps_topdown.png",
+   "iso": "tiles_personal_topology_flip/13_corner_caps_iso.png",
+   "zones": "tiles_personal_topology_flip/13_corner_caps_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/13_corner_caps_height.png"
+  },
+  {
+   "slot": 14,
+   "id": "14_corner_gate_fork",
+   "engine_id": "corner-gate-fork",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "E",
+     "S",
+     "W"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "E"
+    ]
+   ],
+   "kit_png": "tiles/walled_2edge_corner_gate_fork.png",
+   "topdown": "tiles_personal_topology_flip/14_corner_gate_fork_topdown.png",
+   "iso": "tiles_personal_topology_flip/14_corner_gate_fork_iso.png",
+   "zones": "tiles_personal_topology_flip/14_corner_gate_fork_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_height.png"
+  },
+  {
+   "slot": 15,
+   "id": "15_crossed_causeway",
+   "engine_id": "crossed-causeway",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "S"
+    ],
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "cities": [
+    [
+     "N",
+     "S"
+    ]
+   ],
+   "kit_png": "tiles/walled_2edge_opposite_crossroads.png",
+   "topdown": "tiles_personal_topology_flip/15_crossed_causeway_topdown.png",
+   "iso": "tiles_personal_topology_flip/15_crossed_causeway_iso.png",
+   "zones": "tiles_personal_topology_flip/15_crossed_causeway_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_height.png"
+  },
+  {
+   "slot": 16,
+   "id": "16_sealed_gate_fork",
+   "engine_id": "sealed-gate-fork",
+   "status": "REPAINT/NEW",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "cities": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "kit_png": "tiles/walled_3edge_gate_fork.png",
+   "topdown": "tiles_personal_topology_flip/16_sealed_gate_fork_topdown.png",
+   "iso": "tiles_personal_topology_flip/16_sealed_gate_fork_iso.png",
+   "zones": "tiles_personal_topology_flip/16_sealed_gate_fork_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_height.png"
+  }
+ ]
+}

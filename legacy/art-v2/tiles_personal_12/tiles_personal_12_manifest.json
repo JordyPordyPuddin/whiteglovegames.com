@@ -20317,7 +20317,8 @@
    "renders": {
     "topdown": "tiles_personal_12/04_gatehouse_straight_topdown.png",
     "iso": "tiles_personal_12/04_gatehouse_straight_iso.png"
-   }
+   },
+   "superseded_by": "04_sealed_cap_pass"
   },
   {
    "id": "05_sealed_corner",
@@ -41531,7 +41532,8 @@
    "renders": {
     "topdown": "tiles_personal_12/09_walled_causeway_topdown.png",
     "iso": "tiles_personal_12/09_walled_causeway_iso.png"
-   }
+   },
+   "superseded_by": "09_twin_cap_gate"
   },
   {
    "id": "10_brass_overpass",
@@ -48848,5 +48850,12 @@
   ],
   "check": "tiles_personal_12/check_01_03_04_06_path_fixes.png",
   "personal_seams": "17/17"
+ },
+ "topology_flip_2026_12_03": {
+  "note": "04_gatehouse_straight and 09_walled_causeway were superseded (files moved to _superseded_topology_flip_2026-12-03/tiles_personal_12/). Current bag: personal_16_bag_manifest.json",
+  "replaced": {
+   "04_gatehouse_straight": "tiles_personal_topology_flip/04_sealed_cap_pass_*",
+   "09_walled_causeway": "tiles_personal_topology_flip/09_twin_cap_gate_*"
+  }
  }
 }

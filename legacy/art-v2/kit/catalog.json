@@ -10,7 +10,7 @@
   "FR-FR"
  ],
  "rotation": "edgeAt(rot, d) = edges[(d - rot) % 4], PNG rotated clockwise",
- "connections_note": "sides in one list are joined by one road; overpass roads cross without meeting; dead_ends are sides whose road stops inside the tile",
+ "connections_note": "sides in one list are joined by one road; overpass roads cross without meeting (over = index of the group carried on the bridge); dead_ends are sides whose road stops inside the tile; cities lists City sides joined inside the tile (two lists = two separate walled Cities)",
  "pennants": "none baked; flat player pennants in marks/",
  "tiles": [
   {
@@ -865,7 +865,76 @@
    ]
   },
   {
-   "id": "walled_2edge_corner_plaza",
+   "id": "walled_1edge_cap_pass",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "N",
+    "S"
+   ],
+   "title": "Sealed Cap Pass",
+   "note": "single City cap on N with a sealed cobble cul-de-sac (no gate); the E-W forest road runs straight through; the S forest lane ends in its own open sandy cul-de-sac and does not join E-W",
+   "file": "tiles/walled_1edge_cap_pass.png",
+   "size": [
+    512,
+    512
+   ],
+   "engine_id": "sealed-cap-pass",
+   "cities": [
+    [
+     "N"
+    ]
+   ]
+  },
+  {
+   "id": "walled_2edge_twin_cap_gate",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "connections": [
+    [
+     "N",
+     "E",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "S"
+   ],
+   "title": "Twin-Cap Gate",
+   "note": "two separate City caps (N and S) with forest between; the E-W forest road meets the N gate in one continuous T; the S City street ends in a sealed cul-de-sac",
+   "file": "tiles/walled_2edge_twin_cap_gate.png",
+   "size": [
+    512,
+    512
+   ],
+   "engine_id": "twin-cap-gate",
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "S"
+    ]
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_caps",
    "category": "personal_walled",
    "edges": [
     "CR",
@@ -875,47 +944,65 @@
    ],
    "connections": [
     [
-     "N",
+     "S",
+     "W"
+    ]
+   ],
+   "dead_ends": [
+    "N",
+    "E"
+   ],
+   "title": "Corner Caps",
+   "note": "two separate City caps on N and E with a forest + rock gap at the NE corner; S-W forest bend; N and E City streets each end in a sealed cul-de-sac",
+   "file": "tiles/walled_2edge_corner_caps.png",
+   "size": [
+    512,
+    512
+   ],
+   "engine_id": "corner-caps",
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "walled_2edge_corner_gate_fork",
+   "category": "personal_walled",
+   "edges": [
+    "CR",
+    "CR",
+    "FR",
+    "FR"
+   ],
+   "connections": [
+    [
      "E",
      "S",
      "W"
     ]
    ],
-   "dead_ends": [],
-   "title": "Corner Plaza",
-   "note": "N and E streets and the S and W forest lanes all meet in one open paved plaza just inside the corner wall; the two lanes enter through gates",
-   "file": "tiles/walled_2edge_corner_plaza.png",
+   "dead_ends": [
+    "N"
+   ],
+   "title": "Corner Gate Fork",
+   "note": "two separate City caps on N and E; the E City street gates west into a continuous S-W forest fork; the N City street ends in a sealed cul-de-sac",
+   "file": "tiles/walled_2edge_corner_gate_fork.png",
    "size": [
     512,
     512
-   ]
-  },
-  {
-   "id": "walled_2edge_corner_crossroads",
-   "category": "personal_walled",
-   "edges": [
-    "CR",
-    "CR",
-    "FR",
-    "FR"
    ],
-   "connections": [
+   "engine_id": "corner-gate-fork",
+   "cities": [
     [
-     "N",
-     "S"
+     "N"
     ],
     [
-     "E",
-     "W"
+     "E"
     ]
-   ],
-   "dead_ends": [],
-   "title": "Corner Crossroads",
-   "note": "N-S street-and-lane and E-W street-and-lane cross at grade on a paved crossing pad with four boundary stones; they do not join and there is no bridge",
-   "file": "tiles/walled_2edge_corner_crossroads.png",
-   "size": [
-    512,
-    512
    ]
   },
   {
@@ -939,15 +1026,23 @@
    ],
    "dead_ends": [],
    "title": "Crossed Causeway",
-   "note": "the N-S city street runs through the walled belt; the E-W forest lane passes through a gate in each wall and crosses the street at grade on a paved crossing pad; they do not join",
+   "note": "one City (N and S lobes) joined by a stone-and-brass bridge that carries the N-S street OVER the E-W forest underpass; the two roads never meet (no junction, no steps)",
    "file": "tiles/walled_2edge_opposite_crossroads.png",
    "size": [
     512,
     512
-   ]
+   ],
+   "engine_id": "crossed-causeway",
+   "cities": [
+    [
+     "N",
+     "S"
+    ]
+   ],
+   "over": 0
   },
   {
-   "id": "walled_3edge_fork",
+   "id": "walled_3edge_gate_fork",
    "category": "personal_walled",
    "edges": [
     "CR",
@@ -959,18 +1054,28 @@
     [
      "N",
      "E",
-     "S"
+     "W"
     ]
    ],
    "dead_ends": [
-    "W"
+    "S"
    ],
-   "title": "Sealed Fork",
-   "note": "N, E and S streets meet in a T-junction inside the walls; the W forest lane ends in an open sandy cul-de-sac with a light stone stop and never crosses the wall",
-   "file": "tiles/walled_3edge_fork.png",
+   "title": "Sealed Gate Fork",
+   "note": "N+E is one City; the W forest lane gates into it (N-E-W T inside the walls); S is a separate sealed City cap with its own cul-de-sac",
+   "file": "tiles/walled_3edge_gate_fork.png",
    "size": [
     512,
     512
+   ],
+   "engine_id": "sealed-gate-fork",
+   "cities": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S"
+    ]
    ]
   }
  ]
