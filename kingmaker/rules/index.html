@@ -58,33 +58,55 @@
       </section>
       <section>
       <h2>Playing a round</h2>
-      <p>Each round runs through these steps, in order.</p>
+      <p>KingMaker is a play-on-your-turn game. Nobody prepares their plays in secret, and nobody waits for the rest of the table to be ready. Each round runs through these steps, in order.</p>
       <ol>
-      <li><strong>Draw.</strong> If you have fewer than 6 cards, draw back up to 6. Before you draw, say how many Major Deeds and how many Minor Deeds you want, then draw that mix. You may not draw, look, and draw again. In round 1 you start with an empty hand, so you name a split of 6 and draw that mix.</li>
-      <li><strong>Choose.</strong> Secretly ready your play, then place those cards face down on your mat in the order you want them to resolve. Put the rest of your hand face down as your leftover cards. When your cards are down, you are ready. You must ready at least one deed. You may ready a Major Deed, with or without Minor Deeds, or you may ready one or more Minor Deeds with no Major. You may instead use a Super Deed when it is legal (see Super Deeds). A player who is too ill to play skips this step.</li>
-      <li><strong>Reveal.</strong> When everyone is ready, all chosen cards are flipped at once.</li>
-      <li><strong>Resolve.</strong> Play goes around the table, starting with the player who holds the King's Ear. On your turn, resolve your cards in the order you laid them. Deeds can change your virtues, Wealth, Health, and Crowns, and some grant a faction's favor. Some deeds cost Wealth; pay the cost printed on the card.</li>
+      <li><strong>Draw.</strong> If you have fewer than 6 cards, draw back up to 6. Before you draw, say how many Major Deeds and how many Minor Deeds you want, then draw that mix. You may not draw, look, and draw again. In round 1 you start with an empty hand, so you name a split of 6 and draw that mix. A player at Health 0 sits the round out and does not draw.</li>
       <li>
-      <p><strong>Favor.</strong> Each of these factions moves to the player who is highest in its virtue, if that score is at least 1:</p>
-      <ul>
-      <li>Church follows Piety</li>
-      <li>Underground follows Corruption</li>
-      <li>Army follows Violence</li>
-      <li>Aristocracy follows Charisma</li>
-      <li>Merchants follow Wealth</li>
-      <li>The People stay with whoever last gained their favor</li>
-      </ul>
-      <p>If two or more players tie for highest, the faction goes to a player in the tie who has a special tie-break: first, the General, if that character is in play and Martial Law is in effect; next, the holder of the King's Ear, if that player is in the tie. If neither applies, the faction is not awarded.
-      6. <strong>Score.</strong> Each faction pays Crowns to the player who holds it, and each Crown moves that pip one step: Underground and Merchants pay 2, Church and Aristocracy pay 3, Army and People pay 4. Then every banner returns to its plinth. Favor resets each round.
-      7. <strong>Pass.</strong> Look at the pass symbol on the Ear holder's character mat, and apply it to every player's leftover cards (the ones you set aside, not the ones you just played):
-      - Right arrow: pass one seat to the right
-      - Left arrow: pass one seat to the left
-      - Glove (halt): keep your leftover hand
-      - Red X: discard your leftover hand
-      8. <strong>The Ear moves.</strong> Pass the King's Ear one seat clockwise. Skip a player who is too ill to play.</p>
+        <p><strong>Turns.</strong> Starting with the holder of the King's Ear and continuing clockwise, each player takes one turn. On your turn you play one of:</p>
+        <ul>
+        <li>a Major Deed from your hand, with or without any number of Minor Deeds (you choose the order they take effect);</li>
+        <li>at least one Minor Deed, with no Major;</li>
+        <li>one Super Deed, instead of any cards.</li>
+        </ul>
+        <p>Your cards go face up and take effect at once, in the order you chose. The next player sees everything that happened before they decide what to play. Targets and named factions are chosen when you play. Costs are paid when the card takes effect. A deed you cannot pay for, whose condition is no longer true, or whose target is gone does nothing (it fizzles). It still used your turn. If you have no legal play at all (no deed you can afford, and no usable Super Deed), your turn is skipped. Played cards stay face up on your mat until the round's scoring ends, then go to the discard.</p>
       </li>
+      <li>
+        <p><strong>Favor.</strong> After the last turn, each of these factions moves to the player who is highest in its virtue, if that score is at least 1:</p>
+        <ul>
+        <li>Church follows Piety</li>
+        <li>Underground follows Corruption</li>
+        <li>Army follows Violence</li>
+        <li>Aristocracy follows Charisma</li>
+        <li>Merchants follow Wealth</li>
+        <li>The People stay with whoever last gained their favor</li>
+        </ul>
+        <p>If two or more players tie for highest, the faction goes to a player in the tie who has a special tie-break: first, the General, if that character is in play and Martial Law is in effect; next, the holder of the King's Ear, if that player is in the tie. If neither applies, the faction is not awarded.</p>
+      </li>
+      <li><strong>Score.</strong> Each faction pays Crowns to the player who holds it, and each Crown moves that pip one step: Underground and Merchants pay 2, Church and Aristocracy pay 3, Army and People pay 4. Then every banner returns to its plinth. Favor resets each round.</li>
+      <li>
+        <p><strong>Pass.</strong> Whatever is still in your hand when the round ends is a leftover. Look at the pass symbol on the Ear holder's character mat, and apply it to every player's leftover cards:</p>
+        <ul>
+        <li>Right arrow: pass one seat to the right</li>
+        <li>Left arrow: pass one seat to the left</li>
+        <li>Glove (halt): keep your leftover hand</li>
+        <li>Red X: discard your leftover hand</li>
+        </ul>
+      </li>
+      <li><strong>The Ear moves.</strong> Pass the King's Ear one seat clockwise. Skip a player who is too ill to play.</li>
       </ol>
       <p>Then start the next round at Draw, unless the game has ended.</p>
+      </section>
+      <section>
+      <h2>Protection cards</h2>
+      <p>Keep Watch, Deposit, and Get Assurances are Protection cards. Hold them in your hand. When a deed or Super Deed attacks you, and you hold a Protection card that covers that attack, play stops just before the attack lands and you are asked: reveal a Protection card, or let it happen. Nobody else is asked.</p>
+      <p>A revealed card is shown face up to the whole table, stops that one attack, and goes to the discard. One card stops one attack. Declining keeps the card.</p>
+      <p>What each card stops:</p>
+      <ul>
+      <li><strong>Keep Watch:</strong> a Poison or a Mug aimed at you. The whole deed does nothing (its player gets none of its gains).</li>
+      <li><strong>Deposit:</strong> a Burgle or an Extort aimed at you (the whole deed does nothing), or any other effect that steals Wealth from you (for example Skim): that steal is skipped and the rest of the deed still happens.</li>
+      <li><strong>Get Assurances:</strong> a Favor you hold being taken from you (a Steal, Subdue, or a Favor card that would win it from you): that one favor stays with you; the rest of the deed still happens.</li>
+      </ul>
+      <p>Keep Watch and Get Assurances cannot be played on your own turn; they only work when revealed. Deposit is also a Major Deed you may play for its own text (+1 Crown, Favor of the Merchants, and its shield for the round). You cannot protect yourself from your own play, and a deed its player could not pay for is not an attack (you are not asked). A Protection card in your hand can be discarded by Abduct (the target picks any card from their hand) and is passed on with the rest of your leftovers.</p>
       </section>
       <section>
       <h2>Crowns, challenges, and contests</h2>
@@ -97,11 +119,12 @@
       <h2>The King's Health, illness, and Super Deeds</h2>
       <p>Seven skull markers sit on the track at steps 10, 18, 24, 30, 35, 40, and 45. The first time any pip reaches or passes a marker, flip the top King's Health card into the King's Health track. Each marker counts only once. When ten or more skulls are showing, finish the current round, then crown the leader.</p>
       <p>If your Health drops to 0, you finish resolving any cards already in play this round, then you are too ill to play the next round. You return the round after that with 3 Health. An ill player plays no cards, keeps their hand, and can still be targeted. Their factions stay with them unless someone challenges them. If the King's Ear would pass to them, it continues clockwise to the next player.</p>
-      <p>Each character has three Super Deeds, and each Super Deed can be used once per game. The game shows each Super Deed's requirements and text on your character. When it is your turn to resolve, you may use one Super Deed if it is legal. If you do not, your readied deeds play as usual.</p>
+      <p>Each character has three Super Deeds, and each Super Deed can be used once per game. The game shows each Super Deed's requirements and text on your character. A Super Deed is played on your turn, instead of any cards. There is no stand-in Major. It is played face up, and it needs its requirement to be true when you play it. You make its one choice when you play it: a target, a named faction, or one of its options. Nothing is asked while it resolves.</p>
+      <p>Every character has at least one Super Deed with no requirement at all (no card, resource, score, Ear, or board condition), so a bad hand or board never leaves you without a Super Deed to play. These deeds, per character: the General, Preempt; the Priest, Break; the Duchess, Wed; the Knight, Joust and Indoctrinate; the Saint, Bless; the Rogue, Incite; the Spymaster, Exploit; the Dilettante, Falconry; the Importer, Donate and Trade; the Innkeeper, Host a Rager and Overbook; the Farm Hand, Overshadow; the Fool, Juggle.</p>
       </section>
       <section>
       <h2>Playing on the web</h2>
-      <p>On one device, sit 2 to 12 seats and mark each seat as a person or a bot. Select the cards you want to ready and place them on your mat in the order they should resolve.</p>
+      <p>On one device, sit 2 to 12 seats and mark each seat as a person or a bot. On your turn, select the cards (or the Super Deed) you want to play.</p>
       <p>To play on more than one device, use <strong>Play online</strong>: create a table or join with a short code or an invite link. The host runs the game. Each device shows only its own hand. Empty seats can be filled by bots. No account is required.</p>
       </section>
       <p><a class="btn" href="../">Play KingMaker</a></p>
