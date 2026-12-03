@@ -66,7 +66,6 @@ const page = (id, g) => {
   const news = g.news
     .map(([d, items]) => `<article class="gp-note"><h3><time datetime="${new Date(d).toISOString().slice(0, 10)}">${d}</time></h3><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></article>`)
     .join("\n        ");
-  const hero = fs.existsSync(path.join(root, `assets/img/${id}-table.webp`));
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -78,8 +77,15 @@ const page = (id, g) => {
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/wgb/game.css">
   <meta property="og:title" content="${g.title} · White Glove Games">
-  <meta property="og:image" content="https://whiteglovegames.com/assets/img/${id}-table.jpg">
-  <script>if(/[?&]room=/i.test(location.search))location.replace("/table/"+location.search)</script>
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_${id}.jpg">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get("room") || q.get("join") || q.get("host") === "1") {
+        location.replace("/table/" + location.search + location.hash);
+      }
+    })();
+  </script>
 </head>
 <body class="gp">
   <header class="gp-top">
@@ -87,8 +93,8 @@ const page = (id, g) => {
     <a class="gp-rules" href="/${id}/rules/">Rules</a>
   </header>
   <main id="main">
-    <section class="gp-hero">
-      <picture>${hero ? `<source type="image/webp" srcset="/assets/img/${id}-table.webp">` : ""}<img src="/assets/img/${id}-table.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <section class="gp-hero" data-game="${id}">
+      <picture><source type="image/webp" srcset="/assets/img/hero_${id}.webp"><img src="/assets/img/hero_${id}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
       <div class="gp-hero-in">
         <h1>${g.title}</h1>
         <a class="gp-play" href="/table/?game=${id}">Play</a>

@@ -6,10 +6,13 @@ body.gp{background:#0b0504;color:#e9dcc6}
 .gp-top a:hover,.gp-links a:hover{color:#fff;text-decoration:underline}
 .gp-hero{position:relative;max-height:78vh;overflow:hidden;background:#120807}
 .gp-hero picture,.gp-hero img{display:block;width:100%}
-.gp-hero img{aspect-ratio:16/9;max-height:78vh;object-fit:cover}
-.gp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(8,3,2,.88))}
-.gp-hero-in{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vw,20px);padding:0 16px}
-.gp-hero h1{margin:0;font:900 clamp(40px,8vw,104px)/1 "WGB Display","Noto Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#f4ead6;text-shadow:0 3px 0 rgba(90,70,50,.6),0 8px 28px rgba(0,0,0,.8)}
+.gp-hero img{aspect-ratio:16/9;max-height:78vh;object-fit:cover;object-position:50% 50%}
+.gp-hero[data-game=kingmaker] img{object-position:66% 42%}
+.gp-hero[data-game=hedgerow] img{object-position:62% 55%}
+.gp-hero[data-game=legacy] img{object-position:50% 40%}
+.gp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,3,2,.84) 0%,rgba(8,3,2,.56) 16%,rgba(8,3,2,.22) 28%,transparent 42%);pointer-events:none}
+.gp-hero-in{position:absolute;z-index:2;left:4%;top:14%;bottom:14%;width:26%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:clamp(10px,2vw,20px);padding:0}
+.gp-hero h1{margin:0;max-width:100%;font:900 clamp(28px,3.8vw,56px)/.95 "WGB Display","Noto Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#f4ead6;text-shadow:0 3px 0 rgba(90,70,50,.6),0 8px 28px rgba(0,0,0,.8)}
 .gp-play{display:inline-block;text-decoration:none;font:900 clamp(15px,1.8vw,19px)/1 "WGB Display","Noto Serif Display",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;padding:.95em 2.2em;border-radius:999px;border:1px solid #f3cf86;color:#2a1608!important;background:linear-gradient(#e8b25a,#c4852f);text-shadow:0 1px 0 rgba(255,236,200,.5)}
 .gp-play:hover{background:linear-gradient(#f2c06e,#d3913a);text-decoration:none!important}
 .gp-play:focus-visible,.gp a:focus-visible{outline:3px solid #ffe2c4;outline-offset:3px}
@@ -17,14 +20,19 @@ body.gp{background:#0b0504;color:#e9dcc6}
 .gp-shots ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px)}
 .gp-shots li{border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(255,214,170,.1);aspect-ratio:16/9;background:#120807}
 .gp-shots img{width:100%;height:100%;object-fit:cover}
-@media (max-width:700px){.gp-shots ul{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .gp-hero::after{background:linear-gradient(transparent 45%,rgba(8,3,2,.7) 70%,rgba(8,3,2,.92))}
+  .gp-hero-in{left:6%;right:6%;width:auto;top:auto;bottom:8%;align-items:flex-start}
+  .gp-hero h1{font-size:clamp(36px,12vw,64px)}
+  .gp-shots ul{grid-template-columns:1fr}
+}
 .gp-news{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 8px}
 .gp-news h2{margin:0 0 18px;font:900 clamp(22px,3vw,30px)/1.1 "WGB Display","Noto Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:#f0c27a}
 .gp-note{padding:16px 0;border-top:1px solid rgba(255,226,196,.14)}
 .gp-note h3{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#bda98b}
 .gp-note ul{margin:0;padding-left:1.2em}
 .gp-note li{margin:0 0 .5em;line-height:1.55;color:#e3d6bf}
-.gp-links{max-width:760px;margin:0 auto;padding:18px 16px 56px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.gp-links{position:relative;top:auto;max-width:760px;margin:0 auto;padding:18px 16px 56px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:transparent}
 .gp footer{background:#080303;color:#9d8f7c;border-top:1px solid rgba(255,226,196,.08);padding:22px 0 26px;font-size:14px}
 .gp footer a{color:#cdbfa8;text-decoration:none}
 .gp footer a:hover{color:#fff;text-decoration:underline}

@@ -9,8 +9,15 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/wgb/game.css">
   <meta property="og:title" content="Legacy · White Glove Games">
-  <meta property="og:image" content="https://whiteglovegames.com/assets/img/legacy-table.jpg">
-  <script>if(/[?&]room=/i.test(location.search))location.replace("/table/"+location.search)</script>
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_legacy.jpg">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get("room") || q.get("join") || q.get("host") === "1") {
+        location.replace("/table/" + location.search + location.hash);
+      }
+    })();
+  </script>
 </head>
 <body class="gp">
   <header class="gp-top">
@@ -18,8 +25,8 @@
     <a class="gp-rules" href="/legacy/rules/">Rules</a>
   </header>
   <main id="main">
-    <section class="gp-hero">
-      <picture><source type="image/webp" srcset="/assets/img/legacy-table.webp"><img src="/assets/img/legacy-table.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <section class="gp-hero" data-game="legacy">
+      <picture><source type="image/webp" srcset="/assets/img/hero_legacy.webp"><img src="/assets/img/hero_legacy.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
       <div class="gp-hero-in">
         <h1>Legacy</h1>
         <a class="gp-play" href="/table/?game=legacy">Play</a>
