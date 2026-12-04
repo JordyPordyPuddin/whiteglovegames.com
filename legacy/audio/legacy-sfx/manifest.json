@@ -1,0 +1,239 @@
+{
+ "pack": "legacy-sfx",
+ "title": "Legacy initial-pass SFX",
+ "version": "1.0.0",
+ "created": "2026-12-03",
+ "owner": "Peter (Sound Engineer)",
+ "license": "CC0-1.0 (self-made)",
+ "status": "initial pass, not wired; gated behind the default-muted /table/ volume toggle (Jordan, Dec 3 2026 3:40 PM PT)",
+ "format": {
+  "primary": "ogg (Vorbis, mono, 44.1 kHz, q4)",
+  "fallback": "mp3 (mono, 44.1 kHz CBR, Safari)",
+  "choose": "canPlayType('audio/ogg; codecs=\"vorbis\"') else mp3"
+ },
+ "loudness": {
+  "method": "LUFS-eq = BS.1770 K-weighted ungated mean square (Tabletop Sound Kit convention)",
+  "true_peak_limit_dbtp": -1.0,
+  "max_true_peak_measured_dbtp": -2.1
+ },
+ "mix_notes": "Beds (forest_loop at gain 0.1) stay well under these. Bells only for city_closure_chime (and the existing jackpot_bell / start_bell). All hooks except those marked proposed already fire in /workspace/legacy; today they are only counted in cueLog.",
+ "qc_report": "qc_report.json",
+ "preview": "preview_legacy_sfx.ogg",
+ "cues": [
+  {
+   "id": "legacy.tile_drop",
+   "cue": "tile_drop",
+   "files": [
+    "tile_drop_01",
+    "tile_drop_02",
+    "tile_drop_03",
+    "tile_drop_04"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Warm wood-on-felt tile landing. Matches the glove set beat; the 3D stack rise (200 ms hold, then 600 ms committed / 750 ms in the working tree) stays silent.",
+   "hook": {
+    "name": "tile_set",
+    "status": "verified",
+    "source": "glove-move runner event (@wg/glove-poses 0.3.3); detail {cell:{x,y}, tileUid, jackpot}",
+    "note": "Play on jackpot=false. jackpot=true keeps jackpot_bell. Onset is within 3 ms of the file start, so trigger at the event time."
+   },
+   "spatial_anchor": "cell centre of detail.cell on the board (board.cellWorld)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 2,
+   "cooldown_ms": 120,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -18.0,
+   "base_gain_db": 4.3,
+   "duration_s": [
+    0.264,
+    0.274
+   ]
+  },
+  {
+   "id": "legacy.coin_money_pop",
+   "cue": "coin_money_pop",
+   "files": [
+    "coin_money_pop_01",
+    "coin_money_pop_02",
+    "coin_money_pop_03"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Money coin pop: soft marimba bar with a small metal clink.",
+   "hook": {
+    "name": "payout_coin",
+    "status": "verified",
+    "source": "PayoutFx cue(name) (payoutPlan.ts); the cue carries only the name today",
+    "note": "Fires at pop start (+40 ms into each adjacency contact, and when a Seat link pulse arrives). Also fires from PayoutFx.pop() for the opening Money pick."
+   },
+   "spatial_anchor": "the placed tile (payout x,y): proposed, the cue has no position yet (awaiting Declan hook)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 4,
+   "cooldown_ms": 80,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -20.0,
+   "base_gain_db": 0.0,
+   "duration_s": [
+    0.337,
+    0.337
+   ]
+  },
+  {
+   "id": "legacy.coin_mana_pop",
+   "cue": "coin_mana_pop",
+   "files": [
+    "coin_mana_pop_01",
+    "coin_mana_pop_02",
+    "coin_mana_pop_03"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Mana coin pop: breathy pan-flute with a gentle wooden shimmer. No bell, no bubbling.",
+   "hook": {
+    "name": "payout_mana",
+    "status": "verified",
+    "source": "PayoutFx cue(name)",
+    "note": "Same beats as payout_coin, for Mana."
+   },
+   "spatial_anchor": "the placed tile (position proposed, awaiting Declan hook)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 4,
+   "cooldown_ms": 80,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -21.0,
+   "base_gain_db": 0.1,
+   "duration_s": [
+    0.617,
+    0.643
+   ]
+  },
+  {
+   "id": "legacy.crown_pop",
+   "cue": "crown_pop",
+   "files": [
+    "crown_pop_01",
+    "crown_pop_02"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Crown gain (crown_icon): warm soft-reed chord with a wooden glint. Not a bell.",
+   "hook": {
+    "name": "payout_vp",
+    "status": "verified",
+    "source": "PayoutFx cue(name)",
+    "note": "One per VP star; stars are 280 ms apart, each pop 650 ms."
+   },
+   "spatial_anchor": "the closing tile (position proposed, awaiting Declan hook)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 3,
+   "cooldown_ms": 120,
+   "no_repeat": 1,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -19.0,
+   "base_gain_db": 0.0,
+   "duration_s": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "id": "legacy.seat_road_pulse",
+   "cue": "seat_road_pulse",
+   "files": [
+    "seat_road_pulse_01",
+    "seat_road_pulse_02",
+    "seat_road_pulse_03"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Soft pan-flute swell with a rising whole tone.",
+   "hook": {
+    "name": "payout_pulse",
+    "status": "verified",
+    "source": "PayoutFx cue(name)",
+    "note": "Fires when a Seat-link light pulse starts along the tile path (550 to 750 ms). Very quiet by design. The ambient 10 s Seat pulses (seat:pulse-start) stay silent unless Jordan asks."
+   },
+   "spatial_anchor": "the placed tile at pulse start (proposed: glide to the Seat, awaiting Declan hook)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 1,
+   "cooldown_ms": 300,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -26.0,
+   "base_gain_db": 0.0,
+   "duration_s": [
+    0.697,
+    0.697
+   ]
+  },
+  {
+   "id": "legacy.city_closure_chime",
+   "cue": "city_closure_chime",
+   "files": [
+    "city_closure_chime_01",
+    "city_closure_chime_02"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Major moment (bell family): soft town bell and a mellow harmonic bloom, 4 dB under the jackpot bell.",
+   "hook": {
+    "name": "payout_city",
+    "status": "verified",
+    "source": "PayoutFx cue(name)",
+    "note": "Fires at the start of the 450 ms City shimmer, just before the first VP star (+200 ms)."
+   },
+   "spatial_anchor": "centroid of the City tiles (proposed, the cue carries no tiles yet; awaiting Declan hook)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 1,
+   "cooldown_ms": 1500,
+   "no_repeat": 1,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -18.0,
+   "base_gain_db": 0.0,
+   "duration_s": [
+    2.7,
+    2.7
+   ]
+  }
+ ]
+}

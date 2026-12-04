@@ -1,0 +1,167 @@
+{
+ "pack": "table-shell-sfx",
+ "title": "/table/ shared Tabletop Sound Kit initial-pass SFX",
+ "version": "1.0.0",
+ "created": "2026-12-03",
+ "owner": "Peter (Sound Engineer)",
+ "license": "CC0-1.0 (self-made)",
+ "status": "initial pass, not wired; gated behind the default-muted /table/ volume toggle (Jordan, Dec 3 2026 3:40 PM PT)",
+ "format": {
+  "primary": "ogg (Vorbis, mono, 44.1 kHz, q4)",
+  "fallback": "mp3 (mono, 44.1 kHz CBR, Safari)",
+  "choose": "canPlayType('audio/ogg; codecs=\"vorbis\"') else mp3"
+ },
+ "loudness": {
+  "method": "LUFS-eq = BS.1770 K-weighted ungated mean square (Tabletop Sound Kit convention)",
+  "true_peak_limit_dbtp": -1.0,
+  "max_true_peak_measured_dbtp": -1.8
+ },
+ "mix_notes": "Short cardstock and felt hits that sit under any game bed. The 4 to 8 variants rule of the Tabletop Sound Kit is relaxed for this initial pass (1 to 4 per cue); no_repeat is clamped to pool size minus 1.",
+ "qc_report": "qc_report.json",
+ "preview": "preview_table_sfx.ogg",
+ "cues": [
+  {
+   "id": "table.card_deal",
+   "cue": "card_deal",
+   "files": [
+    "card_deal_01",
+    "card_deal_02",
+    "card_deal_03",
+    "card_deal_04"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Soft crisp cardstock flick with a tiny landing tap.",
+   "hook": {
+    "name": "card_drawn",
+    "status": "verified",
+    "source": "glove-move runner event (cardDraw at 0.98 s of 1.20 s); detail.uid",
+    "note": "Also wire the bus event card_deal when Declan emits it: proposed (awaiting Declan hook), spec only in GLOVE_INTERACTION_EVENTS.md v1.2."
+   },
+   "spatial_anchor": "the glove / hand position (proposed: detail has no pos)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 6,
+   "cooldown_ms": 60,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -19.0,
+   "base_gain_db": 0.3,
+   "duration_s": [
+    0.216,
+    0.237
+   ]
+  },
+  {
+   "id": "table.card_play",
+   "cue": "card_play",
+   "files": [
+    "card_play_01",
+    "card_play_02",
+    "card_play_03"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Warm cardstock lay on felt.",
+   "hook": {
+    "name": "card_touch",
+    "status": "verified",
+    "source": "glove-move runner event (cardLay at 0.64 s of 1.12 s; HOOK_EVENTS.onPlaceContact)",
+    "note": "First contact with the table. card_landed (0.86 s) stays silent."
+   },
+   "spatial_anchor": "the card's spot (proposed)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 3,
+   "cooldown_ms": 60,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -18.0,
+   "base_gain_db": 2.9,
+   "duration_s": [
+    0.128,
+    0.158
+   ]
+  },
+  {
+   "id": "table.card_pickup",
+   "cue": "card_pickup",
+   "files": [
+    "card_pickup_01",
+    "card_pickup_02",
+    "card_pickup_03"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Light grip and lift rustle.",
+   "hook": {
+    "name": "card_pinched",
+    "status": "verified",
+    "source": "glove-move runner event (cardDraw 0.36 s, cardLay 0.0 s); card_lifted shares 0.36 s",
+    "note": "Use card_pinched only, so the lift does not double."
+   },
+   "spatial_anchor": "the glove position (proposed)",
+   "bus": "sfx",
+   "positional": true,
+   "max_voices": 3,
+   "cooldown_ms": 80,
+   "no_repeat": 2,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -22.0,
+   "base_gain_db": 0.3,
+   "duration_s": [
+    0.255,
+    0.28
+   ]
+  },
+  {
+   "id": "table.ui_mute_toggle",
+   "cue": "ui_mute_toggle",
+   "files": [
+    "ui_mute_toggle_01"
+   ],
+   "formats": [
+    "ogg",
+    "mp3"
+   ],
+   "role": "Two tiny rising wooden ticks.",
+   "hook": {
+    "name": "volume_toggle:unmute",
+    "status": "proposed (awaiting Declan hook)",
+    "source": "Declan's default-muted /table/ volume toggle: not on disk yet",
+    "note": "Play once on the unmute click, after the audio context is unlocked. Never play it when muting."
+   },
+   "spatial_anchor": "non-positional (UI bus)",
+   "bus": "ui",
+   "positional": false,
+   "max_voices": 1,
+   "cooldown_ms": 200,
+   "no_repeat": 0,
+   "randomization": {
+    "pitch_semitones": 0.3,
+    "gain_db": 0.6
+   },
+   "target_lufs_eq": -22.0,
+   "base_gain_db": 0.0,
+   "duration_s": [
+    0.187,
+    0.187
+   ]
+  }
+ ]
+}
