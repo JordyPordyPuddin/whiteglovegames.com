@@ -832,6 +832,37 @@
       "atlas_h": 32
     },
     {
+      "tint": "houses/lot_m_jetty_b_tint.png",
+      "layer_step_px": 1,
+      "px_per_in": 28,
+      "frames": 1,
+      "tile_period_px": null,
+      "placeholder": false,
+      "version": "1",
+      "id": "house_lot_m_jetty_b",
+      "kind": "house",
+      "file": "houses/lot_m_jetty_b.png",
+      "slice_w": 32,
+      "slice_d": 32,
+      "slices": 52,
+      "pivot": [
+        16.0,
+        16.0
+      ],
+      "skirt_layers": 6,
+      "anchor_offset": [
+        0,
+        0,
+        0
+      ],
+      "anchor": {
+        "type": "lot",
+        "module": "lot_m"
+      },
+      "atlas_w": 1664,
+      "atlas_h": 32
+    },
+    {
       "tint": "houses/lot_l_tint.png",
       "layer_step_px": 1,
       "px_per_in": 28,
