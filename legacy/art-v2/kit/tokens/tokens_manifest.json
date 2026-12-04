@@ -3,14 +3,14 @@
  "format": "horizontal strip, 16 layers x 64x64 px = 1024x64, layer 0 (bottom) at x=0, layer 15 (top) at x=960, transparent background",
  "three_js_hint": "draw layer i as a 64x64 quad (or plane) lifted by i * layer_height (suggest 1.5-2 px at 64 px scale), same rotation for all layers",
  "lighting": "overhead, baked: layers brighten bottom to top",
- "gold": "polished metallic gold (5:52 PM): ramp #fff6d1 -> #f2c14e -> #c88a22 -> #5e390b, key glint upper-left, bounce highlight on the opposite rim, fine milling on the rim sides, token_coin is a classic minted gold coin (reeded edge, raised double rim, beaded ring, recessed field with diagonal glint, embossed crown and laurel, no plus); token_card is a cream card with a bold spruce plus edged in gold; token_hold is a gold padlock clamped on a cream card; embossed gold icons on buy (balance scale)/star, gold bezel on every face, player markers are simple cylinder pawns (r 22 px, chamfered top and bottom, gold trim rings at layers 2 and 12) with the colour + pattern on the side wall and flat top cap; marker_gold_chevrons uses polished gold chevrons with deep bronze #4a2c06 grooves; token_crown is the Victory Point coin: bold 3-point polished gold crown with crimson ruby pips on a deep midnight face, verdigris rim and gold bezel (same VP rim family as token_star; visually distinct from the all-gold token_coin)",
+ "gold": "polished metallic gold (5:52 PM): ramp #fff6d1 -> #f2c14e -> #c88a22 -> #5e390b, key glint upper-left, bounce highlight on the opposite rim, fine milling on the rim sides, token_coin is a classic minted gold coin (reeded edge, raised double rim, beaded ring, recessed field with diagonal glint, embossed crown and laurel, no plus); token_card is a cream card with a bold spruce plus edged in gold; token_hold is a gold padlock clamped on a cream card; embossed gold icons on buy (balance scale)/star, gold bezel on every face, player markers are simple cylinder pawns (r 22 px, chamfered top and bottom, gold trim rings at layers 2 and 12) with the colour + pattern on the side wall and flat top cap; marker_gold_chevrons uses polished gold chevrons with deep bronze #4a2c06 grooves; token_crown is the Victory Point coin: bold 3-point polished gold crown with crimson ruby pips on a deep midnight face, verdigris rim and gold bezel (same VP rim family as token_star; visually distinct from the all-gold token_coin) Slim minted-coin profile (3 Dec 2026): token_coin, token_drop and token_crown are 6 filled layers (0-5: base chamfer, rim edge, bezel, face, embossed relief) inside the 16-slot 1024x64 strip; layers 6-15 are transparent so a hardcoded 16-slice split and a manifest-driven slice both render at ~38% of the old puck height. token_coin face is a classical left-facing leader bust (no crown).",
  "tokens": [
   {
    "id": "token_coin",
    "file": "tokens/sprite_stacks/token_coin.png",
    "kind": "effect",
    "effect": "+Money",
-   "emblem": "minted gold coin: crown and laurel relief, beaded ring, reeded edge",
+   "emblem": "classic minted gold coin: left-facing regal leader bust in raised relief, beaded ring, reeded edge, recessed gold field (no crown)",
    "rim_material": "brass",
    "glow": "#ffd27a",
    "layers": 16,
@@ -21,7 +21,13 @@
    "strip_px": [
     1024,
     64
-   ]
+   ],
+   "filled_layers": 6,
+   "filled_layer_range": [
+    0,
+    5
+   ],
+   "stack_profile": "slim minted coin: layers 0-5 filled (base chamfer, rim edge, bezel, face, embossed relief); layers 6-15 transparent in the 16-slot 1024x64 strip"
   },
   {
    "id": "token_drop",
@@ -39,7 +45,13 @@
    "strip_px": [
     1024,
     64
-   ]
+   ],
+   "filled_layers": 6,
+   "filled_layer_range": [
+    0,
+    5
+   ],
+   "stack_profile": "slim minted coin: layers 0-5 filled (base chamfer, rim edge, bezel, face, embossed relief); layers 6-15 transparent in the 16-slot 1024x64 strip"
   },
   {
    "id": "token_card",
@@ -136,7 +148,7 @@
    "file": "tokens/sprite_stacks/token_crown.png",
    "kind": "effect",
    "effect": "+Points",
-   "emblem": "bold 3-point regal gold crown with crimson ruby pips on tips and circlet, embossed on a deep midnight face; verdigris rim, polished gold bezel",
+   "emblem": "bold 3-point regal gold crown with crimson ruby pips on tips and circlet, embossed on a deep midnight face; verdigris rim, polished gold bezel; slim 6-layer coin",
    "rim_material": "verdigris",
    "glow": "#ffd27a",
    "layers": 16,
@@ -147,7 +159,13 @@
    "strip_px": [
     1024,
     64
-   ]
+   ],
+   "filled_layers": 6,
+   "filled_layer_range": [
+    0,
+    5
+   ],
+   "stack_profile": "slim minted coin: layers 0-5 filled (base chamfer, rim edge, bezel, face, embossed relief); layers 6-15 transparent in the 16-slot 1024x64 strip"
   },
   {
    "id": "marker_crimson_stripes",
