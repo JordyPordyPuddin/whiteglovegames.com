@@ -2147,5 +2147,70 @@
   "slices": 58,
   "tint": true,
   "v": "6435ae0035"
+ },
+ "gnome002_tunic_short": {
+  "v": "c4f07f5c5a",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "gnome002_tunic_full": {
+  "v": "6f36aca5e0",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "gnome002_tunic_full_droop": {
+  "v": "3563f6b23f",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "gnome002_dress": {
+  "v": "9b35d58259",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "gnome002_dress_droop": {
+  "v": "79ae5e1e17",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
  }
 }

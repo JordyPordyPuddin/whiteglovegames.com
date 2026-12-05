@@ -1,0 +1,693 @@
+{
+  "id": "gnome002_tunic_short",
+  "slice_w": 32,
+  "slice_d": 32,
+  "slices": 58,
+  "layer_step_px": 1,
+  "atlas_w": 1856,
+  "atlas_h": 448,
+  "layout": "strip",
+  "grid_cols": 58,
+  "rows_per_frame": 1,
+  "pivot": [
+    16.0,
+    16.0
+  ],
+  "px_per_in": 28.0,
+  "voxel_world": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "vertical_scale": 1.0,
+  "outline": "#1a120a",
+  "outline_mode": "runtime",
+  "normal_atlas": null,
+  "lighting": "volume-normals",
+  "palette_mode": "ramp",
+  "ramp_steps": 4,
+  "band_smooth": 1.2,
+  "dither": false,
+  "palette_colors": 37,
+  "yaws": [
+    0.0
+  ],
+  "yaw_mode": "runtime",
+  "front": "+Y (atlas down)",
+  "materials": [
+    "#f0b28c",
+    "#ee9a80",
+    "#8a9098",
+    "#6b3a1e",
+    "#d9a93a",
+    "#5a4a3a",
+    "#6a4023",
+    "#000000",
+    "#d8d8d8",
+    "#9aa0a8"
+  ],
+  "feature_materials": [
+    4,
+    7
+  ],
+  "feature_material_names": [
+    "gnome_buckle",
+    "gnome_eye"
+  ],
+  "feature_2step_names": [
+    "gnome_eye"
+  ],
+  "clean": {
+    "feature_grow_by": {
+      "7": 0,
+      "3": 0,
+      "4": 0
+    },
+    "feature_cov_by": {
+      "7": 0.45,
+      "3": 1.0,
+      "4": 0.4
+    },
+    "smooth": 0.8,
+    "close": 1,
+    "fill_holes": true,
+    "fill_holes_final": true,
+    "edge_margin": 1,
+    "keep_thin": 6,
+    "despeckle": 4,
+    "features": true,
+    "feature_grow": 1,
+    "feature_cov": 0.2,
+    "edge_margin_mode": "outline",
+    "raw_fill_holes": true
+  },
+  "clean_report": [
+    {
+      "thin_kept_components": 11,
+      "holes_filled": 15,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R00_idle_1_inhale",
+      "raw_holes_filled": 442871
+    },
+    {
+      "thin_kept_components": 18,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R01_coil_1",
+      "raw_holes_filled": 380546
+    },
+    {
+      "thin_kept_components": 13,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R02_coil_2",
+      "raw_holes_filled": 387805
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 27,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R03_coil_3",
+      "raw_holes_filled": 407243
+    },
+    {
+      "thin_kept_components": 20,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R04_sprint_1",
+      "raw_holes_filled": 409881
+    },
+    {
+      "thin_kept_components": 14,
+      "holes_filled": 3,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R05_sprint_2",
+      "raw_holes_filled": 398581
+    },
+    {
+      "thin_kept_components": 16,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R06_sprint_3",
+      "raw_holes_filled": 402174
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 5,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R07_sprint_4",
+      "raw_holes_filled": 380373
+    },
+    {
+      "thin_kept_components": 16,
+      "holes_filled": 24,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R08_bank_left",
+      "raw_holes_filled": 393639
+    },
+    {
+      "thin_kept_components": 15,
+      "holes_filled": 1,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R09_bank_right",
+      "raw_holes_filled": 389247
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R10_halt_1_skid",
+      "raw_holes_filled": 417628
+    },
+    {
+      "thin_kept_components": 13,
+      "holes_filled": 2,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R11_halt_2_rebound",
+      "raw_holes_filled": 429058
+    },
+    {
+      "thin_kept_components": 6,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R12_halt_3_settle",
+      "raw_holes_filled": 470508
+    },
+    {
+      "thin_kept_components": 12,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R13_idle_2_exhale",
+      "raw_holes_filled": 495991
+    }
+  ],
+  "source": {
+    "pipeline": "world/sprites/tools/pack_sprite_stack.py --volume",
+    "raw": [
+      "/workspace/joiner-games/world/sprites/stacks/_work_gnome002_r2/raw/tunic_short"
+    ],
+    "raw_res": 256,
+    "raw_slices": 116,
+    "sources": [
+      {
+        "path": "/workspace/joiner-games/world/balloons/deliveries/002_hedgerow_gnome_components/motions/hedgerow_gnome_motions_r2.blend",
+        "name": "tunic_short",
+        "kind": ".blend",
+        "rows_spec": "stacks/_work_gnome002_r2/specs/spec_tunic_short.json"
+      }
+    ],
+    "blender": "4.5.17 LTS"
+  },
+  "anim": {
+    "rows": 14,
+    "idle": [
+      0,
+      13
+    ],
+    "coil": [
+      1,
+      2,
+      3
+    ],
+    "sprint": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "bank_left": [
+      8
+    ],
+    "bank_right": [
+      9
+    ],
+    "halt": [
+      10,
+      11,
+      12
+    ],
+    "fps": {
+      "idle": 1.5,
+      "coil": 18,
+      "sprint": 16,
+      "halt": 14
+    }
+  },
+  "atlas": "atlas.png",
+  "anim_frames": [
+    "R00_idle_1_inhale",
+    "R01_coil_1",
+    "R02_coil_2",
+    "R03_coil_3",
+    "R04_sprint_1",
+    "R05_sprint_2",
+    "R06_sprint_3",
+    "R07_sprint_4",
+    "R08_bank_left",
+    "R09_bank_right",
+    "R10_halt_1_skid",
+    "R11_halt_2_rebound",
+    "R12_halt_3_settle",
+    "R13_idle_2_exhale"
+  ],
+  "material_names": [
+    "gnome_skin",
+    "gnome_cheek",
+    "gnome_shirt",
+    "gnome_trim",
+    "gnome_buckle",
+    "gnome_trouser",
+    "gnome_boot",
+    "gnome_eye",
+    "gnome_beard_ginger",
+    "gnome_hat"
+  ],
+  "tint": true,
+  "tint_domain": "team",
+  "tint_file": "tint.png",
+  "tint_format": "packed_r8",
+  "tint_zones": {
+    "packed_byte": "high nibble = team (hat+shirt) step+1 (0 = not team); low nibble = beard step+1 (0 = not beard); mutually exclusive",
+    "step_to_brightness": "nibble 1..N -> ramp brightness levels (4-step: 1,2,3,4 -> 0,85,170,255)"
+  },
+  "tint_materials": [
+    "gnome_hat",
+    "gnome_shirt"
+  ],
+  "tint_beard_materials": [
+    "gnome_beard_ginger"
+  ],
+  "tint_levels": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "tint_ramp_steps": 4,
+  "memory_gpu": {
+    "atlas_px": [
+      1856,
+      448
+    ],
+    "atlas_format": "RGBA8",
+    "atlas_bytes": 3325952,
+    "atlas_mib": 3.172,
+    "tint_format": "packed_r8",
+    "tint_gpu": "R8 (three.js RedFormat / gl.R8). An RGBA upload of tint.png would cost atlas_w x atlas_h x 4 and is NOT this budget.",
+    "tint_bytes": 831488,
+    "tint_mib": 0.793,
+    "body_bytes": 4157440,
+    "body_mib": 3.965,
+    "formula": "atlas_w x atlas_h x 4 + atlas_w x atlas_h x 1",
+    "five_body_mib": 19.825,
+    "budget_five_body_mib": 23.8
+  },
+  "row_fps": [
+    1.5,
+    18.0,
+    18.0,
+    18.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    0.0,
+    0.0,
+    14.0,
+    14.0,
+    14.0,
+    1.5
+  ],
+  "anim_note": "Rows are single poses, not an evenly timed strip. `anim` is the ASSETS.md \u00a71.1 coil-and-dash block (loadStack / withCoilDashAnims). Use `clips` for play/hold/next.",
+  "clips": {
+    "idle": {
+      "frames": [
+        "R00_idle_1_inhale",
+        "R13_idle_2_exhale"
+      ],
+      "fps": 1.5,
+      "note": "- Idle: 1.5 fps loop, R00   R13 (exhale still has eyes closed).",
+      "play": "loop",
+      "key": [
+        "R00_idle_1_inhale"
+      ],
+      "rows": [
+        0,
+        13
+      ]
+    },
+    "coil": {
+      "frames": [
+        "R01_coil_1",
+        "R02_coil_2",
+        "R03_coil_3"
+      ],
+      "fps": 18.0,
+      "note": "- Coil: 18 fps once, R01-R03 hold.",
+      "play": "once_hold_last",
+      "hold": "R03_coil_3",
+      "next": null,
+      "key": [
+        "R01_coil_1"
+      ],
+      "rows": [
+        1,
+        2,
+        3
+      ]
+    },
+    "sprint": {
+      "frames": [
+        "R04_sprint_1",
+        "R05_sprint_2",
+        "R06_sprint_3",
+        "R07_sprint_4"
+      ],
+      "fps": 16.0,
+      "note": "- Sprint: 16 fps loop, R04-R07.",
+      "play": "loop",
+      "key": [
+        "R04_sprint_1"
+      ],
+      "rows": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "bank_left": {
+      "frames": [
+        "R08_bank_left"
+      ],
+      "fps": 0.0,
+      "note": "- Bank L / R: holds of R08 / R09.",
+      "play": "hold",
+      "key": [
+        "R08_bank_left"
+      ],
+      "rows": [
+        8
+      ]
+    },
+    "bank_right": {
+      "frames": [
+        "R09_bank_right"
+      ],
+      "fps": 0.0,
+      "note": "- Bank L / R: holds of R08 / R09.",
+      "play": "hold",
+      "key": [
+        "R09_bank_right"
+      ],
+      "rows": [
+        9
+      ]
+    },
+    "halt": {
+      "frames": [
+        "R10_halt_1_skid",
+        "R11_halt_2_rebound",
+        "R12_halt_3_settle"
+      ],
+      "fps": 14.0,
+      "note": "- Halt: 14 fps once, R10-R12 hold.",
+      "play": "once_hold_last",
+      "hold": "R12_halt_3_settle",
+      "next": null,
+      "key": [
+        "R10_halt_1_skid"
+      ],
+      "rows": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "rows": {
+    "R00_idle_1_inhale": {
+      "row": 0,
+      "atlas_y": 0,
+      "action": "R00_idle_1_inhale"
+    },
+    "R01_coil_1": {
+      "row": 1,
+      "atlas_y": 32,
+      "action": "R01_coil_1"
+    },
+    "R02_coil_2": {
+      "row": 2,
+      "atlas_y": 64,
+      "action": "R02_coil_2"
+    },
+    "R03_coil_3": {
+      "row": 3,
+      "atlas_y": 96,
+      "action": "R03_coil_3"
+    },
+    "R04_sprint_1": {
+      "row": 4,
+      "atlas_y": 128,
+      "action": "R04_sprint_1"
+    },
+    "R05_sprint_2": {
+      "row": 5,
+      "atlas_y": 160,
+      "action": "R05_sprint_2"
+    },
+    "R06_sprint_3": {
+      "row": 6,
+      "atlas_y": 192,
+      "action": "R06_sprint_3"
+    },
+    "R07_sprint_4": {
+      "row": 7,
+      "atlas_y": 224,
+      "action": "R07_sprint_4"
+    },
+    "R08_bank_left": {
+      "row": 8,
+      "atlas_y": 256,
+      "action": "R08_bank_left"
+    },
+    "R09_bank_right": {
+      "row": 9,
+      "atlas_y": 288,
+      "action": "R09_bank_right"
+    },
+    "R10_halt_1_skid": {
+      "row": 10,
+      "atlas_y": 320,
+      "action": "R10_halt_1_skid"
+    },
+    "R11_halt_2_rebound": {
+      "row": 11,
+      "atlas_y": 352,
+      "action": "R11_halt_2_rebound"
+    },
+    "R12_halt_3_settle": {
+      "row": 12,
+      "atlas_y": 384,
+      "action": "R12_halt_3_settle"
+    },
+    "R13_idle_2_exhale": {
+      "row": 13,
+      "atlas_y": 416,
+      "action": "R13_idle_2_exhale"
+    }
+  },
+  "build": {
+    "name": "tunic_short",
+    "aliases": [
+      "HR_B",
+      "HR_G"
+    ],
+    "droop_hat": false,
+    "desc": "shared atlas for HR_B, HR_G; team colour (hat + tunic/dress) in the tint high nibble, beard in the low nibble",
+    "props": "none (model is prop-free; no prop stacks, no toggles)",
+    "source": "hedgerow_gnome_motions_r2.blend, single-pose row actions R00-R13 at frame 1 (bound by bone name)"
+  },
+  "preflight": false,
+  "beard_tint": {
+    "HR_B": "#a8683a",
+    "HR_G": "#4a3320"
+  },
+  "beard_tint_source": "per-build GLBs (linear baseColorFactor -> sRGB OETF): hedgerow_gnome_rig_v3_round2_HR_B.glb=#a8683a, hedgerow_gnome_rig_v3_round2_HR_G.glb=#4a3320, hedgerow_gnome_rig_v3_round2_HR_Y.glb=#f2eee4",
+  "tint_preview": "tint_preview.png (each alias at its seat colour + beard_tint, rows R00 and R04)",
+  "memory": {
+    "atlas_px": [
+      1856,
+      448
+    ],
+    "rgba_bytes": 3325952,
+    "rgba_mib": 3.172,
+    "tint_format": "packed_r8",
+    "tint_gpu_bytes": 831488,
+    "tint_gpu_mib": 0.793,
+    "body_gpu_mib": 3.965,
+    "five_body_gpu_mib": 19.825,
+    "budget_five_body_mib": 23.8,
+    "formula": "atlas_w x atlas_h x 4 + atlas_w x atlas_h x 1",
+    "note": "GPU memory if the loader uploads the atlas as RGBA8 and tint.png as R8. An RGBA upload of the mask does not save memory."
+  },
+  "footprint_check": {
+    "world_bounds_max_abs_xy": 15.4431,
+    "canvas": "32x32 (|x|,|y| <= 16); no re-centring per frame"
+  },
+  "pixel_notes": "outline drawn at runtime; alpha binary 0/255; no baked outline; no chubby/bulge flags"
+}
