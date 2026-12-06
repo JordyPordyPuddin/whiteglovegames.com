@@ -1,0 +1,718 @@
+{
+  "id": "gnome002_skirt_shawl",
+  "slice_w": 32,
+  "slice_d": 32,
+  "slices": 58,
+  "layer_step_px": 1,
+  "atlas_w": 1856,
+  "atlas_h": 448,
+  "layout": "strip",
+  "grid_cols": 58,
+  "rows_per_frame": 1,
+  "pivot": [
+    16.0,
+    16.0
+  ],
+  "px_per_in": 28.0,
+  "voxel_world": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "vertical_scale": 1.0,
+  "outline": "#1a120a",
+  "outline_mode": "runtime",
+  "normal_atlas": null,
+  "lighting": "volume-normals",
+  "palette_mode": "ramp",
+  "ramp_steps": {
+    "team": 4,
+    "hair": 4,
+    "skin": 5
+  },
+  "band_smooth": 1.2,
+  "dither": false,
+  "palette_colors": 26,
+  "yaws": [
+    0.0
+  ],
+  "yaw_mode": "runtime",
+  "front": "+Y (atlas down)",
+  "materials": [
+    "#e0e0e0",
+    "#e0e0e0",
+    "#8a9098",
+    "#5a4a3a",
+    "#6a4023",
+    "#d9cbab",
+    "#9aa0a8",
+    "#000000",
+    "#eda587",
+    "#d0d0d0"
+  ],
+  "feature_materials": [
+    7
+  ],
+  "feature_material_names": [
+    "gnome_eye"
+  ],
+  "feature_2step_names": [
+    "gnome_eye"
+  ],
+  "clean": {
+    "feature_grow_by": {
+      "7": 0
+    },
+    "feature_cov_by": {
+      "7": 0.45
+    },
+    "smooth": 0.8,
+    "close": 1,
+    "fill_holes": true,
+    "fill_holes_final": true,
+    "edge_margin": 1,
+    "keep_thin": 6,
+    "despeckle": 4,
+    "features": true,
+    "feature_grow": 1,
+    "feature_cov": 0.2,
+    "edge_margin_mode": "outline"
+  },
+  "clean_report": [
+    {
+      "thin_kept_components": 12,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R00_idle_1_inhale",
+      "raw_holes_filled": 330891
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 2,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R01_coil_1",
+      "raw_holes_filled": 409327
+    },
+    {
+      "thin_kept_components": 20,
+      "holes_filled": 4,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R02_coil_2",
+      "raw_holes_filled": 370137
+    },
+    {
+      "thin_kept_components": 19,
+      "holes_filled": 2,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R03_coil_3",
+      "raw_holes_filled": 327830
+    },
+    {
+      "thin_kept_components": 14,
+      "holes_filled": 10,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R04_walk_1",
+      "raw_holes_filled": 338319
+    },
+    {
+      "thin_kept_components": 19,
+      "holes_filled": 5,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R05_walk_2",
+      "raw_holes_filled": 382827
+    },
+    {
+      "thin_kept_components": 18,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R06_walk_3",
+      "raw_holes_filled": 354453
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 32,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R07_walk_4",
+      "raw_holes_filled": 326761
+    },
+    {
+      "thin_kept_components": 13,
+      "holes_filled": 30,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R08_bank_left",
+      "raw_holes_filled": 346816
+    },
+    {
+      "thin_kept_components": 14,
+      "holes_filled": 14,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R09_bank_right",
+      "raw_holes_filled": 327969
+    },
+    {
+      "thin_kept_components": 19,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R10_halt_1_skid",
+      "raw_holes_filled": 327056
+    },
+    {
+      "thin_kept_components": 17,
+      "holes_filled": 0,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R11_halt_2_rebound",
+      "raw_holes_filled": 324788
+    },
+    {
+      "thin_kept_components": 13,
+      "holes_filled": 17,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R12_halt_3_settle",
+      "raw_holes_filled": 437328
+    },
+    {
+      "thin_kept_components": 14,
+      "holes_filled": 46,
+      "holes_filled_final": 0,
+      "edge_px_occupied": 0,
+      "edge_px_solid": 0,
+      "edge_px_grown": 0,
+      "edge_px_cleared": 0,
+      "edge_margin_mode": "outline",
+      "edge_by_mat": {
+        "occupied": {},
+        "solid": {},
+        "grown": {},
+        "cleared": {}
+      },
+      "frame": "R13_idle_2_exhale",
+      "raw_holes_filled": 323549
+    }
+  ],
+  "source": {
+    "pipeline": "world/sprites/tools/pack_sprite_stack.py --volume",
+    "raw": [
+      "/workspace/joiner-games/world/sprites/stacks/_work_roster8/raw/maren"
+    ],
+    "raw_res": 256,
+    "raw_slices": 116,
+    "sources": [
+      {
+        "path": "/workspace/joiner-games/world/balloons/deliveries/004_hedgerow_gnome_roster8/motions/hedgerow_gnome_roster8_maren_motions_final.blend",
+        "name": "maren",
+        "kind": ".blend",
+        "rows_spec": "stacks/_work_roster8/specs/maren/spec.json"
+      }
+    ],
+    "blender": "4.5.17 LTS"
+  },
+  "anim": {
+    "rows": 14,
+    "idle": [
+      0,
+      13
+    ],
+    "coil": [
+      1,
+      2,
+      3
+    ],
+    "sprint": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "bank_left": [
+      8
+    ],
+    "bank_right": [
+      9
+    ],
+    "halt": [
+      10,
+      11,
+      12
+    ],
+    "fps": {
+      "idle": 1.5,
+      "coil": 12,
+      "sprint": 5,
+      "halt": 9
+    },
+    "loop": {
+      "idle": true,
+      "coil": false,
+      "sprint": true,
+      "bank_left": false,
+      "bank_right": false,
+      "halt": false
+    },
+    "play": {
+      "idle": "loop",
+      "coil": "once_hold_last",
+      "sprint": "loop",
+      "bank_left": "hold",
+      "bank_right": "hold",
+      "halt": "once_hold_last"
+    },
+    "note": "sprint slot holds the walk loop (R04-R07). coil holds R03, halt holds R12; banks are single held poses."
+  },
+  "atlas": "atlas.png",
+  "anim_frames": [
+    "R00_idle_1_inhale",
+    "R01_coil_1",
+    "R02_coil_2",
+    "R03_coil_3",
+    "R04_walk_1",
+    "R05_walk_2",
+    "R06_walk_3",
+    "R07_walk_4",
+    "R08_bank_left",
+    "R09_bank_right",
+    "R10_halt_1_skid",
+    "R11_halt_2_rebound",
+    "R12_halt_3_settle",
+    "R13_idle_2_exhale"
+  ],
+  "material_names": [
+    "gnome_skin",
+    "gnome_cheek",
+    "gnome_shirt",
+    "gnome_trouser",
+    "gnome_boot",
+    "gnome_shawl",
+    "gnome_hat",
+    "gnome_eye",
+    "gnome_nose.maren",
+    "gnome_hair.maren"
+  ],
+  "tint": true,
+  "tint_domain": "domain_r8",
+  "tint_file": "tint.png",
+  "tint_format": "domain_r8",
+  "tint_zones": {
+    "byte": "domain = byte >> 6 (0 baked/none, 1 team: hat+shirt, 2 hair+beard, 3 skin); step = byte & 63, 0..N-1 with 0 = darkest",
+    "step_to_ramp": "t = step / (ramp_steps[domain] - 1) onto the palette ramp (Declan maps it)"
+  },
+  "tint_materials": [
+    "gnome_hat",
+    "gnome_shirt"
+  ],
+  "tint_domains": {
+    "0": "none (baked)",
+    "1": "team",
+    "2": "hair+beard",
+    "3": "skin"
+  },
+  "tint_domain_materials": {
+    "team": [
+      "gnome_hat",
+      "gnome_shirt"
+    ],
+    "hair": [
+      "gnome_hair.maren"
+    ],
+    "skin": [
+      "gnome_skin",
+      "gnome_cheek"
+    ]
+  },
+  "skin_blush": {
+    "materials": [
+      "gnome_cheek"
+    ],
+    "offset": -1,
+    "skin_steps": 5,
+    "extended": true,
+    "note": "4-step skin had no free darker step for the cheek (some blush voxels already on step 0); skin extended to 5 steps: face step' = step + 1 (0..3 -> 1..4), blush keeps its 4-step index (one step darker than a face voxel that shared its shade). Team and hair stay at 4."
+  },
+  "memory_gpu": {
+    "atlas_px": [
+      1856,
+      448
+    ],
+    "atlas_format": "RGBA8",
+    "atlas_bytes": 3325952,
+    "atlas_mib": 3.172,
+    "tint_format": "domain_r8",
+    "tint_gpu": "R8 (three.js RedFormat / gl.R8), nearest-sampled. An RGBA upload of tint.png would cost atlas_w x atlas_h x 4 and is NOT this budget.",
+    "tint_bytes": 831488,
+    "tint_mib": 0.793,
+    "body_bytes": 4157440,
+    "body_mib": 3.965,
+    "formula": "atlas_w x atlas_h x 4 + atlas_w x atlas_h x 1",
+    "roster8_total_mib": 31.72
+  },
+  "roster_id": "maren",
+  "slice_count": 58,
+  "default_skin": "#f0b28c",
+  "default_hair": "#e9e6df",
+  "default_beard": null,
+  "default_nose": "#eda587",
+  "tint_defaults": {
+    "1_team": "seat colour (pair default blue #4073e6)",
+    "2_hair+beard": "#e9e6df",
+    "3_skin": "#f0b28c",
+    "note": "team takes the seat colour at runtime. Domain 2 default = default_hair, or default_beard when the body has no hair part (alder, bram, orrin)."
+  },
+  "pair_seat": {
+    "seat": "blue",
+    "hex": "#4073e6",
+    "source": "checks/palettes_roster8.json gnome_shirt #4073e6 -> nearest SEAT_HEX"
+  },
+  "baked_team_neutral": {
+    "gnome_shirt": "#8a9098",
+    "gnome_hat": "#9aa0a8"
+  },
+  "neutral_bake": {
+    "skin": "#e0e0e0",
+    "hair+beard": "#d0d0d0",
+    "note": "atlas.png carries light neutrals in domains 2 and 3; the game must apply the domain ramps (defaults above) or they show grey"
+  },
+  "goal_socket_z": 58.738,
+  "goal_socket": {
+    "world": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 58.7384
+    },
+    "z_slices": 58.738,
+    "conversion": "slice units = (world z - 0) / 1 world units per slice; 0 = bottom of slice 0, 58 = top of the stack",
+    "source": "balloons/deliveries/004_hedgerow_gnome_roster8/glb/roster8_metadata.json (rest pose; Rigger v3 / Balooner)",
+    "above_stack_top": true,
+    "by_row_z_slices": {
+      "R00_idle_1_inhale": 58.696,
+      "R01_coil_1": 58.536,
+      "R02_coil_2": 58.186,
+      "R03_coil_3": 58.249,
+      "R04_walk_1": 57.586,
+      "R05_walk_2": 58.2,
+      "R06_walk_3": 57.586,
+      "R07_walk_4": 58.2,
+      "R08_bank_left": 57.456,
+      "R09_bank_right": 57.456,
+      "R10_halt_1_skid": 58.439,
+      "R11_halt_2_rebound": 58.447,
+      "R12_halt_3_settle": 58.056,
+      "R13_idle_2_exhale": 58.403
+    },
+    "by_row_note": "socket_goal bone head per row action (rides the head). Optional: use if the goal should follow the pose."
+  },
+  "clips": {
+    "idle": {
+      "rows": [
+        0,
+        13
+      ],
+      "frames": [
+        "R00_idle_1_inhale",
+        "R13_idle_2_exhale"
+      ],
+      "fps": 1.5,
+      "play": "loop",
+      "loop": true
+    },
+    "coil": {
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "frames": [
+        "R01_coil_1",
+        "R02_coil_2",
+        "R03_coil_3"
+      ],
+      "fps": 12,
+      "play": "once_hold_last",
+      "loop": false,
+      "hold": "R03_coil_3"
+    },
+    "sprint": {
+      "rows": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": [
+        "R04_walk_1",
+        "R05_walk_2",
+        "R06_walk_3",
+        "R07_walk_4"
+      ],
+      "fps": 5,
+      "play": "loop",
+      "loop": true
+    },
+    "bank_left": {
+      "rows": [
+        8
+      ],
+      "frames": [
+        "R08_bank_left"
+      ],
+      "fps": 0,
+      "play": "hold",
+      "loop": false
+    },
+    "bank_right": {
+      "rows": [
+        9
+      ],
+      "frames": [
+        "R09_bank_right"
+      ],
+      "fps": 0,
+      "play": "hold",
+      "loop": false
+    },
+    "halt": {
+      "rows": [
+        10,
+        11,
+        12
+      ],
+      "frames": [
+        "R10_halt_1_skid",
+        "R11_halt_2_rebound",
+        "R12_halt_3_settle"
+      ],
+      "fps": 9,
+      "play": "once_hold_last",
+      "loop": false,
+      "hold": "R12_halt_3_settle"
+    }
+  },
+  "walk_character": "shuffling elder: hunched, small arm swing, feet skim the ground, droop hat flops",
+  "ground_speed_vox_per_s": 6.5,
+  "recentre": {
+    "applied": "in the root bone of each R## action (Mr. Delightful); rendered from one fixed camera, no per-frame re-centre in the sprite pass",
+    "dx_dy_by_row_vox": {
+      "R00": [
+        0.03,
+        -1.1
+      ],
+      "R01": [
+        -0.0,
+        -1.16
+      ],
+      "R02": [
+        0.02,
+        -1.83
+      ],
+      "R03": [
+        0.02,
+        -2.17
+      ],
+      "R04": [
+        0.03,
+        -2.92
+      ],
+      "R05": [
+        0.03,
+        -2.92
+      ],
+      "R06": [
+        0.03,
+        -2.92
+      ],
+      "R07": [
+        0.03,
+        -2.92
+      ],
+      "R08": [
+        0.45,
+        -2.92
+      ],
+      "R09": [
+        -0.42,
+        -2.92
+      ],
+      "R10": [
+        0.0,
+        -0.14
+      ],
+      "R11": [
+        -0.0,
+        -0.16
+      ],
+      "R12": [
+        -0.0,
+        -1.45
+      ],
+      "R13": [
+        0.03,
+        -1.1
+      ]
+    }
+  },
+  "build": {
+    "source": "stacks/_work_roster8/motions_bram_brim/hedgerow_gnome_roster8_maren_motions_final.blend",
+    "handoff": "stacks/_work_roster8/motions_bram_brim/SPRITE_HANDOFF_final.md",
+    "rig": "Rigger final v3, 0 constraints",
+    "rows": "single-pose R## actions at frame 1 (not CLIP_*)",
+    "parts": [
+      "maren.body_skirt_shawl",
+      "maren.hat_soft_cone_droop",
+      "maren.eyes_bead",
+      "maren.nose_bulb",
+      "maren.hair_bun",
+      "maren.shawl"
+    ]
+  },
+  "boot_lock": {
+    "slices_locked": [
+      0,
+      5
+    ],
+    "nonhand_px_differing_before_lock": 75,
+    "nonhand_px_differing_after_lock": 0,
+    "hand_px_left_as_rendered": 23
+  },
+  "pixel_notes": "outline drawn at runtime; alpha binary 0/255; no baked outline; true proportions (no bulge/xy-scale)"
+}

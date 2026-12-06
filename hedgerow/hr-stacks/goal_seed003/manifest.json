@@ -1,0 +1,678 @@
+{
+ "id": "goal_seed003",
+ "slice_w": 18,
+ "slice_d": 18,
+ "slices": 22,
+ "layer_step_px": 1,
+ "atlas_w": 396,
+ "atlas_h": 234,
+ "layout": "strip",
+ "grid_cols": 22,
+ "rows_per_frame": 1,
+ "pivot": [
+  9.0,
+  9.0
+ ],
+ "px_per_in": 28.0,
+ "voxel_world": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "vertical_scale": 1.0,
+ "outline": "#1a120a",
+ "outline_mode": "runtime",
+ "normal_atlas": null,
+ "lighting": "volume-normals",
+ "palette_mode": "ramp",
+ "ramp_steps": 4,
+ "band_smooth": 2.4,
+ "dither": false,
+ "palette_colors": 15,
+ "yaws": [
+  0.0
+ ],
+ "yaw_mode": "runtime",
+ "front": "+Y (atlas down)",
+ "materials": [
+  "#2a1030",
+  "#1c0a22",
+  "#3e1a48",
+  "#8c3876",
+  "#e8b4ff",
+  "#8c3876",
+  "#b479a7",
+  "#4a2354",
+  "#f2e6f2",
+  "#3a1846"
+ ],
+ "feature_materials": [
+  2,
+  4,
+  8,
+  9
+ ],
+ "feature_material_names": [
+  "seed_cap_shine",
+  "seed_mote",
+  "seed_nut_glint",
+  "seed_stem"
+ ],
+ "feature_2step_names": [
+  "seed_cap_shine",
+  "seed_mote",
+  "seed_nut_glint",
+  "seed_stem"
+ ],
+ "clean": {
+  "feature_grow_by": {},
+  "feature_cov_by": {
+   "8": 1.0
+  },
+  "smooth": 0.5,
+  "close": 1,
+  "fill_holes": true,
+  "fill_holes_final": true,
+  "edge_margin": 1,
+  "keep_thin": 3,
+  "despeckle": 2,
+  "face_mode": [
+   [
+    [
+     7,
+     5,
+     6
+    ],
+    2,
+    3
+   ],
+   [
+    [
+     0,
+     1,
+     2
+    ],
+    2,
+    3
+   ]
+  ],
+  "plant_tip": true,
+  "face_mode_min": 1,
+  "face_mode_iter": 1,
+  "features": true,
+  "feature_grow": 0,
+  "feature_cov": 0.3,
+  "edge_margin_mode": "outline"
+ },
+ "clean_report": [
+  {
+   "thin_kept_components": 2,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 18,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R00_idle_1",
+   "raw_holes_filled": 158461
+  },
+  {
+   "thin_kept_components": 1,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 25,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R01_idle_2",
+   "raw_holes_filled": 177236
+  },
+  {
+   "thin_kept_components": 5,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 24,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R02_idle_3",
+   "raw_holes_filled": 165449
+  },
+  {
+   "thin_kept_components": 3,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 19,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R03_idle_4",
+   "raw_holes_filled": 199901
+  },
+  {
+   "thin_kept_components": 0,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 25,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R04_idle_5",
+   "raw_holes_filled": 175380
+  },
+  {
+   "thin_kept_components": 2,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 15,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R05_idle_6",
+   "raw_holes_filled": 177703
+  },
+  {
+   "thin_kept_components": 6,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 22,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R06_idle_7",
+   "raw_holes_filled": 169046
+  },
+  {
+   "thin_kept_components": 1,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 22,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R07_idle_8",
+   "raw_holes_filled": 165728
+  },
+  {
+   "thin_kept_components": 1,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 19,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R08_capture_1_gather",
+   "raw_holes_filled": 197152
+  },
+  {
+   "thin_kept_components": 4,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 35,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R09_capture_2_squash",
+   "raw_holes_filled": 213101
+  },
+  {
+   "thin_kept_components": 4,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "tip_planted": [
+    9,
+    8
+   ],
+   "face_mode_changed": 21,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R10_capture_3_pulse",
+   "raw_holes_filled": 196373
+  },
+  {
+   "thin_kept_components": 1,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "face_mode_changed": 9,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R11_capture_4_half",
+   "raw_holes_filled": 29269
+  },
+  {
+   "thin_kept_components": 0,
+   "holes_filled": 0,
+   "holes_filled_final": 0,
+   "face_mode_changed": 0,
+   "edge_px_occupied": 0,
+   "edge_px_solid": 0,
+   "edge_px_grown": 0,
+   "edge_px_cleared": 0,
+   "edge_margin_mode": "outline",
+   "edge_by_mat": {
+    "occupied": {},
+    "solid": {},
+    "grown": {},
+    "cleared": {}
+   },
+   "frame": "R12_capture_5_gone",
+   "raw_holes_filled": 0
+  }
+ ],
+ "source": {
+  "pipeline": "world/sprites/tools/pack_sprite_stack.py --volume",
+  "raw": [
+   "/workspace/joiner-games/world/sprites/stacks/_work_goal_seed003_r4/raw/seed"
+  ],
+  "raw_res": 288,
+  "raw_slices": 88,
+  "sources": [
+   {
+    "path": "/workspace/joiner-games/world/sprites/stacks/_work_goal_seed003_r4/seed_amethyst_rows.blend",
+    "name": "goal_seed_003",
+    "kind": ".blend",
+    "rows_spec": "stacks/_work_goal_seed003_r4/specs/rows.json"
+   }
+  ],
+  "blender": "4.5.17 LTS"
+ },
+ "anim": {
+  "rows": 13,
+  "idle": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "capture": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "fps": {
+   "idle": 8,
+   "capture": 20
+  },
+  "loop": {
+   "idle": true,
+   "capture": false
+  },
+  "hold": {
+   "capture": 12
+  },
+  "frames": [
+   "R00_idle_1",
+   "R01_idle_2",
+   "R02_idle_3",
+   "R03_idle_4",
+   "R04_idle_5",
+   "R05_idle_6",
+   "R06_idle_7",
+   "R07_idle_8",
+   "R08_capture_1_gather",
+   "R09_capture_2_squash",
+   "R10_capture_3_pulse",
+   "R11_capture_4_half",
+   "R12_capture_5_gone"
+  ],
+  "note": "idle loops R00..R07 (8 fps, 1.0 s). capture plays R08..R12 once (20 fps, 250 ms), then holds R12, which is an empty frame by design."
+ },
+ "atlas": "atlas.png",
+ "material_names": [
+  "seed_cap",
+  "seed_cap_groove",
+  "seed_cap_shine",
+  "seed_core",
+  "seed_mote",
+  "seed_nut",
+  "seed_nut_facet",
+  "seed_nut_shadow",
+  "seed_nut_glint",
+  "seed_stem"
+ ],
+ "build": "goal_seed_003",
+ "slice_count": 22,
+ "anim_frames": [
+  "R00_idle_1",
+  "R01_idle_2",
+  "R02_idle_3",
+  "R03_idle_4",
+  "R04_idle_5",
+  "R05_idle_6",
+  "R06_idle_7",
+  "R07_idle_8",
+  "R08_capture_1_gather",
+  "R09_capture_2_squash",
+  "R10_capture_3_pulse",
+  "R11_capture_4_half",
+  "R12_capture_5_gone"
+ ],
+ "clips": {
+  "idle": {
+   "frames": [
+    "R00_idle_1",
+    "R01_idle_2",
+    "R02_idle_3",
+    "R03_idle_4",
+    "R04_idle_5",
+    "R05_idle_6",
+    "R06_idle_7",
+    "R07_idle_8"
+   ],
+   "rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 8,
+   "play": "loop"
+  },
+  "capture": {
+   "frames": [
+    "R08_capture_1_gather",
+    "R09_capture_2_squash",
+    "R10_capture_3_pulse",
+    "R11_capture_4_half",
+    "R12_capture_5_gone"
+   ],
+   "rows": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fps": 20,
+   "play": "once_hold_last",
+   "hold": "R12_capture_5_gone",
+   "hold_empty": true,
+   "next": null
+  }
+ },
+ "rows": [
+  {
+   "row": 0,
+   "name": "R00_idle_1",
+   "clip": "idle"
+  },
+  {
+   "row": 1,
+   "name": "R01_idle_2",
+   "clip": "idle"
+  },
+  {
+   "row": 2,
+   "name": "R02_idle_3",
+   "clip": "idle"
+  },
+  {
+   "row": 3,
+   "name": "R03_idle_4",
+   "clip": "idle"
+  },
+  {
+   "row": 4,
+   "name": "R04_idle_5",
+   "clip": "idle"
+  },
+  {
+   "row": 5,
+   "name": "R05_idle_6",
+   "clip": "idle"
+  },
+  {
+   "row": 6,
+   "name": "R06_idle_7",
+   "clip": "idle"
+  },
+  {
+   "row": 7,
+   "name": "R07_idle_8",
+   "clip": "idle"
+  },
+  {
+   "row": 8,
+   "name": "R08_capture_1_gather",
+   "clip": "capture"
+  },
+  {
+   "row": 9,
+   "name": "R09_capture_2_squash",
+   "clip": "capture"
+  },
+  {
+   "row": 10,
+   "name": "R10_capture_3_pulse",
+   "clip": "capture"
+  },
+  {
+   "row": 11,
+   "name": "R11_capture_4_half",
+   "clip": "capture"
+  },
+  {
+   "row": 12,
+   "name": "R12_capture_5_gone",
+   "clip": "capture"
+  }
+ ],
+ "empty_rows": [
+  12
+ ],
+ "tint": false,
+ "glow_sidecar": "atlas_glow.png",
+ "glow_materials": [
+  "seed_nut",
+  "seed_nut_facet",
+  "seed_nut_shadow",
+  "seed_nut_glint",
+  "seed_core",
+  "seed_mote"
+ ],
+ "glow_colours": {
+  "core_lo": "#FFF0FF",
+  "core_hi": "#FFFDF3",
+  "mote": "#E8B4FF",
+  "note": "nut faces and core use core_lo (shadow, mid) / core_hi (lit, glint); r3 scales each nut face by face_weight; motes use mote. No gold.",
+  "face_weight": {
+   "seed_nut_shadow": 0.15,
+   "seed_nut": 0.2,
+   "seed_nut_facet": 0.2,
+   "seed_nut_glint": 0.1
+  }
+ },
+ "glow_strength": {
+  "idle": 0.55,
+  "rows": [
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.6,
+   0.8,
+   1.0,
+   0.4,
+   0.0
+  ],
+  "capture": {
+   "R08_gather": 0.6,
+   "R09_hug": 0.8,
+   "R10_pulse": 1.0,
+   "R11_half": 0.4,
+   "R12_gone": 0.0
+  },
+  "note": "full strength on R10 (the claim pulse); other capture rows follow the design beats (gather ease-in, hug rise, half fade, gone empty). Idle is a lantern, not a flare."
+ },
+ "memory_gpu": {
+  "atlas_rgba8_bytes": 370656,
+  "glow_rgba8_bytes": 370656,
+  "tint_bytes": 0,
+  "total_bytes": 741312,
+  "total_mib": 0.707
+ },
+ "pixel_notes": {
+  "canvas": "18x18",
+  "slices": 22,
+  "px_per_in": 28,
+  "slice_spacing_world": "1 slice = 1 voxel = 1 px of height",
+  "pivot": "nut tip on the axis (9,9), slice 0 = z 0; never re-centred, including R11 and R12",
+  "albedo": "r4 cupule: cap base #2A1030 / groove #1C0A22 / shine #3E1A48; stem #3A1846; nut faces flat per slot shadow #4A2354, mid #8C3876, facet #B479A7, glint #F2E6F2; core takes the nut colour (interior ball, never visible)"
+ },
+ "footprint_check": {
+  "model_bounds_max_abs_xy": 8.12,
+  "edge_ring_px_all_rows": 0
+ }
+}

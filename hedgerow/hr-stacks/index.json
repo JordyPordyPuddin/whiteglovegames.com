@@ -734,5 +734,109 @@
    448
   ],
   "tint": true
+ },
+ "roster8_wren": {
+  "v": "c7419a03c6",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_tobin": {
+  "v": "b1a529076b",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_alder": {
+  "v": "ba5e4937f0",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_maren": {
+  "v": "46fdd61e1f",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_bram": {
+  "v": "2cd0b31e13",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_fern": {
+  "v": "96a1c9f57f",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_orrin": {
+  "v": "b9f411355e",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
+ },
+ "roster8_saffi": {
+  "v": "0aec219096",
+  "slices": 58,
+  "footprint": [
+   32,
+   32
+  ],
+  "atlas": [
+   1856,
+   448
+  ],
+  "tint": true
  }
 }
