@@ -1,5 +1,5 @@
 // Generates the three game details pages (/kingmaker/, /hedgerow/, /auroraveil/ index.html) and the /legacy/ redirect.
-// AuroraVeil (formerly Legacy, renamed Dec 8-9 2026): its table game id stays "legacy" (/table/?game=legacy) and its art and audio stay under /legacy/.
+// AuroraVeil (formerly Legacy, renamed Dec 8-9 2026): its /table/ link is /table/?game=auroraveil (DEC-121; old ?game=legacy links still work and are rewritten to auroraveil) and its art and audio stay under /legacy/.
 //   node tools/game-pages.mjs
 // Each page: graphics, a Play button (/table/?game=<id>, solo), News & Release Notes, a link to its rules and back to /.
 import fs from "node:fs";
@@ -40,7 +40,7 @@ const GAMES = {
   },
   auroraveil: {
     title: "AuroraVeil",
-    gameId: "legacy",
+    gameId: "auroraveil",
     hero: "legacy",
     // AuroraVeil 1.0 (Jordan, Dec 9 2026, 9:13 PM): the brass plaque after the h1 and the launch touches (assets/wgb/launch.*)
     badge: "1.0",

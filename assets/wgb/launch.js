@@ -54,7 +54,7 @@ export function initLaunchCarousel(root) {
 /** The game page: one shimmer on the plaque after the h1. */
 export function initLaunchPage(doc = document) {
   const plaque = doc.querySelector(".gp-hero .wg-plaque");
-  doc.querySelectorAll('.gp-play[href*="game=legacy"]').forEach(initPlaySparkle);
+  doc.querySelectorAll('.gp-play[href*="game=auroraveil"], .gp-play[href*="game=legacy"]').forEach(initPlaySparkle);
   if (!plaque || (!force && seen("wg.auroraveil10.page"))) return;
   setTimeout(() => shimmer(plaque), 700);
 }
