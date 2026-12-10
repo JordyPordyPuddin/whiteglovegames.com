@@ -1,0 +1,64 @@
+{
+ "id": "forest_02_white_stags_meadow_auroraveil_r1",
+ "seat": "forest_02_white_stags_meadow",
+ "title": "White Stag's Meadow",
+ "game": "AuroraVeil 1.0",
+ "slices": 48,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 14.4,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  24576,
+  512
+ ],
+ "order": "bottom layer first",
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "top_occupied_layer": 47,
+ "bottom_occupied_layer": 0,
+ "footprint_px": [
+  512,
+  512
+ ],
+ "role": "full-tile prelit seat stack: meadow ground, spruce ring and trails (48 layers) + White Stag rest pose baked in",
+ "sources": {
+  "tile": "/workspace/legacy-committee/art/legacy-v2/blender/white_stag_charisma/spritestack/tile_layers.npz (Legacy tools/seats_16.py::forest_02, empty Hero, read-only)",
+  "stag": "/workspace/legacy-committee/art/legacy-v2/blender/white_stag_charisma/spritestack/voxels/v_0340.npz (approved White Stag locomotion hero, horizon-scan pose)"
+ },
+ "stag_pose": {
+  "index": 340,
+  "root_px": [
+   212.4445888294893,
+   231.56669852312874
+  ],
+  "top_layer": 35,
+  "voxels": 5783
+ },
+ "edges": [
+  "FR",
+  "FR",
+  "FR",
+  "FR"
+ ],
+ "connections": [
+  [
+   "N",
+   "E",
+   "S",
+   "W"
+  ]
+ ],
+ "road_exits": "N/E/S/W mid-edge, unchanged from tile_layers",
+ "stack_sha1": "3ca2b703b4ce4c44",
+ "built_by": "world/auroraveil-1.0/seats/src/build_forest02_meadow_seat.py",
+ "status": "Approved for live: Jordan, Dec 9 2026 5:24 PM 'make the whole demo set live'",
+ "stack": "seats_16/stacks/forest_02_white_stags_meadow_stack.png",
+ "base_stack": "seats_16/stacks/forest_02_white_stags_meadow_stack.png",
+ "splits": {},
+ "slab_top": "kit/tiles/central/forest/white_stags_meadow.png = staged AuroraVeil_forest_02_white_stags_meadow_topdown.png (converted RGBA->RGB, alpha was 255 everywhere)",
+ "stack_sha1_file": "67ed2931e74bc591"
+}

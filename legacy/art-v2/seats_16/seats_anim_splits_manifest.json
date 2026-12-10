@@ -1571,7 +1571,7 @@
      38912,
      512
     ],
-    "note": "full hero stack"
+    "note": "full hero stack: amethyst Mana Pool hero, rest pose (Bachari, approved live by Jordan Dec 9 2026 5:23 PM); slab top kit/tiles/central/forest/mana_pool.png is the hero topdown"
    },
    "splits": {},
    "split_stacks": {},
@@ -1625,7 +1625,7 @@
     ]
    },
    "validation": {
-    "top_occupied_layer": 75,
+    "top_occupied_layer": 63,
     "spec_layers": 76,
     "open_columns": 0,
     "recombine_exact": true,
@@ -1774,8 +1774,27 @@
      ],
      "springhead_glow_L24_present": true
     },
-    "splits": {}
+    "splits": {},
+    "hero": "amethyst_hero_rest"
    }
+  },
+  "forest_02_white_stags_meadow": {
+   "call": "setSeatHero('forest_02_white_stags_meadow', { layers, splits: {}, moss: null })",
+   "layers": {
+    "path": "seats_16/stacks/forest_02_white_stags_meadow_stack.png",
+    "frames": 48,
+    "frame_px": [
+     512,
+     512
+    ],
+    "strip_px": [
+     24576,
+     512
+    ],
+    "note": "first stack for White Stag's Meadow: full-tile prelit meadow + White Stag rest pose (horizon-scan, voxel frame 340). Approved live by Jordan Dec 9 2026 5:24 PM"
+   },
+   "splits": {},
+   "split_stacks": {}
   },
   "forest_04_whispering_spring": {
    "call": "setSeatHero('forest_04_whispering_spring', { layers, moss: null })",
@@ -2751,45 +2770,22 @@
    }
   },
   "forest_08_elder_bramble": {
-   "call": "setSeatHero('forest_08_elder_bramble', { layers, splits: { 'forest_08_strands': true }, moss: strands })",
+   "call": "setSeatHero('forest_08_elder_bramble', { layers, moss: null })",
    "layers": {
     "path": "seats_16/stacks/forest_08_elder_bramble_base_stack.png",
-    "frames": 81,
+    "frames": 84,
     "frame_px": [
      512,
      512
     ],
     "strip_px": [
-     41472,
+     43008,
      512
     ],
-    "note": "hero WITHOUT vine strands - hanging_light draws forest_08_strands"
+    "note": "Great Willow rest pose (replaces Elder Bramble; approved live by Jordan Dec 9 2026 5:23 PM). base_stack and stack are byte-identical; no strands split"
    },
-   "splits": {
-    "forest_08_strands": true
-   },
-   "split_stacks": {
-    "forest_08_strands": {
-     "kind": "hanging_light",
-     "band": "vine_curtains",
-     "spec": "vine-curtain strands strip for hanging_light (curtains static in the fallback)",
-     "path": "seats_16/stacks/splits/forest_08_strands_stack.png",
-     "frames": 36,
-     "layer_offset": 2,
-     "frame_px": [
-      512,
-      512
-     ],
-     "strip_px": [
-      18432,
-      512
-     ],
-     "instances": "seats_16/stacks/splits/forest_08_strands_instances.bin",
-     "meta": "seats_16/stacks/splits/forest_08_strands.json",
-     "wind_class": "hanging_light",
-     "alphaCutoff": 0.12
-    }
-   },
+   "splits": {},
+   "split_stacks": {},
    "bands": {
     "centre": [
      250,
@@ -3074,15 +3070,8 @@
    },
    "rest_layers": {
     "path": "seats_16/stacks/forest_08_elder_bramble_stack.png",
-    "frames": 81,
-    "note": "hero + strands at rest (board renders); restamp check exact"
-   },
-   "moss": {
-    "wind_class": "hanging_light",
-    "alphaCutoff": 0.12,
-    "meta": "seats_16/stacks/splits/forest_08_strands.json",
-    "instances": "seats_16/stacks/splits/forest_08_strands_instances.bin",
-    "sub_stack": "seats_16/stacks/splits/forest_08_strands_stack.png"
+    "frames": 84,
+    "note": "same bytes as base_stack (Great Willow rest pose)"
    }
   }
  },
@@ -3248,5 +3237,5 @@
    }
   }
  },
- "note_batch3": "forest_03_hollow_oak (locked, its own Hollow Oak pipeline) and forest_02_white_stags_meadow (untouched) are not listed here. forest_05_cap_ids is an id map (no texels removed); forest_08_strands is subtracted from `layers` and rides hanging_light (GLOBAL 1.3.2)."
+ "note_batch3": "forest_03_hollow_oak (locked, its own Hollow Oak pipeline) is not listed here. forest_02_white_stags_meadow now has its first stack (AuroraVeil 1.0, Dec 9) and is listed. forest_05_cap_ids is an id map (no texels removed). forest_08 is now the Great Willow rest stack with no strands split (Elder Bramble strands retired Dec 9)."
 }

@@ -1236,6 +1236,150 @@
     "matches_tiles_ts": true
    },
    "over": null
+  },
+  {
+   "slot": 17,
+   "id": "17_forest_deadend_x4",
+   "engine_id": "forest-deadend-4",
+   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully Forest. Grey placeholder until Bachari paints it.",
+   "edges": [
+    "FR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E"
+    ],
+    [
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "../art-placeholder/tiles_deadend/17_forest_deadend_x4_topdown.png",
+   "frame_px": 512,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "FR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [],
+    "matches_tiles_ts": true
+   }
+  },
+  {
+   "slot": 18,
+   "id": "18_city_deadend_x4",
+   "engine_id": "city-deadend-4",
+   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully City. Bachari r2 art (approved live: Jordan Dec 9 5:24 PM 'make the whole demo set live').",
+   "edges": [
+    "CR",
+    "CR",
+    "CR",
+    "CR"
+   ],
+   "road_connections": [
+    [
+     "N"
+    ],
+    [
+     "E"
+    ],
+    [
+     "S"
+    ],
+    [
+     "W"
+    ]
+   ],
+   "cities": [
+    [
+     "N",
+     "E",
+     "S",
+     "W"
+    ]
+   ],
+   "kit_png": null,
+   "topdown": "tiles_personal_topology_flip/18_city_deadend_x4_topdown.png",
+   "iso": "tiles_personal_topology_flip/18_city_deadend_x4_iso.png",
+   "zones": "tiles_personal_topology_flip/18_city_deadend_x4_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/18_city_deadend_x4_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/18_city_deadend_x4_height.png",
+   "full_stack": "personal_stacks/18_city_deadend_x4_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
+   "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 823650,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "CR",
+     "CR",
+     "CR"
+    ],
+    "groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
   }
  ],
  "full_height_stacks": {

@@ -1,189 +1,43 @@
 {
- "id": "forest_01_mana_pool_blender",
+ "id": "forest_01_mana_pool_amethyst_hero",
  "seat": "forest_01_mana_pool",
+ "title": "The Mana Pool (amethyst hero)",
+ "game": "AuroraVeil 1.0",
  "slices": 76,
  "layer_height_m": 0.3,
  "layer_height_px": 2.5,
- "height_m": 22.8,
  "frame_px": [
   512,
-  512
- ],
- "strip_px": [
-  38912,
   512
  ],
  "order": "bottom layer first",
  "tile_m": 87.04,
  "meters_per_pixel": 0.17,
- "top_occupied_layer": 75,
+ "blender": "4.2.3 LTS",
+ "height_m": 22.8,
+ "strip_px": [
+  38912,
+  512
+ ],
+ "top_occupied_layer": 63,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  372,
-  320
+  312,
+  348
  ],
- "blender": "4.2.3 LTS",
- "blend": "blender/seats_batch3/forest_01_mana_pool.blend",
- "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
- "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
- "open_columns": 0,
- "voxels": 741500,
+ "blend": "blender/mana_pool_hero/mana_pool_hero.blend",
+ "built_by": "blender/mana_pool_hero (mp_common, tile_mana_pool, build_mana_pool_hero, slice_mana_pool, render_stills)",
  "stack": "seats_16/stacks/forest_01_mana_pool_stack.png",
  "base_stack": "seats_16/stacks/forest_01_mana_pool_stack.png",
  "splits": {},
- "bands": {
-  "rune_climb_points": [
-   [
-    367.74,
-    298.12,
-    32
-   ],
-   [
-    307.05,
-    347.21,
-    32
-   ],
-   [
-    214.1,
-    365.19,
-    32
-   ],
-   [
-    167.03,
-    312.46,
-    32
-   ],
-   [
-    142.6,
-    225.17,
-    32
-   ],
-   [
-    203.48,
-    160.33,
-    32
-   ],
-   [
-    301.74,
-    131.11,
-    32
-   ]
-  ],
-  "rune_stone_tallest": 75,
-  "pool_caustics": [
-   0,
-   8
-  ],
-  "springhead_glow": 24,
-  "pool_rings_centre": [
-   260,
-   250
-  ]
- },
- "measured": {
-  "rune_stones": [
-   {
-    "xy": [
-     367.7,
-     298.1
-    ],
-    "top": 67,
-    "rune_layers": [
-     8,
-     58
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     307.1,
-     347.2
-    ],
-    "top": 73,
-    "rune_layers": [
-     9,
-     64
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     214.1,
-     365.2
-    ],
-    "top": 60,
-    "rune_layers": [
-     8,
-     52
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     167.0,
-     312.5
-    ],
-    "top": 75,
-    "rune_layers": [
-     9,
-     66
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     142.6,
-     225.2
-    ],
-    "top": 63,
-    "rune_layers": [
-     8,
-     54
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     203.5,
-     160.3
-    ],
-    "top": 71,
-    "rune_layers": [
-     9,
-     62
-    ],
-    "rune_at_L32": true
-   },
-   {
-    "xy": [
-     301.7,
-     131.1
-    ],
-    "top": 56,
-    "rune_layers": [
-     9,
-     47
-    ],
-    "rune_at_L32": true
-   }
-  ],
-  "rune_stone_tallest_top": 75,
-  "pool_caustics_layers": [
-   0,
-   1
-  ],
-  "pool_rings_centre_260_250_on_mana_L0": true,
-  "pool_rings_centre_dist_to_basin_edge_px": 11.0,
-  "pool_centroid": [
-   268.4,
-   241.8
-  ],
-  "springhead_crystal_layers": [
-   16,
-   24
-  ],
-  "springhead_glow_L24_present": true
- },
- "recombine_exact": true,
- "stack_sha1": "ad275a20426e5c88"
+ "source": "legacy-committee/art/legacy-v2/blender/mana_pool_hero/stacks/mana_pool_hero_rest_stack.png (rest pose of the 10 s loop)",
+ "replaces": "seats_16/stacks/forest_01_mana_pool_stack.png (Batch 3 rune ring, 76 slices)",
+ "slab_top": "kit/tiles/central/forest/mana_pool.png = mana_pool_hero/renders/mana_pool_hero_topdown.png (full-tile ground under the clearing-only hero)",
+ "animation_frames_not_shipped": [
+  "mana_pool_hero_pose_038_stack.png",
+  "mana_pool_hero_pose_048_stack.png",
+  "mana_pool_hero_pose_061_stack.png"
+ ],
+ "stack_sha1": "f4e1e23bb34b8a5a",
+ "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the new Mana Pool (amethyst hero) live"
 }
