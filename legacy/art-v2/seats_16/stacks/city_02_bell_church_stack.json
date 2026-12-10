@@ -268,5 +268,110 @@
  },
  "stack_role": "rest composite (hero + bells/booms at the emitter rest pose) - for static board renders",
  "base_role": "hero without bells/booms - pass as setSeatHero layers (the emitters draw the sprites)",
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_02_bell_church_team.png",
+  "glow_mask": "city_02_bell_church_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 256,
+     "y": 256,
+     "mount_layer": 134,
+     "top_layer": 148,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 150,
+    "y": 150,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      285.2,
+      285.2,
+      50
+     ],
+     "post": [
+      298,
+      298,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      227.2,
+      283.8,
+      59
+     ],
+     "post": [
+      213,
+      297,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      227.2,
+      227.2,
+      57
+     ],
+     "post": [
+      213,
+      213,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      283.8,
+      227.2,
+      59
+     ],
+     "post": [
+      297,
+      213,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      227.2,
+      227.2,
+      57
+     ],
+     "bulbs": 26
+    }
+   ]
+  },
+  "team_texels": 2074,
+  "glow_texels": 1324,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

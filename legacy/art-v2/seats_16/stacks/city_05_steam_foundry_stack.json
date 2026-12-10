@@ -19,8 +19,8 @@
  "top_occupied_layer": 118,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  321,
-  214
+  364,
+  229
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch1/city_05_steam_foundry.blend",
@@ -84,5 +84,110 @@
    }
   }
  },
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_05_steam_foundry_team.png",
+  "glow_mask": "city_05_steam_foundry_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 266,
+     "y": 248,
+     "mount_layer": 43,
+     "top_layer": 57,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 110,
+    "y": 316,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      343.8,
+      339.0,
+      24
+     ],
+     "post": [
+      357,
+      352,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      167.1,
+      339.0,
+      24
+     ],
+     "post": [
+      153,
+      352,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      177.0,
+      172.2,
+      24
+     ],
+     "post": [
+      163,
+      158,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      333.2,
+      172.9,
+      24
+     ],
+     "post": [
+      346,
+      159,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      167.1,
+      339.0,
+      24
+     ],
+     "bulbs": 13
+    }
+   ]
+  },
+  "team_texels": 1468,
+  "glow_texels": 885,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

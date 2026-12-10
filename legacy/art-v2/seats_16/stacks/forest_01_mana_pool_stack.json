@@ -22,8 +22,8 @@
  "top_occupied_layer": 63,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  312,
-  348
+  377,
+  361
  ],
  "blend": "blender/mana_pool_hero/mana_pool_hero.blend",
  "built_by": "blender/mana_pool_hero (mp_common, tile_mana_pool, build_mana_pool_hero, slice_mana_pool, render_stills)",
@@ -39,5 +39,173 @@
   "mana_pool_hero_pose_061_stack.png"
  ],
  "stack_sha1": "f4e1e23bb34b8a5a",
- "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the new Mana Pool (amethyst hero) live"
+ "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the new Mana Pool (amethyst hero) live",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_01_mana_pool_team.png",
+  "glow_mask": "forest_01_mana_pool_glow.png",
+  "notes": {
+   "6_flag_pole": {
+    "x": 366,
+    "y": 406,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 175.9,
+     "count": 26,
+     "points": [
+      [
+       125.3,
+       115.1,
+       13.0
+      ],
+      [
+       201.1,
+       430.5,
+       6.0
+      ],
+      [
+       311.6,
+       80.8,
+       8.7
+      ],
+      [
+       135.8,
+       143.9,
+       6.3
+      ],
+      [
+       73.0,
+       290.3,
+       11.7
+      ],
+      [
+       200.0,
+       92.7,
+       9.3
+      ],
+      [
+       340.4,
+       103.8,
+       8.4
+      ],
+      [
+       141.4,
+       107.2,
+       6.8
+      ],
+      [
+       143.5,
+       388.6,
+       6.5
+      ],
+      [
+       186.1,
+       399.5,
+       13.3
+      ],
+      [
+       439.2,
+       225.9,
+       11.4
+      ],
+      [
+       185.7,
+       100.7,
+       10.0
+      ],
+      [
+       125.0,
+       344.9,
+       14.7
+      ],
+      [
+       388.7,
+       119.8,
+       7.2
+      ],
+      [
+       439.5,
+       185.3,
+       11.1
+      ],
+      [
+       327.8,
+       429.2,
+       11.0
+      ],
+      [
+       102.4,
+       176.2,
+       9.7
+      ],
+      [
+       444.6,
+       295.0,
+       10.2
+      ],
+      [
+       178.5,
+       417.2,
+       6.2
+      ],
+      [
+       99.2,
+       327.9,
+       13.9
+      ],
+      [
+       105.0,
+       151.2,
+       9.2
+      ],
+      [
+       371.7,
+       405.9,
+       43.0
+      ],
+      [
+       321.7,
+       95.6,
+       9.8
+      ],
+      [
+       234.4,
+       82.8,
+       7.8
+      ],
+      [
+       334.2,
+       406.3,
+       14.5
+      ],
+      [
+       168.5,
+       394.0,
+       14.6
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      389.0,
+      405.0,
+      25
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1751,
+  "glow_texels": 1232,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

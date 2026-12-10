@@ -1,35 +1,205 @@
 {
-  "id": "forest_03_hollow_oak",
-  "slices": 137,
-  "layer_height_m": 0.3,
-  "layer_height_px": 2.5,
-  "height_m": 41.1,
-  "frame_px": [
-    512,
-    512
-  ],
-  "strip_px": [
-    70144,
-    512
-  ],
-  "tile_m": 87.04,
-  "meters_per_pixel": 0.17,
-  "blender": "4.2.3 LTS",
-  "engine": "BLENDER_EEVEE_NEXT",
-  "samples_slice": 12,
-  "gtao_distance_m": 3.5,
-  "camera": "orthographic top-down, clip band = 0.3 m/layer, ortho_scale = 87.04 m",
-  "fill": "3D surface voxelize + exterior flood-fill; interiors inpainted from EEVEE surface shading",
-  "note": "Major-Oak wide squat bole + split-open teal cleft + hanging moss; no leaves",
-  "stack": "seats_16/stacks/forest_03_hollow_oak_stack.png",
-  "footprint_px": [
-    411,
-    403
-  ],
-  "footprint_m": [
-    69.9,
-    68.5
-  ],
-  "locked": true,
-  "locked_at": "2026-12-01T17:22:00-08:00"
+ "id": "forest_03_hollow_oak",
+ "slices": 137,
+ "layer_height_m": 0.3,
+ "layer_height_px": 2.5,
+ "height_m": 41.1,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  70144,
+  512
+ ],
+ "tile_m": 87.04,
+ "meters_per_pixel": 0.17,
+ "blender": "4.2.3 LTS",
+ "engine": "BLENDER_EEVEE_NEXT",
+ "samples_slice": 12,
+ "gtao_distance_m": 3.5,
+ "camera": "orthographic top-down, clip band = 0.3 m/layer, ortho_scale = 87.04 m",
+ "fill": "3D surface voxelize + exterior flood-fill; interiors inpainted from EEVEE surface shading",
+ "note": "Major-Oak wide squat bole + split-open teal cleft + hanging moss; no leaves",
+ "stack": "seats_16/stacks/forest_03_hollow_oak_stack.png",
+ "footprint_px": [
+  413,
+  403
+ ],
+ "footprint_m": [
+  69.9,
+  68.5
+ ],
+ "locked": true,
+ "locked_at": "2026-12-01T17:22:00-08:00",
+ "top_occupied_layer": 136,
+ "bottom_occupied_layer": 0,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_03_hollow_oak_team.png",
+  "glow_mask": "forest_03_hollow_oak_glow.png",
+  "notes": {
+   "6_flag_pole": {
+    "x": 366,
+    "y": 136,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 162.8,
+     "count": 26,
+     "points": [
+      [
+       130.6,
+       130.4,
+       13.0
+      ],
+      [
+       201.2,
+       424.0,
+       6.0
+      ],
+      [
+       303.7,
+       99.3,
+       126.7
+      ],
+      [
+       141.8,
+       158.4,
+       127.3
+      ],
+      [
+       81.8,
+       293.5,
+       11.7
+      ],
+      [
+       410.5,
+       267.5,
+       12.2
+      ],
+      [
+       154.4,
+       364.9,
+       13.5
+      ],
+      [
+       236.5,
+       431.9,
+       10.6
+      ],
+      [
+       145.8,
+       123.3,
+       6.8
+      ],
+      [
+       147.9,
+       384.5,
+       6.5
+      ],
+      [
+       188.0,
+       393.7,
+       13.3
+      ],
+      [
+       122.3,
+       152.2,
+       12.1
+      ],
+      [
+       110.4,
+       313.3,
+       9.6
+      ],
+      [
+       181.2,
+       116.3,
+       13.9
+      ],
+      [
+       375.1,
+       385.4,
+       14.5
+      ],
+      [
+       117.0,
+       190.9,
+       7.7
+      ],
+      [
+       109.7,
+       206.1,
+       14.0
+      ],
+      [
+       123.4,
+       339.0,
+       6.3
+      ],
+      [
+       180.3,
+       411.4,
+       6.2
+      ],
+      [
+       406.0,
+       284.9,
+       14.7
+      ],
+      [
+       107.0,
+       328.2,
+       77.9
+      ],
+      [
+       112.1,
+       164.3,
+       9.2
+      ],
+      [
+       360.1,
+       401.2,
+       6.0
+      ],
+      [
+       312.9,
+       113.8,
+       9.8
+      ],
+      [
+       424.2,
+       271.1,
+       13.1
+      ],
+      [
+       232.4,
+       101.7,
+       7.8
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      389.0,
+      135.0,
+      25
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1685,
+  "glow_texels": 1166,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

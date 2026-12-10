@@ -1,0 +1,44 @@
+/* AuroraVeil 1.0 launch (Jordan, Dec 9 2026, 9:13 PM; Jared Dunn's launch look): the brass "1.0" plaque, the cream
+   "Under construction" tag and the once-per-visitor touches. Everything stays inside its card: no layout shift. */
+.wg-plaque{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;white-space:nowrap;
+  font:900 1em/1 "WGB Display","Noto Serif Display",Georgia,serif;letter-spacing:.04em;color:#2a1608;text-transform:none;text-shadow:0 1px 0 rgba(255,236,200,.55);
+  background:linear-gradient(#f2c06e,#c4852f);border:1px solid #f3cf86;border-radius:999px;padding:.32em .78em .28em;
+  box-shadow:0 2px 0 rgba(90,50,16,.55),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,244,214,.65)}
+.wg-plaque::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 30%,rgba(255,250,236,.85) 48%,transparent 64%);transform:translateX(-130%);pointer-events:none}
+.wg-plaque.is-shimmer::after{animation:wg-plaque-shimmer .9s ease-in-out 1 forwards}
+@keyframes wg-plaque-shimmer{to{transform:translateX(130%)}}
+.wg-tag{display:inline-flex;align-items:center;white-space:nowrap;font:700 .5em/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;color:#2a1608;
+  background:#eee4cf;border:1px solid #c4852f;border-radius:3px;padding:.28em .7em;box-shadow:0 3px 10px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.wg-tag::before{content:"";position:absolute;left:-6px;top:3px;width:22px;height:5px;transform:rotate(-38deg);background:repeating-linear-gradient(90deg,#c4852f 0 4px,#eee4cf 4px 8px);opacity:.9}
+/* carousel: top-right of the slide, inset ~3% (the buttons are on the left) */
+.wgc-mark{position:absolute;z-index:3;top:3.5%;right:3%;font-size:clamp(13px,1.45vw,17px);pointer-events:none}
+.wgc-mark.wg-tag{font-size:clamp(9px,.95vw,11.5px)}
+/* the polish-gleam: one soft diagonal band across the AuroraVeil slide, then the fingertip twinkle on the plaque */
+.wgc-gleam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0}
+.wgc-gleam::before{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-40%;transform:skewX(-18deg);
+  background:linear-gradient(90deg,rgba(255,226,180,0),rgba(255,236,206,.28) 45%,rgba(255,248,232,.42) 50%,rgba(255,236,206,.28) 55%,rgba(255,226,180,0))}
+.wgc-slide.is-gleam .wgc-gleam{opacity:1}
+.wgc-slide.is-gleam .wgc-gleam::before{animation:wgc-gleam 1.5s cubic-bezier(.4,.1,.3,1) 1 forwards}
+@keyframes wgc-gleam{to{left:110%}}
+.wg-spark{position:absolute;width:0;height:0;pointer-events:none;z-index:4}
+.wg-spark i{position:absolute;left:0;top:0;display:block;transform:translate(-50%,-50%);border-radius:50%;opacity:0}
+.wg-spark .core{width:18px;height:18px;background:radial-gradient(circle,#fff 0,rgba(255,244,222,.95) 25%,rgba(255,214,150,.5) 55%,rgba(255,190,110,0) 75%)}
+.wg-spark .ray{width:72px;height:4px;background:radial-gradient(closest-side,#fff,rgba(255,236,200,.7) 40%,rgba(255,220,160,0))}
+.wg-spark .ray.v{rotate:90deg}
+.wg-spark .ray.d1{rotate:45deg;scale:.6}
+.wg-spark .ray.d2{rotate:-45deg;scale:.6}
+.wg-spark.is-on i{animation:wg-spark .45s ease-out 1 forwards}
+@keyframes wg-spark{0%{opacity:0;scale:.3}35%{opacity:1;scale:1.15}100%{opacity:0;scale:.9}}
+.wgc-btn.play{position:relative}
+.wg-spark{z-index:4}
+@media (prefers-reduced-motion:reduce){
+  .wgc-slide.is-gleam .wgc-gleam::before,.wg-plaque.is-shimmer::after,.wg-spark.is-on i{animation:none}
+  .wgc-slide.is-gleam .wgc-gleam{opacity:0}
+  .wg-plaque.is-fade{animation:wg-fade .6s ease-out 1}
+}
+@keyframes wg-fade{from{opacity:.35}to{opacity:1}}
+/* the game page: the plaque right after the h1, on its line */
+.gp-hero h1:has(.wg-plaque){display:flex;align-items:center;gap:.28em;white-space:nowrap}
+.gp-hero h1 .wg-plaque{font-size:.34em;letter-spacing:.04em;flex:none}
+@media (max-width:640px){.gp-hero h1:has(.wg-plaque){flex-wrap:wrap;white-space:normal}}
+.gp-play{position:relative}

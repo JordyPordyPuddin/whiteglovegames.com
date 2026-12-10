@@ -19,8 +19,8 @@
  "top_occupied_layer": 86,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  338,
-  337
+  362,
+  355
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch3/forest_04_whispering_spring.blend",
@@ -93,5 +93,290 @@
   "grotto_roof_texels_above_L27": 10192
  },
  "recombine_exact": true,
- "stack_sha1": "e8ca1ec6be004d71"
+ "stack_sha1": "e8ca1ec6be004d71",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_04_whispering_spring_team.png",
+  "glow_mask": "forest_04_whispering_spring_glow.png",
+  "notes": {
+   "3_rivulets": {
+    "sources": 14,
+    "rivulets": 11,
+    "rivulet_len_px": [
+     37,
+     23,
+     29,
+     47,
+     36,
+     20,
+     24,
+     34,
+     16,
+     17,
+     60
+    ],
+    "waterfalls": 16,
+    "waterfall_list": [
+     {
+      "x": 312,
+      "y": 244,
+      "top": 21,
+      "bottom": 15
+     },
+     {
+      "x": 299,
+      "y": 312,
+      "top": 24,
+      "bottom": 17
+     },
+     {
+      "x": 283,
+      "y": 206,
+      "top": 22,
+      "bottom": 16
+     },
+     {
+      "x": 287,
+      "y": 238,
+      "top": 30,
+      "bottom": 27
+     },
+     {
+      "x": 293,
+      "y": 232,
+      "top": 22,
+      "bottom": 16
+     },
+     {
+      "x": 298,
+      "y": 227,
+      "top": 9,
+      "bottom": 4
+     },
+     {
+      "x": 234,
+      "y": 226,
+      "top": 78,
+      "bottom": 48
+     },
+     {
+      "x": 232,
+      "y": 219,
+      "top": 45,
+      "bottom": 41
+     },
+     {
+      "x": 233,
+      "y": 218,
+      "top": 41,
+      "bottom": 38
+     },
+     {
+      "x": 268,
+      "y": 244,
+      "top": 52,
+      "bottom": 49
+     },
+     {
+      "x": 276,
+      "y": 236,
+      "top": 43,
+      "bottom": 37
+     },
+     {
+      "x": 282,
+      "y": 230,
+      "top": 33,
+      "bottom": 27
+     },
+     {
+      "x": 237,
+      "y": 301,
+      "top": 40,
+      "bottom": 28
+     },
+     {
+      "x": 278,
+      "y": 218,
+      "top": 38,
+      "bottom": 29
+     },
+     {
+      "x": 291,
+      "y": 205,
+      "top": 6,
+      "bottom": 2
+     },
+     {
+      "x": 228,
+      "y": 242,
+      "top": 72,
+      "bottom": 59
+     }
+    ],
+    "wet_rock_voxels": 9350
+   },
+   "6_flag_pole": {
+    "x": 386,
+    "y": 356,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 176.1,
+     "count": 26,
+     "points": [
+      [
+       121.2,
+       121.0,
+       13.0
+      ],
+      [
+       197.1,
+       436.7,
+       6.0
+      ],
+      [
+       307.6,
+       86.6,
+       8.7
+      ],
+      [
+       292.2,
+       419.3,
+       11.5
+      ],
+      [
+       430.1,
+       295.7,
+       10.2
+      ],
+      [
+       196.0,
+       98.5,
+       9.3
+      ],
+      [
+       336.5,
+       109.6,
+       8.4
+      ],
+      [
+       137.3,
+       113.0,
+       6.8
+      ],
+      [
+       139.4,
+       394.7,
+       6.5
+      ],
+      [
+       182.1,
+       405.6,
+       13.3
+      ],
+      [
+       435.4,
+       231.9,
+       11.4
+      ],
+      [
+       181.6,
+       106.6,
+       10.0
+      ],
+      [
+       120.8,
+       351.0,
+       14.7
+      ],
+      [
+       384.9,
+       125.6,
+       7.2
+      ],
+      [
+       435.7,
+       191.2,
+       11.1
+      ],
+      [
+       323.8,
+       435.4,
+       11.0
+      ],
+      [
+       98.3,
+       182.2,
+       9.7
+      ],
+      [
+       80.0,
+       292.2,
+       8.9
+      ],
+      [
+       95.0,
+       334.0,
+       13.9
+      ],
+      [
+       100.8,
+       157.1,
+       9.2
+      ],
+      [
+       367.8,
+       412.1,
+       6.0
+      ],
+      [
+       317.8,
+       101.4,
+       9.8
+      ],
+      [
+       230.4,
+       88.6,
+       7.8
+      ],
+      [
+       330.3,
+       412.4,
+       14.5
+      ],
+      [
+       164.4,
+       400.2,
+       14.6
+      ],
+      [
+       93.1,
+       357.0,
+       6.6
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      409.0,
+      355.0,
+      25
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1784,
+  "glow_texels": 1265,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

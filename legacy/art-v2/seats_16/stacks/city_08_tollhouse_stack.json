@@ -19,8 +19,8 @@
  "top_occupied_layer": 79,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  224,
-  224
+  238,
+  238
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch2/city_08_tollhouse.blend",
@@ -304,5 +304,110 @@
  },
  "stack_role": "rest composite (hero + bells/booms at the emitter rest pose) - for static board renders",
  "base_role": "hero without bells/booms - pass as setSeatHero layers (the emitters draw the sprites)",
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_08_tollhouse_team.png",
+  "glow_mask": "city_08_tollhouse_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 326,
+     "y": 186,
+     "mount_layer": 80,
+     "top_layer": 94,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 136,
+    "y": 136,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      314.9,
+      314.9,
+      37
+     ],
+     "post": [
+      328,
+      328,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      167.8,
+      343.2,
+      52
+     ],
+     "post": [
+      154,
+      356,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      196.8,
+      196.8,
+      36
+     ],
+     "post": [
+      183,
+      183,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      343.2,
+      167.8,
+      52
+     ],
+     "post": [
+      356,
+      154,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      196.8,
+      196.8,
+      36
+     ],
+     "bulbs": 21
+    }
+   ]
+  },
+  "team_texels": 1804,
+  "glow_texels": 1106,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

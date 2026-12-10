@@ -42,8 +42,16 @@ const GAMES = {
     title: "AuroraVeil",
     gameId: "legacy",
     hero: "legacy",
+    // AuroraVeil 1.0 (Jordan, Dec 9 2026, 9:13 PM): the brass plaque after the h1 and the launch touches (assets/wgb/launch.*)
+    badge: "1.0",
     shots: ["legacy-table", "showcase/legacy-2", "showcase/legacy-3"],
     news: [
+      ["Dec 9, 2026", [
+        "AuroraVeil 1.0.",
+        "Each player's set has 18 personal tiles: 16 that mix City and Forest sides, and two four-way dead ends, one all Forest and one all City.",
+        "A City walled shut with no gate scores no crowns. It still pays the closer's coins.",
+        "New art for the Mana Pool, Great Willow and White Stag's Meadow Seats, and for both dead-end tiles.",
+      ]],
       ["Dec 9, 2026", [
         "Legacy is now AuroraVeil.",
         "Game Setup no longer asks for a round limit.",
@@ -90,7 +98,7 @@ const page = (id, g) => {
   <meta name="description" content="${g.title}, a table game from White Glove Games.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/wgb/game.css">
+  <link rel="stylesheet" href="/assets/wgb/game.css">${g.badge ? `\n  <link rel="stylesheet" href="/assets/wgb/launch.css">` : ""}
   <meta property="og:title" content="${g.title} · White Glove Games">
   <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_${g.hero ?? id}.jpg">
   <script>
@@ -109,9 +117,9 @@ const page = (id, g) => {
   </header>
   <main id="main">
     <section class="gp-hero" data-game="${id}">
-      <picture><source type="image/webp" srcset="/assets/img/hero_${g.hero ?? id}.webp"><img src="/assets/img/hero_${g.hero ?? id}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <picture><source type="image/webp" srcset="/assets/img/hero_${g.hero ?? id}.webp"><img src="/assets/img/hero_${g.hero ?? id}.jpg" alt="${g.badge ? `${g.title} ${g.badge}` : ""}" width="1920" height="1080" fetchpriority="high"></picture>
       <div class="gp-hero-in">
-        <h1>${g.title}</h1>
+        <h1>${g.title}${g.badge ? ` <span class="wg-plaque">${g.badge}</span>` : ""}</h1>
         <a class="gp-play" href="/table/?game=${g.gameId ?? id}">Play</a>
       </div>
     </section>
@@ -135,7 +143,7 @@ const page = (id, g) => {
       <p>© 2026 White Glove Games.</p>
       <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/auroraveil/rules/">AuroraVeil Rules</a></p>
     </div>
-  </footer>
+  </footer>${g.badge ? `\n  <script type="module">\n    import { initLaunchPage } from "/assets/wgb/launch.js";\n    initLaunchPage();\n  </script>` : ""}
 </body>
 </html>
 `;

@@ -19,8 +19,8 @@
  "top_occupied_layer": 75,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  216,
-  216
+  255,
+  234
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch1/city_01_clockwork_market.blend",
@@ -159,5 +159,110 @@
    }
   }
  },
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_01_clockwork_market_team.png",
+  "glow_mask": "city_01_clockwork_market_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 256,
+     "y": 256,
+     "mount_layer": 76,
+     "top_layer": 90,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 376,
+    "y": 136,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      307.1,
+      307.1,
+      26
+     ],
+     "post": [
+      320,
+      320,
+      14
+     ],
+     "bulbs": 2
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      203.9,
+      307.1,
+      25
+     ],
+     "post": [
+      190,
+      320,
+      14
+     ],
+     "bulbs": 2
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      204.6,
+      204.6,
+      24
+     ],
+     "post": [
+      191,
+      191,
+      14
+     ],
+     "bulbs": 3
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      307.1,
+      203.9,
+      25
+     ],
+     "post": [
+      320,
+      190,
+      14
+     ],
+     "bulbs": 2
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      307.1,
+      203.9,
+      25
+     ],
+     "bulbs": 21
+    }
+   ]
+  },
+  "team_texels": 1462,
+  "glow_texels": 854,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

@@ -19,8 +19,8 @@
  "top_occupied_layer": 99,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  226,
-  184
+  264,
+  209
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch1/city_06_guild_hall.blend",
@@ -270,5 +270,100 @@
    }
   }
  },
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_06_guild_hall_team.png",
+  "glow_mask": "city_06_guild_hall_glow.png",
+  "notes": {
+   "5_weather_vane": {
+    "existing": true,
+    "note": "Guild Hall already carries the delivered brass arrow vane (split city_06_vane, hub (256,196) L104, in the full composite); kept, not doubled"
+   },
+   "6_flag_pole": {
+    "x": 380,
+    "y": 380,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      312.8,
+      310.2,
+      24
+     ],
+     "post": [
+      326,
+      323,
+      10
+     ],
+     "bulbs": 1
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      198.2,
+      310.2,
+      24
+     ],
+     "post": [
+      184,
+      323,
+      10
+     ],
+     "bulbs": 2
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      204.6,
+      202.0,
+      24
+     ],
+     "post": [
+      191,
+      188,
+      10
+     ],
+     "bulbs": 2
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      306.4,
+      202.0,
+      24
+     ],
+     "post": [
+      319,
+      188,
+      10
+     ],
+     "bulbs": 1
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      312.8,
+      310.2,
+      24
+     ],
+     "bulbs": 21
+    }
+   ]
+  },
+  "team_texels": 1391,
+  "glow_texels": 769,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

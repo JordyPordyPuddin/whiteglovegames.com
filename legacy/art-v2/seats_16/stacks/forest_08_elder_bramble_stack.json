@@ -22,8 +22,8 @@
  "top_occupied_layer": 81,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  294,
-  331
+  363,
+  344
  ],
  "blend": "blender/great_willow_hero/great_willow_hero.blend",
  "built_by": "blender/great_willow_hero (gw_common, tile_great_willow, build_great_willow_hero, slice_great_willow, render_stills)",
@@ -38,5 +38,173 @@
  "modular_animation_parts_not_shipped": "willow_trunk_stack, 17 willow_plumes/*, booby/* (need a runtime this engine does not have)",
  "slot_name_note": "repo slot keeps forest_08_elder_bramble (engine id c-bramble); display name Great Willow is a separate text change",
  "stack_sha1": "20321183efb61e4e",
- "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the Great Willow live"
+ "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the Great Willow live",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_08_elder_bramble_team.png",
+  "glow_mask": "forest_08_elder_bramble_glow.png",
+  "notes": {
+   "6_flag_pole": {
+    "x": 396,
+    "y": 396,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 169.5,
+     "count": 26,
+     "points": [
+      [
+       119.8,
+       133.6,
+       13.0
+      ],
+      [
+       193.1,
+       438.5,
+       6.0
+      ],
+      [
+       299.7,
+       100.9,
+       8.7
+      ],
+      [
+       284.7,
+       420.9,
+       11.5
+      ],
+      [
+       417.7,
+       302.2,
+       10.2
+      ],
+      [
+       411.3,
+       276.0,
+       12.2
+      ],
+      [
+       143.8,
+       377.8,
+       13.5
+      ],
+      [
+       135.5,
+       126.1,
+       6.8
+      ],
+      [
+       137.6,
+       397.7,
+       6.5
+      ],
+      [
+       179.0,
+       407.8,
+       13.3
+      ],
+      [
+       111.0,
+       156.1,
+       12.1
+      ],
+      [
+       98.1,
+       323.8,
+       9.6
+      ],
+      [
+       172.0,
+       118.4,
+       13.9
+      ],
+      [
+       373.6,
+       398.4,
+       14.5
+      ],
+      [
+       104.9,
+       196.0,
+       7.7
+      ],
+      [
+       97.3,
+       211.9,
+       14.0
+      ],
+      [
+       111.7,
+       350.6,
+       6.3
+      ],
+      [
+       80.5,
+       298.8,
+       8.9
+      ],
+      [
+       94.9,
+       339.1,
+       13.9
+      ],
+      [
+       100.4,
+       168.7,
+       9.2
+      ],
+      [
+       358.0,
+       414.7,
+       6.0
+      ],
+      [
+       309.4,
+       115.5,
+       9.8
+      ],
+      [
+       424.9,
+       279.7,
+       13.1
+      ],
+      [
+       303.1,
+       422.5,
+       7.6
+      ],
+      [
+       414.7,
+       208.3,
+       9.1
+      ],
+      [
+       67.4,
+       239.6,
+       12.7
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      419.0,
+      395.0,
+      25
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1784,
+  "glow_texels": 1265,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

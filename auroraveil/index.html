@@ -8,6 +8,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/wgb/game.css">
+  <link rel="stylesheet" href="/assets/wgb/launch.css">
   <meta property="og:title" content="AuroraVeil · White Glove Games">
   <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_legacy.jpg">
   <script>
@@ -26,9 +27,9 @@
   </header>
   <main id="main">
     <section class="gp-hero" data-game="auroraveil">
-      <picture><source type="image/webp" srcset="/assets/img/hero_legacy.webp"><img src="/assets/img/hero_legacy.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <picture><source type="image/webp" srcset="/assets/img/hero_legacy.webp"><img src="/assets/img/hero_legacy.jpg" alt="AuroraVeil 1.0" width="1920" height="1080" fetchpriority="high"></picture>
       <div class="gp-hero-in">
-        <h1>AuroraVeil</h1>
+        <h1>AuroraVeil <span class="wg-plaque">1.0</span></h1>
         <a class="gp-play" href="/table/?game=legacy">Play</a>
       </div>
     </section>
@@ -41,6 +42,7 @@
     </section>
     <section class="gp-news" aria-labelledby="news">
       <h2 id="news">News &amp; Release Notes</h2>
+        <article class="gp-note"><h3><time datetime="2026-12-09">Dec 9, 2026</time></h3><ul><li>AuroraVeil 1.0.</li><li>Each player's set has 18 personal tiles: 16 that mix City and Forest sides, and two four-way dead ends, one all Forest and one all City.</li><li>A City walled shut with no gate scores no crowns. It still pays the closer's coins.</li><li>New art for the Mana Pool, Great Willow and White Stag's Meadow Seats, and for both dead-end tiles.</li></ul></article>
         <article class="gp-note"><h3><time datetime="2026-12-09">Dec 9, 2026</time></h3><ul><li>Legacy is now AuroraVeil.</li><li>Game Setup no longer asks for a round limit.</li><li>The top ribbon shows the lowest tile bag at the table when someone has fewer tiles left than you; the count turns red from 3 down to 1.</li><li>Everyone at the table sees a drawn tile from the moment it is drawn.</li></ul></article>
         <article class="gp-note"><h3><time datetime="2026-12-03">Dec 3, 2026</time></h3><ul><li>Personal tiles sit on the table as 16 full-height 3D stacks.</li><li>Money and Mana pay out as coins, and points as crowns: first for touching sides and Seat path bonuses, then a crown when a City is walled shut. Active Seats add their crowns at the end of the game.</li><li>A City Seat only scores a tile when the path enters that tile's City portion; the path may still run through the Forest. Forest Seat paths continue across Forest-to-Forest meetings and stop where two City sides meet.</li><li>Everyone sits at their player's colour.</li></ul></article>
         <article class="gp-note"><h3><time datetime="2026-12-02">Dec 2, 2026</time></h3><ul><li>Cardless rules: every player lays tiles from a personal bag of 16 unique tiles, each side City or Forest.</li><li>The game ends only when a player's personal tile bag is empty; the round is finished so everyone gets the same number of turns. A round limit is the safety stop.</li><li>Painted tiles, Seats of Power, owner flags and the Guild Hall weather vane, with the Seat animations (smoke, wind and the vane's spin).</li><li>Play opens the shared table in solo mode, straight into AuroraVeil's Game Setup: 2 to 4 seats, CPU fill, and a round limit. The Online switch on the table makes a room code for friends.</li></ul></article>
@@ -58,5 +60,9 @@
       <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/auroraveil/rules/">AuroraVeil Rules</a></p>
     </div>
   </footer>
+  <script type="module">
+    import { initLaunchPage } from "/assets/wgb/launch.js";
+    initLaunchPage();
+  </script>
 </body>
 </html>

@@ -194,7 +194,9 @@
       ]
      }
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_01_clockwork_market_team.png",
+   "glow_mask": "seats_16/stacks/city_01_clockwork_market_glow.png"
   },
   "city_02_bell_church": {
    "call": "setSeatHero('city_02_bell_church', { layers, splits: { 'city_02_bells': true }, moss: null })",
@@ -479,7 +481,9 @@
     "path": "seats_16/stacks/city_02_bell_church_stack.png",
     "frames": 134,
     "note": "base + sprites at the emitter rest pose (board renders); restamp check exact"
-   }
+   },
+   "team_mask": "seats_16/stacks/city_02_bell_church_team.png",
+   "glow_mask": "seats_16/stacks/city_02_bell_church_glow.png"
   },
   "city_03_high_court": {
    "call": "setSeatHero('city_03_high_court', { layers, moss: null })",
@@ -552,7 +556,9 @@
       94
      ]
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_03_high_court_team.png",
+   "glow_mask": "seats_16/stacks/city_03_high_court_glow.png"
   },
   "city_04_brass_mint": {
    "call": "setSeatHero('city_04_brass_mint', { layers, moss: null })",
@@ -642,7 +648,9 @@
       1
      ]
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_04_brass_mint_team.png",
+   "glow_mask": "seats_16/stacks/city_04_brass_mint_glow.png"
   },
   "city_05_steam_foundry": {
    "call": "setSeatHero('city_05_steam_foundry', { layers, splits: { 'city_05_hoist': true }, moss: null })",
@@ -747,7 +755,9 @@
       "shuttle_sweep_foreign_texels": 0
      }
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_05_steam_foundry_team.png",
+   "glow_mask": "seats_16/stacks/city_05_steam_foundry_glow.png"
   },
   "city_06_guild_hall": {
    "call": "setSeatHero('city_06_guild_hall', { layers, splits: { 'city_06_banners': true, 'city_06_vane': true }, moss: null })",
@@ -1134,7 +1144,9 @@
       }
      ]
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_06_guild_hall_team.png",
+   "glow_mask": "seats_16/stacks/city_06_guild_hall_glow.png"
   },
   "city_07_watchtower": {
    "call": "setSeatHero('city_07_watchtower', { layers, splits: { 'city_07_lantern': true }, moss: null })",
@@ -1235,7 +1247,9 @@
       "lantern_top_visible_fraction": 0.424
      }
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/city_07_watchtower_team.png",
+   "glow_mask": "seats_16/stacks/city_07_watchtower_glow.png"
   },
   "city_08_tollhouse": {
    "call": "setSeatHero('city_08_tollhouse', { layers, splits: { 'city_08_booms': true }, moss: null })",
@@ -1556,7 +1570,9 @@
     "path": "seats_16/stacks/city_08_tollhouse_stack.png",
     "frames": 80,
     "note": "base + sprites at the emitter rest pose (board renders); restamp check exact"
-   }
+   },
+   "team_mask": "seats_16/stacks/city_08_tollhouse_team.png",
+   "glow_mask": "seats_16/stacks/city_08_tollhouse_glow.png"
   },
   "forest_01_mana_pool": {
    "call": "setSeatHero('forest_01_mana_pool', { layers, moss: null })",
@@ -1776,7 +1792,9 @@
     },
     "splits": {},
     "hero": "amethyst_hero_rest"
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_01_mana_pool_team.png",
+   "glow_mask": "seats_16/stacks/forest_01_mana_pool_glow.png"
   },
   "forest_02_white_stags_meadow": {
    "call": "setSeatHero('forest_02_white_stags_meadow', { layers, splits: {}, moss: null })",
@@ -1794,7 +1812,9 @@
     "note": "first stack for White Stag's Meadow: full-tile prelit meadow + White Stag rest pose (horizon-scan, voxel frame 340). Approved live by Jordan Dec 9 2026 5:24 PM"
    },
    "splits": {},
-   "split_stacks": {}
+   "split_stacks": {},
+   "team_mask": "seats_16/stacks/forest_02_white_stags_meadow_team.png",
+   "glow_mask": "seats_16/stacks/forest_02_white_stags_meadow_glow.png"
   },
   "forest_04_whispering_spring": {
    "call": "setSeatHero('forest_04_whispering_spring', { layers, moss: null })",
@@ -1921,7 +1941,9 @@
      "grotto_roof_texels_above_L27": 10192
     },
     "splits": {}
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_04_whispering_spring_team.png",
+   "glow_mask": "seats_16/stacks/forest_04_whispering_spring_glow.png"
   },
   "forest_05_toadstool_ring": {
    "call": "setSeatHero('forest_05_toadstool_ring', { layers, splits: { 'forest_05_cap_ids': true }, moss: null })",
@@ -2410,7 +2432,9 @@
       "id_alpha_subset_of_hero_alpha": true
      }
     }
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_05_toadstool_ring_team.png",
+   "glow_mask": "seats_16/stacks/forest_05_toadstool_ring_glow.png"
   },
   "forest_06_root_bridge": {
    "call": "setSeatHero('forest_06_root_bridge', { layers, moss: null })",
@@ -2521,7 +2545,9 @@
      ]
     },
     "splits": {}
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_06_root_bridge_team.png",
+   "glow_mask": "seats_16/stacks/forest_06_root_bridge_glow.png"
   },
   "forest_07_moonstone_ring": {
    "call": "setSeatHero('forest_07_moonstone_ring', { layers, moss: null })",
@@ -2579,8 +2605,8 @@
     ],
     "rune_procession": 50,
     "altar": [
-     288,
-     264
+     256,
+     256
     ],
     "altar_breath": [
      0,
@@ -2767,7 +2793,9 @@
      "rune_texels_L50": 80
     },
     "splits": {}
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_07_moonstone_ring_team.png",
+   "glow_mask": "seats_16/stacks/forest_07_moonstone_ring_glow.png"
   },
   "forest_08_elder_bramble": {
    "call": "setSeatHero('forest_08_elder_bramble', { layers, moss: null })",
@@ -2858,8 +2886,8 @@
     ]
    },
    "validation": {
-    "top_occupied_layer": 80,
-    "spec_layers": 81,
+    "top_occupied_layer": 81,
+    "spec_layers": 84,
     "open_columns": 0,
     "recombine_exact": true,
     "road_check_ok": true,
@@ -3072,7 +3100,9 @@
     "path": "seats_16/stacks/forest_08_elder_bramble_stack.png",
     "frames": 84,
     "note": "same bytes as base_stack (Great Willow rest pose)"
-   }
+   },
+   "team_mask": "seats_16/stacks/forest_08_elder_bramble_team.png",
+   "glow_mask": "seats_16/stacks/forest_08_elder_bramble_glow.png"
   }
  },
  "setFlagStack": {

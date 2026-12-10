@@ -19,7 +19,7 @@
  "top_occupied_layer": 94,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  312,
+  333,
   312
  ],
  "blender": "4.2.3 LTS",
@@ -62,5 +62,110 @@
   ]
  },
  "recombine_exact": true,
- "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)"
+ "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_03_high_court_team.png",
+  "glow_mask": "city_03_high_court_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 256,
+     "y": 256,
+     "mount_layer": 95,
+     "top_layer": 109,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 406,
+    "y": 196,
+    "base_layer": 1,
+    "top_layer": 45,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      312.1,
+      312.1,
+      28
+     ],
+     "post": [
+      342,
+      342,
+      13
+     ],
+     "bulbs": 7
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      198.9,
+      312.1,
+      27
+     ],
+     "post": [
+      168,
+      342,
+      13
+     ],
+     "bulbs": 10
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      199.6,
+      199.6,
+      27
+     ],
+     "post": [
+      169,
+      169,
+      13
+     ],
+     "bulbs": 9
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      312.1,
+      198.9,
+      27
+     ],
+     "post": [
+      342,
+      168,
+      13
+     ],
+     "bulbs": 10
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      312.1,
+      198.9,
+      27
+     ],
+     "bulbs": 23
+    }
+   ]
+  },
+  "team_texels": 2345,
+  "glow_texels": 1717,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

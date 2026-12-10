@@ -60,5 +60,173 @@
  "base_stack": "seats_16/stacks/forest_02_white_stags_meadow_stack.png",
  "splits": {},
  "slab_top": "kit/tiles/central/forest/white_stags_meadow.png = staged AuroraVeil_forest_02_white_stags_meadow_topdown.png (converted RGBA->RGB, alpha was 255 everywhere)",
- "stack_sha1_file": "67ed2931e74bc591"
+ "stack_sha1_file": "67ed2931e74bc591",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_02_white_stags_meadow_team.png",
+  "glow_mask": "forest_02_white_stags_meadow_glow.png",
+  "notes": {
+   "6_flag_pole": {
+    "x": 144,
+    "y": 149,
+    "base_layer": 1,
+    "top_layer": 45,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 171.1,
+     "count": 26,
+     "points": [
+      [
+       124.7,
+       124.5,
+       24.0
+      ],
+      [
+       198.6,
+       432.0,
+       42.0
+      ],
+      [
+       306.2,
+       91.4,
+       11.7
+      ],
+      [
+       291.1,
+       414.4,
+       11.5
+      ],
+      [
+       425.2,
+       294.6,
+       32.2
+      ],
+      [
+       418.8,
+       268.1,
+       12.2
+      ],
+      [
+       148.7,
+       370.9,
+       13.5
+      ],
+      [
+       140.5,
+       116.9,
+       31.8
+      ],
+      [
+       142.6,
+       390.9,
+       9.5
+      ],
+      [
+       184.3,
+       401.2,
+       27.3
+      ],
+      [
+       115.8,
+       147.1,
+       23.1
+      ],
+      [
+       102.7,
+       316.4,
+       9.6
+      ],
+      [
+       177.3,
+       109.0,
+       16.9
+      ],
+      [
+       380.7,
+       391.5,
+       14.5
+      ],
+      [
+       109.5,
+       187.4,
+       7.7
+      ],
+      [
+       101.8,
+       203.4,
+       14.0
+      ],
+      [
+       116.3,
+       343.5,
+       6.3
+      ],
+      [
+       84.9,
+       291.2,
+       8.9
+      ],
+      [
+       99.5,
+       331.8,
+       16.9
+      ],
+      [
+       105.0,
+       159.8,
+       19.2
+      ],
+      [
+       273.8,
+       70.6,
+       7.4
+      ],
+      [
+       315.9,
+       106.0,
+       12.8
+      ],
+      [
+       432.5,
+       271.9,
+       23.1
+      ],
+      [
+       309.6,
+       416.0,
+       7.6
+      ],
+      [
+       422.2,
+       199.8,
+       9.1
+      ],
+      [
+       71.8,
+       231.4,
+       12.7
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      167.0,
+      148.0,
+      26
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1784,
+  "glow_texels": 1265,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

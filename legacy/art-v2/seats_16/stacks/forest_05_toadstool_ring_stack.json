@@ -19,8 +19,8 @@
  "top_occupied_layer": 73,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  268,
-  270
+  396,
+  376
  ],
  "blender": "4.2.3 LTS",
  "blend": "blender/seats_batch3/forest_05_toadstool_ring.blend",
@@ -453,5 +453,183 @@
  "measured": {},
  "recombine_exact": true,
  "stack_sha1": "7564c4c9ff9b43c6",
- "note": "cap ids are a metadata map, not a subtraction: `layers` is the full composite"
+ "note": "cap ids are a metadata map, not a subtraction: `layers` is the full composite",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "forest_05_toadstool_ring_team.png",
+  "glow_mask": "forest_05_toadstool_ring_glow.png",
+  "notes": {
+   "1_forest_fade": {
+    "skirt_px": 30963,
+    "skirt_voxels": 66672,
+    "boulders": 22,
+    "ferns": 26,
+    "edge_radius_px": [
+     129.2,
+     130.6
+    ]
+   },
+   "6_flag_pole": {
+    "x": 308,
+    "y": 387,
+    "base_layer": 3,
+    "top_layer": 47,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "fae_motes",
+     "ring_radius_px": 187.1,
+     "count": 26,
+     "points": [
+      [
+       113.4,
+       113.2,
+       13.0
+      ],
+      [
+       193.7,
+       447.1,
+       6.0
+      ],
+      [
+       310.8,
+       76.1,
+       8.7
+      ],
+      [
+       294.5,
+       430.0,
+       11.5
+      ],
+      [
+       440.8,
+       298.1,
+       10.2
+      ],
+      [
+       192.1,
+       88.3,
+       9.3
+      ],
+      [
+       341.8,
+       100.0,
+       9.4
+      ],
+      [
+       130.3,
+       104.6,
+       6.8
+      ],
+      [
+       132.3,
+       403.1,
+       6.5
+      ],
+      [
+       177.2,
+       415.5,
+       13.3
+      ],
+      [
+       446.3,
+       230.4,
+       11.4
+      ],
+      [
+       176.7,
+       96.7,
+       10.0
+      ],
+      [
+       111.9,
+       357.3,
+       14.7
+      ],
+      [
+       392.6,
+       117.8,
+       7.2
+      ],
+      [
+       446.0,
+       187.5,
+       11.1
+      ],
+      [
+       327.7,
+       445.7,
+       11.0
+      ],
+      [
+       88.3,
+       177.5,
+       9.7
+      ],
+      [
+       69.3,
+       294.4,
+       8.9
+      ],
+      [
+       446.0,
+       216.2,
+       9.9
+      ],
+      [
+       91.6,
+       151.2,
+       9.2
+      ],
+      [
+       374.2,
+       421.0,
+       6.0
+      ],
+      [
+       321.9,
+       91.2,
+       9.8
+      ],
+      [
+       314.7,
+       431.1,
+       7.6
+      ],
+      [
+       158.5,
+       409.4,
+       14.6
+      ],
+      [
+       56.0,
+       229.2,
+       12.7
+      ],
+      [
+       75.8,
+       345.5,
+       9.7
+      ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      331.0,
+      386.0,
+      27
+     ],
+     "bulbs": 6
+    }
+   ]
+  },
+  "team_texels": 1786,
+  "glow_texels": 1265,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

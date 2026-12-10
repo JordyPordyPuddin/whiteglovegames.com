@@ -79,5 +79,110 @@
   ]
  },
  "recombine_exact": true,
- "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)"
+ "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)",
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_04_brass_mint_team.png",
+  "glow_mask": "city_04_brass_mint_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 252,
+     "y": 248,
+     "mount_layer": 63,
+     "top_layer": 77,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 288,
+    "y": 368,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      319.8,
+      319.8,
+      24
+     ],
+     "post": [
+      333,
+      333,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      191.9,
+      319.1,
+      24
+     ],
+     "post": [
+      178,
+      332,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      191.9,
+      191.9,
+      24
+     ],
+     "post": [
+      178,
+      178,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      319.1,
+      191.9,
+      24
+     ],
+     "post": [
+      332,
+      178,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      319.8,
+      319.8,
+      24
+     ],
+     "bulbs": 14
+    }
+   ]
+  },
+  "team_texels": 1556,
+  "glow_texels": 914,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }

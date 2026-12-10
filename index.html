@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="./assets/wgb/home.css">
   <link rel="stylesheet" href="./assets/wgb/banner.css">
   <link rel="stylesheet" href="./assets/wgb/carousel.css">
+  <link rel="stylesheet" href="./assets/wgb/launch.css">
   <meta property="og:title" content="White Glove Games">
   <meta property="og:description" content="White Glove Games">
-  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_kingmaker.jpg">
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_legacy.jpg">
 </head>
 <body class="home">
   <a class="skip" href="#games">Skip to the games</a>
@@ -38,41 +39,45 @@
     <section class="wgc" id="games" aria-roledescription="carousel" aria-label="Games">
       <div class="wgc-viewport" tabindex="0" aria-live="polite">
         <ul class="wgc-track">
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-game="kingmaker">
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 3, AuroraVeil 1.0" data-game="legacy">
+          <picture>
+            <source type="image/webp" srcset="./assets/img/hero_legacy.webp">
+            <img src="./assets/img/hero_legacy.jpg" alt="AuroraVeil 1.0" width="1920" height="1080" draggable="false">
+          </picture>
+          <span class="wgc-gleam" aria-hidden="true"></span>
+          <span class="wgc-mark wg-plaque">1.0</span>
+          <div class="wgc-actions">
+            <a class="wgc-btn" href="./auroraveil/">AuroraVeil</a>
+            <a class="wgc-btn play" href="./table/?game=legacy">Play Now</a>
+          </div>
+        </li>
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 3, KingMaker, under construction" data-game="kingmaker">
           <picture>
             <source type="image/webp" srcset="./assets/img/hero_kingmaker.webp">
-            <img src="./assets/img/hero_kingmaker.jpg" alt="" width="1920" height="1080" draggable="false">
+            <img src="./assets/img/hero_kingmaker.jpg" alt="KingMaker, under construction" width="1920" height="1080" fetchpriority="low" draggable="false">
           </picture>
+          <span class="wgc-mark wg-tag">Under construction</span>
           <div class="wgc-actions">
             <a class="wgc-btn" href="./kingmaker/">KingMaker</a>
             <a class="wgc-btn play" href="./table/?game=kingmaker">Play Now</a>
           </div>
         </li>
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-game="hedgerow">
+        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 3, HedgeRow, under construction" data-game="hedgerow">
           <picture>
             <source type="image/webp" srcset="./assets/img/hero_hedgerow.webp">
-            <img src="./assets/img/hero_hedgerow.jpg" alt="" width="1920" height="1080" fetchpriority="low" draggable="false">
+            <img src="./assets/img/hero_hedgerow.jpg" alt="HedgeRow, under construction" width="1920" height="1080" fetchpriority="low" draggable="false">
           </picture>
+          <span class="wgc-mark wg-tag">Under construction</span>
           <div class="wgc-actions">
             <a class="wgc-btn" href="./hedgerow/">HedgeRow</a>
             <a class="wgc-btn play" href="./table/?game=hedgerow">Play Now</a>
-          </div>
-        </li>
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-game="legacy">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/hero_legacy.webp">
-            <img src="./assets/img/hero_legacy.jpg" alt="" width="1920" height="1080" fetchpriority="low" draggable="false">
-          </picture>
-          <div class="wgc-actions">
-            <a class="wgc-btn" href="./auroraveil/">AuroraVeil</a>
-            <a class="wgc-btn play" href="./table/?game=legacy">Play Now</a>
           </div>
         </li>
         </ul>
       </div>
       <button class="wgc-arrow wgc-prev" type="button" aria-label="Previous game">&#8249;</button>
       <button class="wgc-arrow wgc-next" type="button" aria-label="Next game">&#8250;</button>
-      <div class="wgc-dots" role="tablist" aria-label="Choose a game"><button class="wgc-dot" type="button" role="tab" aria-label="KingMaker" aria-selected="true"></button><button class="wgc-dot" type="button" role="tab" aria-label="HedgeRow" aria-selected="false"></button><button class="wgc-dot" type="button" role="tab" aria-label="AuroraVeil" aria-selected="false"></button></div>
+      <div class="wgc-dots" role="tablist" aria-label="Choose a game"><button class="wgc-dot" type="button" role="tab" aria-label="AuroraVeil 1.0" aria-selected="true"></button><button class="wgc-dot" type="button" role="tab" aria-label="KingMaker, under construction" aria-selected="false"></button><button class="wgc-dot" type="button" role="tab" aria-label="HedgeRow, under construction" aria-selected="false"></button></div>
     </section>
   </main>
   <footer>
@@ -84,8 +89,10 @@
   <script type="module">
     import { initBanner } from "./assets/wgb/banner.js";
     import { initCarousel } from "./assets/wgb/carousel.js";
+    import { initLaunchCarousel } from "./assets/wgb/launch.js";
     initBanner(document.querySelector(".wgb"));
     initCarousel(document.querySelector(".wgc"));
+    initLaunchCarousel(document.querySelector(".wgc"));
   </script>
 </body>
 </html>

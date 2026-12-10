@@ -19,7 +19,7 @@
  "top_occupied_layer": 149,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  206,
+  216,
   206
  ],
  "blender": "4.2.3 LTS",
@@ -80,5 +80,110 @@
    }
   }
  },
- "recombine_exact": true
+ "recombine_exact": true,
+ "auroraveil_r2": {
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
+  "team_mask": "city_07_watchtower_team.png",
+  "glow_mask": "city_07_watchtower_glow.png",
+  "notes": {
+   "5_weather_vane_removed": {
+    "removed_voxels": 208,
+    "was": {
+     "x": 256,
+     "y": 256,
+     "mount_layer": 150,
+     "top_layer": 164,
+     "arrow_px": 21,
+     "voxels": 208
+    },
+    "why": "Jordan, Dec 9 8:38 PM PT: vane only on the Guild Hall",
+    "reverted_voxels": 208,
+    "kept_because_pole_or_lights_overlap": 0
+   },
+   "6_flag_pole": {
+    "x": 342,
+    "y": 326,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
+   },
+   "7_fairy_lights": [
+    {
+     "kind": "festoon",
+     "bearing": 45,
+     "apex": [
+      287.3,
+      287.3,
+      89
+     ],
+     "post": [
+      300,
+      300,
+      10
+     ],
+     "bulbs": 4
+    },
+    {
+     "kind": "festoon",
+     "bearing": 135,
+     "apex": [
+      225.1,
+      285.9,
+      89
+     ],
+     "post": [
+      211,
+      299,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 225,
+     "apex": [
+      225.1,
+      225.1,
+      89
+     ],
+     "post": [
+      211,
+      211,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "bearing": 315,
+     "apex": [
+      285.9,
+      225.1,
+      89
+     ],
+     "post": [
+      299,
+      211,
+      10
+     ],
+     "bulbs": 5
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      287.3,
+      287.3,
+      89
+     ],
+     "bulbs": 17
+    }
+   ]
+  },
+  "team_texels": 1804,
+  "glow_texels": 1053,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ }
 }
