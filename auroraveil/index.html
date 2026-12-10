@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AuroraVeil · White Glove Games</title>
+  <meta name="description" content="AuroraVeil, a table game from White Glove Games.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/wgb/game.css">
+  <meta property="og:title" content="AuroraVeil · White Glove Games">
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_legacy.jpg">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get("room") || q.get("join") || q.get("host") === "1") {
+        location.replace("/table/" + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body class="gp">
+  <header class="gp-top">
+    <a class="gp-back" href="/">&larr; White Glove Games</a>
+    <a class="gp-rules" href="/auroraveil/rules/">Rules</a>
+  </header>
+  <main id="main">
+    <section class="gp-hero" data-game="auroraveil">
+      <picture><source type="image/webp" srcset="/assets/img/hero_legacy.webp"><img src="/assets/img/hero_legacy.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <div class="gp-hero-in">
+        <h1>AuroraVeil</h1>
+        <a class="gp-play" href="/table/?game=legacy">Play</a>
+      </div>
+    </section>
+    <section class="gp-shots" aria-label="AuroraVeil screens">
+      <ul>
+          <li><img src="/assets/img/legacy-table.webp" alt="" width="1600" height="900" loading="eager"></li>
+          <li><img src="/assets/img/showcase/legacy-2.webp" alt="" width="1600" height="900" loading="lazy"></li>
+          <li><img src="/assets/img/showcase/legacy-3.webp" alt="" width="1600" height="900" loading="lazy"></li>
+      </ul>
+    </section>
+    <section class="gp-news" aria-labelledby="news">
+      <h2 id="news">News &amp; Release Notes</h2>
+        <article class="gp-note"><h3><time datetime="2026-12-09">Dec 9, 2026</time></h3><ul><li>Legacy is now AuroraVeil.</li><li>Game Setup no longer asks for a round limit.</li><li>The top ribbon shows the lowest tile bag at the table when someone has fewer tiles left than you; the count turns red from 3 down to 1.</li><li>Everyone at the table sees a drawn tile from the moment it is drawn.</li></ul></article>
+        <article class="gp-note"><h3><time datetime="2026-12-03">Dec 3, 2026</time></h3><ul><li>Personal tiles sit on the table as 16 full-height 3D stacks.</li><li>Money and Mana pay out as coins, and points as crowns: first for touching sides and Seat path bonuses, then a crown when a City is walled shut. Active Seats add their crowns at the end of the game.</li><li>A City Seat only scores a tile when the path enters that tile's City portion; the path may still run through the Forest. Forest Seat paths continue across Forest-to-Forest meetings and stop where two City sides meet.</li><li>Everyone sits at their player's colour.</li></ul></article>
+        <article class="gp-note"><h3><time datetime="2026-12-02">Dec 2, 2026</time></h3><ul><li>Cardless rules: every player lays tiles from a personal bag of 16 unique tiles, each side City or Forest.</li><li>The game ends only when a player's personal tile bag is empty; the round is finished so everyone gets the same number of turns. A round limit is the safety stop.</li><li>Painted tiles, Seats of Power, owner flags and the Guild Hall weather vane, with the Seat animations (smoke, wind and the vane's spin).</li><li>Play opens the shared table in solo mode, straight into AuroraVeil's Game Setup: 2 to 4 seats, CPU fill, and a round limit. The Online switch on the table makes a room code for friends.</li></ul></article>
+        <article class="gp-note"><h3><time datetime="2026-12-01">Dec 1, 2026</time></h3><ul><li>AuroraVeil (then called Legacy) opens to everyone.</li></ul></article>
+    </section>
+    <nav class="gp-links" aria-label="AuroraVeil">
+      <a class="gp-play" href="/table/?game=legacy">Play</a>
+      <a href="/auroraveil/rules/">AuroraVeil Rules</a>
+      <a href="/">Back to White Glove Games</a>
+    </nav>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 White Glove Games.</p>
+      <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/auroraveil/rules/">AuroraVeil Rules</a></p>
+    </div>
+  </footer>
+</body>
+</html>

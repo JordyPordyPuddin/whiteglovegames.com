@@ -1,4 +1,5 @@
-// Generates the three game details pages (/kingmaker/, /hedgerow/, /legacy/ index.html).
+// Generates the three game details pages (/kingmaker/, /hedgerow/, /auroraveil/ index.html) and the /legacy/ redirect.
+// AuroraVeil (formerly Legacy, renamed Dec 8-9 2026): its table game id stays "legacy" (/table/?game=legacy) and its art and audio stay under /legacy/.
 //   node tools/game-pages.mjs
 // Each page: graphics, a Play button (/table/?game=<id>, solo), News & Release Notes, a link to its rules and back to /.
 import fs from "node:fs";
@@ -37,18 +38,32 @@ const GAMES = {
       ]],
     ],
   },
-  legacy: {
-    title: "Legacy",
+  auroraveil: {
+    title: "AuroraVeil",
+    gameId: "legacy",
+    hero: "legacy",
     shots: ["legacy-table", "showcase/legacy-2", "showcase/legacy-3"],
     news: [
+      ["Dec 9, 2026", [
+        "Legacy is now AuroraVeil.",
+        "Game Setup no longer asks for a round limit.",
+        "The top ribbon shows the lowest tile bag at the table when someone has fewer tiles left than you; the count turns red from 3 down to 1.",
+        "Everyone at the table sees a drawn tile from the moment it is drawn.",
+      ]],
+      ["Dec 3, 2026", [
+        "Personal tiles sit on the table as 16 full-height 3D stacks.",
+        "Money and Mana pay out as coins, and points as crowns: first for touching sides and Seat path bonuses, then a crown when a City is walled shut. Active Seats add their crowns at the end of the game.",
+        "A City Seat only scores a tile when the path enters that tile's City portion; the path may still run through the Forest. Forest Seat paths continue across Forest-to-Forest meetings and stop where two City sides meet.",
+        "Everyone sits at their player's colour.",
+      ]],
       ["Dec 2, 2026", [
         "Cardless rules: every player lays tiles from a personal bag of 16 unique tiles, each side City or Forest.",
         "The game ends only when a player's personal tile bag is empty; the round is finished so everyone gets the same number of turns. A round limit is the safety stop.",
         "Painted tiles, Seats of Power, owner flags and the Guild Hall weather vane, with the Seat animations (smoke, wind and the vane's spin).",
-        "Play opens the shared table in solo mode, straight into Legacy's Game Setup: 2 to 4 seats, CPU fill, and a round limit. The Online switch on the table makes a room code for friends.",
+        "Play opens the shared table in solo mode, straight into AuroraVeil's Game Setup: 2 to 4 seats, CPU fill, and a round limit. The Online switch on the table makes a room code for friends.",
       ]],
       ["Dec 1, 2026", [
-        "Legacy opens to everyone.",
+        "AuroraVeil (then called Legacy) opens to everyone.",
       ]],
     ],
   },
@@ -77,7 +92,7 @@ const page = (id, g) => {
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/wgb/game.css">
   <meta property="og:title" content="${g.title} · White Glove Games">
-  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_${id}.jpg">
+  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_${g.hero ?? id}.jpg">
   <script>
     (function () {
       var q = new URLSearchParams(location.search);
@@ -94,10 +109,10 @@ const page = (id, g) => {
   </header>
   <main id="main">
     <section class="gp-hero" data-game="${id}">
-      <picture><source type="image/webp" srcset="/assets/img/hero_${id}.webp"><img src="/assets/img/hero_${id}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <picture><source type="image/webp" srcset="/assets/img/hero_${g.hero ?? id}.webp"><img src="/assets/img/hero_${g.hero ?? id}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
       <div class="gp-hero-in">
         <h1>${g.title}</h1>
-        <a class="gp-play" href="/table/?game=${id}">Play</a>
+        <a class="gp-play" href="/table/?game=${g.gameId ?? id}">Play</a>
       </div>
     </section>
     <section class="gp-shots" aria-label="${g.title} screens">
@@ -110,7 +125,7 @@ const page = (id, g) => {
         ${news}
     </section>
     <nav class="gp-links" aria-label="${g.title}">
-      <a class="gp-play" href="/table/?game=${id}">Play</a>
+      <a class="gp-play" href="/table/?game=${g.gameId ?? id}">Play</a>
       <a href="/${id}/rules/">${g.title} Rules</a>
       <a href="/">Back to White Glove Games</a>
     </nav>
@@ -118,12 +133,34 @@ const page = (id, g) => {
   <footer>
     <div class="wrap">
       <p>© 2026 White Glove Games.</p>
-      <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/legacy/rules/">Legacy Rules</a></p>
+      <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/kingmaker/rules/">KingMaker Rules</a> · <a href="/hedgerow/rules/">HedgeRow Rules</a> · <a href="/auroraveil/rules/">AuroraVeil Rules</a></p>
     </div>
   </footer>
 </body>
 </html>
 `;
 };
-for (const [id, g] of Object.entries(GAMES)) fs.writeFileSync(path.join(root, id, "index.html"), page(id, g));
+for (const [id, g] of Object.entries(GAMES)) {
+  fs.mkdirSync(path.join(root, id), { recursive: true });
+  fs.writeFileSync(path.join(root, id, "index.html"), page(id, g));
+}
+// the old address: /legacy/ (its art-v2 and audio stay there) sends visitors to /auroraveil/
+fs.writeFileSync(
+  path.join(root, "legacy", "index.html"),
+  `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AuroraVeil · White Glove Games</title>
+    <meta http-equiv="refresh" content="0; url=/auroraveil/" />
+    <link rel="canonical" href="https://whiteglovegames.com/auroraveil/" />
+    <meta name="robots" content="noindex" />
+    <script>location.replace("/auroraveil/" + location.search + location.hash);</script>
+  </head>
+  <body>
+    <p>Legacy is now AuroraVeil: <a href="/auroraveil/">/auroraveil/</a>.</p>
+  </body>
+</html>
+`,
+);
 console.log("wrote", Object.keys(GAMES).join(", "));
