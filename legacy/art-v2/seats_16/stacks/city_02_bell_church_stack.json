@@ -270,7 +270,7 @@
  "base_role": "hero without bells/booms - pass as setSeatHero layers (the emitters draw the sprites)",
  "recombine_exact": true,
  "auroraveil_r2": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "approved": "Jordan 8:38 PM PT",
   "team_mask": "city_02_bell_church_team.png",
   "glow_mask": "city_02_bell_church_glow.png",
@@ -311,7 +311,7 @@
       298,
       10
      ],
-     "bulbs": 4
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -326,7 +326,7 @@
       297,
       10
      ],
-     "bulbs": 5
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -341,7 +341,7 @@
       213,
       10
      ],
-     "bulbs": 5
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -356,7 +356,7 @@
       213,
       10
      ],
-     "bulbs": 5
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -366,12 +366,19 @@
       227.2,
       57
      ],
-     "bulbs": 26
+     "bulbs": 0
     }
    ]
   },
-  "team_texels": 2074,
-  "glow_texels": 1324,
-  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+  "team_texels": 523,
+  "glow_texels": 0,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a",
+  "fairy_light_strings": "removed Dec 10 2026 (Jordan 8:34 AM PT): no wire, bulbs or bulb halos on any Seat; the 4 iron lamp posts stay (bare, unlit: the posts carried no light of their own in r2)"
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": false,
+  "strings_removed": true
  }
 }

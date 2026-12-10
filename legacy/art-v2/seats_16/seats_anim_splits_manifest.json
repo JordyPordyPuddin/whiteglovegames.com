@@ -2439,7 +2439,7 @@
   "forest_06_root_bridge": {
    "call": "setSeatHero('forest_06_root_bridge', { layers, moss: null })",
    "layers": {
-    "path": "seats_16/stacks/forest_06_root_bridge_stack.png",
+    "path": "seats_16/stacks/forest_06_root_bridge_base_stack.png",
     "frames": 96,
     "frame_px": [
      512,
@@ -2449,32 +2449,24 @@
      49152,
      512
     ],
-    "note": "full hero stack"
+    "note": "full composite (hero + reeds at rest + fairy motes)"
    },
    "splits": {},
    "split_stacks": {},
    "bands": {
-    "hub_glow": [
-     256,
-     256,
-     30
+    "reed_sway": [
+     1,
+     12
     ],
-    "root_vein_wave": [
-     0,
-     96
+    "mana_spot": [
+     117.3,
+     116.8,
+     2
     ],
-    "root_creak": [
-     40,
-     96
-    ],
-    "brook_flow": [
-     0,
-     4
-    ],
-    "top": 95
+    "top": 94
    },
    "validation": {
-    "top_occupied_layer": 95,
+    "top_occupied_layer": 94,
     "spec_layers": 96,
     "open_columns": 0,
     "recombine_exact": true,
@@ -2520,34 +2512,777 @@
      "interior_changed": 85057
     },
     "measured": {
-     "hub_lantern_layers": [
-      27,
-      33
-     ],
-     "hub_glow_L30_present": true,
      "brook_layers": [
+      1,
+      2
+     ],
+     "root_layers": [
       0,
-      1
+      48
      ],
-     "vein_layers": [
-      24,
-      95
+     "path_layers": [
+      0,
+      49
      ],
-     "timber_deck_layers": [
-      2,
-      28
+     "reed_layers": [
+      1,
+      12
      ],
-     "vault_tops": [
-      93,
-      89,
-      95,
-      91
-     ]
+     "reed_texels": 1757,
+     "path_ring_texels_relabelled": 2383,
+     "mana_spot": {
+      "centre_px": [
+       117.3,
+       116.8
+      ],
+      "radius_px": 3.82,
+      "bbox_px": [
+       114,
+       113,
+       120,
+       120
+      ],
+      "layer": 2,
+      "disc_top_labels": [
+       "rb_ground"
+      ],
+      "clear_radius_px": 8.63,
+      "nearest_object": "rb_bank_stone",
+      "reed_texels_within_9px_any_frame": 0
+     },
+     "reed_xy_px": [
+      155,
+      152,
+      440,
+      440
+     ],
+     "brook_layers_note": "brook is on layers 1-2 under the shared ground; no water-only mask exists, so brook_flow (a whole-layer UV scroll) is removed"
     },
-    "splits": {}
+    "splits": {
+     "forest_06_reeds": {
+      "frames": 8,
+      "band_layers": [
+       1,
+       12
+      ],
+      "nonreed_texels_changed_vs_frame0": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "nonreed_texels_changed_vs_base": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "nonreed_texels_changed_vs_rest_stack": 0,
+      "reed_mask_texels_union": 3069,
+      "reed_texels_rest": 1757,
+      "reed_texels_per_frame": [
+       1757,
+       1757,
+       1757,
+       1753,
+       1751,
+       1757,
+       1757,
+       1757
+      ],
+      "texels_moved_vs_rest_per_frame": [
+       928,
+       879,
+       871,
+       997,
+       922,
+       879,
+       871,
+       1001
+      ],
+      "dropped_onto_nonreed_per_frame": [
+       0,
+       0,
+       0,
+       4,
+       6,
+       0,
+       0,
+       0
+      ],
+      "frame_pairs_distinct": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "recombine_exact": true,
+      "band_xy_px": [
+       155,
+       152,
+       440,
+       440
+      ]
+     }
+    }
    },
    "team_mask": "seats_16/stacks/forest_06_root_bridge_team.png",
-   "glow_mask": "seats_16/stacks/forest_06_root_bridge_glow.png"
+   "glow_mask": "seats_16/stacks/forest_06_root_bridge_glow.png",
+   "base_layers": {
+    "path": "seats_16/stacks/forest_06_root_bridge_base_stack.png",
+    "frames": 96,
+    "note": "hero minus reed texels (+ the same motes), for the reed frame_set once the runtime has it"
+   },
+   "frame_set_splits": {
+    "forest_06_reeds": {
+     "band": "reed_sway",
+     "kind": "frame_set",
+     "spec": "18 reed clumps; 8-frame baked wind sway, 4 fps loop (2 s), phase staggered per clump; reed texels only",
+     "rest_path": "seats_16/stacks/splits/forest_06_reeds_stack.png",
+     "rest_frames": 12,
+     "rest_layer_offset": 1,
+     "frame_px": [
+      512,
+      512
+     ],
+     "meta": "seats_16/stacks/splits/forest_06_reeds.json",
+     "sway_frames": 8,
+     "sway_fps": 4,
+     "loop": true,
+     "wind_class": "reed_sway",
+     "wind_heading_deg": -20.0,
+     "tip_amp_px": 2.0,
+     "cross_amp_px": 0.6,
+     "base_layers_required": "forest_06_root_bridge_base_stack.png (hero without reed texels)",
+     "instances": [
+      {
+       "index": 0,
+       "object": "reed_clump_001",
+       "region": [
+        176,
+        159,
+        189,
+        172
+       ],
+       "origin_px": [
+        176,
+        159
+       ],
+       "frame_px": [
+        14,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_0_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        181.4,
+        166.1
+       ],
+       "pivot_layer": 2.87,
+       "phase": 0.6314,
+       "texels": 83,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 1,
+       "object": "reed_clump_002",
+       "region": [
+        152,
+        149,
+        166,
+        163
+       ],
+       "origin_px": [
+        152,
+        149
+       ],
+       "frame_px": [
+        15,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_1_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        159.5,
+        157.6
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.1512,
+       "texels": 110,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 2,
+       "object": "reed_clump_003",
+       "region": [
+        188,
+        169,
+        201,
+        181
+       ],
+       "origin_px": [
+        188,
+        169
+       ],
+       "frame_px": [
+        14,
+        13
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_2_strip.png",
+       "frames": 8,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        9
+       ],
+       "pivot_px": [
+        195.5,
+        176.2
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.9219,
+       "texels": 85,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 3,
+       "object": "reed_clump_004",
+       "region": [
+        185,
+        199,
+        196,
+        213
+       ],
+       "origin_px": [
+        185,
+        199
+       ],
+       "frame_px": [
+        12,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_3_strip.png",
+       "frames": 10,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        11
+       ],
+       "pivot_px": [
+        191.4,
+        205.2
+       ],
+       "pivot_layer": 4.0,
+       "phase": 0.4634,
+       "texels": 119,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 4,
+       "object": "reed_clump_005",
+       "region": [
+        216,
+        183,
+        229,
+        198
+       ],
+       "origin_px": [
+        216,
+        183
+       ],
+       "frame_px": [
+        14,
+        16
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_4_strip.png",
+       "frames": 10,
+       "sway_rows": 8,
+       "layer_offset": 3,
+       "layers": [
+        3,
+        12
+       ],
+       "pivot_px": [
+        221.5,
+        191.1
+       ],
+       "pivot_layer": 5.73,
+       "phase": 0.2654,
+       "texels": 110,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 5,
+       "object": "reed_clump_006",
+       "region": [
+        305,
+        286,
+        319,
+        300
+       ],
+       "origin_px": [
+        305,
+        286
+       ],
+       "frame_px": [
+        15,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_5_strip.png",
+       "frames": 10,
+       "sway_rows": 8,
+       "layer_offset": 1,
+       "layers": [
+        1,
+        10
+       ],
+       "pivot_px": [
+        311.3,
+        293.8
+       ],
+       "pivot_layer": 1.77,
+       "phase": 0.1571,
+       "texels": 89,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 6,
+       "object": "reed_clump_007",
+       "region": [
+        289,
+        319,
+        302,
+        334
+       ],
+       "origin_px": [
+        289,
+        319
+       ],
+       "frame_px": [
+        14,
+        16
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_6_strip.png",
+       "frames": 10,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        11
+       ],
+       "pivot_px": [
+        297.2,
+        326.9
+       ],
+       "pivot_layer": 4.33,
+       "phase": 0.6386,
+       "texels": 130,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 7,
+       "object": "reed_clump_008",
+       "region": [
+        322,
+        305,
+        335,
+        318
+       ],
+       "origin_px": [
+        322,
+        305
+       ],
+       "frame_px": [
+        14,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_7_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        328.5,
+        312.8
+       ],
+       "pivot_layer": 3.33,
+       "phase": 0.4468,
+       "texels": 113,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 8,
+       "object": "reed_clump_009",
+       "region": [
+        306,
+        332,
+        319,
+        345
+       ],
+       "origin_px": [
+        306,
+        332
+       ],
+       "frame_px": [
+        14,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_8_strip.png",
+       "frames": 8,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        9
+       ],
+       "pivot_px": [
+        313.8,
+        338.4
+       ],
+       "pivot_layer": 2.97,
+       "phase": 0.9395,
+       "texels": 108,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 9,
+       "object": "reed_clump_010",
+       "region": [
+        343,
+        327,
+        356,
+        340
+       ],
+       "origin_px": [
+        343,
+        327
+       ],
+       "frame_px": [
+        14,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_9_strip.png",
+       "frames": 10,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        11
+       ],
+       "pivot_px": [
+        349.4,
+        334.1
+       ],
+       "pivot_layer": 3.17,
+       "phase": 0.7515,
+       "texels": 104,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 10,
+       "object": "reed_clump_011",
+       "region": [
+        322,
+        351,
+        338,
+        365
+       ],
+       "origin_px": [
+        322,
+        351
+       ],
+       "frame_px": [
+        17,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_10_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        331.2,
+        358.2
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.2288,
+       "texels": 115,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 11,
+       "object": "reed_clump_012",
+       "region": [
+        353,
+        375,
+        363,
+        389
+       ],
+       "origin_px": [
+        353,
+        375
+       ],
+       "frame_px": [
+        11,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_11_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        358.1,
+        381.0
+       ],
+       "pivot_layer": 2.87,
+       "phase": 0.9439,
+       "texels": 60,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 12,
+       "object": "reed_clump_013",
+       "region": [
+        384,
+        355,
+        396,
+        370
+       ],
+       "origin_px": [
+        384,
+        355
+       ],
+       "frame_px": [
+        13,
+        16
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_12_strip.png",
+       "frames": 8,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        9
+       ],
+       "pivot_px": [
+        390.4,
+        363.7
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.7634,
+       "texels": 87,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 13,
+       "object": "reed_clump_014",
+       "region": [
+        424,
+        374,
+        437,
+        386
+       ],
+       "origin_px": [
+        424,
+        374
+       ],
+       "frame_px": [
+        14,
+        13
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_13_strip.png",
+       "frames": 8,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        9
+       ],
+       "pivot_px": [
+        430.2,
+        381.3
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.5558,
+       "texels": 92,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 14,
+       "object": "reed_clump_015",
+       "region": [
+        373,
+        419,
+        387,
+        432
+       ],
+       "origin_px": [
+        373,
+        419
+       ],
+       "frame_px": [
+        15,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_14_strip.png",
+       "frames": 6,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        7
+       ],
+       "pivot_px": [
+        380.9,
+        425.2
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.833,
+       "texels": 93,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 15,
+       "object": "reed_clump_016",
+       "region": [
+        400,
+        431,
+        412,
+        443
+       ],
+       "origin_px": [
+        400,
+        431
+       ],
+       "frame_px": [
+        13,
+        13
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_15_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        406.1,
+        436.9
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.5604,
+       "texels": 81,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 16,
+       "object": "reed_clump_017",
+       "region": [
+        415,
+        418,
+        427,
+        432
+       ],
+       "origin_px": [
+        415,
+        418
+       ],
+       "frame_px": [
+        13,
+        15
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_16_strip.png",
+       "frames": 7,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        8
+       ],
+       "pivot_px": [
+        421.1,
+        425.1
+       ],
+       "pivot_layer": 2.77,
+       "phase": 0.2792,
+       "texels": 90,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      },
+      {
+       "index": 17,
+       "object": "reed_clump_018",
+       "region": [
+        430,
+        405,
+        443,
+        418
+       ],
+       "origin_px": [
+        430,
+        405
+       ],
+       "frame_px": [
+        14,
+        14
+       ],
+       "path": "seats_16/stacks/splits/forest_06_reeds_17_strip.png",
+       "frames": 9,
+       "sway_rows": 8,
+       "layer_offset": 2,
+       "layers": [
+        2,
+        10
+       ],
+       "pivot_px": [
+        436.4,
+        411.7
+       ],
+       "pivot_layer": 2.67,
+       "phase": 0.0025,
+       "texels": 88,
+       "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+      }
+     ],
+     "note": "NEW KIND, not yet supported by the runtime: see HANDOFF section 4. Until then the game draws layers.path (reeds at rest) and ignores this block."
+    }
+   }
   },
   "forest_07_moonstone_ring": {
    "call": "setSeatHero('forest_07_moonstone_ring', { layers, moss: null })",

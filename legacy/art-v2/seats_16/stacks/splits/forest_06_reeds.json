@@ -1,0 +1,772 @@
+{
+ "piece": "forest_06_reeds",
+ "parent": "forest_06_root_bridge",
+ "parentLayers": 96,
+ "kind": "frame_set",
+ "band": "reed_sway",
+ "rest_sub_stack": "seats_16/stacks/splits/forest_06_reeds_stack.png",
+ "layer_offset": 1,
+ "frames": 12,
+ "frame_px": [
+  512,
+  512
+ ],
+ "strip_px": [
+  6144,
+  512
+ ],
+ "sway": {
+  "frames": 8,
+  "fps": 4,
+  "loop": true,
+  "period_s": 2.0,
+  "paths": [],
+  "frame_px": [
+   512,
+   512
+  ],
+  "strip_px": [
+   6144,
+   512
+  ],
+  "layer_offset": 1,
+  "draw": "draw base_stack, then for each clump draw its strip row (t*fps) mod 8 + 1 at origin_px over layers layer_offset..layer_offset+8 (row 0 = rest); never draw the rest sub-stack and a sway row together",
+  "model": {
+   "tip_amp_px": 2.0,
+   "cross_amp_px": 0.6,
+   "weight": "w = clamp((layer - clump_bottom) / (clump_top - clump_bottom))^1.2 (stands in for the per-vertex _SWAY 0 base -> 1 tip)",
+   "wind_heading_deg": -20.0,
+   "offset": "dx,dy = round(A*w*sin(th)*wind + 0.6*w*cos(th)*cross), th = 2pi*(t/8 - phase)",
+   "rounding": "nearest px"
+  },
+  "rule": "a reed texel is dropped for that frame if it would land on a non-reed texel; vacated texels show base_stack",
+  "full_frame_stacks": "not shipped (8 x 12 MiB on the GPU); use the per-clump strips"
+ },
+ "instances": [
+  {
+   "index": 0,
+   "object": "reed_clump_001",
+   "pivot_px": [
+    181.4,
+    166.1
+   ],
+   "pivot_layer": 2.87,
+   "phase": 0.6314,
+   "region": [
+    176,
+    159,
+    189,
+    172
+   ],
+   "origin_px": [
+    176,
+    159
+   ],
+   "frame_px": [
+    14,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_0_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 83,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.99
+  },
+  {
+   "index": 1,
+   "object": "reed_clump_002",
+   "pivot_px": [
+    159.5,
+    157.6
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.1512,
+   "region": [
+    152,
+    149,
+    166,
+    163
+   ],
+   "origin_px": [
+    152,
+    149
+   ],
+   "frame_px": [
+    15,
+    15
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_1_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 110,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.85
+  },
+  {
+   "index": 2,
+   "object": "reed_clump_003",
+   "pivot_px": [
+    195.5,
+    176.2
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.9219,
+   "region": [
+    188,
+    169,
+    201,
+    181
+   ],
+   "origin_px": [
+    188,
+    169
+   ],
+   "frame_px": [
+    14,
+    13
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    9
+   ],
+   "frames": 8,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_2_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 85,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.7
+  },
+  {
+   "index": 3,
+   "object": "reed_clump_004",
+   "pivot_px": [
+    191.4,
+    205.2
+   ],
+   "pivot_layer": 4.0,
+   "phase": 0.4634,
+   "region": [
+    185,
+    199,
+    196,
+    213
+   ],
+   "origin_px": [
+    185,
+    199
+   ],
+   "frame_px": [
+    12,
+    15
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    11
+   ],
+   "frames": 10,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_3_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 119,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.18
+  },
+  {
+   "index": 4,
+   "object": "reed_clump_005",
+   "pivot_px": [
+    221.5,
+    191.1
+   ],
+   "pivot_layer": 5.73,
+   "phase": 0.2654,
+   "region": [
+    216,
+    183,
+    229,
+    198
+   ],
+   "origin_px": [
+    216,
+    183
+   ],
+   "frame_px": [
+    14,
+    16
+   ],
+   "layer_offset": 3,
+   "layers": [
+    3,
+    12
+   ],
+   "frames": 10,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_4_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 110,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.22
+  },
+  {
+   "index": 5,
+   "object": "reed_clump_006",
+   "pivot_px": [
+    311.3,
+    293.8
+   ],
+   "pivot_layer": 1.77,
+   "phase": 0.1571,
+   "region": [
+    305,
+    286,
+    319,
+    300
+   ],
+   "origin_px": [
+    305,
+    286
+   ],
+   "frame_px": [
+    15,
+    15
+   ],
+   "layer_offset": 1,
+   "layers": [
+    1,
+    10
+   ],
+   "frames": 10,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_5_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 89,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.2
+  },
+  {
+   "index": 6,
+   "object": "reed_clump_007",
+   "pivot_px": [
+    297.2,
+    326.9
+   ],
+   "pivot_layer": 4.33,
+   "phase": 0.6386,
+   "region": [
+    289,
+    319,
+    302,
+    334
+   ],
+   "origin_px": [
+    289,
+    319
+   ],
+   "frame_px": [
+    14,
+    16
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    11
+   ],
+   "frames": 10,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_6_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 130,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.59
+  },
+  {
+   "index": 7,
+   "object": "reed_clump_008",
+   "pivot_px": [
+    328.5,
+    312.8
+   ],
+   "pivot_layer": 3.33,
+   "phase": 0.4468,
+   "region": [
+    322,
+    305,
+    335,
+    318
+   ],
+   "origin_px": [
+    322,
+    305
+   ],
+   "frame_px": [
+    14,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_7_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 113,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.1
+  },
+  {
+   "index": 8,
+   "object": "reed_clump_009",
+   "pivot_px": [
+    313.8,
+    338.4
+   ],
+   "pivot_layer": 2.97,
+   "phase": 0.9395,
+   "region": [
+    306,
+    332,
+    319,
+    345
+   ],
+   "origin_px": [
+    306,
+    332
+   ],
+   "frame_px": [
+    14,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    9
+   ],
+   "frames": 8,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_8_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 108,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.74
+  },
+  {
+   "index": 9,
+   "object": "reed_clump_010",
+   "pivot_px": [
+    349.4,
+    334.1
+   ],
+   "pivot_layer": 3.17,
+   "phase": 0.7515,
+   "region": [
+    343,
+    327,
+    356,
+    340
+   ],
+   "origin_px": [
+    343,
+    327
+   ],
+   "frame_px": [
+    14,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    11
+   ],
+   "frames": 10,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_9_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 104,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.26
+  },
+  {
+   "index": 10,
+   "object": "reed_clump_011",
+   "pivot_px": [
+    331.2,
+    358.2
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.2288,
+   "region": [
+    322,
+    351,
+    338,
+    365
+   ],
+   "origin_px": [
+    322,
+    351
+   ],
+   "frame_px": [
+    17,
+    15
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_10_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 115,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.94
+  },
+  {
+   "index": 11,
+   "object": "reed_clump_012",
+   "pivot_px": [
+    358.1,
+    381.0
+   ],
+   "pivot_layer": 2.87,
+   "phase": 0.9439,
+   "region": [
+    353,
+    375,
+    363,
+    389
+   ],
+   "origin_px": [
+    353,
+    375
+   ],
+   "frame_px": [
+    11,
+    15
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_11_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 60,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.33
+  },
+  {
+   "index": 12,
+   "object": "reed_clump_013",
+   "pivot_px": [
+    390.4,
+    363.7
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.7634,
+   "region": [
+    384,
+    355,
+    396,
+    370
+   ],
+   "origin_px": [
+    384,
+    355
+   ],
+   "frame_px": [
+    13,
+    16
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    9
+   ],
+   "frames": 8,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_12_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 87,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.58
+  },
+  {
+   "index": 13,
+   "object": "reed_clump_014",
+   "pivot_px": [
+    430.2,
+    381.3
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.5558,
+   "region": [
+    424,
+    374,
+    437,
+    386
+   ],
+   "origin_px": [
+    424,
+    374
+   ],
+   "frame_px": [
+    14,
+    13
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    9
+   ],
+   "frames": 8,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_13_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 92,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.82
+  },
+  {
+   "index": 14,
+   "object": "reed_clump_015",
+   "pivot_px": [
+    380.9,
+    425.2
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.833,
+   "region": [
+    373,
+    419,
+    387,
+    432
+   ],
+   "origin_px": [
+    373,
+    419
+   ],
+   "frame_px": [
+    15,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    7
+   ],
+   "frames": 6,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_14_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 93,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 1.02
+  },
+  {
+   "index": 15,
+   "object": "reed_clump_016",
+   "pivot_px": [
+    406.1,
+    436.9
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.5604,
+   "region": [
+    400,
+    431,
+    412,
+    443
+   ],
+   "origin_px": [
+    400,
+    431
+   ],
+   "frame_px": [
+    13,
+    13
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_15_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 81,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.81
+  },
+  {
+   "index": 16,
+   "object": "reed_clump_017",
+   "pivot_px": [
+    421.1,
+    425.1
+   ],
+   "pivot_layer": 2.77,
+   "phase": 0.2792,
+   "region": [
+    415,
+    418,
+    427,
+    432
+   ],
+   "origin_px": [
+    415,
+    418
+   ],
+   "frame_px": [
+    13,
+    15
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    8
+   ],
+   "frames": 7,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_16_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 90,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.82
+  },
+  {
+   "index": 17,
+   "object": "reed_clump_018",
+   "pivot_px": [
+    436.4,
+    411.7
+   ],
+   "pivot_layer": 2.67,
+   "phase": 0.0025,
+   "region": [
+    430,
+    405,
+    443,
+    418
+   ],
+   "origin_px": [
+    430,
+    405
+   ],
+   "frame_px": [
+    14,
+    14
+   ],
+   "layer_offset": 2,
+   "layers": [
+    2,
+    10
+   ],
+   "frames": 9,
+   "sway_rows": 8,
+   "path": "seats_16/stacks/splits/forest_06_reeds_17_strip.png",
+   "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first",
+   "texels": 88,
+   "texels_outside_region": 0,
+   "pivot_match_err_px": 0.62
+  }
+ ],
+ "validation": {
+  "frames": 8,
+  "band_layers": [
+   1,
+   12
+  ],
+  "nonreed_texels_changed_vs_frame0": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "nonreed_texels_changed_vs_base": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "nonreed_texels_changed_vs_rest_stack": 0,
+  "reed_mask_texels_union": 3069,
+  "reed_texels_rest": 1757,
+  "reed_texels_per_frame": [
+   1757,
+   1757,
+   1757,
+   1753,
+   1751,
+   1757,
+   1757,
+   1757
+  ],
+  "texels_moved_vs_rest_per_frame": [
+   928,
+   879,
+   871,
+   997,
+   922,
+   879,
+   871,
+   1001
+  ],
+  "dropped_onto_nonreed_per_frame": [
+   0,
+   0,
+   0,
+   4,
+   6,
+   0,
+   0,
+   0
+  ],
+  "frame_pairs_distinct": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "recombine_exact": true,
+  "band_xy_px": [
+   155,
+   152,
+   440,
+   440
+  ]
+ }
+}

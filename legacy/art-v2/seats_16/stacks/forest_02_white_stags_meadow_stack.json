@@ -62,18 +62,25 @@
  "slab_top": "kit/tiles/central/forest/white_stags_meadow.png = staged AuroraVeil_forest_02_white_stags_meadow_topdown.png (converted RGBA->RGB, alpha was 255 everywhere)",
  "stack_sha1_file": "67ed2931e74bc591",
  "auroraveil_r2": {
-  "date": "2026-12-09",
-  "approved": "Jordan 8:38 PM PT",
+  "date": "2026-12-10",
+  "approved": "Jordan 8:34 AM PT Dec 10 (moon stone approved; glyphs only; no fairy-light strings on Seats)",
   "team_mask": "forest_02_white_stags_meadow_team.png",
   "glow_mask": "forest_02_white_stags_meadow_glow.png",
   "notes": {
    "6_flag_pole": {
-    "x": 144,
-    "y": 149,
-    "base_layer": 1,
-    "top_layer": 45,
-    "pennant_px": 26,
-    "voxels": 1049
+    "kind": "moon_standing_stone",
+    "x": 246,
+    "y": 317,
+    "base_layer": 2,
+    "top_layer": 43,
+    "height_layers": 42,
+    "lowest_layer": 1,
+    "voxels": 19138,
+    "footprint_px": [
+     40,
+     32
+    ],
+    "site_occ_max": 0
    },
    "7_fairy_lights": [
     {
@@ -211,22 +218,19 @@
        231.4,
        12.7
       ]
-     ]
-    },
-    {
-     "kind": "festoon",
-     "from_": "flag pole",
-     "to": [
-      167.0,
-      148.0,
-      26
      ],
-     "bulbs": 6
+     "note": "pole festoon dropped (stone replaces the pole); motes keep 18 px off the stone"
     }
    ]
   },
-  "team_texels": 1784,
-  "glow_texels": 1265,
+  "team_texels": 1406,
+  "glow_texels": 1811,
   "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": true,
+  "strings_removed": true
  }
 }

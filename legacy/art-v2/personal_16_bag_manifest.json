@@ -1,5 +1,5 @@
 {
- "spec": "Legacy v2 personal bag, 16 unique tiles after the 3 Dec 2026 topology flip (Forest-connected / City-dead-end). 512 px, rot 0, N,E,S,W; CR street 44 px / FR lane 38 px at t=0.50; 9-layer ground stacks, z=0 on a 24 px edge. Unflagged.",
+ "spec": "Legacy v2 personal bag, 20 unique tiles (16 painted + 17/18 dead ends + 19/20 paths out) after the 3 Dec 2026 topology flip (Forest-connected / City-dead-end). 512 px, rot 0, N,E,S,W; CR street 44 px / FR lane 38 px at t=0.50; 9-layer ground stacks, z=0 on a 24 px edge. Unflagged.",
  "archive": "_superseded_topology_flip_2026-12-03/",
  "board_16_seams": "24/24",
  "tiles": [
@@ -839,7 +839,7 @@
    "slot": 12,
    "id": "12_grand_gate_plaza",
    "engine_id": "grand-gate-plaza",
-   "status": "KEEP slot, RE-ORIENTED to Forest on W (3 Dec 2026, matches tiles.ts at turn 0)",
+   "status": "CHANGED Dec 10 2026 8:50 AM (Jordan: reduce a four-way City tile to a double curve with no connection, DEC-113): roads now N-W (the gate) and E-S (inside the City), no junction. Grey placeholder until Bachari repaints the road layer; the old 4-way painted art is archived under archive_4way_art.",
    "edges": [
     "CR",
     "CR",
@@ -849,34 +849,18 @@
    "road_connections": [
     [
      "N",
-     "E",
-     "S",
      "W"
+    ],
+    [
+     "E",
+     "S"
     ]
    ],
    "cities": null,
    "kit_png": null,
-   "topdown": "tiles_personal_12/12_grand_gate_plaza_topdown.png",
-   "iso": "tiles_personal_12/12_grand_gate_plaza_iso.png",
-   "zones": "tiles_personal_12/12_grand_gate_plaza_zones.png",
-   "ground_stack": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png",
-   "heightmap": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_height.png",
-   "full_stack": "personal_stacks/12_grand_gate_plaza_stack.png",
-   "full_stack_layers": 46,
-   "layers": 46,
    "layer_height_px": 2.5,
    "frame_px": 512,
    "layer_order": "bottom_to_top",
-   "full_stack_lossless": "personal_stacks/lossless/12_grand_gate_plaza_stack_lossless.png",
-   "full_stack_strip_px": [
-    23552,
-    512
-   ],
-   "full_stack_bytes": 831503,
-   "full_stack_lossless_bytes": 4226735,
-   "full_stack_prelit": true,
-   "ground_frames": 9,
-   "height_px": 115.0,
    "turn": 0,
    "engine_contract": {
     "edges": [
@@ -888,9 +872,11 @@
     "groups": [
      [
       0,
-      1,
-      2,
       3
+     ],
+     [
+      1,
+      2
      ]
     ],
     "over": null,
@@ -903,7 +889,29 @@
     ],
     "matches_tiles_ts": true
    },
-   "over": null
+   "over": null,
+   "archive_4way_art": {
+    "topdown": "tiles_personal_12/12_grand_gate_plaza_topdown.png",
+    "iso": "tiles_personal_12/12_grand_gate_plaza_iso.png",
+    "zones": "tiles_personal_12/12_grand_gate_plaza_zones.png",
+    "ground_stack": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png",
+    "heightmap": "tiles_personal_12/ground_stacks/12_grand_gate_plaza_height.png",
+    "full_stack": "personal_stacks/12_grand_gate_plaza_stack.png",
+    "full_stack_layers": 46,
+    "layers": 46,
+    "full_stack_lossless": "personal_stacks/lossless/12_grand_gate_plaza_stack_lossless.png",
+    "full_stack_strip_px": [
+     23552,
+     512
+    ],
+    "full_stack_bytes": 831503,
+    "full_stack_lossless_bytes": 4226735,
+    "full_stack_prelit": true,
+    "ground_frames": 9,
+    "height_px": 115.0,
+    "note": "Bachari painted 4-way crossing (N-E-S-W joined), retired Dec 10 2026 (DEC-113)"
+   },
+   "topdown": "../art-placeholder/tiles_dec10_paths_out/12_plaza_bends_topdown.png"
   },
   {
    "slot": 13,
@@ -1430,6 +1438,118 @@
       1,
       2,
       3
+     ]
+    ],
+    "matches_tiles_ts": true
+   },
+   "over": null
+  },
+  {
+   "slot": 19,
+   "id": "19_gatehouse_bend",
+   "engine_id": "gatehouse-bend",
+   "status": "NEW (Jordan, Dec 10 2026 8:50 AM: add two paths out, DEC-113): a one-City cap whose road leaves through the gate and bends east; a Forest curve south-west. No dead ends. Grey placeholder until Bachari paints it.",
+   "edges": [
+    "CR",
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "cities": null,
+   "kit_png": null,
+   "topdown": "../art-placeholder/tiles_dec10_paths_out/19_gatehouse_bend_topdown.png",
+   "frame_px": 512,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "FR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": null,
+    "matches_tiles_ts": true
+   },
+   "over": null
+  },
+  {
+   "slot": 20,
+   "id": "20_twin_cap_bends",
+   "engine_id": "twin-cap-bends",
+   "status": "NEW (Jordan, Dec 10 2026 8:50 AM: add two paths out, DEC-113): two separate City caps, north and south, each with its own road out through a gate into the Forest (north bends east, south bends west). No dead ends. Grey placeholder until Bachari paints it.",
+   "edges": [
+    "CR",
+    "FR",
+    "CR",
+    "FR"
+   ],
+   "road_connections": [
+    [
+     "N",
+     "E"
+    ],
+    [
+     "S",
+     "W"
+    ]
+   ],
+   "cities": [
+    [
+     "N"
+    ],
+    [
+     "S"
+    ]
+   ],
+   "kit_png": null,
+   "topdown": "../art-placeholder/tiles_dec10_paths_out/20_twin_cap_bends_topdown.png",
+   "frame_px": 512,
+   "turn": 0,
+   "engine_contract": {
+    "edges": [
+     "CR",
+     "FR",
+     "CR",
+     "FR"
+    ],
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "over": null,
+    "cities": [
+     [
+      0
+     ],
+     [
+      2
      ]
     ],
     "matches_tiles_ts": true
