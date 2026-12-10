@@ -7,7 +7,7 @@
    "slot": 1,
    "id": "01_gatehouse_cap",
    "engine_id": "gatehouse-cap",
-   "status": "KEEP (untouched)",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "FR",
@@ -42,8 +42,8 @@
     25088,
     512
    ],
-   "full_stack_bytes": 1081591,
-   "full_stack_lossless_bytes": 5645150,
+   "full_stack_bytes": 1126250,
+   "full_stack_lossless_bytes": 5827280,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
@@ -227,7 +227,7 @@
    "slot": 4,
    "id": "04_sealed_cap_pass",
    "engine_id": "sealed-cap-pass",
-   "status": "REPAINT/NEW",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "FR",
@@ -268,8 +268,8 @@
     25088,
     512
    ],
-   "full_stack_bytes": 1090479,
-   "full_stack_lossless_bytes": 5670266,
+   "full_stack_bytes": 1150857,
+   "full_stack_lossless_bytes": 5950204,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
@@ -380,7 +380,7 @@
    "slot": 6,
    "id": "06_gatehouse_corner",
    "engine_id": "gatehouse-corner",
-   "status": "KEEP (untouched)",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "CR",
@@ -415,8 +415,8 @@
     25088,
     512
    ],
-   "full_stack_bytes": 1114096,
-   "full_stack_lossless_bytes": 5808986,
+   "full_stack_bytes": 1160022,
+   "full_stack_lossless_bytes": 5977247,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
@@ -909,7 +909,7 @@
    "slot": 13,
    "id": "13_corner_caps",
    "engine_id": "corner-caps",
-   "status": "REPAINT/NEW",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "CR",
@@ -953,8 +953,8 @@
     26624,
     512
    ],
-   "full_stack_bytes": 1118680,
-   "full_stack_lossless_bytes": 5733375,
+   "full_stack_bytes": 1145973,
+   "full_stack_lossless_bytes": 5820389,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 130.0,
@@ -995,7 +995,7 @@
    "slot": 14,
    "id": "14_corner_gate_fork",
    "engine_id": "corner-gate-fork",
-   "status": "REPAINT/NEW",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "CR",
@@ -1037,8 +1037,8 @@
     26624,
     512
    ],
-   "full_stack_bytes": 1012213,
-   "full_stack_lossless_bytes": 5182882,
+   "full_stack_bytes": 1062889,
+   "full_stack_lossless_bytes": 5367673,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 130.0,
@@ -1157,7 +1157,7 @@
    "slot": 16,
    "id": "16_sealed_gate_fork",
    "engine_id": "sealed-gate-fork",
-   "status": "REPAINT/NEW",
+   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
    "edges": [
     "CR",
     "CR",
@@ -1200,8 +1200,8 @@
     24576,
     512
    ],
-   "full_stack_bytes": 1015995,
-   "full_stack_lossless_bytes": 5137332,
+   "full_stack_bytes": 1052472,
+   "full_stack_lossless_bytes": 5264040,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 120.0,
