@@ -1297,7 +1297,7 @@
    "slot": 18,
    "id": "18_city_deadend_x4",
    "engine_id": "city-deadend-4",
-   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully City. Bachari r2 art (approved live: Jordan Dec 9 5:24 PM 'make the whole demo set live').",
+   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully City. Bachari r2 art (approved: Jordan Dec 9 8:32 PM '#18 ships')",
    "edges": [
     "CR",
     "CR",
@@ -1342,7 +1342,7 @@
     25088,
     512
    ],
-   "full_stack_bytes": 823650,
+   "full_stack_bytes": 624943,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
