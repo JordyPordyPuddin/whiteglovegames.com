@@ -1,7 +1,7 @@
 /* AuroraVeil 1.0 launch (Jordan, Dec 9 2026, 9:13 PM; Jared Dunn's launch look): the brass "1.0" plaque, the cream
    "Under construction" tag and the once-per-visitor touches. Everything stays inside its card: no layout shift. */
 .wg-plaque{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;white-space:nowrap;
-  font:900 1em/1 "WGB Display","Noto Serif Display",Georgia,serif;letter-spacing:.04em;color:#2a1608;text-transform:none;text-shadow:0 1px 0 rgba(255,236,200,.55);
+  font:800 1em/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2a1608;text-transform:none;text-shadow:0 1px 0 rgba(255,236,200,.55);
   background:linear-gradient(#f2c06e,#c4852f);border:1px solid #f3cf86;border-radius:999px;padding:.32em .78em .28em;
   box-shadow:0 2px 0 rgba(90,50,16,.55),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,244,214,.65)}
 .wg-plaque::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 30%,rgba(255,250,236,.85) 48%,transparent 64%);transform:translateX(-130%);pointer-events:none}
@@ -39,6 +39,6 @@
 @keyframes wg-fade{from{opacity:.35}to{opacity:1}}
 /* the game page: the plaque right after the h1, on its line */
 .gp-hero h1:has(.wg-plaque){display:flex;align-items:center;gap:.28em;white-space:nowrap}
-.gp-hero h1 .wg-plaque{font-size:.34em;letter-spacing:.04em;flex:none}
+.gp-hero h1 .wg-plaque{font-size:.34em;flex:none}
 @media (max-width:640px){.gp-hero h1:has(.wg-plaque){flex-wrap:wrap;white-space:normal}}
 .gp-play{position:relative}

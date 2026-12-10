@@ -14,7 +14,7 @@
 .wgc-slide[data-game=legacy] img{object-position:50% 40%}
 .wgc-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,3,2,.82) 0%,rgba(8,3,2,.52) 18%,rgba(8,3,2,.2) 30%,transparent 44%);pointer-events:none}
 .wgc-actions{position:absolute;z-index:2;left:4%;top:14%;bottom:8%;width:26%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;padding:0}
-.wgc-btn{display:inline-block;text-decoration:none;font:900 clamp(14px,1.7vw,18px)/1 "WGB Display","Noto Serif Display",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;padding:.85em 1.5em;border-radius:999px;border:1px solid rgba(255,226,196,.55);color:#f6ecd8;background:rgba(18,8,6,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:background .2s,transform .2s,border-color .2s}
+.wgc-btn{display:inline-block;text-decoration:none;font:700 clamp(15px,1.8vw,19px)/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:.85em 1.5em;border-radius:999px;border:1px solid rgba(255,226,196,.55);color:#f6ecd8;background:rgba(18,8,6,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:background .2s,transform .2s,border-color .2s}
 .wgc-btn:hover{background:rgba(60,26,16,.8);border-color:#ffe2c4;color:#fff}
 .wgc-btn.play{background:linear-gradient(#e8b25a,#c4852f);border-color:#f3cf86;color:#2a1608;text-shadow:0 1px 0 rgba(255,236,200,.5)}
 .wgc-btn.play:hover{background:linear-gradient(#f2c06e,#d3913a);color:#1c0e04}
