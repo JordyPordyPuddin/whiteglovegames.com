@@ -1241,7 +1241,7 @@
    "slot": 17,
    "id": "17_forest_deadend_x4",
    "engine_id": "forest-deadend-4",
-   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully Forest. Grey placeholder until Bachari paints it.",
+   "status": "NEW (Jordan, Dec 9 2026 4:51 PM): four-way dead end, fully Forest. Bachari r4 art (approved: Jordan Dec 9 8:49 PM thumbs-up).",
    "edges": [
     "FR",
     "FR",
@@ -1264,8 +1264,25 @@
    ],
    "cities": null,
    "kit_png": null,
-   "topdown": "../art-placeholder/tiles_deadend/17_forest_deadend_x4_topdown.png",
+   "topdown": "tiles_personal_topology_flip/17_forest_deadend_x4_topdown.png",
+   "iso": "tiles_personal_topology_flip/17_forest_deadend_x4_iso.png",
+   "zones": "tiles_personal_topology_flip/17_forest_deadend_x4_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/17_forest_deadend_x4_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/17_forest_deadend_x4_height.png",
+   "full_stack": "personal_stacks/17_forest_deadend_x4_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
    "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 918685,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
    "turn": 0,
    "engine_contract": {
     "edges": [
@@ -1291,6 +1308,44 @@
     "over": null,
     "cities": [],
     "matches_tiles_ts": true
+   },
+   "over": null,
+   "bespoke_rock": {
+    "outcrop": {
+     "pid": "av17_heave_outcrop",
+     "placed": 1,
+     "note": "generated from this tile's own height field; r4: turned 45 deg clockwise, moved 51 px NW to (220,220), flatter and wider, south face a sheer cliff, all other faces blend into the forest floor"
+    },
+    "shrine": {
+     "pid": "av17_cliff_shrine",
+     "placed": 1,
+     "at": [
+      228,
+      290
+     ],
+     "note": "bespoke slate-and-ochre wayside shrine at the end of the S lane, against the cliff; not the kit fae_shrine_cairn"
+    },
+    "geology": "one STRATA bedding sequence (slate / ochre sandstone), dip +0.022 x -0.014 y, shared by outcrop, ground ribs and shrine"
+   },
+   "turning_circles": {
+    "N": [
+     248,
+     80
+    ],
+    "E": [
+     432,
+     246
+    ],
+    "S": [
+     228,
+     315
+    ],
+    "W": [
+     80,
+     238
+    ],
+    "radius": 26,
+    "note": "r3 had all four at 150 px in; r4 N/E/W at 80 px, S at the cliff foot"
    }
   },
   {
