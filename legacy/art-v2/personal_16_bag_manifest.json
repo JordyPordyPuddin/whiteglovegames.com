@@ -839,7 +839,7 @@
    "slot": 12,
    "id": "12_grand_gate_plaza",
    "engine_id": "grand-gate-plaza",
-   "status": "CHANGED Dec 10 2026 8:50 AM (Jordan: reduce a four-way City tile to a double curve with no connection, DEC-113): roads now N-W (the gate) and E-S (inside the City), no junction. Grey placeholder until Bachari repaints the road layer; the old 4-way painted art is archived under archive_4way_art.",
+   "status": "Bachari road-bend art r1 (Dec 10 2026; Jordan 5:25 PM: finish the grey placeholder tiles with no confirmation loop and get them onto the site; shipped without review). DEC-113 double curve: roads N-W (out through the W gate) and E-S (inside the City), no junction. The old 4-way art stays archived under archive_4way_art.",
    "edges": [
     "CR",
     "CR",
@@ -858,9 +858,25 @@
    ],
    "cities": null,
    "kit_png": null,
+   "topdown": "tiles_personal_topology_flip/12_plaza_bends_topdown.png",
+   "iso": "tiles_personal_topology_flip/12_plaza_bends_iso.png",
+   "zones": "tiles_personal_topology_flip/12_plaza_bends_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/12_plaza_bends_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/12_plaza_bends_height.png",
+   "full_stack": "personal_stacks/12_plaza_bends_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
    "layer_height_px": 2.5,
    "frame_px": 512,
    "layer_order": "bottom_to_top",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 978869,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
    "turn": 0,
    "engine_contract": {
     "edges": [
@@ -910,8 +926,7 @@
     "ground_frames": 9,
     "height_px": 115.0,
     "note": "Bachari painted 4-way crossing (N-E-S-W joined), retired Dec 10 2026 (DEC-113)"
-   },
-   "topdown": "../art-placeholder/tiles_dec10_paths_out/12_plaza_bends_topdown.png"
+   }
   },
   {
    "slot": 13,
@@ -1448,7 +1463,7 @@
    "slot": 19,
    "id": "19_gatehouse_bend",
    "engine_id": "gatehouse-bend",
-   "status": "NEW (Jordan, Dec 10 2026 8:50 AM: add two paths out, DEC-113): a one-City cap whose road leaves through the gate and bends east; a Forest curve south-west. No dead ends. Grey placeholder until Bachari paints it.",
+   "status": "Bachari road-bend art r1 (Dec 10 2026; Jordan 5:25 PM: finish the grey placeholder tiles with no confirmation loop and get them onto the site; shipped without review). DEC-113 path out: one-City cap on N, its road leaves the gate and bends E; separate Forest bend S-W.",
    "edges": [
     "CR",
     "FR",
@@ -1467,8 +1482,25 @@
    ],
    "cities": null,
    "kit_png": null,
-   "topdown": "../art-placeholder/tiles_dec10_paths_out/19_gatehouse_bend_topdown.png",
+   "topdown": "tiles_personal_topology_flip/19_gatehouse_bend_topdown.png",
+   "iso": "tiles_personal_topology_flip/19_gatehouse_bend_iso.png",
+   "zones": "tiles_personal_topology_flip/19_gatehouse_bend_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/19_gatehouse_bend_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/19_gatehouse_bend_height.png",
+   "full_stack": "personal_stacks/19_gatehouse_bend_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
    "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 872246,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
    "turn": 0,
    "engine_contract": {
     "edges": [
@@ -1497,7 +1529,7 @@
    "slot": 20,
    "id": "20_twin_cap_bends",
    "engine_id": "twin-cap-bends",
-   "status": "NEW (Jordan, Dec 10 2026 8:50 AM: add two paths out, DEC-113): two separate City caps, north and south, each with its own road out through a gate into the Forest (north bends east, south bends west). No dead ends. Grey placeholder until Bachari paints it.",
+   "status": "Bachari road-bend art r1 (Dec 10 2026; Jordan 5:25 PM: finish the grey placeholder tiles with no confirmation loop and get them onto the site; shipped without review). DEC-113 path out: two separate City caps N and S, N road bends E, S road bends W.",
    "edges": [
     "CR",
     "FR",
@@ -1523,8 +1555,25 @@
     ]
    ],
    "kit_png": null,
-   "topdown": "../art-placeholder/tiles_dec10_paths_out/20_twin_cap_bends_topdown.png",
+   "topdown": "tiles_personal_topology_flip/20_twin_cap_bends_topdown.png",
+   "iso": "tiles_personal_topology_flip/20_twin_cap_bends_iso.png",
+   "zones": "tiles_personal_topology_flip/20_twin_cap_bends_zones.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/20_twin_cap_bends_ground.png",
+   "heightmap": "tiles_personal_topology_flip/ground_stacks/20_twin_cap_bends_height.png",
+   "full_stack": "personal_stacks/20_twin_cap_bends_stack.png",
+   "full_stack_layers": 49,
+   "layers": 49,
+   "layer_height_px": 2.5,
    "frame_px": 512,
+   "layer_order": "bottom_to_top",
+   "full_stack_strip_px": [
+    25088,
+    512
+   ],
+   "full_stack_bytes": 976027,
+   "full_stack_prelit": true,
+   "ground_frames": 9,
+   "height_px": 122.5,
    "turn": 0,
    "engine_contract": {
     "edges": [
