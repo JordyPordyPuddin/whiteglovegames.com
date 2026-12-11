@@ -40,25 +40,18 @@
  "stack_sha1": "20321183efb61e4e",
  "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the Great Willow live",
  "auroraveil_r2": {
-  "date": "2026-12-10",
-  "approved": "Jordan 8:34 AM PT Dec 10 (moon stone approved; glyphs only; no fairy-light strings on Seats)",
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
   "team_mask": "forest_08_elder_bramble_team.png",
   "glow_mask": "forest_08_elder_bramble_glow.png",
   "notes": {
    "6_flag_pole": {
-    "kind": "moon_standing_stone",
-    "x": 364,
-    "y": 384,
+    "x": 396,
+    "y": 396,
     "base_layer": 0,
-    "top_layer": 41,
-    "height_layers": 42,
-    "lowest_layer": 0,
-    "voxels": 18202,
-    "footprint_px": [
-     40,
-     32
-    ],
-    "site_occ_max": 0
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
    },
    "7_fairy_lights": [
     {
@@ -132,19 +125,19 @@
        13.9
       ],
       [
-       423.5,
-       201.5,
-       11.1
+       373.6,
+       398.4,
+       14.5
       ],
       [
-       315.5,
-       437.3,
-       11.0
+       104.9,
+       196.0,
+       7.7
       ],
       [
-       381.4,
-       146.8,
-       11.1
+       97.3,
+       211.9,
+       14.0
       ],
       [
        111.7,
@@ -187,28 +180,31 @@
        7.6
       ],
       [
-       161.9,
-       402.6,
-       14.6
+       414.7,
+       208.3,
+       9.1
       ],
       [
        67.4,
        239.6,
        12.7
       ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      419.0,
+      395.0,
+      25
      ],
-     "note": "pole festoon dropped (stone replaces the pole); motes keep 18 px off the stone"
+     "bulbs": 6
     }
    ]
   },
-  "team_texels": 1439,
-  "glow_texels": 1844,
+  "team_texels": 1784,
+  "glow_texels": 1265,
   "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
- },
- "auroraveil_final": {
-  "date": "2026-12-10",
-  "package": "deploy_2026-12-10_seats_final",
-  "glyphs_only_stone": true,
-  "strings_removed": true
  }
 }

@@ -161,7 +161,7 @@
  },
  "recombine_exact": true,
  "auroraveil_r2": {
-  "date": "2026-12-10",
+  "date": "2026-12-09",
   "approved": "Jordan 8:38 PM PT",
   "team_mask": "city_01_clockwork_market_team.png",
   "glow_mask": "city_01_clockwork_market_glow.png",
@@ -202,7 +202,7 @@
       320,
       14
      ],
-     "bulbs": 0
+     "bulbs": 2
     },
     {
      "kind": "festoon",
@@ -217,7 +217,7 @@
       320,
       14
      ],
-     "bulbs": 0
+     "bulbs": 2
     },
     {
      "kind": "festoon",
@@ -232,7 +232,7 @@
       191,
       14
      ],
-     "bulbs": 0
+     "bulbs": 3
     },
     {
      "kind": "festoon",
@@ -247,7 +247,7 @@
       190,
       14
      ],
-     "bulbs": 0
+     "bulbs": 2
     },
     {
      "kind": "festoon",
@@ -257,19 +257,12 @@
       203.9,
       25
      ],
-     "bulbs": 0
+     "bulbs": 21
     }
    ]
   },
-  "team_texels": 523,
-  "glow_texels": 0,
-  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a",
-  "fairy_light_strings": "removed Dec 10 2026 (Jordan 8:34 AM PT): no wire, bulbs or bulb halos on any Seat; the 4 iron lamp posts stay (bare, unlit: the posts carried no light of their own in r2)"
- },
- "auroraveil_final": {
-  "date": "2026-12-10",
-  "package": "deploy_2026-12-10_seats_final",
-  "glyphs_only_stone": false,
-  "strings_removed": true
+  "team_texels": 1462,
+  "glow_texels": 854,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
  }
 }

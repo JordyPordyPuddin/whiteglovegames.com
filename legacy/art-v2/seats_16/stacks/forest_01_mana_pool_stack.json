@@ -41,25 +41,18 @@
  "stack_sha1": "f4e1e23bb34b8a5a",
  "approved": "Jordan, Dec 9 2026 5:23 PM (via Kallie): put the new Mana Pool (amethyst hero) live",
  "auroraveil_r2": {
-  "date": "2026-12-10",
-  "approved": "Jordan 8:34 AM PT Dec 10 (moon stone approved; glyphs only; no fairy-light strings on Seats)",
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
   "team_mask": "forest_01_mana_pool_team.png",
   "glow_mask": "forest_01_mana_pool_glow.png",
   "notes": {
    "6_flag_pole": {
-    "kind": "moon_standing_stone",
-    "x": 345,
-    "y": 395,
-    "base_layer": 1,
-    "top_layer": 42,
-    "height_layers": 42,
-    "lowest_layer": 0,
-    "voxels": 19116,
-    "footprint_px": [
-     40,
-     32
-    ],
-    "site_occ_max": 0
+    "x": 366,
+    "y": 406,
+    "base_layer": 0,
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
    },
    "7_fairy_lights": [
     {
@@ -175,7 +168,7 @@
       [
        371.7,
        405.9,
-       6.0
+       43.0
       ],
       [
        321.7,
@@ -188,28 +181,31 @@
        7.8
       ],
       [
+       334.2,
+       406.3,
+       14.5
+      ],
+      [
        168.5,
        394.0,
        14.6
-      ],
-      [
-       97.3,
-       350.9,
-       6.6
       ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      389.0,
+      405.0,
+      25
      ],
-     "note": "pole festoon dropped (stone replaces the pole); motes keep 18 px off the stone"
+     "bulbs": 6
     }
    ]
   },
-  "team_texels": 1373,
-  "glow_texels": 1778,
+  "team_texels": 1751,
+  "glow_texels": 1232,
   "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
- },
- "auroraveil_final": {
-  "date": "2026-12-10",
-  "package": "deploy_2026-12-10_seats_final",
-  "glyphs_only_stone": true,
-  "strings_removed": true
  }
 }

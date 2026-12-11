@@ -35,25 +35,18 @@
  "top_occupied_layer": 136,
  "bottom_occupied_layer": 0,
  "auroraveil_r2": {
-  "date": "2026-12-10",
-  "approved": "Jordan 8:34 AM PT Dec 10 (moon stone approved; glyphs only; no fairy-light strings on Seats)",
+  "date": "2026-12-09",
+  "approved": "Jordan 8:38 PM PT",
   "team_mask": "forest_03_hollow_oak_team.png",
   "glow_mask": "forest_03_hollow_oak_glow.png",
   "notes": {
    "6_flag_pole": {
-    "kind": "moon_standing_stone",
-    "x": 321,
-    "y": 339,
+    "x": 366,
+    "y": 136,
     "base_layer": 0,
-    "top_layer": 41,
-    "height_layers": 42,
-    "lowest_layer": 0,
-    "voxels": 18202,
-    "footprint_px": [
-     40,
-     32
-    ],
-    "site_occ_max": 0
+    "top_layer": 44,
+    "pennant_px": 26,
+    "voxels": 1049
    },
    "7_fairy_lights": [
     {
@@ -191,19 +184,22 @@
        101.7,
        7.8
       ]
+     ]
+    },
+    {
+     "kind": "festoon",
+     "from_": "flag pole",
+     "to": [
+      389.0,
+      135.0,
+      25
      ],
-     "note": "pole festoon dropped (stone replaces the pole); motes keep 18 px off the stone"
+     "bulbs": 6
     }
    ]
   },
-  "team_texels": 1307,
-  "glow_texels": 1712,
+  "team_texels": 1685,
+  "glow_texels": 1166,
   "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
- },
- "auroraveil_final": {
-  "date": "2026-12-10",
-  "package": "deploy_2026-12-10_seats_final",
-  "glyphs_only_stone": true,
-  "strings_removed": true
  }
 }
