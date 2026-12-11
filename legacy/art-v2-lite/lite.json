@@ -1,0 +1,430 @@
+{
+"cell": 128,
+"files": {
+"personal_stacks/01_gatehouse_cap_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/02_sealed_cap_curve_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/03_sealed_cap_bypass_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/04_sealed_cap_pass_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/05_sealed_corner_stack.png": {
+"cols": 32,
+"n": 48
+},
+"personal_stacks/06_gatehouse_corner_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/07_corner_split_stack.png": {
+"cols": 32,
+"n": 51
+},
+"personal_stacks/08_twin_cap_pass_stack.png": {
+"cols": 32,
+"n": 43
+},
+"personal_stacks/09_twin_cap_gate_stack.png": {
+"cols": 32,
+"n": 44
+},
+"personal_stacks/10_brass_overpass_stack.png": {
+"cols": 32,
+"n": 47
+},
+"personal_stacks/11_sealed_bastion_stack.png": {
+"cols": 32,
+"n": 42
+},
+"personal_stacks/12_grand_gate_plaza_stack.png": {
+"cols": 32,
+"n": 46
+},
+"personal_stacks/12_plaza_bends_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/13_corner_caps_stack.png": {
+"cols": 32,
+"n": 52
+},
+"personal_stacks/14_corner_gate_fork_stack.png": {
+"cols": 32,
+"n": 52
+},
+"personal_stacks/15_crossed_causeway_stack.png": {
+"cols": 32,
+"n": 48
+},
+"personal_stacks/16_sealed_gate_fork_stack.png": {
+"cols": 32,
+"n": 48
+},
+"personal_stacks/17_forest_deadend_x4_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/18_city_deadend_x4_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/19_gatehouse_bend_stack.png": {
+"cols": 32,
+"n": 49
+},
+"personal_stacks/20_twin_cap_bends_stack.png": {
+"cols": 32,
+"n": 49
+},
+"seats_16/stacks/city_01_clockwork_market_base_stack.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_01_clockwork_market_glow.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_01_clockwork_market_stack.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_01_clockwork_market_team.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_02_bell_church_base_stack.png": {
+"cols": 32,
+"n": 134
+},
+"seats_16/stacks/city_02_bell_church_glow.png": {
+"cols": 32,
+"n": 134
+},
+"seats_16/stacks/city_02_bell_church_stack.png": {
+"cols": 32,
+"n": 134
+},
+"seats_16/stacks/city_02_bell_church_team.png": {
+"cols": 32,
+"n": 134
+},
+"seats_16/stacks/city_03_high_court_glow.png": {
+"cols": 32,
+"n": 95
+},
+"seats_16/stacks/city_03_high_court_stack.png": {
+"cols": 32,
+"n": 95
+},
+"seats_16/stacks/city_03_high_court_team.png": {
+"cols": 32,
+"n": 95
+},
+"seats_16/stacks/city_04_brass_mint_glow.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_04_brass_mint_stack.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_04_brass_mint_team.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/city_05_steam_foundry_base_stack.png": {
+"cols": 32,
+"n": 119
+},
+"seats_16/stacks/city_05_steam_foundry_glow.png": {
+"cols": 32,
+"n": 119
+},
+"seats_16/stacks/city_05_steam_foundry_stack.png": {
+"cols": 32,
+"n": 119
+},
+"seats_16/stacks/city_05_steam_foundry_team.png": {
+"cols": 32,
+"n": 119
+},
+"seats_16/stacks/city_06_guild_hall_base_stack.png": {
+"cols": 32,
+"n": 100
+},
+"seats_16/stacks/city_06_guild_hall_glow.png": {
+"cols": 32,
+"n": 100
+},
+"seats_16/stacks/city_06_guild_hall_stack.png": {
+"cols": 32,
+"n": 100
+},
+"seats_16/stacks/city_06_guild_hall_team.png": {
+"cols": 32,
+"n": 100
+},
+"seats_16/stacks/city_07_watchtower_base_stack.png": {
+"cols": 32,
+"n": 150
+},
+"seats_16/stacks/city_07_watchtower_glow.png": {
+"cols": 32,
+"n": 150
+},
+"seats_16/stacks/city_07_watchtower_stack.png": {
+"cols": 32,
+"n": 150
+},
+"seats_16/stacks/city_07_watchtower_team.png": {
+"cols": 32,
+"n": 150
+},
+"seats_16/stacks/city_08_tollhouse_base_stack.png": {
+"cols": 32,
+"n": 80
+},
+"seats_16/stacks/city_08_tollhouse_glow.png": {
+"cols": 32,
+"n": 80
+},
+"seats_16/stacks/city_08_tollhouse_stack.png": {
+"cols": 32,
+"n": 80
+},
+"seats_16/stacks/city_08_tollhouse_team.png": {
+"cols": 32,
+"n": 80
+},
+"seats_16/stacks/forest_01_mana_pool_glow.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/forest_01_mana_pool_stack.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/forest_01_mana_pool_team.png": {
+"cols": 32,
+"n": 76
+},
+"seats_16/stacks/forest_02_white_stags_meadow_glow.png": {
+"cols": 32,
+"n": 48
+},
+"seats_16/stacks/forest_02_white_stags_meadow_stack.png": {
+"cols": 32,
+"n": 48
+},
+"seats_16/stacks/forest_02_white_stags_meadow_team.png": {
+"cols": 32,
+"n": 48
+},
+"seats_16/stacks/forest_03_hollow_oak_glow.png": {
+"cols": 32,
+"n": 137
+},
+"seats_16/stacks/forest_03_hollow_oak_stack.png": {
+"cols": 32,
+"n": 137
+},
+"seats_16/stacks/forest_03_hollow_oak_team.png": {
+"cols": 32,
+"n": 137
+},
+"seats_16/stacks/forest_04_whispering_spring_glow.png": {
+"cols": 32,
+"n": 87
+},
+"seats_16/stacks/forest_04_whispering_spring_stack.png": {
+"cols": 32,
+"n": 87
+},
+"seats_16/stacks/forest_04_whispering_spring_team.png": {
+"cols": 32,
+"n": 87
+},
+"seats_16/stacks/forest_05_toadstool_ring_glow.png": {
+"cols": 32,
+"n": 74
+},
+"seats_16/stacks/forest_05_toadstool_ring_stack.png": {
+"cols": 32,
+"n": 74
+},
+"seats_16/stacks/forest_05_toadstool_ring_team.png": {
+"cols": 32,
+"n": 74
+},
+"seats_16/stacks/forest_06_root_bridge_base_stack.png": {
+"cols": 32,
+"n": 96
+},
+"seats_16/stacks/forest_06_root_bridge_glow.png": {
+"cols": 32,
+"n": 96
+},
+"seats_16/stacks/forest_06_root_bridge_stack.png": {
+"cols": 32,
+"n": 96
+},
+"seats_16/stacks/forest_06_root_bridge_team.png": {
+"cols": 32,
+"n": 96
+},
+"seats_16/stacks/forest_07_moonstone_ring_glow.png": {
+"cols": 32,
+"n": 108
+},
+"seats_16/stacks/forest_07_moonstone_ring_stack.png": {
+"cols": 32,
+"n": 108
+},
+"seats_16/stacks/forest_07_moonstone_ring_team.png": {
+"cols": 32,
+"n": 108
+},
+"seats_16/stacks/forest_08_elder_bramble_base_stack.png": {
+"cols": 32,
+"n": 84
+},
+"seats_16/stacks/forest_08_elder_bramble_glow.png": {
+"cols": 32,
+"n": 84
+},
+"seats_16/stacks/forest_08_elder_bramble_stack.png": {
+"cols": 32,
+"n": 84
+},
+"seats_16/stacks/forest_08_elder_bramble_team.png": {
+"cols": 32,
+"n": 84
+},
+"seats_16/stacks/splits/city_01_dome_stack.png": {
+"cols": 32,
+"n": 33
+},
+"seats_16/stacks/splits/city_01_spire_stack.png": {
+"cols": 20,
+"n": 20
+},
+"seats_16/stacks/splits/city_05_hoist_stack.png": {
+"cols": 11,
+"n": 11
+},
+"seats_16/stacks/splits/city_06_banners_stack.png": {
+"cols": 9,
+"n": 9
+},
+"seats_16/stacks/splits/city_07_lantern_stack.png": {
+"cols": 17,
+"n": 17
+},
+"seats_16/stacks/splits/forest_05_cap_ids_stack.png": {
+"cols": 32,
+"n": 74
+},
+"seats_16/stacks/splits/forest_06_reeds_stack.png": {
+"cols": 12,
+"n": 12
+},
+"seats_16/stacks/splits/forest_08_strands_stack.png": {
+"cols": 32,
+"n": 36
+},
+"tiles_personal_12/ground_stacks/01_gatehouse_cap_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/02_sealed_cap_curve_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/05_sealed_corner_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/06_gatehouse_corner_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/07_corner_split_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/08_twin_cap_pass_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/10_brass_overpass_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/11_sealed_bastion_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/12_grand_gate_plaza_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/09_twin_cap_gate_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/12_plaza_bends_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/13_corner_caps_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/14_corner_gate_fork_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/15_crossed_causeway_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/16_sealed_gate_fork_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/17_forest_deadend_x4_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/18_city_deadend_x4_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/19_gatehouse_bend_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_topology_flip/ground_stacks/20_twin_cap_bends_ground.png": {
+"cols": 9,
+"n": 9
+}
+},
+"frame": 512
+}
