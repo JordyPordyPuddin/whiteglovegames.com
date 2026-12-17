@@ -1,0 +1,14 @@
+{
+ "action": "init",
+ "at": "2026-12-16T23:51:07-08:00",
+ "by": "Declan",
+ "files_sha256": "b76a8d50563da1758844c19e2bf190ae0e9879a7bc405836f529e31496809236",
+ "format": "wg-art-pointer",
+ "game": "auroraveil",
+ "record": "sets/auroraveil-live-6fdbd60.json",
+ "serves": {
+  "art-v2": "/legacy/art-v2/",
+  "art-v2-lite": "/legacy/art-v2-lite/"
+ },
+ "set_id": "auroraveil-live-6fdbd60"
+}
