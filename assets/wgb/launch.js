@@ -1,10 +1,16 @@
 // AuroraVeil 1.0 launch touches (Jordan, Dec 9 2026, 9:13 PM; Jared Dunn's launch look). Each plays once per visitor
 // (localStorage), stays inside its card (no layout shift), and under reduced motion is a still frame or a short fade.
 // Never blocks a link: the Play sparkle runs alongside the navigation.
+// DEC-145: store homepage gleam flags in sessionStorage (ephemeral per tab) and clear any legacy localStorage copy.
 const seen = (k) => {
   try {
-    if (localStorage.getItem(k) === "1") return true;
-    localStorage.setItem(k, "1");
+    localStorage.removeItem(k);
+  } catch {
+    /* ignore */
+  }
+  try {
+    if (sessionStorage.getItem(k) === "1") return true;
+    sessionStorage.setItem(k, "1");
   } catch {
     /* storage blocked: play it, it is tiny */
   }

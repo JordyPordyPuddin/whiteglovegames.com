@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy Policy | White Glove Games</title>
-  <meta name="description" content="Privacy Policy for the White Glove Games website and games.">
+  <meta name="description" content="Privacy Policy, children's privacy (COPPA), data inventory, and privacy controls for White Glove Games.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
   <meta property="og:title" content="Privacy Policy | White Glove Games">
-  <meta property="og:description" content="Privacy Policy for the White Glove Games website and games.">
+  <meta property="og:description" content="Privacy Policy, children's privacy (COPPA), data inventory, and privacy controls for White Glove Games.">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,15 +31,110 @@
   <main id="main">
     <div class="wrap prose">
         <h1>Privacy Policy</h1>
-        <p class="note">Last updated November 30, 2026.</p>
-        <h2>Using the site and games</h2>
-        <p>This website and its browser games, including KingMaker, run in your browser. Private rooms exchange the data needed to keep a shared session going.</p>
-        <p>In human-only games, this site anonymously records the moves played, to tune the computer players.</p>
-        <p>We have not finished a full inventory of logs, analytics, or other records we may keep. When we have that list, we will describe it here — what we collect, why, and how long we keep it. This page is not a claim that we collect nothing, or that we collect any specific item, until that inventory is written.</p>
-        <h2>Cookies and future advertising</h2>
-        <p>This site does not currently show ads. If we later run on-site advertising, we will update this page first to say so, to describe any cookies or similar technologies that are used, and to name the third-party ad networks involved.</p>
-        <h2>Contact</h2>
-        <p>Questions about this policy can be sent to <a href="mailto:contact@whiteglovegames.com">contact@whiteglovegames.com</a>.</p>
+        <p class="note">Last updated December 17, 2026.</p>
+        <p>White Glove Games builds browser tabletop games (including AuroraVeil, HedgeRow, and KingMaker) at <strong>whiteglovegames.com</strong>. We do not sell personal information, we do not run third-party ad networks or analytics trackers, and our live pages set <strong>zero cookies</strong>.</p>
+        <p><strong>All optional telemetry defaults to OFF.</strong> You can review or change your preferences, or delete any stored anonymous move-capture data for this browser, at any time:</p>
+        <p><button type="button" class="btn" data-wg-privacy-open>Open Privacy Settings</button></p>
+
+        <h2>1. Children's Privacy (COPPA)</h2>
+        <p>Our tabletop games are designed to be welcoming for players of all ages, including families and children under 13. To protect children's privacy:</p>
+        <ul>
+          <li><strong>Optional telemetry is OFF by default:</strong> Anonymous move capture and crash/load diagnostics are both disabled unless a player explicitly opts in.</li>
+          <li><strong>No chat &amp; kid-safe default names:</strong> Our tables have no free-text chat. New players are assigned a generated kid-safe name (such as <code>Glove12345</code>), and the custom name field warns players not to enter their real name.</li>
+          <li><strong>Move-capture opt-in restriction:</strong> When optional accounts are enabled in the future, move-capture opt-in prompts are shown only to logged-in players who confirm they are 13 or older. Guests and browsers with accounts inactive never receive a move-capture prompt and keep capture strictly off.</li>
+          <li><strong>Accounts are currently dormant:</strong> Optional player accounts are not enabled on live <code>/table/</code>. Before accounts are ever enabled for children under 13, verifiable parental consent will be required.</li>
+          <li><strong>Parent &amp; guardian rights:</strong> Parents and guardians may review or request deletion of any information associated with their child by emailing <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a>, or by using the self-service <em>Delete My Capture Data</em> button inside Privacy Settings on the device.</li>
+        </ul>
+
+        <h2>2. Global Privacy Control (GPC)</h2>
+        <p>We automatically honor the browser <strong>Global Privacy Control</strong> signal (<code>navigator.globalPrivacyControl</code>). When GPC is enabled in your browser, all optional telemetry (move capture and crash/load reports) is forced OFF automatically and cannot be enabled.</p>
+
+        <h2>3. Complete Data &amp; Storage Inventory</h2>
+        <p>The table below lists every category of data stored locally in your browser or sent to our servers.</p>
+        <div class="wg-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Item / Storage Key</th>
+                <th>Purpose</th>
+                <th>Default</th>
+                <th>Where Stored &amp; Retention</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>wg.privacy</code> (<code>localStorage</code>)</td>
+                <td>Stores your opt-in/opt-out choices for move capture and crash reports.</td>
+                <td>Both optional toggles <strong>OFF</strong></td>
+                <td>Your browser only, until cleared.</td>
+              </tr>
+              <tr>
+                <td><code>wg.table.&lt;code&gt;</code>, <code>wg.*.host.*</code>, audio &amp; UI prefs (<code>localStorage</code>)</td>
+                <td>Strictly necessary local state: room rejoin tokens, host game saves, volume, camera, and table setup preferences.</td>
+                <td>Local only</td>
+                <td>Your browser only; never sent for tracking.</td>
+              </tr>
+              <tr>
+                <td><code>wg.table.name</code> (<code>localStorage</code>)</td>
+                <td>Your chosen display name at a shared table (defaults to a generated name like <code>Glove12345</code>).</td>
+                <td>Generated preset</td>
+                <td>Your browser; sent ephemerally to the room relay only while you are in an online room (not stored after the room closes).</td>
+              </tr>
+              <tr>
+                <td><code>wg.auroraveil10.*</code> (<code>sessionStorage</code>)</td>
+                <td>Prevents homepage launch animations from replaying during the same tab session.</td>
+                <td>Session only</td>
+                <td>Your browser tab only; cleared automatically when the tab closes.</td>
+              </tr>
+              <tr>
+                <td>Move capture: <code>wg.cap.cid</code>, <code>wg.cap.cid_at</code>, <code>wg.cap.played</code> (<code>localStorage</code>) &amp; <code>pipe.whiteglovegames.com/v1/capture</code></td>
+                <td>Records anonymous move sequences in human-only games to tune computer players. Never created or sent when OFF; all <code>wg.cap.*</code> keys are wiped on opt-out.</td>
+                <td><strong>OFF (opt-in)</strong></td>
+                <td>Random 128-bit browser ID rotates every 90 days when opted in. Server stores salted <code>SHA-256(cid + pepper)</code> and game moves in Cloudflare D1 (capped at a small research batch; no IP or UA read). Self-service deletion available anytime via Privacy Settings.</td>
+              </tr>
+              <tr>
+                <td>Crash &amp; load reports: <code>wg-load-trace</code> (<code>localStorage</code>) &amp; <code>table.whiteglovegames.com/report/table-load</code></td>
+                <td>Helps diagnose page load failures or browser tab crashes. When OFF, <code>wg-load-trace</code> stays strictly local and nothing is uploaded. When opted in, GPU renderer strings (<code>UNMASKED_RENDERER_WEBGL</code>) are omitted and the user agent is shortened to browser/OS family.</td>
+                <td><strong>OFF (opt-in)</strong></td>
+                <td>Stored up to <strong>90 days</strong> in Cloudflare Durable Object <code>ReportStore</code> and forwarded to our engineering automation webhook when opted in. In-memory IP rate limit (10 per 10 min) is not persisted.</td>
+              </tr>
+              <tr>
+                <td>Multiplayer room relay (<code>table.whiteglovegames.com/t/&lt;code&gt;</code>)</td>
+                <td>Relays live game state and turns between players in a private room.</td>
+                <td>Only when playing online</td>
+                <td>Ephemeral in memory during the match; not logged to persistent storage.</td>
+              </tr>
+              <tr>
+                <td>Client debug log endpoint (<code>/log</code>)</td>
+                <td>Diagnostic log endpoint on the relay Worker (<strong>not called</strong> by the live site bundle).</td>
+                <td>Unused</td>
+                <td>If ever called, retains shortened log entries up to <strong>7 days</strong>.</td>
+              </tr>
+              <tr>
+                <td>Optional player accounts (<code>account.whiteglovegames.com</code>)</td>
+                <td><strong>Currently dormant</strong> (disabled on live <code>/table/</code>). When enabled in the future, supports optional sign-in, saved settings, and cosmetic sleeves.</td>
+                <td>Dormant / OFF</td>
+                <td>Email, display name, OAuth ID, 90-day <code>wg_session</code> cookie, and 2-hour IP rate-limit records in Cloudflare D1.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Third-Party Processors &amp; Hosting</h2>
+        <p>We use a minimal set of infrastructure providers to run the site:</p>
+        <ul>
+          <li><strong>GitHub Pages:</strong> Hosts the static website files for <code>whiteglovegames.com</code>.</li>
+          <li><strong>Cloudflare:</strong> Provides DNS, Email Routing, and Cloudflare Workers hosting for <code>table.whiteglovegames.com</code>, <code>pipe.whiteglovegames.com</code>, and dormant <code>account.whiteglovegames.com</code>. We have <strong>disabled Cloudflare Workers Observability</strong> (invocation logs and traces) across all three Workers to minimize IP and request logging.</li>
+          <li><strong>Cursor Automation Webhook (<code>api2.cursor.sh</code>):</strong> Receives crash and load-failure reports forwarded from <code>table.whiteglovegames.com/report/table-load</code> <em>only</em> when a player has opted in to Crash &amp; Load Reports.</li>
+          <li><strong>Resend:</strong> Configured for transactional login emails on the dormant <code>account.whiteglovegames.com</code> Worker (not currently active on live <code>/table/</code>).</li>
+        </ul>
+
+        <h2>5. Cookies and Future Advertising</h2>
+        <p>Live pages on <code>whiteglovegames.com</code> set <strong>zero cookies</strong> and show <strong>no advertisements</strong>. If we ever introduce on-site advertising in the future, it will be strictly contextual (no behavioral tracking or targeted ads), and we will update this policy before any change goes live.</p>
+
+        <h2>6. Deleting Your Data &amp; Contact</h2>
+        <p>To delete any move-capture matches associated with this browser immediately, open <button type="button" class="link-btn" data-wg-privacy-open>Privacy Settings</button> and choose <strong>Delete My Capture Data</strong>.</p>
+        <p>For privacy questions, parental inquiries, or data deletion requests, contact us at <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a> (or general studio contact at <a href="mailto:contact@whiteglovegames.com">contact@whiteglovegames.com</a>).</p>
       </div>
   </main>
   <footer>
