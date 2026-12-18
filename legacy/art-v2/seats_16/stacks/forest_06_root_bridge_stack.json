@@ -16,81 +16,758 @@
  "order": "bottom layer first",
  "tile_m": 87.04,
  "meters_per_pixel": 0.17,
- "top_occupied_layer": 95,
+ "top_occupied_layer": 94,
  "bottom_occupied_layer": 0,
  "footprint_px": [
-  391,
-  393
+  464,
+  464
  ],
- "blender": "4.2.3 LTS",
- "blend": "blender/seats_batch3/forest_06_root_bridge.blend",
- "built_by": "blender/seats_batch3/build_forest_seats_b3.py (seats_b3_defs.py, geo_b3.py) -> tools/seats_batch1_stack.py via tools/seats_batch3.py",
- "fill": "exact winding-number voxelization of the evaluated Blender meshes (2 samples / 0.3 m layer); priority material labels; smoothed-occupancy normals, key light upper-left, AO, stone strata / bark grooves / moss on upward faces; emissives unlit",
+ "blender": "4.5 (Balooner r5 build) / numpy shade",
+ "blend": "balloons/deliveries/005_forest_root_bridge/r5/AuroraVeil_root_bridge_r5.blend",
+ "built_by": "balloons/work_005v/src/build_r5.py -> sprites/tools/voxelize_model.py + pack_sprite_stack.py (pack5 label volume) -> sprites/tools/forest06_root_bridge_r5_bake.py (seats_batch1_stack.shade)",
+ "fill": "Balooner r5 pack-scale GLB voxelized at 1 px pitch, 0.3 m layers (fit 1.0), pack label volume flipped north-up; smoothed-occupancy normals, key light upper-left, AO (live seats_batch1_stack.shade); ramps from albedo_r5; water unlit emissive #34c2bc; normal smoothing sigma (1.4, 2.6, 2.6) (live seats 0.8,1.1,1.1) to remove layer-step contour rings on the deck and roads",
  "open_columns": 0,
- "voxels": 498780,
+ "voxels": 1448399,
  "stack": "seats_16/stacks/forest_06_root_bridge_stack.png",
- "base_stack": "seats_16/stacks/forest_06_root_bridge_stack.png",
- "splits": {},
+ "base_stack": "seats_16/stacks/forest_06_root_bridge_base_stack.png",
+ "splits": {
+  "forest_06_reeds": {
+   "band": "reed_sway",
+   "kind": "frame_set",
+   "spec": "18 reed clumps; 8-frame baked wind sway, 4 fps loop (2 s), phase staggered per clump; reed texels only",
+   "rest_path": "seats_16/stacks/splits/forest_06_reeds_stack.png",
+   "rest_frames": 12,
+   "rest_layer_offset": 1,
+   "frame_px": [
+    512,
+    512
+   ],
+   "meta": "seats_16/stacks/splits/forest_06_reeds.json",
+   "sway_frames": 8,
+   "sway_fps": 4,
+   "loop": true,
+   "wind_class": "reed_sway",
+   "wind_heading_deg": -20.0,
+   "tip_amp_px": 2.0,
+   "cross_amp_px": 0.6,
+   "base_layers_required": "forest_06_root_bridge_base_stack.png (hero without reed texels)",
+   "instances": [
+    {
+     "index": 0,
+     "object": "reed_clump_001",
+     "region": [
+      176,
+      159,
+      189,
+      172
+     ],
+     "origin_px": [
+      176,
+      159
+     ],
+     "frame_px": [
+      14,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_0_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      181.4,
+      166.1
+     ],
+     "pivot_layer": 2.87,
+     "phase": 0.6314,
+     "texels": 83,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 1,
+     "object": "reed_clump_002",
+     "region": [
+      152,
+      149,
+      166,
+      163
+     ],
+     "origin_px": [
+      152,
+      149
+     ],
+     "frame_px": [
+      15,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_1_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      159.5,
+      157.6
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.1512,
+     "texels": 110,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 2,
+     "object": "reed_clump_003",
+     "region": [
+      188,
+      169,
+      201,
+      181
+     ],
+     "origin_px": [
+      188,
+      169
+     ],
+     "frame_px": [
+      14,
+      13
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_2_strip.png",
+     "frames": 8,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      9
+     ],
+     "pivot_px": [
+      195.5,
+      176.2
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.9219,
+     "texels": 85,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 3,
+     "object": "reed_clump_004",
+     "region": [
+      185,
+      199,
+      196,
+      213
+     ],
+     "origin_px": [
+      185,
+      199
+     ],
+     "frame_px": [
+      12,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_3_strip.png",
+     "frames": 10,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      11
+     ],
+     "pivot_px": [
+      191.4,
+      205.2
+     ],
+     "pivot_layer": 4.0,
+     "phase": 0.4634,
+     "texels": 119,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 4,
+     "object": "reed_clump_005",
+     "region": [
+      216,
+      183,
+      229,
+      198
+     ],
+     "origin_px": [
+      216,
+      183
+     ],
+     "frame_px": [
+      14,
+      16
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_4_strip.png",
+     "frames": 10,
+     "sway_rows": 8,
+     "layer_offset": 3,
+     "layers": [
+      3,
+      12
+     ],
+     "pivot_px": [
+      221.5,
+      191.1
+     ],
+     "pivot_layer": 5.73,
+     "phase": 0.2654,
+     "texels": 110,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 5,
+     "object": "reed_clump_006",
+     "region": [
+      305,
+      286,
+      319,
+      300
+     ],
+     "origin_px": [
+      305,
+      286
+     ],
+     "frame_px": [
+      15,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_5_strip.png",
+     "frames": 10,
+     "sway_rows": 8,
+     "layer_offset": 1,
+     "layers": [
+      1,
+      10
+     ],
+     "pivot_px": [
+      311.3,
+      293.8
+     ],
+     "pivot_layer": 1.77,
+     "phase": 0.1571,
+     "texels": 89,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 6,
+     "object": "reed_clump_007",
+     "region": [
+      289,
+      319,
+      302,
+      334
+     ],
+     "origin_px": [
+      289,
+      319
+     ],
+     "frame_px": [
+      14,
+      16
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_6_strip.png",
+     "frames": 10,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      11
+     ],
+     "pivot_px": [
+      297.2,
+      326.9
+     ],
+     "pivot_layer": 4.33,
+     "phase": 0.6386,
+     "texels": 130,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 7,
+     "object": "reed_clump_008",
+     "region": [
+      322,
+      305,
+      335,
+      318
+     ],
+     "origin_px": [
+      322,
+      305
+     ],
+     "frame_px": [
+      14,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_7_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      328.5,
+      312.8
+     ],
+     "pivot_layer": 3.33,
+     "phase": 0.4468,
+     "texels": 113,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 8,
+     "object": "reed_clump_009",
+     "region": [
+      306,
+      332,
+      319,
+      345
+     ],
+     "origin_px": [
+      306,
+      332
+     ],
+     "frame_px": [
+      14,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_8_strip.png",
+     "frames": 8,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      9
+     ],
+     "pivot_px": [
+      313.8,
+      338.4
+     ],
+     "pivot_layer": 2.97,
+     "phase": 0.9395,
+     "texels": 108,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 9,
+     "object": "reed_clump_010",
+     "region": [
+      343,
+      327,
+      356,
+      340
+     ],
+     "origin_px": [
+      343,
+      327
+     ],
+     "frame_px": [
+      14,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_9_strip.png",
+     "frames": 10,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      11
+     ],
+     "pivot_px": [
+      349.4,
+      334.1
+     ],
+     "pivot_layer": 3.17,
+     "phase": 0.7515,
+     "texels": 104,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 10,
+     "object": "reed_clump_011",
+     "region": [
+      322,
+      351,
+      338,
+      365
+     ],
+     "origin_px": [
+      322,
+      351
+     ],
+     "frame_px": [
+      17,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_10_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      331.2,
+      358.2
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.2288,
+     "texels": 115,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 11,
+     "object": "reed_clump_012",
+     "region": [
+      353,
+      375,
+      363,
+      389
+     ],
+     "origin_px": [
+      353,
+      375
+     ],
+     "frame_px": [
+      11,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_11_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      358.1,
+      381.0
+     ],
+     "pivot_layer": 2.87,
+     "phase": 0.9439,
+     "texels": 60,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 12,
+     "object": "reed_clump_013",
+     "region": [
+      384,
+      355,
+      396,
+      370
+     ],
+     "origin_px": [
+      384,
+      355
+     ],
+     "frame_px": [
+      13,
+      16
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_12_strip.png",
+     "frames": 8,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      9
+     ],
+     "pivot_px": [
+      390.4,
+      363.7
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.7634,
+     "texels": 87,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 13,
+     "object": "reed_clump_014",
+     "region": [
+      424,
+      374,
+      437,
+      386
+     ],
+     "origin_px": [
+      424,
+      374
+     ],
+     "frame_px": [
+      14,
+      13
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_13_strip.png",
+     "frames": 8,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      9
+     ],
+     "pivot_px": [
+      430.2,
+      381.3
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.5558,
+     "texels": 92,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 14,
+     "object": "reed_clump_015",
+     "region": [
+      373,
+      419,
+      387,
+      432
+     ],
+     "origin_px": [
+      373,
+      419
+     ],
+     "frame_px": [
+      15,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_14_strip.png",
+     "frames": 6,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      7
+     ],
+     "pivot_px": [
+      380.9,
+      425.2
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.833,
+     "texels": 93,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 15,
+     "object": "reed_clump_016",
+     "region": [
+      400,
+      431,
+      412,
+      443
+     ],
+     "origin_px": [
+      400,
+      431
+     ],
+     "frame_px": [
+      13,
+      13
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_15_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      406.1,
+      436.9
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.5604,
+     "texels": 81,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 16,
+     "object": "reed_clump_017",
+     "region": [
+      415,
+      418,
+      427,
+      432
+     ],
+     "origin_px": [
+      415,
+      418
+     ],
+     "frame_px": [
+      13,
+      15
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_16_strip.png",
+     "frames": 7,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      8
+     ],
+     "pivot_px": [
+      421.1,
+      425.1
+     ],
+     "pivot_layer": 2.77,
+     "phase": 0.2792,
+     "texels": 90,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    },
+    {
+     "index": 17,
+     "object": "reed_clump_018",
+     "region": [
+      430,
+      405,
+      443,
+      418
+     ],
+     "origin_px": [
+      430,
+      405
+     ],
+     "frame_px": [
+      14,
+      14
+     ],
+     "path": "seats_16/stacks/splits/forest_06_reeds_17_strip.png",
+     "frames": 9,
+     "sway_rows": 8,
+     "layer_offset": 2,
+     "layers": [
+      2,
+      10
+     ],
+     "pivot_px": [
+      436.4,
+      411.7
+     ],
+     "pivot_layer": 2.67,
+     "phase": 0.0025,
+     "texels": 88,
+     "strip_layout": "rows: 0 = rest, 1..8 = sway frames 0..7; columns: layers bottom first (layers[1]-layers[0]+1 columns); each cell is frame_px"
+    }
+   ],
+   "note": "NEW KIND, not yet supported by the runtime: see HANDOFF section 4. Until then the game draws layers.path (reeds at rest) and ignores this block."
+  }
+ },
  "bands": {
-  "hub_glow": [
-   256,
-   256,
-   30
+  "reed_sway": [
+   1,
+   12
   ],
-  "root_vein_wave": [
-   0,
-   96
+  "mana_spot": [
+   117.3,
+   116.8,
+   2
   ],
-  "root_creak": [
-   40,
-   96
-  ],
-  "brook_flow": [
-   0,
-   4
-  ],
-  "top": 95
+  "top": 94
  },
  "measured": {
-  "hub_lantern_layers": [
-   27,
-   33
-  ],
-  "hub_glow_L30_present": true,
   "brook_layers": [
+   1,
+   2
+  ],
+  "root_layers": [
    0,
-   1
+   48
   ],
-  "vein_layers": [
-   24,
-   95
+  "path_layers": [
+   0,
+   49
   ],
-  "timber_deck_layers": [
-   2,
-   28
+  "reed_layers": [
+   1,
+   12
   ],
-  "vault_tops": [
-   93,
-   89,
-   95,
-   91
-  ]
+  "reed_texels": 1757,
+  "path_ring_texels_relabelled": 2383,
+  "mana_spot": {
+   "centre_px": [
+    117.3,
+    116.8
+   ],
+   "radius_px": 3.82,
+   "bbox_px": [
+    114,
+    113,
+    120,
+    120
+   ],
+   "layer": 2,
+   "disc_top_labels": [
+    "rb_ground"
+   ],
+   "clear_radius_px": 8.63,
+   "nearest_object": "rb_bank_stone",
+   "reed_texels_within_9px_any_frame": 0
+  },
+  "reed_xy_px": [
+   155,
+   152,
+   440,
+   440
+  ],
+  "brook_layers_note": "brook is on layers 1-2 under the shared ground; no water-only mask exists, so brook_flow (a whole-layer UV scroll) is removed"
  },
  "recombine_exact": true,
- "stack_sha1": "eb87b67ed1af7c7f",
+ "stack_sha1": "2237ef3360e8d578",
+ "stack_role": "full composite (hero + reeds at rest + fairy motes) = `layers` for setSeatHero (works today, reeds static)",
+ "base_role": "hero without reed texels (+ the same motes) = `layers` once the reed frame_set kind exists",
  "auroraveil_r2": {
-  "date": "2026-12-09",
-  "approved": "Jordan 8:38 PM PT",
+  "date": "2026-12-10",
+  "approved": "Jordan 9:10 PM PT Dec 9 (r5 model: 'Then send it live'); forest marker = moon standing stone (Jordan Dec 10 7:52 AM PT, replaces the r1 rune stone, which replaced the flag pole on all 8 forest seats, 6:57 AM PT)",
   "team_mask": "forest_06_root_bridge_team.png",
   "glow_mask": "forest_06_root_bridge_glow.png",
   "notes": {
    "6_flag_pole": {
-    "x": 376,
-    "y": 376,
-    "base_layer": 0,
-    "top_layer": 44,
-    "pennant_px": 26,
-    "voxels": 1049
+    "replaced_by": "moon standing stone (catalog standing_stone_moon)",
+    "reason": "Jordan Dec 10 2026: a standing stone with glowing owner-coloured effects replaces the flag pole on all 8 forest seats; 7:52 AM: the stone is one of the Moonstone Ring's standing stones, larger than the first rune stone. No pole, plinth or pennant is in this stack (the procedural pole must not be drawn on forest_06).",
+    "stone": {
+     "kind": "moon_standing_stone",
+     "x": 294,
+     "y": 384,
+     "base_layer": 3,
+     "top_layer": 44,
+     "height_layers": 42,
+     "lowest_layer": 3,
+     "voxels": 18150,
+     "footprint_px": [
+      40,
+      32
+     ]
+    },
+    "marker_spot": {
+     "centre_px": [
+      294,
+      384
+     ],
+     "footprint_px": [
+      40,
+      32
+     ],
+     "ground_layer": 2,
+     "base_layer": 3,
+     "note": "flat, open ground; the 42-layer moon stone's moss mound is 40x32 px; clear of road, water, reeds and the mana spot (see CHECKS.md)"
+    },
+    "masks": "the stone's glyph texels (neutralised to #a2a2a2): team 255 / glow 255; halo on stone texels touching a glyph: glow 70, team 0; stone body (blue-grey) and moss: team 0, glow 0 (glyphs only, Jordan Dec 10 8:34 AM)"
    },
    "7_fairy_lights": [
     {
@@ -99,151 +776,145 @@
      "count": 26,
      "points": [
       [
-       129.1,
-       129.0,
-       13.0
+       289.7,
+       408.2,
+       13.5
       ],
       [
-       200.6,
-       426.0,
-       6.0
+       419.1,
+       293.2,
+       24.2
       ],
       [
-       304.3,
-       97.4,
-       8.7
+       412.5,
+       267.6,
+       14.2
       ],
       [
-       251.0,
-       421.0,
-       10.5
+       144.5,
+       121.7,
+       9.8
       ],
       [
-       140.3,
-       157.1,
-       6.3
+       408.0,
+       315.4,
+       74.9
       ],
       [
-       200.0,
-       109.1,
-       9.3
-      ],
-      [
-       331.1,
-       119.5,
-       8.4
-      ],
-      [
-       78.4,
-       245.1,
-       11.8
-      ],
-      [
-       397.1,
-       347.4,
-       10.6
-      ],
-      [
-       146.6,
-       386.1,
-       6.5
-      ],
-      [
-       187.1,
-       395.5,
-       13.3
-      ],
-      [
-       424.2,
-       233.4,
-       11.4
-      ],
-      [
-       186.6,
-       116.7,
-       10.0
+       120.8,
+       151.0,
+       14.1
       ],
       [
        130.1,
        344.5,
-       14.7
+       23.7
       ],
       [
-       376.9,
-       133.7,
-       7.2
+       180.3,
+       114.6,
+       16.9
       ],
       [
-       425.1,
-       195.1,
-       11.1
-      ],
-      [
-       319.8,
-       424.8,
-       11.0
-      ],
-      [
-       108.5,
-       186.9,
+       115.2,
+       190.1,
        9.7
       ],
       [
-       429.8,
-       298.4,
-       10.2
-      ],
-      [
-       179.4,
-       413.2,
-       6.2
-      ],
-      [
-       105.2,
-       329.0,
-       13.9
+       107.8,
+       205.4,
+       17.0
       ],
       [
        110.4,
        163.2,
-       9.2
+       12.2
       ],
       [
        361.2,
        402.9,
-       6.0
-      ],
-      [
-       313.6,
-       111.9,
-       11.8
+       8.0
       ],
       [
        232.1,
        99.8,
-       7.8
+       9.8
       ],
       [
        325.5,
        402.2,
+       16.5
+      ],
+      [
+       78.1,
+       232.2,
+       14.7
+      ],
+      [
+       178.6,
+       100.5,
+       14.7
+      ],
+      [
+       297.6,
+       431.2,
+       48.6
+      ],
+      [
+       404.7,
+       284.6,
+       10.3
+      ],
+      [
+       342.9,
+       405.0,
+       8.2
+      ],
+      [
+       135.6,
+       155.4,
+       13.2
+      ],
+      [
+       102.8,
+       179.6,
        14.5
+      ],
+      [
+       165.4,
+       110.9,
+       16.4
+      ],
+      [
+       336.0,
+       384.8,
+       13.9
+      ],
+      [
+       89.3,
+       185.5,
+       40.4
+      ],
+      [
+       387.2,
+       352.7,
+       9.2
+      ],
+      [
+       408.4,
+       341.7,
+       64.2
       ]
      ]
-    },
-    {
-     "kind": "festoon",
-     "from_": "flag pole",
-     "to": [
-      399.0,
-      375.0,
-      25
-     ],
-     "bulbs": 6
     }
-   ]
-  },
-  "team_texels": 1751,
-  "glow_texels": 1232,
-  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+   ],
+   "7b_pole_festoon": "not built: the stone replaces the pole, and r2's festoon was anchored on the pole tip"
+  }
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": true,
+  "strings_removed": true
  }
 }

@@ -1,14 +1,14 @@
 {
- "action": "init",
- "at": "2026-12-16T23:51:07-08:00",
- "by": "Declan",
- "files_sha256": "7cb0fda359829bbc88bc5820bf1b6716e17ade3b611c650b4476b2d9618c10f9",
+ "action": "launch",
+ "at": "2026-12-18T01:55:55-08:00",
+ "by": "Jordan",
+ "files_sha256": "65693d23463b167a147decdb1a7b838f286d1497b98b74f11a6b3d12369611e3",
  "format": "wg-art-pointer",
  "game": "auroraveil",
- "record": "sets/auroraveil-live-6fdbd60.json",
+ "record": "sets/auroraveil-20261218-015555-73afc44d.json",
  "serves": {
   "art-v2": "/legacy/art-v2/",
   "art-v2-lite": "/legacy/art-v2-lite/"
  },
- "set_id": "auroraveil-live-6fdbd60"
+ "set_id": "auroraveil-20261218-015555-73afc44d"
 }

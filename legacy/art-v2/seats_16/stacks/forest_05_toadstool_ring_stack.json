@@ -455,8 +455,8 @@
  "stack_sha1": "7564c4c9ff9b43c6",
  "note": "cap ids are a metadata map, not a subtraction: `layers` is the full composite",
  "auroraveil_r2": {
-  "date": "2026-12-09",
-  "approved": "Jordan 8:38 PM PT",
+  "date": "2026-12-10",
+  "approved": "Jordan 8:34 AM PT Dec 10 (moon stone approved; glyphs only; no fairy-light strings on Seats)",
   "team_mask": "forest_05_toadstool_ring_team.png",
   "glow_mask": "forest_05_toadstool_ring_glow.png",
   "notes": {
@@ -471,12 +471,19 @@
     ]
    },
    "6_flag_pole": {
-    "x": 308,
-    "y": 387,
+    "kind": "moon_standing_stone",
+    "x": 341,
+    "y": 409,
     "base_layer": 3,
-    "top_layer": 47,
-    "pennant_px": 26,
-    "voxels": 1049
+    "top_layer": 44,
+    "height_layers": 42,
+    "lowest_layer": 0,
+    "voxels": 20930,
+    "footprint_px": [
+     40,
+     32
+    ],
+    "site_occ_max": 0
    },
    "7_fairy_lights": [
     {
@@ -614,22 +621,19 @@
        345.5,
        9.7
       ]
-     ]
-    },
-    {
-     "kind": "festoon",
-     "from_": "flag pole",
-     "to": [
-      331.0,
-      386.0,
-      27
      ],
-     "bulbs": 6
+     "note": "pole festoon dropped (stone replaces the pole); motes keep 18 px off the stone"
     }
    ]
   },
-  "team_texels": 1786,
-  "glow_texels": 1265,
+  "team_texels": 1406,
+  "glow_texels": 1811,
   "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": true,
+  "strings_removed": true
  }
 }

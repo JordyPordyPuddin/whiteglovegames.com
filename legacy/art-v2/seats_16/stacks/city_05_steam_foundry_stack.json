@@ -86,7 +86,7 @@
  },
  "recombine_exact": true,
  "auroraveil_r2": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "approved": "Jordan 8:38 PM PT",
   "team_mask": "city_05_steam_foundry_team.png",
   "glow_mask": "city_05_steam_foundry_glow.png",
@@ -127,7 +127,7 @@
       352,
       10
      ],
-     "bulbs": 4
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -142,7 +142,7 @@
       352,
       10
      ],
-     "bulbs": 5
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -157,7 +157,7 @@
       158,
       10
      ],
-     "bulbs": 5
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -172,7 +172,7 @@
       159,
       10
      ],
-     "bulbs": 4
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -182,12 +182,19 @@
       339.0,
       24
      ],
-     "bulbs": 13
+     "bulbs": 0
     }
    ]
   },
-  "team_texels": 1468,
-  "glow_texels": 885,
-  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+  "team_texels": 523,
+  "glow_texels": 0,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a",
+  "fairy_light_strings": "removed Dec 10 2026 (Jordan 8:34 AM PT): no wire, bulbs or bulb halos on any Seat; the 4 iron lamp posts stay (bare, unlit: the posts carried no light of their own in r2)"
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": false,
+  "strings_removed": true
  }
 }

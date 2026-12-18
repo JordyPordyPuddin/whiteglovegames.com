@@ -64,7 +64,7 @@
  "recombine_exact": true,
  "note": "no split requested for this Seat (bands are emissive modulations of the hero layers)",
  "auroraveil_r2": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "approved": "Jordan 8:38 PM PT",
   "team_mask": "city_03_high_court_team.png",
   "glow_mask": "city_03_high_court_glow.png",
@@ -105,7 +105,7 @@
       342,
       13
      ],
-     "bulbs": 7
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -120,7 +120,7 @@
       342,
       13
      ],
-     "bulbs": 10
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -135,7 +135,7 @@
       169,
       13
      ],
-     "bulbs": 9
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -150,7 +150,7 @@
       168,
       13
      ],
-     "bulbs": 10
+     "bulbs": 0
     },
     {
      "kind": "festoon",
@@ -160,12 +160,19 @@
       198.9,
       27
      ],
-     "bulbs": 23
+     "bulbs": 0
     }
    ]
   },
-  "team_texels": 2345,
-  "glow_texels": 1717,
-  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a"
+  "team_texels": 523,
+  "glow_texels": 0,
+  "mask_model": "out = base.rgb * mix(1, playerColour, team/255); out += playerColour * glow/255 * glowStrength (unlit); no player = #9a9a9a",
+  "fairy_light_strings": "removed Dec 10 2026 (Jordan 8:34 AM PT): no wire, bulbs or bulb halos on any Seat; the 4 iron lamp posts stay (bare, unlit: the posts carried no light of their own in r2)"
+ },
+ "auroraveil_final": {
+  "date": "2026-12-10",
+  "package": "deploy_2026-12-10_seats_final",
+  "glyphs_only_stone": false,
+  "strings_removed": true
  }
 }
