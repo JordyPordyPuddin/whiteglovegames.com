@@ -3,7 +3,7 @@
  "build_id": null,
  "by": "Declan",
  "counts": {
-  "art-v2": 406,
+  "art-v2": 408,
   "art-v2-lite": 106
  },
  "files": {
@@ -19,6 +19,7 @@
    "kit/legacy-ui/end_crown_128.png": "c78d204cb19064bc1a8bcd243f2eca01aa818b3604d8841f6c6ea7372536cbce",
    "kit/legacy-ui/icon_coin_64.png": "4071a2c21fa43756f45e9daa58e34524706b3873161a887dce2b499f7b955aed",
    "kit/legacy-ui/icon_crown_64.png": "b38f3a6bf83f4bb17440123c06594bb0c1a64c0ced5a2f5549cf3cf42d601d69",
+   "kit/legacy-ui/icon_crown_purple_64.png": "bf664187550e7df218cad00997afe992ca5815e85d8a4d207dde7147a53ce984",
    "kit/legacy-ui/icon_mana_64.png": "853530804f311d8dae170b2ad5fa9c6bad2037198411d8165b0c85efab979cd6",
    "kit/legacy-ui/road_crown_48.png": "64204002453edb74329588ba092311b28746b08a2e9b0e8ea81ec6e978de978a",
    "kit/marks/marks.json": "b28f01bd33a3ccd38f0939cba6a475953ff96e9d02717b6270d36946a43c79d9",
@@ -89,6 +90,7 @@
    "kit/tokens/payout_icons/crown_3d.png": "4cddf19fa13eacc8cab078c7cc76fca1ba870876e60cd9005c57e21dd3d8f091",
    "kit/tokens/payout_icons/crown_icon.png": "2ef844e03f38bf7c339115764baefc66d4e369eb66fd5e5a009ddc4a5338aec4",
    "kit/tokens/payout_icons/crown_icon_128.png": "78dfe93da0b09583128c984e165fe5a463aa4d5a4c55210130fd5efe467f2971",
+   "kit/tokens/payout_icons/crown_icon_purple_128.png": "9da7411f2bee1e39ac3076eca60ec23c12c3191d57042eda48ae6c43595fe995",
    "kit/tokens/payout_icons/crown_topdown.png": "b317ba9543ec3ab8fc1441f5b021cda785a1ae93605e51e5356fdd4f8aaddcd9",
    "kit/tokens/payout_icons/crown_topdown_128.png": "2a1e3025a9245279e0acbb45a168aa12667ea5aa8784ac31318f762979561bce",
    "kit/tokens/payout_icons/mana_3d.png": "822600473ce8ccd3b8bf6f2d134c6ae3d803c26a93b2296cfaf46021fbc5b9e2",
@@ -524,13 +526,20 @@
    "tiles_personal_topology_flip/ground_stacks/20_twin_cap_bends_ground.png": "4bb48226244c44804a06fff9d504997a1be7cdea44e1de24ba79d72106418add"
   }
  },
- "files_sha256": "b76a8d50563da1758844c19e2bf190ae0e9879a7bc405836f529e31496809236",
+ "files_sha256": "7cb0fda359829bbc88bc5820bf1b6716e17ade3b611c650b4476b2d9618c10f9",
  "format": "wg-art-set",
  "game": "auroraveil",
  "kind": "initial: the art the site already served at site commit 6fdbd60",
  "note": "WG Studio phase 2 (Jordan, Dec 16 2026 11:31 PM PT): the pointer starts at the art live now; art launches only on Jordan's Approve.",
  "prev": null,
  "project": "av.tiles.auroraveil-1.0",
+ "reconciled": [
+  {
+   "at": "2026-12-18T01:54:59-08:00",
+   "by": "Declan",
+   "note": "Recorded 2 files added outside WG Studio by site commit ed7d229 (Dec 18 2026 1:42 AM PT, /table/ t2016u purple crown icons): legacy/art-v2/kit/legacy-ui/icon_crown_purple_64.png, legacy/art-v2/kit/tokens/payout_icons/crown_icon_purple_128.png. No art changed."
+  }
+ ],
  "set_id": "auroraveil-live-6fdbd60",
  "store_commit": null,
  "units": null
