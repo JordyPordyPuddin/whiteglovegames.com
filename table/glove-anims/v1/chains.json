@@ -63,6 +63,31 @@
         "rest": {
           "type": "rest",
           "space": "hand"
+        },
+        "fanSlot": {
+          "type": "fanSlot",
+          "space": "view",
+          "role": "primary",
+          "preview": {
+            "p": [
+              -120,
+              95,
+              110
+            ],
+            "r": [
+              -26,
+              10,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
         }
       },
       "steps": [
@@ -131,7 +156,22 @@
             "sourceCard": "$sourceCard",
             "cardFan": "$cardFan",
             "handoffPoint": "$handoffPoint"
-          }
+          },
+          "parallel": [
+            {
+              "id": "fan_open",
+              "segmentId": "fan.receive.open.L",
+              "transition": {
+                "duration": 0.06,
+                "ease": "smooth",
+                "mode": "inertial"
+              },
+              "targetBindings": {
+                "fanSlot": "$fanSlot",
+                "cardFan": "$cardFan"
+              }
+            }
+          ]
         },
         {
           "id": "s6",
@@ -144,7 +184,21 @@
           "targetBindings": {
             "sourceCard": "$sourceCard",
             "cardFan": "$cardFan"
-          }
+          },
+          "parallel": [
+            {
+              "id": "fan_close",
+              "segmentId": "fan.receive.close.L",
+              "transition": {
+                "duration": 0.06,
+                "ease": "smooth",
+                "mode": "inertial"
+              },
+              "targetBindings": {
+                "fanSlot": "$fanSlot"
+              }
+            }
+          ]
         },
         {
           "id": "s7",
@@ -207,6 +261,12 @@
             "ccw"
           ],
           "default": "cw"
+        },
+        "cellTurn": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "default": 0
         }
       },
       "steps": [
@@ -296,6 +356,15 @@
             "tile": "$tile",
             "boardCell": "$boardCell",
             "hoverAnchor": "$hoverAnchor"
+          },
+          "choose": {
+            "param": "cellTurn",
+            "cases": {
+              "0": "tile.place.R",
+              "1": "tile.lower_set.turn1.R",
+              "2": "tile.lower_set.turn2.R",
+              "3": "tile.lower_set.turn3.R"
+            }
           }
         },
         {
@@ -318,6 +387,2953 @@
             "duration": 0.08,
             "ease": "smooth",
             "mode": "crossfade"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "idle.rest": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "idle.rest",
+      "title": "Formal satin idle rest pair",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "shell idle rest"
+      ],
+      "targets": {
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "idle",
+          "segmentId": "rest.idle",
+          "transition": {
+            "duration": 0.12,
+            "ease": "smooth",
+            "mode": "crossfade"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "opponent.idle": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "opponent.idle",
+      "title": "Remote opponent subtle idle pair",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "shell.opponents.gloves"
+      ],
+      "targets": {
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "idle",
+          "segmentId": "rest.opponent_idle",
+          "transition": {
+            "duration": 0.12,
+            "ease": "smooth",
+            "mode": "crossfade"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "hand.take_cards": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "hand.take_cards",
+      "title": "Left hand transitions from rest into counted card fan hold",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "first cards"
+      ],
+      "targets": {
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cardFan": {
+          "type": "cardFan",
+          "space": "view",
+          "role": "held",
+          "preview": {
+            "p": [
+              -140,
+              90,
+              120
+            ],
+            "r": [
+              -28,
+              12,
+              0
+            ],
+            "asset": {
+              "kind": "card-fan",
+              "ref": "standard_card_fan_5",
+              "cardCount": 5,
+              "spreadDeg": 32,
+              "cardRef": "standard_playing_card",
+              "cardFan": {
+                "cardCount": 5,
+                "spreadDeg": 32,
+                "cardRef": "standard_playing_card"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "to_fan",
+          "segmentId": "rest.to_fan.L",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest",
+            "cardFan": "$cardFan"
+          }
+        },
+        {
+          "id": "hold",
+          "segmentId": "fan.hold.L.c05",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "cardFan": "$cardFan"
+          },
+          "choose": {
+            "param": "count",
+            "cases": {
+              "1": "fan.hold.L.c01",
+              "2": "fan.hold.L.c02",
+              "3": "fan.hold.L.c03",
+              "4": "fan.hold.L.c04",
+              "5": "fan.hold.L.c05",
+              "6": "fan.hold.L.c06",
+              "7": "fan.hold.L.c07",
+              "8": "fan.hold.L.c08",
+              "9": "fan.hold.L.c09",
+              "10": "fan.hold.L.c10",
+              "11": "fan.hold.L.c11",
+              "12": "fan.hold.L.c12"
+            }
+          }
+        }
+      ],
+      "params": {
+        "count": {
+          "type": "int",
+          "min": 1,
+          "max": 12,
+          "default": 5
+        }
+      }
+    },
+    "hand.browse": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "hand.browse",
+      "title": "Left hand cards-up browse and settle back to fan hold",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "cards-up / browse"
+      ],
+      "targets": {
+        "cardFan": {
+          "type": "cardFan",
+          "space": "view",
+          "role": "held",
+          "preview": {
+            "p": [
+              -140,
+              90,
+              120
+            ],
+            "r": [
+              -28,
+              12,
+              0
+            ],
+            "asset": {
+              "kind": "card-fan",
+              "ref": "standard_card_fan_5",
+              "cardCount": 5,
+              "spreadDeg": 32,
+              "cardRef": "standard_playing_card",
+              "cardFan": {
+                "cardCount": 5,
+                "spreadDeg": 32,
+                "cardRef": "standard_playing_card"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "hold_in",
+          "segmentId": "fan.hold.L.c05",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "cardFan": "$cardFan"
+          },
+          "choose": {
+            "param": "count",
+            "cases": {
+              "1": "fan.hold.L.c01",
+              "2": "fan.hold.L.c02",
+              "3": "fan.hold.L.c03",
+              "4": "fan.hold.L.c04",
+              "5": "fan.hold.L.c05",
+              "6": "fan.hold.L.c06",
+              "7": "fan.hold.L.c07",
+              "8": "fan.hold.L.c08",
+              "9": "fan.hold.L.c09",
+              "10": "fan.hold.L.c10",
+              "11": "fan.hold.L.c11",
+              "12": "fan.hold.L.c12"
+            }
+          }
+        },
+        {
+          "id": "browse",
+          "segmentId": "fan.browse.L.c05",
+          "transition": {
+            "duration": 0.1,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "cardFan": "$cardFan"
+          },
+          "choose": {
+            "param": "count",
+            "cases": {
+              "1": "fan.browse.L.c01",
+              "2": "fan.browse.L.c02",
+              "3": "fan.browse.L.c03",
+              "4": "fan.browse.L.c04",
+              "5": "fan.browse.L.c05",
+              "6": "fan.browse.L.c06",
+              "7": "fan.browse.L.c07",
+              "8": "fan.browse.L.c08",
+              "9": "fan.browse.L.c09",
+              "10": "fan.browse.L.c10",
+              "11": "fan.browse.L.c11",
+              "12": "fan.browse.L.c12"
+            }
+          },
+          "holdUntil": "browse_end"
+        },
+        {
+          "id": "hold_out",
+          "segmentId": "fan.hold.L.c05",
+          "transition": {
+            "duration": 0.1,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "cardFan": "$cardFan"
+          },
+          "choose": {
+            "param": "count",
+            "cases": {
+              "1": "fan.hold.L.c01",
+              "2": "fan.hold.L.c02",
+              "3": "fan.hold.L.c03",
+              "4": "fan.hold.L.c04",
+              "5": "fan.hold.L.c05",
+              "6": "fan.hold.L.c06",
+              "7": "fan.hold.L.c07",
+              "8": "fan.hold.L.c08",
+              "9": "fan.hold.L.c09",
+              "10": "fan.hold.L.c10",
+              "11": "fan.hold.L.c11",
+              "12": "fan.hold.L.c12"
+            }
+          }
+        }
+      ],
+      "params": {
+        "count": {
+          "type": "int",
+          "min": 1,
+          "max": 12,
+          "default": 5
+        }
+      }
+    },
+    "hand.hover": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "hand.hover",
+      "title": "Left fan card hover lift and settle",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "hand.hover"
+      ],
+      "targets": {
+        "sourceCard": {
+          "type": "sourceCard",
+          "space": "view",
+          "role": "held",
+          "preview": {
+            "p": [
+              150,
+              22,
+              -60
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "fanSlot": {
+          "type": "fanSlot",
+          "space": "view",
+          "role": "primary",
+          "preview": {
+            "p": [
+              -120,
+              95,
+              110
+            ],
+            "r": [
+              -26,
+              10,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "lift",
+          "segmentId": "fan.hover_lift.L",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "fanSlot": "$fanSlot"
+          },
+          "holdUntil": "hover_end"
+        },
+        {
+          "id": "drop",
+          "segmentId": "fan.hover_drop.L",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "fanSlot": "$fanSlot"
+          }
+        }
+      ]
+    },
+    "card.play": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "card.play",
+      "title": "Pull card from left fan and lay cleanly onto table",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.card-pull",
+        "standard.card-lay"
+      ],
+      "targets": {
+        "fanSlot": {
+          "type": "fanSlot",
+          "space": "view",
+          "role": "primary",
+          "preview": {
+            "p": [
+              -120,
+              95,
+              110
+            ],
+            "r": [
+              -26,
+              10,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "sourceCard": {
+          "type": "sourceCard",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              150,
+              22,
+              -60
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "card.pull.reach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "fanSlot": "$fanSlot",
+            "sourceCard": "$sourceCard"
+          }
+        },
+        {
+          "id": "pinch",
+          "segmentId": "card.pull.pinch.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard"
+          }
+        },
+        {
+          "id": "extract",
+          "segmentId": "card.pull.extract.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "fanSlot": "$fanSlot"
+          }
+        },
+        {
+          "id": "settle",
+          "segmentId": "card.pull.settle.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "card.lay.carry.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "lower",
+          "segmentId": "card.lay.lower.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "card.lay.release.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "card.lay.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ],
+      "params": {
+        "speed": {
+          "type": "enum",
+          "values": [
+            "pull",
+            "run",
+            "pay"
+          ],
+          "default": "pull"
+        }
+      }
+    },
+    "card.lay_arc": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "card.lay_arc",
+      "title": "Arc-lay card onto table while left fan drops and parks",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.card-lay-arc",
+        "fan drop-away"
+      ],
+      "targets": {
+        "sourceCard": {
+          "type": "sourceCard",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              150,
+              22,
+              -60
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "fanSlot": {
+          "type": "fanSlot",
+          "space": "view",
+          "role": "support",
+          "preview": {
+            "p": [
+              -120,
+              95,
+              110
+            ],
+            "r": [
+              -26,
+              10,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "cardFan": {
+          "type": "cardFan",
+          "space": "view",
+          "role": "held",
+          "preview": {
+            "p": [
+              -140,
+              90,
+              120
+            ],
+            "r": [
+              -28,
+              12,
+              0
+            ],
+            "asset": {
+              "kind": "card-fan",
+              "ref": "standard_card_fan_5",
+              "cardCount": 5,
+              "spreadDeg": 32,
+              "cardRef": "standard_playing_card",
+              "cardFan": {
+                "cardCount": 5,
+                "spreadDeg": 32,
+                "cardRef": "standard_playing_card"
+              }
+            }
+          }
+        },
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "draw",
+          "segmentId": "card.lay_arc.draw.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "fanSlot": "$fanSlot"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "card.lay_arc.carry.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          },
+          "parallel": [
+            {
+              "id": "fan_drop",
+              "segmentId": "fan.drop_away.L",
+              "transition": {
+                "duration": 0.08,
+                "ease": "smooth",
+                "mode": "inertial"
+              },
+              "targetBindings": {
+                "cardFan": "$cardFan",
+                "tablePoint": "$tablePoint"
+              }
+            }
+          ]
+        },
+        {
+          "id": "let_go",
+          "segmentId": "card.lay_arc.let_go.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          },
+          "parallel": [
+            {
+              "id": "fan_park",
+              "segmentId": "fan.park.L",
+              "transition": {
+                "duration": 0.08,
+                "ease": "smooth",
+                "mode": "inertial"
+              },
+              "targetBindings": {
+                "tablePoint": "$tablePoint"
+              }
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "segmentId": "card.lay.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          },
+          "parallel": [
+            {
+              "id": "fan_rise",
+              "segmentId": "fan.rise_from_park.L",
+              "transition": {
+                "duration": 0.08,
+                "ease": "smooth",
+                "mode": "inertial"
+              },
+              "targetBindings": {
+                "cardFan": "$cardFan"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "card.discard": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "card.discard",
+      "title": "Pull card from fan and discard onto discard pile",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "HedgeRow discard"
+      ],
+      "targets": {
+        "fanSlot": {
+          "type": "fanSlot",
+          "space": "view",
+          "role": "primary",
+          "preview": {
+            "p": [
+              -120,
+              95,
+              110
+            ],
+            "r": [
+              -26,
+              10,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "sourceCard": {
+          "type": "sourceCard",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              150,
+              22,
+              -60
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "discard": {
+          "type": "discard",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              110,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              6,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "card.pull.reach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "fanSlot": "$fanSlot",
+            "sourceCard": "$sourceCard"
+          }
+        },
+        {
+          "id": "pinch",
+          "segmentId": "card.pull.pinch.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard"
+          }
+        },
+        {
+          "id": "extract",
+          "segmentId": "card.pull.extract.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "fanSlot": "$fanSlot"
+          }
+        },
+        {
+          "id": "discard_lay",
+          "segmentId": "card.discard.lay.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "discard": "$discard"
+          },
+          "choose": {
+            "param": "speed",
+            "cases": {
+              "normal": "card.discard.lay.R",
+              "run": "card.run_speed.R"
+            }
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "card.lay.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ],
+      "params": {
+        "speed": {
+          "type": "enum",
+          "values": [
+            "normal",
+            "run"
+          ],
+          "default": "normal"
+        }
+      }
+    },
+    "kingmaker.ready_reveal": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "kingmaker.ready_reveal",
+      "title": "KingMaker face-down ready place, reveal flip, and spread",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "KingMaker hand events"
+      ],
+      "targets": {
+        "sourceCard": {
+          "type": "sourceCard",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              150,
+              22,
+              -60
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "card",
+              "ref": "standard_playing_card",
+              "sizeMm": [
+                63,
+                88
+              ]
+            }
+          }
+        },
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "ready_place",
+          "segmentId": "card.ready_place.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          },
+          "holdUntil": "reveal"
+        },
+        {
+          "id": "reveal_flip",
+          "segmentId": "card.reveal_flip.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "reveal_spread",
+          "segmentId": "card.reveal_spread.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "sourceCard": "$sourceCard",
+            "tablePoint": "$tablePoint"
+          }
+        }
+      ]
+    },
+    "tile.hover_move": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "tile.hover_move",
+      "title": "Pick up laid tile in NE/SW pinch and carry to new hover spot",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "tile move between spots"
+      ],
+      "targets": {
+        "tile": {
+          "type": "tile",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              90,
+              10,
+              -30
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "hoverAnchor": {
+          "type": "hoverAnchor",
+          "space": "anchor",
+          "role": "primary",
+          "preview": {
+            "p": [
+              20,
+              38,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "pickup",
+          "segmentId": "tile.hover_pickup.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "tile.carry_to_hover.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "hoverAnchor": "$hoverAnchor"
+          }
+        },
+        {
+          "id": "hover",
+          "segmentId": "tile.hover.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "hoverAnchor": "$hoverAnchor"
+          },
+          "holdUntil": "confirm_or_move"
+        }
+      ]
+    },
+    "tile.return_to_pile": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "tile.return_to_pile",
+      "title": "Cancel tile move: return NE/SW pinched tile to pile and rest",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "tile cancel"
+      ],
+      "targets": {
+        "tile": {
+          "type": "tile",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              90,
+              10,
+              -30
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        },
+        "tilePile": {
+          "type": "tilePile",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              165,
+              0,
+              -45
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_pile",
+              "sizeMm": [
+                58,
+                58,
+                32
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "return_pile",
+          "segmentId": "tile.return_to_pile.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "tilePile": "$tilePile"
+          }
+        },
+        {
+          "id": "return_rest",
+          "segmentId": "tile.return_rest.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "tile.swipe_turn": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "tile.swipe_turn",
+      "title": "Swipe-rotate a laid board tile in place with index pad",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "board swipe turn"
+      ],
+      "targets": {
+        "tile": {
+          "type": "tile",
+          "space": "object",
+          "role": "primary",
+          "preview": {
+            "p": [
+              90,
+              10,
+              -30
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "approach",
+          "segmentId": "tile.swipe_approach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "swipe",
+          "segmentId": "tile.swipe_cw.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          },
+          "repeat": {
+            "param": "turns"
+          },
+          "choose": {
+            "param": "dir",
+            "cases": {
+              "cw": "tile.swipe_cw.R",
+              "ccw": "tile.swipe_ccw.R"
+            }
+          }
+        },
+        {
+          "id": "lift",
+          "segmentId": "tile.swipe_lift.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "tile.return_rest.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ],
+      "params": {
+        "turns": {
+          "type": "int",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        "dir": {
+          "type": "enum",
+          "values": [
+            "cw",
+            "ccw"
+          ],
+          "default": "cw"
+        }
+      }
+    },
+    "tile.jackpot_place": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "tile.jackpot_place",
+      "title": "Jackpot tile NE/SW pinch, anticipate, present, carry, and settle",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "jackpotPlace"
+      ],
+      "targets": {
+        "tilePile": {
+          "type": "tilePile",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              165,
+              0,
+              -45
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_pile",
+              "sizeMm": [
+                58,
+                58,
+                32
+              ]
+            }
+          }
+        },
+        "tile": {
+          "type": "tile",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              90,
+              10,
+              -30
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "tile.reach_pile.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tilePile": "$tilePile",
+            "tile": "$tile"
+          }
+        },
+        {
+          "id": "pinch",
+          "segmentId": "tile.pinch.close.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile"
+          }
+        },
+        {
+          "id": "anticipate",
+          "segmentId": "tile.jackpot.anticipate.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile"
+          }
+        },
+        {
+          "id": "rise",
+          "segmentId": "tile.jackpot.rise_present.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile"
+          }
+        },
+        {
+          "id": "present_hold",
+          "segmentId": "tile.jackpot.present_hold.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile"
+          },
+          "holdUntil": "present_done"
+        },
+        {
+          "id": "carry",
+          "segmentId": "tile.jackpot.carry.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "settle",
+          "segmentId": "tile.jackpot.settle.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "tile.release.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "tile.return_rest.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "tile.palm_present": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "tile.palm_present",
+      "title": "Conditional legacy open-palm tile present hold",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "palm-present carry"
+      ],
+      "targets": {
+        "tile": {
+          "type": "tile",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              90,
+              10,
+              -30
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "sprite-stack",
+              "ref": "auroraveil_tile_default",
+              "sizeMm": [
+                58,
+                58,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "present",
+          "segmentId": "tile.palm_present.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tile": "$tile"
+          },
+          "holdUntil": "dismiss"
+        }
+      ]
+    },
+    "piece.place": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "piece.place",
+      "title": "Tripod grip, lift, carry, lower, settle, release, and return board piece",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.piece-place",
+        "CPU ghost"
+      ],
+      "targets": {
+        "piece": {
+          "type": "piece",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              70,
+              0,
+              -20
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_board_piece",
+              "sizeMm": [
+                24,
+                24,
+                34
+              ]
+            }
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "piece.reach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "grip",
+          "segmentId": "piece.grip.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "lift",
+          "segmentId": "piece.lift.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "piece.carry.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "lower",
+          "segmentId": "piece.lower.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "settle",
+          "segmentId": "piece.settle.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "piece.release.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "piece.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "wall.place": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "wall.place",
+      "title": "Grip, lift, carry upright, set, release, and return board wall",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.wall-place"
+      ],
+      "targets": {
+        "piece": {
+          "type": "piece",
+          "space": "object",
+          "role": "support",
+          "preview": {
+            "p": [
+              70,
+              0,
+              -20
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_board_piece",
+              "sizeMm": [
+                24,
+                24,
+                34
+              ]
+            }
+          }
+        },
+        "wall": {
+          "type": "wall",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              60,
+              0,
+              -35
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_board_wall",
+              "sizeMm": [
+                52,
+                10,
+                26
+              ]
+            }
+          }
+        },
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "piece.reach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "grip",
+          "segmentId": "wall.grip.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "wall": "$wall"
+          }
+        },
+        {
+          "id": "lift",
+          "segmentId": "piece.lift.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "wall.carry.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "wall": "$wall",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "set",
+          "segmentId": "wall.set.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "wall": "$wall",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "piece.release.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "piece.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "seed.place": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "seed.place",
+      "title": "Delicate pinch, lift, carry, lower, press, release, and return seed token",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.seed-place"
+      ],
+      "targets": {
+        "piece": {
+          "type": "piece",
+          "space": "object",
+          "role": "support",
+          "preview": {
+            "p": [
+              70,
+              0,
+              -20
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_board_piece",
+              "sizeMm": [
+                24,
+                24,
+                34
+              ]
+            }
+          }
+        },
+        "seed": {
+          "type": "seed",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              80,
+              0,
+              -15
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_seed_token",
+              "sizeMm": [
+                14,
+                14,
+                10
+              ]
+            }
+          }
+        },
+        "boardCell": {
+          "type": "boardCell",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              20,
+              0,
+              -50
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "auroraveil_board_cell_outline",
+              "sizeMm": [
+                58,
+                58,
+                2
+              ]
+            }
+          }
+        },
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "reach",
+          "segmentId": "piece.reach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "grip",
+          "segmentId": "seed.grip.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "seed": "$seed"
+          }
+        },
+        {
+          "id": "lift",
+          "segmentId": "piece.lift.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece"
+          }
+        },
+        {
+          "id": "carry",
+          "segmentId": "piece.carry.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "lower",
+          "segmentId": "piece.lower.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "piece": "$piece",
+            "boardCell": "$boardCell"
+          }
+        },
+        {
+          "id": "press",
+          "segmentId": "seed.press.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "seed": "$seed",
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "seed.release.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "piece.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "dice.throw": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "dice.throw",
+      "title": "Gather, hollow-palm cup, repeat shake, windup (0.45s lead), throw, ripple release, follow-through, return",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "standard.dice-throw"
+      ],
+      "targets": {
+        "dice": {
+          "type": "dice",
+          "space": "object",
+          "role": "held",
+          "preview": {
+            "p": [
+              110,
+              0,
+              20
+            ],
+            "r": [
+              0,
+              18,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "standard_d6_die",
+              "sizeMm": [
+                18,
+                18,
+                18
+              ]
+            }
+          }
+        },
+        "diceArea": {
+          "type": "diceArea",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              30,
+              0,
+              -25
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "image",
+              "ref": "hedgerow_dice_tray_zone",
+              "sizeMm": [
+                140,
+                100,
+                2
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "gather",
+          "segmentId": "dice.gather.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "dice": "$dice"
+          }
+        },
+        {
+          "id": "cup",
+          "segmentId": "dice.cup.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "dice": "$dice"
+          }
+        },
+        {
+          "id": "shake",
+          "segmentId": "dice.shake.R",
+          "transition": {
+            "duration": 0.05,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "dice": "$dice"
+          },
+          "repeat": {
+            "param": "shakes"
+          }
+        },
+        {
+          "id": "windup",
+          "segmentId": "dice.windup.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "dice": "$dice",
+            "diceArea": "$diceArea"
+          }
+        },
+        {
+          "id": "throw",
+          "segmentId": "dice.throw.R",
+          "transition": {
+            "duration": 0.04,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "diceArea": "$diceArea"
+          }
+        },
+        {
+          "id": "release",
+          "segmentId": "dice.release.R",
+          "transition": {
+            "duration": 0.04,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "diceArea": "$diceArea"
+          }
+        },
+        {
+          "id": "follow_through",
+          "segmentId": "dice.follow_through.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "diceArea": "$diceArea"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "dice.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ],
+      "params": {
+        "shakes": {
+          "type": "int",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      }
+    },
+    "hedge.sweep": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "hedge.sweep",
+      "title": "HedgeRow planar five-finger hedge sweep",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "Joiner block_sweep cue"
+      ],
+      "targets": {
+        "hedgeLine": {
+          "type": "hedgeLine",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              6,
+              -35
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ],
+            "asset": {
+              "kind": "glb",
+              "ref": "hedgerow_hedge_row",
+              "sizeMm": [
+                220,
+                18,
+                18
+              ]
+            }
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "approach",
+          "segmentId": "hedge.sweep.approach.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "hedgeLine": "$hedgeLine"
+          }
+        },
+        {
+          "id": "stroke",
+          "segmentId": "hedge.sweep.stroke.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "hedgeLine": "$hedgeLine"
+          }
+        },
+        {
+          "id": "finish",
+          "segmentId": "hedge.sweep.finish.R",
+          "transition": {
+            "duration": 0.06,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "hedgeLine": "$hedgeLine"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "hedge.sweep.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "cue.present": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "cue.present",
+      "title": "Expressive open-palm five-finger present and return",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "expressive cue.present"
+      ],
+      "targets": {
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "gesture",
+          "segmentId": "cue.present_open.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "cue.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "cue.point": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "cue.point",
+      "title": "Expressive index point and return",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "expressive cue.point"
+      ],
+      "targets": {
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "gesture",
+          "segmentId": "cue.point.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "cue.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    },
+    "cue.tap": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "cue.tap",
+      "title": "Expressive light index tap and return",
+      "rig": "glove-v1-5finger",
+      "fills": [
+        "expressive cue.tap"
+      ],
+      "targets": {
+        "tablePoint": {
+          "type": "tablePoint",
+          "space": "table",
+          "role": "primary",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rest": {
+          "type": "rest",
+          "space": "table",
+          "role": "support",
+          "preview": {
+            "p": [
+              0,
+              0,
+              0
+            ],
+            "r": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "gesture",
+          "segmentId": "cue.tap.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
+          },
+          "targetBindings": {
+            "tablePoint": "$tablePoint"
+          }
+        },
+        {
+          "id": "return",
+          "segmentId": "cue.return.R",
+          "transition": {
+            "duration": 0.08,
+            "ease": "smooth",
+            "mode": "inertial"
           },
           "targetBindings": {
             "rest": "$rest"

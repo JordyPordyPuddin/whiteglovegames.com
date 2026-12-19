@@ -27,7 +27,7 @@
       ],
       "asset": {
         "kind": "card",
-        "ref": "standard_deck",
+        "ref": "standard_deck_stack",
         "sizeMm": [
           63,
           88,
@@ -58,11 +58,11 @@
     "card": {
       "p": [
         0,
-        18,
-        40
+        2,
+        -20
       ],
       "r": [
-        -18,
+        0,
         0,
         0
       ],
@@ -88,16 +88,75 @@
       ],
       "asset": {
         "kind": "card-fan",
-        "ref": "standard_playing_card",
-        "sizeMm": [
-          63,
-          88
-        ],
+        "ref": "standard_card_fan_5",
+        "cardCount": 5,
+        "spreadDeg": 32,
+        "cardRef": "standard_playing_card",
         "cardFan": {
           "cardCount": 5,
           "spreadDeg": 32,
           "cardRef": "standard_playing_card"
         }
+      }
+    },
+    "fanSlot": {
+      "p": [
+        -120,
+        95,
+        110
+      ],
+      "r": [
+        -26,
+        10,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
+      }
+    },
+    "discard": {
+      "p": [
+        110,
+        0,
+        -50
+      ],
+      "r": [
+        0,
+        6,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
+      }
+    },
+    "playedRow": {
+      "p": [
+        20,
+        0,
+        -40
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
       }
     },
     "tile": {
@@ -134,7 +193,7 @@
       ],
       "asset": {
         "kind": "sprite-stack",
-        "ref": "auroraveil_tile_stack",
+        "ref": "auroraveil_tile_pile",
         "sizeMm": [
           58,
           58,
@@ -154,8 +213,8 @@
         0
       ],
       "asset": {
-        "kind": "sprite-stack",
-        "ref": "auroraveil_board_cell_marker",
+        "kind": "image",
+        "ref": "auroraveil_board_cell_outline",
         "sizeMm": [
           58,
           58,
@@ -288,6 +347,39 @@
         ]
       }
     },
+    "diceArea": {
+      "p": [
+        30,
+        0,
+        -25
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "image",
+        "ref": "hedgerow_dice_tray_zone",
+        "sizeMm": [
+          140,
+          100,
+          2
+        ]
+      }
+    },
+    "otherHand": {
+      "p": [
+        -140,
+        90,
+        120
+      ],
+      "r": [
+        -28,
+        12,
+        0
+      ]
+    },
     "tablePoint": {
       "p": [
         0,
@@ -299,6 +391,27 @@
         0,
         0
       ]
+    },
+    "hedgeLine": {
+      "p": [
+        0,
+        6,
+        -35
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "glb",
+        "ref": "hedgerow_hedge_row",
+        "sizeMm": [
+          220,
+          18,
+          18
+        ]
+      }
     }
   }
 }
