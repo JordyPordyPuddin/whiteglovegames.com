@@ -31,8 +31,8 @@
   <main id="main">
     <div class="wrap prose">
         <h1>Privacy Policy</h1>
-        <p class="note">Last updated December 17, 2026.</p>
-        <p>White Glove Games builds browser tabletop games (including AuroraVeil, HedgeRow, and KingMaker) at <strong>whiteglovegames.com</strong>. We do not sell personal information, we do not run third-party ad networks or analytics trackers, and our live pages set <strong>zero cookies</strong>.</p>
+        <p class="note">Last updated December 18, 2026.</p>
+        <p>White Glove Games builds browser tabletop games (including AuroraVeil, HedgeRow, and KingMaker) at <strong>whiteglovegames.com</strong>. We do not sell personal information, we do not run third-party ad networks or analytics trackers, and we set <strong>zero advertising or tracking cookies</strong>.</p>
         <p><strong>All optional telemetry defaults to OFF.</strong> You can review or change your preferences, or delete any stored anonymous move-capture data for this browser, at any time:</p>
         <p><button type="button" class="btn" data-wg-privacy-open>Open Privacy Settings</button></p>
 
@@ -41,8 +41,8 @@
         <ul>
           <li><strong>Optional telemetry is OFF by default:</strong> Anonymous move capture and crash/load diagnostics are both disabled unless a player explicitly opts in.</li>
           <li><strong>No chat &amp; kid-safe default names:</strong> Our tables have no free-text chat. New players are assigned a generated kid-safe name (such as <code>Glove12345</code>), and the custom name field warns players not to enter their real name.</li>
-          <li><strong>Move-capture opt-in restriction:</strong> When optional accounts are enabled in the future, move-capture opt-in prompts are shown only to logged-in players who confirm they are 13 or older. Guests and browsers with accounts inactive never receive a move-capture prompt and keep capture strictly off.</li>
-          <li><strong>Accounts are currently dormant:</strong> Optional player accounts are not enabled on live <code>/table/</code>. Before accounts are ever enabled for children under 13, verifiable parental consent will be required.</li>
+          <li><strong>Move-capture opt-in restriction:</strong> Move-capture opt-in prompts are shown only to signed-in players who confirm they are 13 or older. Guests never receive a move-capture prompt and keep capture strictly off.</li>
+          <li><strong>Optional player accounts:</strong> Creating an account is optional and uses a one-time email sign-in link (no password required). Accounts are intended for players 13 and older; before accounts are offered to children under 13, verifiable parental consent will be required.</li>
           <li><strong>Parent &amp; guardian rights:</strong> Parents and guardians may review or request deletion of any information associated with their child by emailing <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a>, or by using the self-service <em>Delete My Capture Data</em> button inside Privacy Settings on the device.</li>
         </ul>
 
@@ -111,10 +111,16 @@
                 <td>If ever called, retains shortened log entries up to <strong>7 days</strong>.</td>
               </tr>
               <tr>
+                <td><code>wg_hand_pref</code> (first-party cookie)</td>
+                <td>Strictly functional preference remembering which posed hands you chose on <code>/table/</code>.</td>
+                <td><strong>Not set</strong> until you choose hands</td>
+                <td>Your browser only (<code>Path=/; SameSite=Lax; Secure</code>, 1 year). Never set automatically on first visit.</td>
+              </tr>
+              <tr>
                 <td>Optional player accounts (<code>account.whiteglovegames.com</code>)</td>
-                <td><strong>Currently dormant</strong> (disabled on live <code>/table/</code>). When enabled in the future, supports optional sign-in, saved settings, and cosmetic sleeves.</td>
-                <td>Dormant / OFF</td>
-                <td>Email, display name, OAuth ID, 90-day <code>wg_session</code> cookie, and 2-hour IP rate-limit records in Cloudflare D1.</td>
+                <td>Optional email magic-link sign-in, saved hand choice, audio settings, display name, and cosmetic sleeves. Every email includes a one-click opt-out link (RFC 8058) backed by a hashed suppression list.</td>
+                <td>Optional (guests need no account)</td>
+                <td>Email, display name, chosen hands, 90-day <code>wg_session</code> cookie (<code>HttpOnly; Secure; SameSite=Lax</code>), and 2-hour IP rate-limit records in Cloudflare D1. Email <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a> to delete your account at any time.</td>
               </tr>
             </tbody>
           </table>
@@ -124,17 +130,17 @@
         <p>We use a minimal set of infrastructure providers to run the site:</p>
         <ul>
           <li><strong>GitHub Pages:</strong> Hosts the static website files for <code>whiteglovegames.com</code>.</li>
-          <li><strong>Cloudflare:</strong> Provides DNS, Email Routing, and Cloudflare Workers hosting for <code>table.whiteglovegames.com</code>, <code>pipe.whiteglovegames.com</code>, and dormant <code>account.whiteglovegames.com</code>. We have <strong>disabled Cloudflare Workers Observability</strong> (invocation logs and traces) across all three Workers to minimize IP and request logging.</li>
+          <li><strong>Cloudflare:</strong> Provides DNS, Email Routing, Turnstile bot protection on sign-in, and Cloudflare Workers hosting for <code>table.whiteglovegames.com</code>, <code>pipe.whiteglovegames.com</code>, and <code>account.whiteglovegames.com</code>. We have <strong>disabled Cloudflare Workers Observability</strong> (invocation logs and traces) across all three Workers to minimize IP and request logging.</li>
           <li><strong>Cursor Automation Webhook (<code>api2.cursor.sh</code>):</strong> Receives crash and load-failure reports forwarded from <code>table.whiteglovegames.com/report/table-load</code> <em>only</em> when a player has opted in to Crash &amp; Load Reports.</li>
-          <li><strong>Resend:</strong> Configured for transactional login emails on the dormant <code>account.whiteglovegames.com</code> Worker (not currently active on live <code>/table/</code>).</li>
+          <li><strong>Resend:</strong> Sends one-time magic-link sign-in emails from <code>login@whiteglovegames.com</code> when requested. Every email includes a working one-click opt-out link (RFC 8058) that stops all future emails immediately without requiring sign-in.</li>
         </ul>
 
         <h2>5. Cookies and Future Advertising</h2>
-        <p>Live pages on <code>whiteglovegames.com</code> set <strong>zero cookies</strong> and show <strong>no advertisements</strong>. If we ever introduce on-site advertising in the future, it will be strictly contextual (no behavioral tracking or targeted ads), and we will update this policy before any change goes live.</p>
+        <p><code>whiteglovegames.com</code> shows <strong>no advertisements</strong> and sets <strong>no tracking or analytics cookies</strong>. Only two strictly functional first-party cookies exist: <code>wg_hand_pref</code> (set only when you pick your hands from the posed images) and <code>wg_session</code> (set only when you sign in to an optional account). If we ever introduce on-site advertising in the future, it will be strictly contextual (no behavioral tracking or targeted ads), and we will update this policy before any change goes live.</p>
 
         <h2>6. Deleting Your Data &amp; Contact</h2>
         <p>To delete any move-capture matches associated with this browser immediately, open <button type="button" class="link-btn" data-wg-privacy-open>Privacy Settings</button> and choose <strong>Delete My Capture Data</strong>.</p>
-        <p>For privacy questions, parental inquiries, or data deletion requests, contact us at <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a> (or general studio contact at <a href="mailto:contact@whiteglovegames.com">contact@whiteglovegames.com</a>).</p>
+        <p>To opt out of emails, click the one-click opt-out link in any email footer. For full account deletion, re-enabling emails, parental inquiries, or other privacy questions, contact us at <a href="mailto:privacy@whiteglovegames.com">privacy@whiteglovegames.com</a> (or general studio contact at <a href="mailto:contact@whiteglovegames.com">contact@whiteglovegames.com</a>).</p>
       </div>
   </main>
   <footer>

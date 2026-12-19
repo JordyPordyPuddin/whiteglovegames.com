@@ -2,6 +2,79 @@
   "schema": "wg.glove-anim.preview-defaults",
   "version": 2,
   "defaults": {
+    "rest": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ]
+    },
+    "deck": {
+      "p": [
+        150,
+        0,
+        -60
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_deck",
+        "sizeMm": [
+          63,
+          88,
+          22
+        ]
+      }
+    },
+    "sourceCard": {
+      "p": [
+        150,
+        22,
+        -60
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
+      }
+    },
+    "card": {
+      "p": [
+        0,
+        18,
+        40
+      ],
+      "r": [
+        -18,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
+      }
+    },
     "cardFan": {
       "p": [
         -140,
@@ -48,11 +121,11 @@
         ]
       }
     },
-    "deck": {
+    "tilePile": {
       "p": [
-        150,
+        165,
         0,
-        -60
+        -45
       ],
       "r": [
         0,
@@ -60,16 +133,162 @@
         0
       ],
       "asset": {
-        "kind": "card",
-        "ref": "standard_deck",
+        "kind": "sprite-stack",
+        "ref": "auroraveil_tile_stack",
         "sizeMm": [
-          63,
-          88,
-          22
+          58,
+          58,
+          32
         ]
       }
     },
-    "rest": {
+    "boardCell": {
+      "p": [
+        20,
+        0,
+        -50
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "sprite-stack",
+        "ref": "auroraveil_board_cell_marker",
+        "sizeMm": [
+          58,
+          58,
+          2
+        ]
+      }
+    },
+    "hoverAnchor": {
+      "p": [
+        20,
+        38,
+        -50
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "sprite-stack",
+        "ref": "auroraveil_tile_default",
+        "sizeMm": [
+          58,
+          58,
+          8
+        ]
+      }
+    },
+    "handoffPoint": {
+      "p": [
+        -85,
+        96,
+        95
+      ],
+      "r": [
+        -22,
+        8,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ]
+      }
+    },
+    "piece": {
+      "p": [
+        70,
+        0,
+        -20
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "glb",
+        "ref": "standard_board_piece",
+        "sizeMm": [
+          24,
+          24,
+          34
+        ]
+      }
+    },
+    "wall": {
+      "p": [
+        60,
+        0,
+        -35
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "glb",
+        "ref": "standard_board_wall",
+        "sizeMm": [
+          52,
+          10,
+          26
+        ]
+      }
+    },
+    "seed": {
+      "p": [
+        80,
+        0,
+        -15
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "glb",
+        "ref": "standard_seed_token",
+        "sizeMm": [
+          14,
+          14,
+          10
+        ]
+      }
+    },
+    "dice": {
+      "p": [
+        110,
+        0,
+        20
+      ],
+      "r": [
+        0,
+        18,
+        0
+      ],
+      "asset": {
+        "kind": "glb",
+        "ref": "standard_d6_die",
+        "sizeMm": [
+          18,
+          18,
+          18
+        ]
+      }
+    },
+    "tablePoint": {
       "p": [
         0,
         0,
