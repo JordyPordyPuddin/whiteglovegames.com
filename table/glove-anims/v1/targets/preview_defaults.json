@@ -1,0 +1,85 @@
+{
+  "schema": "wg.glove-anim.preview-defaults",
+  "version": 2,
+  "defaults": {
+    "cardFan": {
+      "p": [
+        -140,
+        90,
+        120
+      ],
+      "r": [
+        -28,
+        12,
+        0
+      ],
+      "asset": {
+        "kind": "card-fan",
+        "ref": "standard_playing_card",
+        "sizeMm": [
+          63,
+          88
+        ],
+        "cardFan": {
+          "cardCount": 5,
+          "spreadDeg": 32,
+          "cardRef": "standard_playing_card"
+        }
+      }
+    },
+    "tile": {
+      "p": [
+        90,
+        10,
+        -30
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "sprite-stack",
+        "ref": "auroraveil_tile_default",
+        "sizeMm": [
+          58,
+          58,
+          8
+        ]
+      }
+    },
+    "deck": {
+      "p": [
+        150,
+        0,
+        -60
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "asset": {
+        "kind": "card",
+        "ref": "standard_deck",
+        "sizeMm": [
+          63,
+          88,
+          22
+        ]
+      }
+    },
+    "rest": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

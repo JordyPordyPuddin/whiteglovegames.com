@@ -1,0 +1,51 @@
+{
+  "schema": "wg.glove-anim.segments",
+  "version": 2,
+  "rig": "glove-v1-5finger",
+  "segments": {
+    "rest.idle": {
+      "schema": "wg.glove-anim.segment",
+      "version": 2,
+      "id": "rest.idle",
+      "title": "Glove v 1.0: clean 5-finger rest pose",
+      "kind": "pose",
+      "rig": "glove-v1-5finger",
+      "hand": "both",
+      "duration": 0.25,
+      "playback": "hold",
+      "targets": {
+        "rest": {
+          "type": "rest",
+          "space": "hand",
+          "required": false
+        }
+      },
+      "tracks": {
+        "wrist": [
+          {
+            "t": 0,
+            "v": {
+              "p": [
+                0,
+                0,
+                0
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": 1
+            }
+          }
+        ],
+        "joints": {},
+        "morphs": {
+          "L": {},
+          "R": {}
+        }
+      },
+      "notes": "Clean 5-finger fresh-start rest baseline. Mr. Delightful authors all new 5-finger segments here."
+    }
+  }
+}

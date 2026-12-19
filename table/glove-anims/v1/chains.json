@@ -1,0 +1,35 @@
+{
+  "schema": "wg.glove-anim.chains",
+  "version": 2,
+  "rig": "glove-v1-5finger",
+  "chains": {
+    "rest.idle": {
+      "schema": "wg.glove-anim.chain",
+      "version": 2,
+      "id": "rest.idle",
+      "title": "Glove v 1.0: idle rest",
+      "rig": "glove-v1-5finger",
+      "targets": {
+        "rest": {
+          "type": "rest",
+          "space": "hand",
+          "required": false
+        }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "segmentId": "rest.idle",
+          "transition": {
+            "duration": 0.1,
+            "ease": "smooth",
+            "mode": "crossfade"
+          },
+          "targetBindings": {
+            "rest": "$rest"
+          }
+        }
+      ]
+    }
+  }
+}
