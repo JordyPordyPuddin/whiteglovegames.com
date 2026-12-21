@@ -225,9 +225,9 @@
   },
   {
    "slot": 4,
-   "id": "04_gatehouse_corner_mirror",
+   "id": "04_mirror_gatehouse_corner",
    "engine_id": "gatehouse-corner-mirror",
-   "status": "DEC-154 placeholder (Dec 21 2026): Gatehouse Corner (Mirror), slot 4. Mirrored copy of 06_gatehouse_corner (reflected across the NE-SW diagonal) until Bachari's slot 4 art lands through WG Studio. The old 04_sealed_cap_pass art stays on disk, unreferenced.",
+   "status": "DEC-154/DEC-171 (Dec 21 2026): Gatehouse Corner (Mirror), slot 4. Bachari's bespoke av.tile.04_mirror_gatehouse_corner (approved rev 1 by Jordan, wg-studio-store 2b43b19), replacing the temporary mirrored 06_gatehouse_corner placeholder. The old 04_sealed_cap_pass art stays on disk, unreferenced.",
    "edges": [
     "CR",
     "CR",
@@ -246,9 +246,12 @@
    ],
    "cities": null,
    "kit_png": null,
-   "topdown": "tiles_personal_topology_flip/04_gatehouse_corner_mirror_topdown.png",
-   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_gatehouse_corner_mirror_ground.png",
-   "full_stack": "personal_stacks/04_gatehouse_corner_mirror_stack.png",
+   "topdown": "tiles_personal_12/04_mirror_gatehouse_corner_topdown.png",
+   "iso": "tiles_personal_12/04_mirror_gatehouse_corner_iso.png",
+   "zones": "tiles_personal_12/04_mirror_gatehouse_corner_zones.png",
+   "ground_stack": "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_height.png",
+   "full_stack": "personal_stacks/04_mirror_gatehouse_corner_stack.png",
    "full_stack_layers": 49,
    "layers": 49,
    "layer_height_px": 2.5,
@@ -258,7 +261,7 @@
     25088,
     512
    ],
-   "full_stack_bytes": 1157143,
+   "full_stack_bytes": 942381,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
@@ -290,7 +293,6 @@
     "matches_tiles_ts": true
    },
    "over": null,
-   "placeholder_mirror_of": "06_gatehouse_corner",
    "archive_sealed_cap_pass_art": {
     "id": "04_sealed_cap_pass",
     "kit_png": "tiles/walled_1edge_cap_pass.png",

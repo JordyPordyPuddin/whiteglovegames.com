@@ -215,7 +215,7 @@
   },
   {
    "slot": 4,
-   "id": "04_gatehouse_corner_mirror",
+   "id": "04_mirror_gatehouse_corner",
    "engine_id": "gatehouse-corner-mirror",
    "turn": 0,
    "edges": [
@@ -252,7 +252,7 @@
      1
     ]
    ],
-   "full_stack": "personal_stacks/04_gatehouse_corner_mirror_stack.png",
+   "full_stack": "personal_stacks/04_mirror_gatehouse_corner_stack.png",
    "full_stack_layers": 49,
    "layers": 49,
    "layer_height_px": 2.5,
@@ -262,15 +262,17 @@
     25088,
     512
    ],
-   "full_stack_bytes": 1157143,
+   "full_stack_bytes": 942381,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
-   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_gatehouse_corner_mirror_ground.png",
-   "topdown": "tiles_personal_topology_flip/04_gatehouse_corner_mirror_topdown.png",
-   "web_sha256": "a4e30c0af9d25910b0b7c889f425db273045cc82f3643c4ad2aad58ed8a9ba0c",
-   "matches_tiles_ts": true,
-   "placeholder": "DEC-154 placeholder: mirrored 06_gatehouse_corner until Bachari's slot 4 art lands"
+   "ground_stack": "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_ground.png",
+   "heightmap": "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_height.png",
+   "topdown": "tiles_personal_12/04_mirror_gatehouse_corner_topdown.png",
+   "iso": "tiles_personal_12/04_mirror_gatehouse_corner_iso.png",
+   "zones": "tiles_personal_12/04_mirror_gatehouse_corner_zones.png",
+   "web_sha256": "7532732eab9b2d4cc7d45749838ec0ec5aa53f7544ceac697a4644e91cd62e31",
+   "matches_tiles_ts": true
   },
   {
    "slot": 5,

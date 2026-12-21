@@ -61,8 +61,8 @@
   "seats_16/stacks/forest_08_elder_bramble_stack.png"
  ],
  "counts": {
-  "art-v2": 409,
-  "art-v2-lite": 107
+  "art-v2": 416,
+  "art-v2-lite": 109
  },
  "files": {
   "art-v2": {
@@ -167,10 +167,11 @@
    "kit/tokens/sprite_stacks/token_star.png": "744e1d7d8e5668d2fed472c7744eef000631f7dfceaaffea2bbf14ba22edb930",
    "kit/tokens/sprite_stacks/token_trash.png": "50b5f955bf5d1731e7d748f816ace56d8769967b7304919a73970004a75da359",
    "kit/tokens/tokens_manifest.json": "2acac70d6375b538d410f70963768e565688e1b3438a5da93e451f036219358b",
-   "personal_16_bag_manifest.json": "58e78ba4b588b73aaeb035b289360eb681a7324fd9b6d299852dde11ce8a5322",
+   "personal_16_bag_manifest.json": "58165a46b497dc734079f278ece1063d1636e0d0dcfd519d09e5bee0c8c8065d",
    "personal_stacks/01_gatehouse_cap_stack.png": "75a6d7cb2121e312539c6fff0c3a6564b4bf591f1ba1634c209d98fcaa18521e",
    "personal_stacks/02_sealed_cap_curve_stack.png": "6d79d9ce406bbf5c182ee59c6d932fcf15bf85b936542cd801bcabf3adac5fc7",
    "personal_stacks/03_sealed_cap_bypass_stack.png": "f8f259929c9164c0d0e4a0cde7263efe54c452e597f3c1be9c31457c6d1e8822",
+   "personal_stacks/04_mirror_gatehouse_corner_stack.png": "7532732eab9b2d4cc7d45749838ec0ec5aa53f7544ceac697a4644e91cd62e31",
    "personal_stacks/04_sealed_cap_pass_stack.png": "cfa530c8b6874bf33b3a5381385b29d5b40e31b06beaf50fe3b9255830389704",
    "personal_stacks/05_sealed_corner_stack.png": "60132a1b11581812d8e8ddd1b90b3bfd3ad3808dcc5a9ae431cf8ec51d21c60a",
    "personal_stacks/06_gatehouse_corner_stack.png": "210e76735cc1a28be3ae1988e5c7947c2fbc173cf9406a45b52c6d22851e46cb",
@@ -189,7 +190,7 @@
    "personal_stacks/18_city_deadend_x4_stack.png": "8b65e5486c4ca8fd22837f45d5f1cbe9619d0b8684f2a0406b6fe9fdfbf64313",
    "personal_stacks/19_gatehouse_bend_stack.png": "9e2cf7152a19fdad546656f2a310a4861ef2c4b2b1741f743866c8787b798f8f",
    "personal_stacks/20_twin_cap_bends_stack.png": "59d0f623d1f0167a34e1d2b0ba3e0a8f4fabd9dca058e76d8060c21c553b5838",
-   "personal_stacks/personal_stacks_manifest.json": "3db3aca003d08749c08b5b43890cd2bbad287b9c04acc7861b12d5b7010c2bec",
+   "personal_stacks/personal_stacks_manifest.json": "a77e0b68b4330a68d4494107f3b9b6784c318d3fe3593505511ad046243c3009",
    "personal_stacks/seam_and_engine_verification_16.json": "a34051b021b3d856e09e65cc20a1e5a1d57843bc7524a0d480aeac99f2ecfe89",
    "personal_stacks/stack_verification.json": "214e2bf0c85f1cd1d15ed9864d5ee59de6d7a837cc90bdd10b9a09b3a4b66b06",
    "seats_16/city_01_clockwork_market_iso.png": "02e473fe13e87ffd0e9bdca43795c2a6eaf0858b89e17b93e477958d06e98477",
@@ -354,6 +355,9 @@
    "tiles_personal_12/03_sealed_cap_bypass_iso.png": "2ffaf9587f8bec98c4a5e26953a7b54ba4c27037db629d588ce4314ab1b79552",
    "tiles_personal_12/03_sealed_cap_bypass_topdown.png": "d9d543d4c24f9bd3d2588327d2ff514ebb0175dbf7d64dcbd10f318cfa5c4530",
    "tiles_personal_12/03_sealed_cap_bypass_zones.png": "dc97f556d16ec02e6b5dd8dcb1bbfd20644fd806d8713dd564a1773ce8d7445d",
+   "tiles_personal_12/04_mirror_gatehouse_corner_iso.png": "67ad5c1a96d073ae3affc0189ca8fc7f0aef8556fc999b1a564b14b0ecb11b0f",
+   "tiles_personal_12/04_mirror_gatehouse_corner_topdown.png": "143c7a362ac4364f014e339b160f166b510ee5ca8df079eb5498ac4e0f81c83b",
+   "tiles_personal_12/04_mirror_gatehouse_corner_zones.png": "3c236b08129fc36c93729eeb287dca9324d99adbf049c5b3cd0999592a703e05",
    "tiles_personal_12/05_sealed_corner_iso.png": "47755b99589105604c4c7014eb30424fe2865def338e9851f65dbe44b7c1448d",
    "tiles_personal_12/05_sealed_corner_topdown.png": "998756d9f50504b0f2550de8fc8d59a2293c4fdd1f26b71c27887edd19e42fb9",
    "tiles_personal_12/05_sealed_corner_zones.png": "6dbd362733a0d11950b19a4ab0ec355909c2d2bbff753b62b47a80fd47e61e69",
@@ -384,6 +388,9 @@
    "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png": "150dc845eb7ac778070ebf3b3aebbb0478bbbcdf5852de1ad0adbe50eb1507c0",
    "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_height.png": "7640836987d4695f21b7914293c531207428d903b5985722dbb79e10e4f25d69",
    "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_height_vis.png": "467c925b27ff9e1de08f3b522eaf156e6b01e4871581447c9b019c3514bb8835",
+   "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_ground.png": "6474d2de11eb0fc34810ebde4ef1bb7a76d98d9fde2698649edb0276a932a584",
+   "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_height.png": "f19e604109a7596c6584986436a33c5550911c85ad8bd2e2a048b675a9194822",
+   "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_height_vis.png": "7d4fd37646610122c17c9cf3c5e8427164b601d052ce543db8eb2d34bef0d7b0",
    "tiles_personal_12/ground_stacks/05_sealed_corner_ground.png": "f39d8e89134a7b79ce0d8740fe08d233643d0a492540937fe8363f4f13752ed7",
    "tiles_personal_12/ground_stacks/05_sealed_corner_height.png": "5bc5bfc5f16dd0ad5634da49b03899686d469d04152140f031f2769de388eb4d",
    "tiles_personal_12/ground_stacks/05_sealed_corner_height_vis.png": "ed355b265594a5eb4cce1d17f13f8f7714eea4f58b9be5ad72f980e031c671e9",
@@ -477,10 +484,11 @@
    "tiles_personal_topology_flip/tiles_personal_topology_flip_manifest.json": "8728aa736bcb7c88e1ead92d1b65ba9e3c60856b2ad0376500c565f0cf31a9f0"
   },
   "art-v2-lite": {
-   "lite.json": "dca722b222ca185cd17c28dab0e980b90cace02d2d68ecbf1faec44190bbf93f",
+   "lite.json": "032052bf69433967f9b8c7274e9472daf0aa6e222c545d7195ecf9e0f609371e",
    "personal_stacks/01_gatehouse_cap_stack.png": "42d8108bbff40ea261848dff71914ce3d1b147e975220ab056ca4e45fbf57efd",
    "personal_stacks/02_sealed_cap_curve_stack.png": "11d3612841f47d50611b38ca244ae15e5b5f6b78180ff0280980e7508940b3ea",
    "personal_stacks/03_sealed_cap_bypass_stack.png": "77c615dfe9d2639497275afab9de847cf1bab53b44fc34dc3d823c30be56f503",
+   "personal_stacks/04_mirror_gatehouse_corner_stack.png": "8f7b19c9425d87b9819cb1b9b4e6f93b3003f97eaf43fc12202f9a1a00f4c485",
    "personal_stacks/04_sealed_cap_pass_stack.png": "e455d3e575649e5bc2d79f6e9f1af2cda4ea9590e5f121746912bacc354a8e40",
    "personal_stacks/05_sealed_corner_stack.png": "d31ee77828b1241db34982dc7beda97de402c77d64699b624fbde990e6a7b404",
    "personal_stacks/06_gatehouse_corner_stack.png": "9175832950d818a686124a826593ce12f72bf39219321e7b7e6658d93b34761d",
@@ -566,6 +574,7 @@
    "tiles_personal_12/ground_stacks/01_gatehouse_cap_ground.png": "3f3c45af5c99fc7c0f8bdaed0954a6a979a2019f03ff55fa4cc146a18901440d",
    "tiles_personal_12/ground_stacks/02_sealed_cap_curve_ground.png": "abdf51cec50f9c7dca8edbad5b04a97466988221c332809d352aa41239acf092",
    "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png": "4139e72be1510c38bb9e600fa2c23994bfb9f16b354b3ae74405501a26335a41",
+   "tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_ground.png": "016aec7743ce8356353c4a0521d404ce4afae684b6a5826364e6e6fd38aa286f",
    "tiles_personal_12/ground_stacks/05_sealed_corner_ground.png": "360dd4d4f28c7beeccfddd7de14635f0b28dd2dc3e9311f0683614759623366e",
    "tiles_personal_12/ground_stacks/06_gatehouse_corner_ground.png": "a92c44107621efcc5fba0a38598694dc668f36ff8211516221673fd01cadf7f0",
    "tiles_personal_12/ground_stacks/07_corner_split_ground.png": "881a2c368db6a800ba79682b6e3395d963a20fb0187b4f022d638e56446371ad",
@@ -586,7 +595,7 @@
    "tiles_personal_topology_flip/ground_stacks/20_twin_cap_bends_ground.png": "4bb48226244c44804a06fff9d504997a1be7cdea44e1de24ba79d72106418add"
   }
  },
- "files_sha256": "6bf3bdfaaf13fb50503bb528d4f6a81990114a8dcd86e9b074a66f6240ee2021",
+ "files_sha256": "c910dabde2968a7271690c58fd6e9b86605a2573ea633a9353c37268f17b861c",
  "format": "wg-art-set",
  "game": "auroraveil",
  "held": {

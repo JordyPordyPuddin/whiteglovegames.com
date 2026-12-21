@@ -13,7 +13,7 @@
 "cols": 32,
 "n": 49
 },
-"personal_stacks/04_gatehouse_corner_mirror_stack.png": {
+"personal_stacks/04_mirror_gatehouse_corner_stack.png": {
 "cols": 32,
 "n": 49
 },
@@ -354,6 +354,10 @@
 "n": 9
 },
 "tiles_personal_12/ground_stacks/03_sealed_cap_bypass_ground.png": {
+"cols": 9,
+"n": 9
+},
+"tiles_personal_12/ground_stacks/04_mirror_gatehouse_corner_ground.png": {
 "cols": 9,
 "n": 9
 },
