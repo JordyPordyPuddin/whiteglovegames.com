@@ -39,5 +39,18 @@
     "leafDark": "#2F3A12",
     "gold": "#E08A4A",
     "muted": "#5d665f"
+  },
+  "environments": {
+    "staged": {
+      "label": "Staged",
+      "branch": "staging",
+      "url": "https://staging.whiteglovegames.com"
+    },
+    "production": {
+      "label": "Front of House",
+      "branch": "main",
+      "url": "https://whiteglovegames.com",
+      "tagPrefix": "foh-"
+    }
   }
 }
