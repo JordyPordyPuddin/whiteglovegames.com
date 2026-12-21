@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "White Glove Games",
+  "domain": "whiteglovegames.com",
+  "baseUrl": "https://whiteglovegames.com",
+  "buildCommand": "node tools/build-blog.mjs",
+  "checkCommand": "node tools/check-no-dev-tools.mjs",
+  "assetsDir": "assets",
+  "editableRoutes": [
+    "/",
+    "/about/",
+    "/auroraveil/",
+    "/hedgerow/",
+    "/kingmaker/",
+    "/merelybeasts/",
+    "/contact/",
+    "/press/",
+    "/privacy/",
+    "/blog/"
+  ],
+  "protectedRoutes": [
+    "/table/",
+    "/legacy/",
+    "/art-sets/",
+    "/gloves/"
+  ],
+  "blog": {
+    "postsDir": "blog-src/posts",
+    "outputDir": "blog",
+    "baseUrl": "https://whiteglovegames.com/blog/",
+    "fontFamily": "JordanSharpie",
+    "title": "White Glove Games Blog",
+    "description": "Studio notes, dev logs, and essays from White Glove Games."
+  },
+  "theme": {
+    "ink": "#1f1a12",
+    "paper": "#faf6ee",
+    "leaf": "#4F5C20",
+    "leafDark": "#2F3A12",
+    "gold": "#E08A4A",
+    "muted": "#5d665f"
+  },
+  "environments": {
+    "staged": {
+      "label": "Staged",
+      "branch": "staging",
+      "url": "https://staging.whiteglovegames.com"
+    },
+    "production": {
+      "label": "Front of House",
+      "branch": "main",
+      "url": "https://whiteglovegames.com",
+      "tagPrefix": "foh-"
+    }
+  }
+}
