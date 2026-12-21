@@ -225,51 +225,40 @@
   },
   {
    "slot": 4,
-   "id": "04_sealed_cap_pass",
-   "engine_id": "sealed-cap-pass",
-   "status": "Bachari rocks r1 (approved: Jordan Dec 9 10:21 PM)",
+   "id": "04_gatehouse_corner_mirror",
+   "engine_id": "gatehouse-corner-mirror",
+   "status": "DEC-154 placeholder (Dec 21 2026): Gatehouse Corner (Mirror), slot 4. Mirrored copy of 06_gatehouse_corner (reflected across the NE-SW diagonal) until Bachari's slot 4 art lands through WG Studio. The old 04_sealed_cap_pass art stays on disk, unreferenced.",
    "edges": [
     "CR",
-    "FR",
+    "CR",
     "FR",
     "FR"
    ],
    "road_connections": [
     [
+     "N",
      "E",
      "W"
-    ],
-    [
-     "N"
     ],
     [
      "S"
     ]
    ],
-   "cities": [
-    [
-     "N"
-    ]
-   ],
-   "kit_png": "tiles/walled_1edge_cap_pass.png",
-   "topdown": "tiles_personal_topology_flip/04_sealed_cap_pass_topdown.png",
-   "iso": "tiles_personal_topology_flip/04_sealed_cap_pass_iso.png",
-   "zones": "tiles_personal_topology_flip/04_sealed_cap_pass_zones.png",
-   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png",
-   "heightmap": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_height.png",
-   "full_stack": "personal_stacks/04_sealed_cap_pass_stack.png",
+   "cities": null,
+   "kit_png": null,
+   "topdown": "tiles_personal_topology_flip/04_gatehouse_corner_mirror_topdown.png",
+   "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_gatehouse_corner_mirror_ground.png",
+   "full_stack": "personal_stacks/04_gatehouse_corner_mirror_stack.png",
    "full_stack_layers": 49,
    "layers": 49,
    "layer_height_px": 2.5,
    "frame_px": 512,
    "layer_order": "bottom_to_top",
-   "full_stack_lossless": "personal_stacks/lossless/04_sealed_cap_pass_stack_lossless.png",
    "full_stack_strip_px": [
     25088,
     512
    ],
-   "full_stack_bytes": 1150857,
-   "full_stack_lossless_bytes": 5950204,
+   "full_stack_bytes": 1157143,
    "full_stack_prelit": true,
    "ground_frames": 9,
    "height_px": 122.5,
@@ -277,17 +266,15 @@
    "engine_contract": {
     "edges": [
      "CR",
-     "FR",
+     "CR",
      "FR",
      "FR"
     ],
     "groups": [
      [
+      0,
       1,
       3
-     ],
-     [
-      0
      ],
      [
       2
@@ -296,12 +283,25 @@
     "over": null,
     "cities": [
      [
-      0
+      0,
+      1
      ]
     ],
     "matches_tiles_ts": true
    },
-   "over": null
+   "over": null,
+   "placeholder_mirror_of": "06_gatehouse_corner",
+   "archive_sealed_cap_pass_art": {
+    "id": "04_sealed_cap_pass",
+    "kit_png": "tiles/walled_1edge_cap_pass.png",
+    "topdown": "tiles_personal_topology_flip/04_sealed_cap_pass_topdown.png",
+    "iso": "tiles_personal_topology_flip/04_sealed_cap_pass_iso.png",
+    "zones": "tiles_personal_topology_flip/04_sealed_cap_pass_zones.png",
+    "ground_stack": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_ground.png",
+    "heightmap": "tiles_personal_topology_flip/ground_stacks/04_sealed_cap_pass_height.png",
+    "full_stack": "personal_stacks/04_sealed_cap_pass_stack.png",
+    "full_stack_lossless": "personal_stacks/lossless/04_sealed_cap_pass_stack_lossless.png"
+   }
   },
   {
    "slot": 5,
