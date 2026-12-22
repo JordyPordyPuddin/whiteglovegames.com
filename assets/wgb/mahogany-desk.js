@@ -415,12 +415,16 @@ export class DeskReflections {
       if (fy < 0 || fy > 1) continue;
       const sy = clamp(fy * sh - stepSrc / 2, 0, sh - 1);
       const sHt = Math.min(stepSrc, sh - sy);
-      // fade and blur with distance; fan the row out horizontally (perspective) and shift with the viewer
+      // fade and blur with distance; widen the row (perspective) and lean it toward the viewer
       const env = Math.pow(1 - t, 1.7) * it.gain * strength;
       if (env < 0.004) continue;
       const spread = 1 + it.fan * Math.max(0, d);
-      const sx = cxv + (L.x - cxv) * spread + (this.viewerX - 0.5) * 0.06 * d;
+      // perspective: each row still widens with distance (dw), but the mirror image leans TOWARD the viewer,
+      // so its centre is pulled toward cxv (was pushed away from cxv, which made the parallax run backward)
+      const pull = 1 - it.fan * Math.max(0, d);
       const dw = L.w * spread;
+      const centre = cxv + (L.x + L.w / 2 - cxv) * pull + (this.viewerX - 0.5) * 0.06 * d;
+      const sx = centre - dw / 2;
       // blend between the sharp and the two blurred copies
       const b1 = smooth(t / 0.45);
       const b2 = smooth((t - 0.3) / 0.6);
