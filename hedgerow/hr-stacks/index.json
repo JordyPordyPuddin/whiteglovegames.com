@@ -838,5 +838,17 @@
    448
   ],
   "tint": true
+ },
+ "golden_pinecone": {
+  "v": "1d95690390",
+  "slices": 22,
+  "footprint": [
+   18,
+   18
+  ],
+  "atlas": [
+   396,
+   234
+  ]
  }
 }
