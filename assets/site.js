@@ -5,6 +5,8 @@
 
   var PRIV_KEY='wg.privacy';
   var PIPE_DELETE='https://pipe.whiteglovegames.com/v1/capture/delete';
+  // DEC-180: the Staged site deletes capture data on the isolated staging pipeline
+  if(location.hostname==='staging.whiteglovegames.com')PIPE_DELETE='https://staging-pipe.whiteglovegames.com/v1/capture/delete';
   function isGpc(){try{return navigator.globalPrivacyControl===true}catch(_){return false}}
   function readPriv(){
     var d={v:1,moveCapture:false,crashReports:false,acknowledged:false,updatedAt:0};
