@@ -1,0 +1,134 @@
+{
+  "id": "kingmaker_diorama",
+  "schema_version": 2,
+  "atlas": "lod1_atlas.webp",
+  "atlas_fallback": "lod1_atlas.png",
+  "atlas_w": 2048,
+  "atlas_h": 1536,
+  "slice_w": 256,
+  "slice_d": 256,
+  "slices": 48,
+  "grid_cols": 8,
+  "grid_rows": 6,
+  "slice_height_m": 2.4,
+  "world_bbox_min": [
+    -58.613644,
+    -6.0,
+    -58.660412
+  ],
+  "world_bbox_max": [
+    1059.251099,
+    109.2,
+    804.515625
+  ],
+  "world_units": "source plan metres (city-structures convention: 1 plan unit = 1 m blockout). NOT yet converted to table-top metres; see NOTES.md",
+  "world_frame": "table-frame axes (x east, y up, z south). Values are source plan metres, y measured from the source ground datum (z=0); the terrain slab underside is at y=-6.0. Scale to table-top metres is not locked on disk (see NOTES.md).",
+  "flipY": false,
+  "orientation": {
+    "u": "0->1 left to right of cell = min_x -> max_x (west -> east)",
+    "v": "0->1 top to bottom of cell = min_z -> max_z (north -> south, seat 0)",
+    "slice": "z 0 -> slices-1 = bottom -> top (+Y up)",
+    "index": "p = floor(z / slices_per_page), i = z % slices_per_page, col = i % grid_cols, row = floor(i / grid_cols)",
+    "normals": "RGB = n*0.5+0.5, R=+X east, G=+Y up, B=+Z south; alpha = occupancy",
+    "heightmap": "512x512 L, 0..1 over world_bbox_min.y..world_bbox_max.y, u=+X east, v=+Z south; 0 = empty column"
+  },
+  "albedo": "unlit flat base colour, no baked directional light, shadows or AO",
+  "alpha": "binary 0/255",
+  "heightmap": "heightmap.png",
+  "sidecars": {
+    "normals": "normals_med.webp",
+    "pbr": "pbr_med.webp",
+    "slice_w": 256,
+    "slice_d": 256,
+    "slices": 48,
+    "grid_cols": 8,
+    "grid_rows": 6,
+    "atlas_w": 2048,
+    "atlas_h": 1536,
+    "pbr_channels": "R=roughness G=metallic B=ao A=emissive_mask",
+    "pbr_alpha_is_emissive": true
+  },
+  "lods": [
+    {
+      "name": "lod0",
+      "tier": "low",
+      "slice_w": 128,
+      "slice_d": 128,
+      "slices": 24,
+      "grid_cols": 6,
+      "grid_rows": 4,
+      "atlas_w": 768,
+      "atlas_h": 512,
+      "atlas": "lod0_atlas.webp",
+      "atlas_fallback": "lod0_atlas.png",
+      "slices_per_page": 24,
+      "slice_height_m": 4.8
+    },
+    {
+      "name": "lod1",
+      "tier": "med",
+      "slice_w": 256,
+      "slice_d": 256,
+      "slices": 48,
+      "grid_cols": 8,
+      "grid_rows": 6,
+      "atlas_w": 2048,
+      "atlas_h": 1536,
+      "atlas": "lod1_atlas.webp",
+      "atlas_fallback": "lod1_atlas.png",
+      "slices_per_page": 48,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp",
+      "slice_height_m": 2.4
+    },
+    {
+      "name": "lod2",
+      "tier": "high",
+      "slice_w": 512,
+      "slice_d": 512,
+      "slices": 96,
+      "grid_cols": 8,
+      "grid_rows": 8,
+      "atlas_w": 4096,
+      "atlas_h": 4096,
+      "pages": [
+        "lod2_atlas_p0.webp",
+        "lod2_atlas_p1.webp"
+      ],
+      "pages_fallback": [
+        "lod2_atlas_p0.png",
+        "lod2_atlas_p1.png"
+      ],
+      "slices_per_page": 64,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp",
+      "slice_height_m": 1.2
+    }
+  ],
+  "source": {
+    "files": [
+      "m1",
+      "m2 (T3 monuments only; its embedded older T1 copy dropped)",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7"
+    ],
+    "glb_axes": "glTF +X east, +Y up, +Z south (= Blender +X, +Z, -Y)",
+    "combined_glb_bounds": {
+      "x": [
+        -58.613644,
+        1059.251099
+      ],
+      "gltf_y_up": [
+        -6.0,
+        109.2
+      ],
+      "gltf_z_south": [
+        -58.660412,
+        804.515625
+      ]
+    }
+  }
+}
