@@ -1,0 +1,437 @@
+{
+  "schema": "wgg.glove-sleeves.catalog/2",
+  "pack": "starter-pack-v1-glove-v1",
+  "derivedFrom": "../starter-pack-v1/sleeves_catalog.json (Starter Pack v1, authored for glove-v6)",
+  "generated": "2026-12-22",
+  "note": "Starter Pack v1 cosmetic sleeves rebaked onto the live Glove v 1.0 Male and Female UVs (default /table/ hands). Texture/material swaps only; GLB meshes and UVs untouched. Designs are the same procedural Starter Pack v1 designs, re-evaluated in 3D on the Glove v1.0 rest-pose surface (mapped into the v6 design frame by anatomical landmarks: cuff rim, wrist crease, knuckles), so cuffs, pintucks, quilting and trim follow the real Glove v1.0 anatomy and stay seamless across its many small UV islands.",
+  "signedInOnly": true,
+  "accessNote": "Jordan's Nov 19 rule: unsigned guests get no sleeve. Starter sleeves are for signed-in accounts only.",
+  "rarityOrder": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "defaultSleeve": "classic_ivory",
+  "baseAssets": {
+    "glove_v1_male": {
+      "glb": "/workspace/site-wt-dec180/table/gloves/white_satin_glove_male.glb",
+      "sha256": "af2e8ae28673275d6a691fe6f98d378f26d4921b737729c723f5bb05951def48",
+      "readOnly": true,
+      "meshes": {
+        "L": "Glove_L_Mesh",
+        "R": "Glove_R_Mesh"
+      },
+      "materialSlots": {
+        "sleeve": "Mat_White_Satin (slot 0)",
+        "cuffVoid": "Mat_Cuff_Void (slot 1)",
+        "snapButton": "Mat_Snap_Button (slot 2)"
+      },
+      "uvSet": "UVMap (TEXCOORD_0), unchanged",
+      "uvLayout": "L and R Mat_White_Satin UVs are disjoint (0 overlapping texels at 1024 and 2048) and not mirrored copies; both hands share ONE texture set per hand model, each hand painted in its own UV region. Male and Female layouts differ, so each hand model has its own set.",
+      "textureSet": "textures/<sleeve_id>/male/"
+    },
+    "glove_v1_female": {
+      "glb": "/workspace/site-wt-dec180/table/gloves/white_satin_glove_female.glb",
+      "sha256": "01a0ea50b1f27d3b20ca198270bc3d85b4de32b7f447a79c28f7163f54dcc71b",
+      "readOnly": true,
+      "meshes": {
+        "L": "Glove_L_Mesh",
+        "R": "Glove_R_Mesh"
+      },
+      "materialSlots": {
+        "sleeve": "Mat_White_Satin (slot 0)",
+        "cuffVoid": "Mat_Cuff_Void (slot 1)",
+        "snapButton": "Mat_Snap_Button (slot 2)"
+      },
+      "uvSet": "UVMap (TEXCOORD_0), unchanged",
+      "uvLayout": "L and R Mat_White_Satin UVs are disjoint (0 overlapping texels at 1024 and 2048) and not mirrored copies; both hands share ONE texture set per hand model, each hand painted in its own UV region. Male and Female layouts differ, so each hand model has its own set.",
+      "textureSet": "textures/<sleeve_id>/female/"
+    }
+  },
+  "materialSlots": {
+    "Mat_White_Satin": "receives the sleeve texture set (albedo / orm / normal, plus emissive for midnight_starlight)",
+    "Mat_Cuff_Void": {
+      "rule": "void_black",
+      "colorHex": "#000000",
+      "note": "Already its own slot on Glove v1.0 with baseColorFactor [0,0,0]. Keep it pure impenetrable black (unlit/black, specular 0) for every sleeve. No void mask needed. Covers the cuff interior and the palm-side wrist slit / teardrop vents."
+    },
+    "Mat_Snap_Button": {
+      "note": "Already its own slot. Set baseColor / roughness / metalness from the sleeve's snapButton accent."
+    }
+  },
+  "textureSpec": {
+    "size": 1024,
+    "format": "png",
+    "albedo": {
+      "colorSpace": "sRGB"
+    },
+    "orm": {
+      "colorSpace": "linear",
+      "packing": "R=occlusion (constant 1), G=roughness, B=metalness"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL / glTF (+Y up), tangent space from the glb UVMap"
+    },
+    "emissive": {
+      "colorSpace": "sRGB",
+      "note": "midnight_starlight only (cyan constellation stars on the wrist cuff)"
+    },
+    "threejs": {
+      "flipY": false,
+      "note": "glTF UV convention; load with flipY=false"
+    },
+    "voidMask": null
+  },
+  "sleeves": [
+    {
+      "id": "classic_ivory",
+      "displayName": "Signature White Glove",
+      "shortName": "Classic Ivory",
+      "tagline": "The benchmark. Warm ivory kidskin, stitched pintucks, crisp white cuff.",
+      "description": "The benchmark. Warm ivory kidskin, stitched pintucks, crisp white cuff.",
+      "materialCallout": "Warm ivory kidskin · stitched pintucks · crisp white cuff rim",
+      "rarity": "common",
+      "tier": 0,
+      "isDefault": true,
+      "swatches": {
+        "primary": "#F6F0E2",
+        "secondary": "#D8CBB0",
+        "accent": "#FFFDF6",
+        "trim": "#E5DAC2"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/classic_ivory/male/albedo.webp",
+          "orm": "textures/classic_ivory/male/orm.webp",
+          "normal": "textures/classic_ivory/male/normal.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/classic_ivory/female/albedo.webp",
+          "orm": "textures/classic_ivory/female/orm.webp",
+          "normal": "textures/classic_ivory/female/normal.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "sheen": 0.25,
+        "sheenColor": "#FFF2D9",
+        "avgRoughness": 0.701,
+        "avgMetalness": 0.0,
+        "avgAlbedoHex": "#F6F0E3",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Pearl ivory",
+        "color": "#EDE3CC",
+        "roughness": 0.22,
+        "metalness": 0.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/classic_ivory.png"
+      }
+    },
+    {
+      "id": "royal_velvet",
+      "displayName": "Royal Crimson & Gold Filigree",
+      "shortName": "Royal Velvet",
+      "tagline": "Deep burgundy velvet with burnished antique-gold filigree and gold-stitched pintucks.",
+      "description": "Deep burgundy velvet with burnished antique-gold filigree and gold-stitched pintucks.",
+      "materialCallout": "Crimson velvet · antique-gold filigree cuff · gold-stitched pintucks",
+      "rarity": "rare",
+      "tier": 2,
+      "isDefault": false,
+      "swatches": {
+        "primary": "#470815",
+        "secondary": "#7A1B2D",
+        "accent": "#C9A24A",
+        "trim": "#E6C76F"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/royal_velvet/male/albedo.webp",
+          "orm": "textures/royal_velvet/male/orm.webp",
+          "normal": "textures/royal_velvet/male/normal.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/royal_velvet/female/albedo.webp",
+          "orm": "textures/royal_velvet/female/orm.webp",
+          "normal": "textures/royal_velvet/female/normal.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "sheen": 0.5,
+        "sheenColor": "#BF1F2E",
+        "avgRoughness": 0.876,
+        "avgMetalness": 0.038,
+        "avgAlbedoHex": "#4C0E17",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Burnished antique gold",
+        "color": "#C9A24A",
+        "roughness": 0.3,
+        "metalness": 1.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/royal_velvet.png"
+      }
+    },
+    {
+      "id": "forest_gilded",
+      "displayName": "HedgeRow Moss & Brass",
+      "shortName": "Moss & Brass",
+      "tagline": "Deep woodland spruce twill, botanical gold-leaf cuff trim and an antique-brass button.",
+      "description": "Deep woodland spruce twill, botanical gold-leaf cuff trim and an antique-brass button.",
+      "materialCallout": "Spruce twill cloth · gold-leaf botanical cuff · antique-brass button",
+      "rarity": "uncommon",
+      "tier": 1,
+      "isDefault": false,
+      "swatches": {
+        "primary": "#0E3022",
+        "secondary": "#1A4D37",
+        "accent": "#C79F3F",
+        "trim": "#A77F36"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/forest_gilded/male/albedo.webp",
+          "orm": "textures/forest_gilded/male/orm.webp",
+          "normal": "textures/forest_gilded/male/normal.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/forest_gilded/female/albedo.webp",
+          "orm": "textures/forest_gilded/female/orm.webp",
+          "normal": "textures/forest_gilded/female/normal.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "sheen": 0.18,
+        "sheenColor": "#40996B",
+        "avgRoughness": 0.861,
+        "avgMetalness": 0.034,
+        "avgAlbedoHex": "#163826",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Antique brass",
+        "color": "#A77F36",
+        "roughness": 0.36,
+        "metalness": 1.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/forest_gilded.png"
+      }
+    },
+    {
+      "id": "midnight_starlight",
+      "displayName": "Starlight Obsidian & Silver",
+      "shortName": "Starlight Obsidian",
+      "tagline": "Midnight-indigo satin, silver-and-cyan constellation filigree and a subtle iridescent sheen.",
+      "description": "Midnight-indigo satin, silver-and-cyan constellation filigree and a subtle iridescent sheen.",
+      "materialCallout": "Indigo satin · silver + cyan constellation cuff · thin-film sheen",
+      "rarity": "epic",
+      "tier": 3,
+      "isDefault": false,
+      "swatches": {
+        "primary": "#161A45",
+        "secondary": "#262833",
+        "accent": "#7FE7FF",
+        "trim": "#CDD6E6"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/midnight_starlight/male/albedo.webp",
+          "orm": "textures/midnight_starlight/male/orm.webp",
+          "normal": "textures/midnight_starlight/male/normal.webp",
+          "emissive": "textures/midnight_starlight/male/emissive.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/midnight_starlight/female/albedo.webp",
+          "orm": "textures/midnight_starlight/female/orm.webp",
+          "normal": "textures/midnight_starlight/female/normal.webp",
+          "emissive": "textures/midnight_starlight/female/emissive.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "sheen": 0.3,
+        "sheenColor": "#99B3FF",
+        "iridescence": 0.6,
+        "iridescenceIOR": 1.45,
+        "iridescenceThicknessRange": [
+          250,
+          550
+        ],
+        "emissiveIntensity": 1.5,
+        "avgRoughness": 0.358,
+        "avgMetalness": 0.024,
+        "avgAlbedoHex": "#202546",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Polished gunmetal silver",
+        "color": "#8C939E",
+        "roughness": 0.28,
+        "metalness": 1.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/midnight_starlight.png"
+      }
+    },
+    {
+      "id": "parchment_wax",
+      "displayName": "Guild Leather & Wax Seal",
+      "shortName": "Guild Leather",
+      "tagline": "Burnished saddle-tan driving leather, cream saddle-stitching, quilted knuckles, crimson wax seal.",
+      "description": "Burnished saddle-tan driving leather, cream saddle-stitching, quilted knuckles, crimson wax seal.",
+      "materialCallout": "Saddle-tan leather · cream saddle-stitch · quilted knuckles · wax seal",
+      "rarity": "uncommon",
+      "tier": 1,
+      "isDefault": false,
+      "swatches": {
+        "primary": "#9A5A2A",
+        "secondary": "#7A3D1C",
+        "accent": "#7A0D19",
+        "trim": "#ECDCB4"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/parchment_wax/male/albedo.webp",
+          "orm": "textures/parchment_wax/male/orm.webp",
+          "normal": "textures/parchment_wax/male/normal.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/parchment_wax/female/albedo.webp",
+          "orm": "textures/parchment_wax/female/orm.webp",
+          "normal": "textures/parchment_wax/female/normal.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "clearcoat": 0.15,
+        "clearcoatRoughness": 0.3,
+        "avgRoughness": 0.598,
+        "avgMetalness": 0.0,
+        "avgAlbedoHex": "#864D25",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Crimson sealing wax",
+        "color": "#7A0D19",
+        "roughness": 0.24,
+        "metalness": 0.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/parchment_wax.png"
+      }
+    },
+    {
+      "id": "gilded_porcelain",
+      "displayName": "Porcelain & Cobalt China",
+      "shortName": "Cobalt China",
+      "tagline": "Glossy glazed porcelain, hand-painted Delft cobalt scrollwork and gold kintsugi mends.",
+      "description": "Glossy glazed porcelain, hand-painted Delft cobalt scrollwork and gold kintsugi mends.",
+      "materialCallout": "Glazed porcelain · Delft cobalt scrollwork · gold kintsugi mends",
+      "rarity": "epic",
+      "tier": 3,
+      "isDefault": false,
+      "swatches": {
+        "primary": "#F6F3EC",
+        "secondary": "#BDA884",
+        "accent": "#112F84",
+        "trim": "#C9A24A"
+      },
+      "signedInOnly": true,
+      "textures": {
+        "glove_v1_male": {
+          "albedo": "textures/gilded_porcelain/male/albedo.webp",
+          "orm": "textures/gilded_porcelain/male/orm.webp",
+          "normal": "textures/gilded_porcelain/male/normal.webp"
+        },
+        "glove_v1_female": {
+          "albedo": "textures/gilded_porcelain/female/albedo.webp",
+          "orm": "textures/gilded_porcelain/female/orm.webp",
+          "normal": "textures/gilded_porcelain/female/normal.webp"
+        }
+      },
+      "material": {
+        "roughness": 1.0,
+        "metalness": 1.0,
+        "roughnessMetalnessSource": "orm (G=roughness, B=metalness); scalars multiply the maps",
+        "normalScale": 1.0,
+        "clearcoat": 0.9,
+        "clearcoatRoughness": 0.05,
+        "specular": 0.6,
+        "avgRoughness": 0.139,
+        "avgMetalness": 0.054,
+        "avgAlbedoHex": "#EBE7DE",
+        "note": "Glove v1.0 has one satin slot for hand + wrist cuff; the v1 glove and cuff looks are baked together into this one set (sheen/clearcoat from the v1 glove material, cuff-only extras carried over where present)."
+      },
+      "snapButton": {
+        "name": "Kintsugi gold",
+        "color": "#C9A24A",
+        "roughness": 0.26,
+        "metalness": 1.0
+      },
+      "cuffInterior": {
+        "rule": "void_black",
+        "colorHex": "#000000",
+        "implementation": "Mat_Cuff_Void slot stays pure black; no mask"
+      },
+      "referenceRenders": {
+        "starterPackV1Hero": "../starter-pack-v1/renders/gilded_porcelain.png"
+      }
+    }
+  ],
+  "qaSheet": "starter_pack_v1_glove_v1_qa_sheet.png"
+}
