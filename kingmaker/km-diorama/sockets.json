@@ -1,0 +1,248 @@
+{
+  "id": "kingmaker_diorama_sockets",
+  "version": 1,
+  "coordinate_system": {
+    "units": "source_plan_metres",
+    "axes": "x = +X east (plan_x), y = +Z south (plan_y, seat 0), elevation = +Y up (glTF +Y; source ground datum = 0.0, terrain slab underside = -6.0)",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_bbox_min": [
+      -58.613644,
+      -6.0,
+      -58.660412
+    ],
+    "world_bbox_max": [
+      1059.251099,
+      109.2,
+      804.515625
+    ],
+    "heightmap_uv": {
+      "u": "(x - world_bbox_min[0]) / (world_bbox_max[0] - world_bbox_min[0])",
+      "v": "(y - world_bbox_min[2]) / (world_bbox_max[2] - world_bbox_min[2])",
+      "elevation_from_heightmap_L": "world_bbox_min[1] + (L / 255.0) * (world_bbox_max[1] - world_bbox_min[1])",
+      "flipY": false
+    }
+  },
+  "sources": {
+    "kings_road_polyline": "world/kingmaker/city-structures/milestone1_ground_and_walls/m1_geometry.json (kingsRoad + castleSteps[1:])",
+    "gonfalons_m2": "world/kingmaker/city-structures/milestone2_monuments/canonical_gonfalon_refit_report.json (5 canonical landing pads)",
+    "gonfalons_m4": "world/kingmaker/city-structures/milestone4_sw_army/m4_build_report.json (army-01 canonical landing pad)"
+  },
+  "kings_road_polyline": [
+    {
+      "index": 0,
+      "segment": "kings_road",
+      "x": 454.0,
+      "y": 656.0,
+      "heightmap_y": -0.127,
+      "u": 0.458565,
+      "v": 0.827943
+    },
+    {
+      "index": 1,
+      "segment": "kings_road",
+      "x": 145.0,
+      "y": 635.0,
+      "heightmap_y": -0.127,
+      "u": 0.182145,
+      "v": 0.803614
+    },
+    {
+      "index": 2,
+      "segment": "kings_road",
+      "x": 180.0,
+      "y": 475.0,
+      "heightmap_y": 19.299,
+      "u": 0.213455,
+      "v": 0.618252
+    },
+    {
+      "index": 3,
+      "segment": "kings_road",
+      "x": 155.0,
+      "y": 290.0,
+      "heightmap_y": 6.198,
+      "u": 0.191091,
+      "v": 0.403927
+    },
+    {
+      "index": 4,
+      "segment": "kings_road",
+      "x": 210.0,
+      "y": 125.0,
+      "heightmap_y": 8.456,
+      "u": 0.240292,
+      "v": 0.212773
+    },
+    {
+      "index": 5,
+      "segment": "kings_road",
+      "x": 355.0,
+      "y": 260.0,
+      "heightmap_y": 10.715,
+      "u": 0.370003,
+      "v": 0.369172
+    },
+    {
+      "index": 6,
+      "segment": "kings_road",
+      "x": 500.0,
+      "y": 90.0,
+      "heightmap_y": 14.329,
+      "u": 0.499715,
+      "v": 0.172225
+    },
+    {
+      "index": 7,
+      "segment": "kings_road",
+      "x": 645.0,
+      "y": 260.0,
+      "heightmap_y": 16.588,
+      "u": 0.629426,
+      "v": 0.369172
+    },
+    {
+      "index": 8,
+      "segment": "kings_road",
+      "x": 790.0,
+      "y": 125.0,
+      "heightmap_y": 20.202,
+      "u": 0.759138,
+      "v": 0.212773
+    },
+    {
+      "index": 9,
+      "segment": "kings_road",
+      "x": 845.0,
+      "y": 360.0,
+      "heightmap_y": 22.913,
+      "u": 0.808339,
+      "v": 0.485023
+    },
+    {
+      "index": 10,
+      "segment": "kings_road",
+      "x": 855.0,
+      "y": 635.0,
+      "heightmap_y": 26.527,
+      "u": 0.817285,
+      "v": 0.803614
+    },
+    {
+      "index": 11,
+      "segment": "kings_road",
+      "x": 546.0,
+      "y": 648.0,
+      "heightmap_y": 32.4,
+      "u": 0.540865,
+      "v": 0.818675
+    },
+    {
+      "index": 12,
+      "segment": "castle_steps",
+      "x": 522.0,
+      "y": 558.0,
+      "heightmap_y": 34.659,
+      "u": 0.519395,
+      "v": 0.714409
+    },
+    {
+      "index": 13,
+      "segment": "castle_steps",
+      "x": 506.0,
+      "y": 456.0,
+      "heightmap_y": 39.628,
+      "u": 0.505082,
+      "v": 0.59624
+    }
+  ],
+  "gonfalons": [
+    {
+      "name": "Encampment",
+      "anchor_id": "army-01",
+      "faction": "army",
+      "empty": "PAD_army-01_gonfalon_landing_center",
+      "x": 270.54,
+      "y": 585.08,
+      "seat_z": 0.27,
+      "top_z": 1.47,
+      "heightmap_y": 2.584,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.294449,
+      "v": 0.745781
+    },
+    {
+      "name": "Market",
+      "anchor_id": "merchants-01",
+      "faction": "merchants",
+      "empty": "PAD_merchants-01_gonfalon_landing_center",
+      "x": 225.0,
+      "y": 340.0,
+      "seat_z": 11.45,
+      "top_z": 12.65,
+      "heightmap_y": 12.974,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.25371,
+      "v": 0.461853
+    },
+    {
+      "name": "Thieves Alley",
+      "anchor_id": "underground-01",
+      "faction": "underground",
+      "empty": "PAD_underground-01_gonfalon_landing_center",
+      "x": 754.0,
+      "y": 215.0,
+      "seat_z": 13.05,
+      "top_z": 14.25,
+      "heightmap_y": 19.299,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.726934,
+      "v": 0.317039
+    },
+    {
+      "name": "Cathedral",
+      "anchor_id": "church-01",
+      "faction": "church",
+      "empty": "PAD_church-01_gonfalon_landing_center",
+      "x": 672.0,
+      "y": 425.0,
+      "seat_z": 30.02,
+      "top_z": 31.22,
+      "heightmap_y": 32.4,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.65358,
+      "v": 0.560327
+    },
+    {
+      "name": "Promenade",
+      "anchor_id": "aristocracy-01",
+      "faction": "aristocracy",
+      "empty": "PAD_aristocracy-01_gonfalon_landing_center",
+      "x": 735.0,
+      "y": 605.0,
+      "seat_z": 32.31,
+      "top_z": 33.51,
+      "heightmap_y": 33.755,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.709937,
+      "v": 0.768859
+    },
+    {
+      "name": "Stadium",
+      "anchor_id": "people-01",
+      "faction": "people",
+      "empty": "PAD_people-01_gonfalon_landing_center",
+      "x": 500.0,
+      "y": 185.0,
+      "seat_z": 11.93,
+      "top_z": 13.13,
+      "heightmap_y": 14.329,
+      "inner_recess_radius_m": 10.5,
+      "u": 0.499715,
+      "v": 0.282284
+    }
+  ]
+}
