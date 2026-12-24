@@ -1,0 +1,651 @@
+{
+  "id": "hedgerow_planter_stone",
+  "slug": "stone",
+  "collection": "HR_Planter_Stone",
+  "schema_version": 2,
+  "atlas": "lod1_atlas.webp",
+  "atlas_fallback": "lod1_atlas.png",
+  "atlas_w": 704,
+  "atlas_h": 168,
+  "slice_w": 88,
+  "slice_d": 28,
+  "slices": 48,
+  "grid_cols": 8,
+  "grid_rows": 6,
+  "slice_height_m": 0.0123,
+  "world_bbox_min": [
+    -0.5412,
+    -0.123,
+    0.0
+  ],
+  "world_bbox_max": [
+    0.5412,
+    0.2214,
+    0.5904
+  ],
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "entry_face": "+Y",
+  "up_axis": "+Z",
+  "even_slice_w": true,
+  "x_seam_zero": true,
+  "flipY": false,
+  "orientation": {
+    "u": "0->1 left to right of cell = min_x -> max_x (-X -> +X; X=0 exact seam at col slice_w/2)",
+    "v": "0->1 top to bottom of cell = min_y -> max_y (-Y back -> +Y entry face, atlas down)",
+    "slice": "z 0 -> slices-1 = bottom -> top (+Z up)",
+    "normals": "RGB = n*0.5+0.5, R=+X, G=+Z up, B=+Y entry face; alpha = occupancy",
+    "heightmap": "176x56 L8, 0..1 over world_bbox_min.z..world_bbox_max.z; 0 = empty column"
+  },
+  "albedo": "unlit flat base colour, no baked directional light, shadows or AO",
+  "alpha": "binary 0/255",
+  "heightmap": "heightmap.png",
+  "wgvol": {
+    "file": "stone.wgvol",
+    "format": "WGVOL1",
+    "width": 176,
+    "height": 56,
+    "slices": 96,
+    "voxel_size_m": 0.00615,
+    "brick_count": 836,
+    "voxel_count": 213337
+  },
+  "riggable_voxels": {
+    "blend": "stone_riggable_voxels.blend",
+    "glb": "stone_riggable_voxels.glb",
+    "tier": "high",
+    "resolution_px_per_in": 56,
+    "parts_count": 20,
+    "pivots_count": 5,
+    "source_empties_count": 0,
+    "max_pivot_pos_err": 0.0,
+    "welded_cross_part_verts": 0
+  },
+  "sidecars": {
+    "normals": "normals_med.webp",
+    "pbr": "pbr_med.webp",
+    "slice_w": 88,
+    "slice_d": 28,
+    "slices": 48,
+    "grid_cols": 8,
+    "grid_rows": 6,
+    "atlas_w": 704,
+    "atlas_h": 168,
+    "pbr_channels": "R=roughness G=metallic B=ao A=emissive_mask",
+    "pbr_alpha_is_emissive": true,
+    "emissive_voxels_med": 0
+  },
+  "lods": [
+    {
+      "name": "lod0",
+      "tier": "low",
+      "slice_w": 44,
+      "slice_d": 14,
+      "slices": 24,
+      "grid_cols": 6,
+      "grid_rows": 4,
+      "atlas_w": 264,
+      "atlas_h": 56,
+      "atlas": "lod0_atlas.webp",
+      "atlas_fallback": "lod0_atlas.png",
+      "slices_per_page": 24,
+      "slice_height_m": 0.0246,
+      "vram_mib": 0.0564
+    },
+    {
+      "name": "lod1",
+      "tier": "med",
+      "slice_w": 88,
+      "slice_d": 28,
+      "slices": 48,
+      "grid_cols": 8,
+      "grid_rows": 6,
+      "atlas_w": 704,
+      "atlas_h": 168,
+      "atlas": "lod1_atlas.webp",
+      "atlas_fallback": "lod1_atlas.png",
+      "slices_per_page": 48,
+      "slice_height_m": 0.0123,
+      "vram_mib": 0.4512,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    },
+    {
+      "name": "lod2",
+      "tier": "high",
+      "slice_w": 176,
+      "slice_d": 56,
+      "slices": 96,
+      "grid_cols": 12,
+      "grid_rows": 8,
+      "atlas_w": 2112,
+      "atlas_h": 448,
+      "atlas": "lod2_atlas.webp",
+      "atlas_fallback": "lod2_atlas.png",
+      "slices_per_page": 96,
+      "slice_height_m": 0.00615,
+      "vram_mib": 3.6094,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    }
+  ],
+  "parts": [
+    {
+      "name": "stone_boxwood_L",
+      "voxels": 43316,
+      "bbox_min": [
+        -0.028,
+        -0.07449,
+        0.175
+      ],
+      "bbox_max": [
+        0.27178,
+        0.079,
+        0.58809
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 16867,
+      "mesh_polys": 16346,
+      "part_id": 1
+    },
+    {
+      "name": "stone_boxwood_R",
+      "voxels": 43157,
+      "bbox_min": [
+        -0.27178,
+        -0.07448,
+        0.175
+      ],
+      "bbox_max": [
+        0.03,
+        0.079,
+        0.58837
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 16907,
+      "mesh_polys": 16359,
+      "part_id": 2
+    },
+    {
+      "name": "stone_branch_L",
+      "voxels": 731,
+      "bbox_min": [
+        0.01028,
+        -0.02802,
+        0.31492
+      ],
+      "bbox_max": [
+        0.08637,
+        0.21045,
+        0.37173
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 1001,
+      "mesh_polys": 986,
+      "part_id": 3
+    },
+    {
+      "name": "stone_branch_R",
+      "voxels": 731,
+      "bbox_min": [
+        -0.08651,
+        -0.0281,
+        0.31492
+      ],
+      "bbox_max": [
+        -0.0093,
+        0.21042,
+        0.37175
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 1005,
+      "mesh_polys": 990,
+      "part_id": 4
+    },
+    {
+      "name": "stone_branch_foliage_L_01",
+      "voxels": 226,
+      "bbox_min": [
+        0.03549,
+        -0.01971,
+        0.34214
+      ],
+      "bbox_max": [
+        0.07533,
+        0.02293,
+        0.38895
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 310,
+      "mesh_polys": 304,
+      "part_id": 5
+    },
+    {
+      "name": "stone_branch_foliage_L_02",
+      "voxels": 241,
+      "bbox_min": [
+        0.0062,
+        0.02171,
+        0.31524
+      ],
+      "bbox_max": [
+        0.05718,
+        0.06191,
+        0.35783
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 303,
+      "mesh_polys": 299,
+      "part_id": 6
+    },
+    {
+      "name": "stone_branch_foliage_L_03",
+      "voxels": 247,
+      "bbox_min": [
+        0.04491,
+        0.04219,
+        0.34915
+      ],
+      "bbox_max": [
+        0.08999,
+        0.08822,
+        0.39803
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 317,
+      "mesh_polys": 315,
+      "part_id": 7
+    },
+    {
+      "name": "stone_branch_foliage_L_04",
+      "voxels": 223,
+      "bbox_min": [
+        0.01185,
+        0.0993,
+        0.33983
+      ],
+      "bbox_max": [
+        0.05733,
+        0.13483,
+        0.38855
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 287,
+      "mesh_polys": 281,
+      "part_id": 8
+    },
+    {
+      "name": "stone_branch_foliage_L_05",
+      "voxels": 193,
+      "bbox_min": [
+        0.06767,
+        0.11258,
+        0.33124
+      ],
+      "bbox_max": [
+        0.1039,
+        0.15211,
+        0.37681
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 259,
+      "mesh_polys": 252,
+      "part_id": 9
+    },
+    {
+      "name": "stone_branch_foliage_L_06",
+      "voxels": 166,
+      "bbox_min": [
+        0.02949,
+        0.15255,
+        0.32821
+      ],
+      "bbox_max": [
+        0.07028,
+        0.18387,
+        0.37189
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 233,
+      "mesh_polys": 228,
+      "part_id": 10
+    },
+    {
+      "name": "stone_branch_foliage_R_01",
+      "voxels": 220,
+      "bbox_min": [
+        -0.07346,
+        -0.01988,
+        0.34115
+      ],
+      "bbox_max": [
+        -0.03206,
+        0.02304,
+        0.38975
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 311,
+      "mesh_polys": 307,
+      "part_id": 11
+    },
+    {
+      "name": "stone_branch_foliage_R_02",
+      "voxels": 248,
+      "bbox_min": [
+        -0.05575,
+        0.02178,
+        0.31377
+      ],
+      "bbox_max": [
+        -0.00633,
+        0.06302,
+        0.35765
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 316,
+      "mesh_polys": 312,
+      "part_id": 12
+    },
+    {
+      "name": "stone_branch_foliage_R_03",
+      "voxels": 248,
+      "bbox_min": [
+        -0.0883,
+        0.04207,
+        0.34806
+      ],
+      "bbox_max": [
+        -0.04264,
+        0.08698,
+        0.39905
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 312,
+      "mesh_polys": 310,
+      "part_id": 13
+    },
+    {
+      "name": "stone_branch_foliage_R_04",
+      "voxels": 220,
+      "bbox_min": [
+        -0.05733,
+        0.09842,
+        0.33965
+      ],
+      "bbox_max": [
+        -0.01184,
+        0.135,
+        0.38844
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 295,
+      "mesh_polys": 292,
+      "part_id": 14
+    },
+    {
+      "name": "stone_branch_foliage_R_05",
+      "voxels": 197,
+      "bbox_min": [
+        -0.10255,
+        0.11286,
+        0.33147
+      ],
+      "bbox_max": [
+        -0.06762,
+        0.15232,
+        0.3768
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 265,
+      "mesh_polys": 260,
+      "part_id": 15
+    },
+    {
+      "name": "stone_branch_foliage_R_06",
+      "voxels": 168,
+      "bbox_min": [
+        -0.07031,
+        0.15057,
+        0.32798
+      ],
+      "bbox_max": [
+        -0.02952,
+        0.18428,
+        0.37197
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 236,
+      "mesh_polys": 234,
+      "part_id": 16
+    },
+    {
+      "name": "stone_coping_center",
+      "voxels": 2176,
+      "bbox_min": [
+        -0.105,
+        0.046,
+        0.158
+      ],
+      "bbox_max": [
+        0.105,
+        0.09,
+        0.1995
+      ],
+      "materials": [
+        "Mat_Stone_Coping",
+        "Mat_Stone"
+      ],
+      "mesh_verts": 1230,
+      "mesh_polys": 1126,
+      "part_id": 17
+    },
+    {
+      "name": "stone_hinge_hardware",
+      "voxels": 936,
+      "bbox_min": [
+        -0.52,
+        -0.02,
+        0.014
+      ],
+      "bbox_max": [
+        0.52,
+        0.02,
+        0.038
+      ],
+      "materials": [
+        "Mat_Iron"
+      ],
+      "mesh_verts": 120,
+      "mesh_polys": 88,
+      "part_id": 18
+    },
+    {
+      "name": "stone_planter_body",
+      "voxels": 126244,
+      "bbox_min": [
+        -0.392,
+        -0.09,
+        0.0
+      ],
+      "bbox_max": [
+        0.392,
+        0.09523,
+        0.45
+      ],
+      "materials": [
+        "Mat_Stone_Mortar",
+        "Mat_Loam",
+        "Mat_Stone",
+        "Mat_Stone_Coping",
+        "Mat_Iron"
+      ],
+      "mesh_verts": 45637,
+      "mesh_polys": 38957,
+      "part_id": 19
+    },
+    {
+      "name": "stone_trunk",
+      "voxels": 12797,
+      "bbox_min": [
+        -0.23057,
+        -0.05152,
+        0.10631
+      ],
+      "bbox_max": [
+        0.22942,
+        0.0498,
+        0.39563
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 10989,
+      "mesh_polys": 10783,
+      "part_id": 20
+    }
+  ],
+  "pivots": [
+    {
+      "name": "hinge_pivot_L",
+      "location": [
+        0.5,
+        -0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (-0.5, 0, 0)"
+    },
+    {
+      "name": "hinge_pivot_R",
+      "location": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (+0.5, 0, 0)"
+    },
+    {
+      "name": "pivot_stone_coping_center",
+      "location": [
+        0.0,
+        0.068,
+        0.178
+      ],
+      "source_location_blender": [
+        0.0,
+        -0.068,
+        0.178
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_stone_branch_L",
+      "location": [
+        0.016,
+        -0.022,
+        0.352
+      ],
+      "source_location_blender": [
+        -0.016,
+        0.022,
+        0.352
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_stone_branch_R",
+      "location": [
+        -0.016,
+        -0.022,
+        0.352
+      ],
+      "source_location_blender": [
+        0.016,
+        0.022,
+        0.352
+      ],
+      "source": "planter_specs.json moving_subparts"
+    }
+  ],
+  "vram_mib": {
+    "lod0": 0.0564,
+    "lod1": 0.4512,
+    "lod2": 3.6094,
+    "sidecars_med": 0.9023,
+    "all_lods_plus_sidecars": 5.0193
+  },
+  "file_sizes_bytes": {
+    "lod0_atlas.png": 11662,
+    "lod0_atlas.webp": 7336,
+    "lod1_atlas.png": 66201,
+    "lod1_atlas.webp": 36974,
+    "lod2_atlas.png": 317535,
+    "lod2_atlas.webp": 154984,
+    "normals_med.webp": 59946,
+    "pbr_med.webp": 16436,
+    "heightmap.png": 1225,
+    "stone.wgvol": 651275,
+    "stone_riggable_voxels.blend": 8324087,
+    "stone_riggable_voxels.glb": 14231084
+  }
+}

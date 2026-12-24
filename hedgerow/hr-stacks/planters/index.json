@@ -1,0 +1,79 @@
+{
+  "pack_id": "hedgerow_6_planters",
+  "schema_version": 2,
+  "source_blend": "/workspace/joiner-games/world/hedgerow/planters/hedgerow_planters_branches_extended_wgvol.blend",
+  "rest_reference_blend": "/workspace/joiner-games/world/hedgerow/planters/hedgerow_6_planters.blend",
+  "entry_face": "+Y",
+  "up_axis": "+Z",
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "even_slice_w": true,
+  "x_seam_zero": true,
+  "total_vram_mib_all_lods_plus_sidecars": 30.1158,
+  "planters": {
+    "marble": {
+      "manifest": "marble/manifest.json",
+      "wgvol": "marble/marble.wgvol",
+      "riggable_blend": "marble/marble_riggable_voxels.blend",
+      "riggable_glb": "marble/marble_riggable_voxels.glb",
+      "parts_count": 21,
+      "pivots_count": 6,
+      "voxels_high": 184115,
+      "vram_mib": 5.0193
+    },
+    "stone": {
+      "manifest": "stone/manifest.json",
+      "wgvol": "stone/stone.wgvol",
+      "riggable_blend": "stone/stone_riggable_voxels.blend",
+      "riggable_glb": "stone/stone_riggable_voxels.glb",
+      "parts_count": 20,
+      "pivots_count": 5,
+      "voxels_high": 213337,
+      "vram_mib": 5.0193
+    },
+    "brick": {
+      "manifest": "brick/manifest.json",
+      "wgvol": "brick/brick.wgvol",
+      "riggable_blend": "brick/brick_riggable_voxels.blend",
+      "riggable_glb": "brick/brick_riggable_voxels.glb",
+      "parts_count": 21,
+      "pivots_count": 6,
+      "voxels_high": 211417,
+      "vram_mib": 5.0193
+    },
+    "iron": {
+      "manifest": "iron/manifest.json",
+      "wgvol": "iron/iron.wgvol",
+      "riggable_blend": "iron/iron_riggable_voxels.blend",
+      "riggable_glb": "iron/iron_riggable_voxels.glb",
+      "parts_count": 21,
+      "pivots_count": 6,
+      "voxels_high": 169554,
+      "vram_mib": 5.0193
+    },
+    "wood": {
+      "manifest": "wood/manifest.json",
+      "wgvol": "wood/wood.wgvol",
+      "riggable_blend": "wood/wood_riggable_voxels.blend",
+      "riggable_glb": "wood/wood_riggable_voxels.glb",
+      "parts_count": 20,
+      "pivots_count": 5,
+      "voxels_high": 204173,
+      "vram_mib": 5.0193
+    },
+    "toadstools": {
+      "manifest": "toadstools/manifest.json",
+      "wgvol": "toadstools/toadstools.wgvol",
+      "riggable_blend": "toadstools/toadstools_riggable_voxels.blend",
+      "riggable_glb": "toadstools/toadstools_riggable_voxels.glb",
+      "parts_count": 23,
+      "pivots_count": 9,
+      "voxels_high": 172907,
+      "vram_mib": 5.0193
+    }
+  },
+  "preview_sheet": "hedgerow_6_planters_sprite_preview.png"
+}

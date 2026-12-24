@@ -1,0 +1,769 @@
+{
+  "id": "hedgerow_planter_toadstools",
+  "slug": "toadstools",
+  "collection": "HR_Planter_Toadstools",
+  "schema_version": 2,
+  "atlas": "lod1_atlas.webp",
+  "atlas_fallback": "lod1_atlas.png",
+  "atlas_w": 704,
+  "atlas_h": 168,
+  "slice_w": 88,
+  "slice_d": 28,
+  "slices": 48,
+  "grid_cols": 8,
+  "grid_rows": 6,
+  "slice_height_m": 0.0123,
+  "world_bbox_min": [
+    -0.5412,
+    -0.123,
+    0.0
+  ],
+  "world_bbox_max": [
+    0.5412,
+    0.2214,
+    0.5904
+  ],
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "entry_face": "+Y",
+  "up_axis": "+Z",
+  "even_slice_w": true,
+  "x_seam_zero": true,
+  "flipY": false,
+  "orientation": {
+    "u": "0->1 left to right of cell = min_x -> max_x (-X -> +X; X=0 exact seam at col slice_w/2)",
+    "v": "0->1 top to bottom of cell = min_y -> max_y (-Y back -> +Y entry face, atlas down)",
+    "slice": "z 0 -> slices-1 = bottom -> top (+Z up)",
+    "normals": "RGB = n*0.5+0.5, R=+X, G=+Z up, B=+Y entry face; alpha = occupancy",
+    "heightmap": "176x56 L8, 0..1 over world_bbox_min.z..world_bbox_max.z; 0 = empty column"
+  },
+  "albedo": "unlit flat base colour, no baked directional light, shadows or AO",
+  "alpha": "binary 0/255",
+  "heightmap": "heightmap.png",
+  "wgvol": {
+    "file": "toadstools.wgvol",
+    "format": "WGVOL1",
+    "width": 176,
+    "height": 56,
+    "slices": 96,
+    "voxel_size_m": 0.00615,
+    "brick_count": 725,
+    "voxel_count": 172907
+  },
+  "riggable_voxels": {
+    "blend": "toadstools_riggable_voxels.blend",
+    "glb": "toadstools_riggable_voxels.glb",
+    "tier": "high",
+    "resolution_px_per_in": 56,
+    "parts_count": 23,
+    "pivots_count": 9,
+    "source_empties_count": 0,
+    "max_pivot_pos_err": 0.0,
+    "welded_cross_part_verts": 0
+  },
+  "sidecars": {
+    "normals": "normals_med.webp",
+    "pbr": "pbr_med.webp",
+    "slice_w": 88,
+    "slice_d": 28,
+    "slices": 48,
+    "grid_cols": 8,
+    "grid_rows": 6,
+    "atlas_w": 704,
+    "atlas_h": 168,
+    "pbr_channels": "R=roughness G=metallic B=ao A=emissive_mask",
+    "pbr_alpha_is_emissive": true,
+    "emissive_voxels_med": 0
+  },
+  "lods": [
+    {
+      "name": "lod0",
+      "tier": "low",
+      "slice_w": 44,
+      "slice_d": 14,
+      "slices": 24,
+      "grid_cols": 6,
+      "grid_rows": 4,
+      "atlas_w": 264,
+      "atlas_h": 56,
+      "atlas": "lod0_atlas.webp",
+      "atlas_fallback": "lod0_atlas.png",
+      "slices_per_page": 24,
+      "slice_height_m": 0.0246,
+      "vram_mib": 0.0564
+    },
+    {
+      "name": "lod1",
+      "tier": "med",
+      "slice_w": 88,
+      "slice_d": 28,
+      "slices": 48,
+      "grid_cols": 8,
+      "grid_rows": 6,
+      "atlas_w": 704,
+      "atlas_h": 168,
+      "atlas": "lod1_atlas.webp",
+      "atlas_fallback": "lod1_atlas.png",
+      "slices_per_page": 48,
+      "slice_height_m": 0.0123,
+      "vram_mib": 0.4512,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    },
+    {
+      "name": "lod2",
+      "tier": "high",
+      "slice_w": 176,
+      "slice_d": 56,
+      "slices": 96,
+      "grid_cols": 12,
+      "grid_rows": 8,
+      "atlas_w": 2112,
+      "atlas_h": 448,
+      "atlas": "lod2_atlas.webp",
+      "atlas_fallback": "lod2_atlas.png",
+      "slices_per_page": 96,
+      "slice_height_m": 0.00615,
+      "vram_mib": 3.6094,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    }
+  ],
+  "parts": [
+    {
+      "name": "shroom_cap_01",
+      "voxels": 4031,
+      "bbox_min": [
+        0.26055,
+        -0.0454,
+        0.11994
+      ],
+      "bbox_max": [
+        0.3828,
+        0.0769,
+        0.36468
+      ],
+      "materials": [
+        "Mat_Shroom_Cream",
+        "Mat_Shroom_Red"
+      ],
+      "mesh_verts": 1122,
+      "mesh_polys": 868,
+      "part_id": 1
+    },
+    {
+      "name": "shroom_cap_02",
+      "voxels": 2947,
+      "bbox_min": [
+        -0.37715,
+        -0.0455,
+        0.11993
+      ],
+      "bbox_max": [
+        -0.26515,
+        0.06665,
+        0.31731
+      ],
+      "materials": [
+        "Mat_Shroom_Cream",
+        "Mat_Shroom_Red"
+      ],
+      "mesh_verts": 919,
+      "mesh_polys": 717,
+      "part_id": 2
+    },
+    {
+      "name": "shroom_cap_03",
+      "voxels": 1156,
+      "bbox_min": [
+        0.24888,
+        -0.00389,
+        0.10988
+      ],
+      "bbox_max": [
+        0.32627,
+        0.07324,
+        0.23443
+      ],
+      "materials": [
+        "Mat_Shroom_Cream",
+        "Mat_Shroom_Red"
+      ],
+      "mesh_verts": 535,
+      "mesh_polys": 419,
+      "part_id": 3
+    },
+    {
+      "name": "shroom_cap_04",
+      "voxels": 989,
+      "bbox_min": [
+        -0.3287,
+        -0.0024,
+        0.10989
+      ],
+      "bbox_max": [
+        -0.25544,
+        0.07074,
+        0.22635
+      ],
+      "materials": [
+        "Mat_Shroom_Cream",
+        "Mat_Shroom_Red"
+      ],
+      "mesh_verts": 503,
+      "mesh_polys": 386,
+      "part_id": 4
+    },
+    {
+      "name": "shroom_cap_05",
+      "voxels": 542,
+      "bbox_min": [
+        0.30714,
+        0.00918,
+        0.09489
+      ],
+      "bbox_max": [
+        0.36623,
+        0.06804,
+        0.17202
+      ],
+      "materials": [
+        "Mat_Shroom_Cream",
+        "Mat_Shroom_Red"
+      ],
+      "mesh_verts": 327,
+      "mesh_polys": 256,
+      "part_id": 5
+    },
+    {
+      "name": "toadstools_boxwood_L",
+      "voxels": 44696,
+      "bbox_min": [
+        -0.028,
+        -0.07449,
+        0.155
+      ],
+      "bbox_max": [
+        0.27179,
+        0.079,
+        0.58809
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 17301,
+      "mesh_polys": 16754,
+      "part_id": 6
+    },
+    {
+      "name": "toadstools_boxwood_R",
+      "voxels": 44652,
+      "bbox_min": [
+        -0.27179,
+        -0.0745,
+        0.155
+      ],
+      "bbox_max": [
+        0.03,
+        0.079,
+        0.58837
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 17430,
+      "mesh_polys": 16881,
+      "part_id": 7
+    },
+    {
+      "name": "toadstools_branch_L",
+      "voxels": 725,
+      "bbox_min": [
+        0.01096,
+        -0.02796,
+        0.29792
+      ],
+      "bbox_max": [
+        0.08637,
+        0.21044,
+        0.35454
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 997,
+      "mesh_polys": 983,
+      "part_id": 8
+    },
+    {
+      "name": "toadstools_branch_R",
+      "voxels": 727,
+      "bbox_min": [
+        -0.08651,
+        -0.0282,
+        0.29792
+      ],
+      "bbox_max": [
+        -0.00872,
+        0.21042,
+        0.35437
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 1004,
+      "mesh_polys": 990,
+      "part_id": 9
+    },
+    {
+      "name": "toadstools_branch_foliage_L_01",
+      "voxels": 228,
+      "bbox_min": [
+        0.03549,
+        -0.01971,
+        0.32514
+      ],
+      "bbox_max": [
+        0.07533,
+        0.02293,
+        0.37195
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 312,
+      "mesh_polys": 306,
+      "part_id": 10
+    },
+    {
+      "name": "toadstools_branch_foliage_L_02",
+      "voxels": 252,
+      "bbox_min": [
+        0.0062,
+        0.02171,
+        0.29824
+      ],
+      "bbox_max": [
+        0.05718,
+        0.06191,
+        0.34083
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 310,
+      "mesh_polys": 306,
+      "part_id": 11
+    },
+    {
+      "name": "toadstools_branch_foliage_L_03",
+      "voxels": 247,
+      "bbox_min": [
+        0.04491,
+        0.04219,
+        0.33215
+      ],
+      "bbox_max": [
+        0.08999,
+        0.08822,
+        0.38103
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 302,
+      "mesh_polys": 296,
+      "part_id": 12
+    },
+    {
+      "name": "toadstools_branch_foliage_L_04",
+      "voxels": 224,
+      "bbox_min": [
+        0.01185,
+        0.0993,
+        0.32283
+      ],
+      "bbox_max": [
+        0.05733,
+        0.13483,
+        0.37155
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 307,
+      "mesh_polys": 298,
+      "part_id": 13
+    },
+    {
+      "name": "toadstools_branch_foliage_L_05",
+      "voxels": 196,
+      "bbox_min": [
+        0.06767,
+        0.11258,
+        0.31424
+      ],
+      "bbox_max": [
+        0.1039,
+        0.15211,
+        0.35981
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 260,
+      "mesh_polys": 257,
+      "part_id": 14
+    },
+    {
+      "name": "toadstools_branch_foliage_L_06",
+      "voxels": 168,
+      "bbox_min": [
+        0.02949,
+        0.15255,
+        0.31121
+      ],
+      "bbox_max": [
+        0.07028,
+        0.18387,
+        0.35489
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 237,
+      "mesh_polys": 232,
+      "part_id": 15
+    },
+    {
+      "name": "toadstools_branch_foliage_R_01",
+      "voxels": 227,
+      "bbox_min": [
+        -0.07346,
+        -0.01988,
+        0.32415
+      ],
+      "bbox_max": [
+        -0.03206,
+        0.02304,
+        0.37275
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 298,
+      "mesh_polys": 294,
+      "part_id": 16
+    },
+    {
+      "name": "toadstools_branch_foliage_R_02",
+      "voxels": 247,
+      "bbox_min": [
+        -0.05575,
+        0.02178,
+        0.29677
+      ],
+      "bbox_max": [
+        -0.00633,
+        0.06302,
+        0.34065
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 312,
+      "mesh_polys": 304,
+      "part_id": 17
+    },
+    {
+      "name": "toadstools_branch_foliage_R_03",
+      "voxels": 250,
+      "bbox_min": [
+        -0.0883,
+        0.04207,
+        0.33106
+      ],
+      "bbox_max": [
+        -0.04264,
+        0.08698,
+        0.38205
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 318,
+      "mesh_polys": 315,
+      "part_id": 18
+    },
+    {
+      "name": "toadstools_branch_foliage_R_04",
+      "voxels": 221,
+      "bbox_min": [
+        -0.05733,
+        0.09842,
+        0.32265
+      ],
+      "bbox_max": [
+        -0.01184,
+        0.135,
+        0.37144
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 295,
+      "mesh_polys": 290,
+      "part_id": 19
+    },
+    {
+      "name": "toadstools_branch_foliage_R_05",
+      "voxels": 197,
+      "bbox_min": [
+        -0.10255,
+        0.11286,
+        0.31447
+      ],
+      "bbox_max": [
+        -0.06762,
+        0.15232,
+        0.3598
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 256,
+      "mesh_polys": 253,
+      "part_id": 20
+    },
+    {
+      "name": "toadstools_branch_foliage_R_06",
+      "voxels": 169,
+      "bbox_min": [
+        -0.07031,
+        0.15057,
+        0.31098
+      ],
+      "bbox_max": [
+        -0.02952,
+        0.18428,
+        0.35497
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 237,
+      "mesh_polys": 231,
+      "part_id": 21
+    },
+    {
+      "name": "toadstools_planter_body",
+      "voxels": 74285,
+      "bbox_min": [
+        -0.391,
+        -0.08822,
+        0.0
+      ],
+      "bbox_max": [
+        0.391,
+        0.08822,
+        0.24163
+      ],
+      "materials": [
+        "Mat_Loam",
+        "Mat_Fern",
+        "Mat_Moss"
+      ],
+      "mesh_verts": 32605,
+      "mesh_polys": 30347,
+      "part_id": 22
+    },
+    {
+      "name": "toadstools_trunk",
+      "voxels": 12832,
+      "bbox_min": [
+        -0.23057,
+        -0.05152,
+        0.08931
+      ],
+      "bbox_max": [
+        0.22942,
+        0.0498,
+        0.37863
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 11025,
+      "mesh_polys": 10800,
+      "part_id": 23
+    }
+  ],
+  "pivots": [
+    {
+      "name": "hinge_pivot_L",
+      "location": [
+        0.5,
+        -0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (-0.5, 0, 0)"
+    },
+    {
+      "name": "hinge_pivot_R",
+      "location": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (+0.5, 0, 0)"
+    },
+    {
+      "name": "pivot_shroom_cap_01",
+      "location": [
+        0.312,
+        0.008,
+        0.12
+      ],
+      "source_location_blender": [
+        -0.312,
+        -0.008,
+        0.12
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_shroom_cap_02",
+      "location": [
+        -0.312,
+        0.006,
+        0.12
+      ],
+      "source_location_blender": [
+        0.312,
+        -0.006,
+        0.12
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_shroom_cap_03",
+      "location": [
+        0.282,
+        0.044,
+        0.11
+      ],
+      "source_location_blender": [
+        -0.282,
+        -0.044,
+        0.11
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_shroom_cap_04",
+      "location": [
+        -0.286,
+        0.042,
+        0.11
+      ],
+      "source_location_blender": [
+        0.286,
+        -0.042,
+        0.11
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_shroom_cap_05",
+      "location": [
+        0.334,
+        0.044,
+        0.095
+      ],
+      "source_location_blender": [
+        -0.334,
+        -0.044,
+        0.095
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_toadstools_branch_L",
+      "location": [
+        0.016,
+        -0.022,
+        0.335
+      ],
+      "source_location_blender": [
+        -0.016,
+        0.022,
+        0.335
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_toadstools_branch_R",
+      "location": [
+        -0.016,
+        -0.022,
+        0.335
+      ],
+      "source_location_blender": [
+        0.016,
+        0.022,
+        0.335
+      ],
+      "source": "planter_specs.json moving_subparts"
+    }
+  ],
+  "vram_mib": {
+    "lod0": 0.0564,
+    "lod1": 0.4512,
+    "lod2": 3.6094,
+    "sidecars_med": 0.9023,
+    "all_lods_plus_sidecars": 5.0193
+  },
+  "file_sizes_bytes": {
+    "lod0_atlas.png": 10797,
+    "lod0_atlas.webp": 7106,
+    "lod1_atlas.png": 61858,
+    "lod1_atlas.webp": 32482,
+    "lod2_atlas.png": 321112,
+    "lod2_atlas.webp": 148050,
+    "normals_med.webp": 62988,
+    "pbr_med.webp": 19470,
+    "heightmap.png": 1554,
+    "toadstools.wgvol": 526501,
+    "toadstools_riggable_voxels.blend": 7708087,
+    "toadstools_riggable_voxels.glb": 13588168
+  }
+}

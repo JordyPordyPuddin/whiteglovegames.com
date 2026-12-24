@@ -1,0 +1,651 @@
+{
+  "id": "hedgerow_planter_wood",
+  "slug": "wood",
+  "collection": "HR_Planter_Wood",
+  "schema_version": 2,
+  "atlas": "lod1_atlas.webp",
+  "atlas_fallback": "lod1_atlas.png",
+  "atlas_w": 704,
+  "atlas_h": 168,
+  "slice_w": 88,
+  "slice_d": 28,
+  "slices": 48,
+  "grid_cols": 8,
+  "grid_rows": 6,
+  "slice_height_m": 0.0123,
+  "world_bbox_min": [
+    -0.5412,
+    -0.123,
+    0.0
+  ],
+  "world_bbox_max": [
+    0.5412,
+    0.2214,
+    0.5904
+  ],
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "entry_face": "+Y",
+  "up_axis": "+Z",
+  "even_slice_w": true,
+  "x_seam_zero": true,
+  "flipY": false,
+  "orientation": {
+    "u": "0->1 left to right of cell = min_x -> max_x (-X -> +X; X=0 exact seam at col slice_w/2)",
+    "v": "0->1 top to bottom of cell = min_y -> max_y (-Y back -> +Y entry face, atlas down)",
+    "slice": "z 0 -> slices-1 = bottom -> top (+Z up)",
+    "normals": "RGB = n*0.5+0.5, R=+X, G=+Z up, B=+Y entry face; alpha = occupancy",
+    "heightmap": "176x56 L8, 0..1 over world_bbox_min.z..world_bbox_max.z; 0 = empty column"
+  },
+  "albedo": "unlit flat base colour, no baked directional light, shadows or AO",
+  "alpha": "binary 0/255",
+  "heightmap": "heightmap.png",
+  "wgvol": {
+    "file": "wood.wgvol",
+    "format": "WGVOL1",
+    "width": 176,
+    "height": 56,
+    "slices": 96,
+    "voxel_size_m": 0.00615,
+    "brick_count": 809,
+    "voxel_count": 204173
+  },
+  "riggable_voxels": {
+    "blend": "wood_riggable_voxels.blend",
+    "glb": "wood_riggable_voxels.glb",
+    "tier": "high",
+    "resolution_px_per_in": 56,
+    "parts_count": 20,
+    "pivots_count": 5,
+    "source_empties_count": 0,
+    "max_pivot_pos_err": 0.0,
+    "welded_cross_part_verts": 0
+  },
+  "sidecars": {
+    "normals": "normals_med.webp",
+    "pbr": "pbr_med.webp",
+    "slice_w": 88,
+    "slice_d": 28,
+    "slices": 48,
+    "grid_cols": 8,
+    "grid_rows": 6,
+    "atlas_w": 704,
+    "atlas_h": 168,
+    "pbr_channels": "R=roughness G=metallic B=ao A=emissive_mask",
+    "pbr_alpha_is_emissive": true,
+    "emissive_voxels_med": 0
+  },
+  "lods": [
+    {
+      "name": "lod0",
+      "tier": "low",
+      "slice_w": 44,
+      "slice_d": 14,
+      "slices": 24,
+      "grid_cols": 6,
+      "grid_rows": 4,
+      "atlas_w": 264,
+      "atlas_h": 56,
+      "atlas": "lod0_atlas.webp",
+      "atlas_fallback": "lod0_atlas.png",
+      "slices_per_page": 24,
+      "slice_height_m": 0.0246,
+      "vram_mib": 0.0564
+    },
+    {
+      "name": "lod1",
+      "tier": "med",
+      "slice_w": 88,
+      "slice_d": 28,
+      "slices": 48,
+      "grid_cols": 8,
+      "grid_rows": 6,
+      "atlas_w": 704,
+      "atlas_h": 168,
+      "atlas": "lod1_atlas.webp",
+      "atlas_fallback": "lod1_atlas.png",
+      "slices_per_page": 48,
+      "slice_height_m": 0.0123,
+      "vram_mib": 0.4512,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    },
+    {
+      "name": "lod2",
+      "tier": "high",
+      "slice_w": 176,
+      "slice_d": 56,
+      "slices": 96,
+      "grid_cols": 12,
+      "grid_rows": 8,
+      "atlas_w": 2112,
+      "atlas_h": 448,
+      "atlas": "lod2_atlas.webp",
+      "atlas_fallback": "lod2_atlas.png",
+      "slices_per_page": 96,
+      "slice_height_m": 0.00615,
+      "vram_mib": 3.6094,
+      "normals": "normals_med.webp",
+      "pbr": "pbr_med.webp"
+    }
+  ],
+  "parts": [
+    {
+      "name": "wood_boxwood_L",
+      "voxels": 43239,
+      "bbox_min": [
+        -0.028,
+        -0.07447,
+        0.175
+      ],
+      "bbox_max": [
+        0.2718,
+        0.079,
+        0.58809
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 16904,
+      "mesh_polys": 16360,
+      "part_id": 1
+    },
+    {
+      "name": "wood_boxwood_R",
+      "voxels": 43221,
+      "bbox_min": [
+        -0.27179,
+        -0.07446,
+        0.175
+      ],
+      "bbox_max": [
+        0.03,
+        0.079,
+        0.58837
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Interior"
+      ],
+      "mesh_verts": 16862,
+      "mesh_polys": 16308,
+      "part_id": 2
+    },
+    {
+      "name": "wood_branch_L",
+      "voxels": 727,
+      "bbox_min": [
+        0.01112,
+        -0.02785,
+        0.31792
+      ],
+      "bbox_max": [
+        0.08637,
+        0.21045,
+        0.37486
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 1016,
+      "mesh_polys": 1001,
+      "part_id": 3
+    },
+    {
+      "name": "wood_branch_R",
+      "voxels": 709,
+      "bbox_min": [
+        -0.08651,
+        -0.02814,
+        0.31792
+      ],
+      "bbox_max": [
+        -0.0092,
+        0.21042,
+        0.37413
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark",
+        "Mat_Boxwood"
+      ],
+      "mesh_verts": 983,
+      "mesh_polys": 959,
+      "part_id": 4
+    },
+    {
+      "name": "wood_branch_foliage_L_01",
+      "voxels": 225,
+      "bbox_min": [
+        0.03549,
+        -0.01971,
+        0.34514
+      ],
+      "bbox_max": [
+        0.07533,
+        0.02293,
+        0.39195
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 298,
+      "mesh_polys": 297,
+      "part_id": 5
+    },
+    {
+      "name": "wood_branch_foliage_L_02",
+      "voxels": 255,
+      "bbox_min": [
+        0.0062,
+        0.02171,
+        0.31824
+      ],
+      "bbox_max": [
+        0.05718,
+        0.06191,
+        0.36083
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 303,
+      "mesh_polys": 296,
+      "part_id": 6
+    },
+    {
+      "name": "wood_branch_foliage_L_03",
+      "voxels": 255,
+      "bbox_min": [
+        0.04491,
+        0.04219,
+        0.35215
+      ],
+      "bbox_max": [
+        0.08999,
+        0.08822,
+        0.40103
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 316,
+      "mesh_polys": 309,
+      "part_id": 7
+    },
+    {
+      "name": "wood_branch_foliage_L_04",
+      "voxels": 221,
+      "bbox_min": [
+        0.01185,
+        0.0993,
+        0.34283
+      ],
+      "bbox_max": [
+        0.05733,
+        0.13483,
+        0.39155
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 290,
+      "mesh_polys": 285,
+      "part_id": 8
+    },
+    {
+      "name": "wood_branch_foliage_L_05",
+      "voxels": 200,
+      "bbox_min": [
+        0.06767,
+        0.11258,
+        0.33424
+      ],
+      "bbox_max": [
+        0.1039,
+        0.15211,
+        0.37981
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 266,
+      "mesh_polys": 262,
+      "part_id": 9
+    },
+    {
+      "name": "wood_branch_foliage_L_06",
+      "voxels": 173,
+      "bbox_min": [
+        0.02949,
+        0.15255,
+        0.33121
+      ],
+      "bbox_max": [
+        0.07028,
+        0.18387,
+        0.37489
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 247,
+      "mesh_polys": 243,
+      "part_id": 10
+    },
+    {
+      "name": "wood_branch_foliage_R_01",
+      "voxels": 226,
+      "bbox_min": [
+        -0.07346,
+        -0.01988,
+        0.34415
+      ],
+      "bbox_max": [
+        -0.03206,
+        0.02304,
+        0.39275
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 291,
+      "mesh_polys": 287,
+      "part_id": 11
+    },
+    {
+      "name": "wood_branch_foliage_R_02",
+      "voxels": 256,
+      "bbox_min": [
+        -0.05575,
+        0.02178,
+        0.31677
+      ],
+      "bbox_max": [
+        -0.00633,
+        0.06302,
+        0.36065
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 317,
+      "mesh_polys": 313,
+      "part_id": 12
+    },
+    {
+      "name": "wood_branch_foliage_R_03",
+      "voxels": 250,
+      "bbox_min": [
+        -0.0883,
+        0.04207,
+        0.35106
+      ],
+      "bbox_max": [
+        -0.04264,
+        0.08698,
+        0.40205
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 312,
+      "mesh_polys": 305,
+      "part_id": 13
+    },
+    {
+      "name": "wood_branch_foliage_R_04",
+      "voxels": 216,
+      "bbox_min": [
+        -0.05733,
+        0.09842,
+        0.34265
+      ],
+      "bbox_max": [
+        -0.01184,
+        0.135,
+        0.39144
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 285,
+      "mesh_polys": 280,
+      "part_id": 14
+    },
+    {
+      "name": "wood_branch_foliage_R_05",
+      "voxels": 194,
+      "bbox_min": [
+        -0.10255,
+        0.11286,
+        0.33447
+      ],
+      "bbox_max": [
+        -0.06762,
+        0.15232,
+        0.3798
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 261,
+      "mesh_polys": 257,
+      "part_id": 15
+    },
+    {
+      "name": "wood_branch_foliage_R_06",
+      "voxels": 173,
+      "bbox_min": [
+        -0.07031,
+        0.15057,
+        0.33098
+      ],
+      "bbox_max": [
+        -0.02952,
+        0.18428,
+        0.37497
+      ],
+      "materials": [
+        "Mat_Boxwood",
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 239,
+      "mesh_polys": 235,
+      "part_id": 16
+    },
+    {
+      "name": "wood_hinge_hardware",
+      "voxels": 1828,
+      "bbox_min": [
+        -0.518,
+        -0.018,
+        0.039
+      ],
+      "bbox_max": [
+        0.518,
+        0.018,
+        0.156
+      ],
+      "materials": [
+        "Mat_Brass"
+      ],
+      "mesh_verts": 312,
+      "mesh_polys": 230,
+      "part_id": 17
+    },
+    {
+      "name": "wood_planter_body",
+      "voxels": 109948,
+      "bbox_min": [
+        -0.392,
+        -0.093,
+        0.0
+      ],
+      "bbox_max": [
+        0.392,
+        0.096,
+        0.529
+      ],
+      "materials": [
+        "Mat_Wood_Dark",
+        "Mat_Loam",
+        "Mat_Wood",
+        "Mat_Brass"
+      ],
+      "mesh_verts": 24399,
+      "mesh_polys": 22379,
+      "part_id": 18
+    },
+    {
+      "name": "wood_slat_center",
+      "voxels": 3258,
+      "bbox_min": [
+        -0.129,
+        0.068,
+        0.06229
+      ],
+      "bbox_max": [
+        0.129,
+        0.1045,
+        0.176
+      ],
+      "materials": [
+        "Mat_Wood",
+        "Mat_Wood_Dark",
+        "Mat_Brass"
+      ],
+      "mesh_verts": 1983,
+      "mesh_polys": 1777,
+      "part_id": 19
+    },
+    {
+      "name": "wood_trunk",
+      "voxels": 12878,
+      "bbox_min": [
+        -0.23057,
+        -0.05152,
+        0.10931
+      ],
+      "bbox_max": [
+        0.22942,
+        0.0498,
+        0.39863
+      ],
+      "materials": [
+        "Mat_Boxwood_Bark"
+      ],
+      "mesh_verts": 11019,
+      "mesh_polys": 10789,
+      "part_id": 20
+    }
+  ],
+  "pivots": [
+    {
+      "name": "hinge_pivot_L",
+      "location": [
+        0.5,
+        -0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (-0.5, 0, 0)"
+    },
+    {
+      "name": "hinge_pivot_R",
+      "location": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source_location_blender": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": "planter_specs.json wall_span_m=1.0 (+0.5, 0, 0)"
+    },
+    {
+      "name": "pivot_wood_slat_center",
+      "location": [
+        0.0,
+        0.086,
+        0.068
+      ],
+      "source_location_blender": [
+        0.0,
+        -0.086,
+        0.068
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_wood_branch_L",
+      "location": [
+        0.016,
+        -0.022,
+        0.355
+      ],
+      "source_location_blender": [
+        -0.016,
+        0.022,
+        0.355
+      ],
+      "source": "planter_specs.json moving_subparts"
+    },
+    {
+      "name": "pivot_wood_branch_R",
+      "location": [
+        -0.016,
+        -0.022,
+        0.355
+      ],
+      "source_location_blender": [
+        0.016,
+        0.022,
+        0.355
+      ],
+      "source": "planter_specs.json moving_subparts"
+    }
+  ],
+  "vram_mib": {
+    "lod0": 0.0564,
+    "lod1": 0.4512,
+    "lod2": 3.6094,
+    "sidecars_med": 0.9023,
+    "all_lods_plus_sidecars": 5.0193
+  },
+  "file_sizes_bytes": {
+    "lod0_atlas.png": 10281,
+    "lod0_atlas.webp": 6200,
+    "lod1_atlas.png": 61961,
+    "lod1_atlas.webp": 32090,
+    "lod2_atlas.png": 304287,
+    "lod2_atlas.webp": 140512,
+    "normals_med.webp": 49318,
+    "pbr_med.webp": 15332,
+    "heightmap.png": 1361,
+    "wood.wgvol": 595121,
+    "wood_riggable_voxels.blend": 6850572,
+    "wood_riggable_voxels.glb": 11616308
+  }
+}
