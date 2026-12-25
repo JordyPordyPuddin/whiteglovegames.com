@@ -1,0 +1,59 @@
+{
+  "tile_id": "10_brass_overpass",
+  "slot": 10,
+  "cloth_material_slot": "banner_cloth",
+  "banners": [
+    {
+      "id": "BNR_01_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 80.3,
+      "y_px": 130.9,
+      "x_m": -29.877,
+      "y_m": 21.268,
+      "z_m": 4.55,
+      "yaw_deg": 278.5,
+      "wall": "wall_w"
+    },
+    {
+      "id": "BNR_01_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 102.0,
+      "y_px": 127.7,
+      "x_m": -26.177,
+      "y_m": 21.817,
+      "z_m": 4.55,
+      "yaw_deg": 98.5,
+      "wall": "wall_w"
+    },
+    {
+      "id": "BNR_02_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 76.3,
+      "y_px": 407.4,
+      "x_m": -30.557,
+      "y_m": -25.745,
+      "z_m": 4.55,
+      "yaw_deg": 258.7,
+      "wall": "wall_w"
+    },
+    {
+      "id": "BNR_02_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 97.8,
+      "y_px": 411.8,
+      "x_m": -26.89,
+      "y_m": -26.479,
+      "z_m": 4.55,
+      "yaw_deg": 78.7,
+      "wall": "wall_w"
+    }
+  ]
+}

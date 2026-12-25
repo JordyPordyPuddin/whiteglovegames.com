@@ -1,0 +1,59 @@
+{
+  "tile_id": "03_sealed_cap_bypass",
+  "slot": 3,
+  "cloth_material_slot": "banner_cloth",
+  "banners": [
+    {
+      "id": "BNR_01_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 167.3,
+      "y_px": 168.1,
+      "x_m": -15.071,
+      "y_m": 14.951,
+      "z_m": 4.55,
+      "yaw_deg": 344.7,
+      "wall": "wall_n"
+    },
+    {
+      "id": "BNR_01_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 173.1,
+      "y_px": 146.8,
+      "x_m": -14.087,
+      "y_m": 18.559,
+      "z_m": 4.55,
+      "yaw_deg": 164.7,
+      "wall": "wall_n"
+    },
+    {
+      "id": "BNR_02_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 344.7,
+      "y_px": 168.1,
+      "x_m": 15.071,
+      "y_m": 14.951,
+      "z_m": 4.55,
+      "yaw_deg": 15.3,
+      "wall": "wall_n"
+    },
+    {
+      "id": "BNR_02_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 338.9,
+      "y_px": 146.8,
+      "x_m": 14.087,
+      "y_m": 18.559,
+      "z_m": 4.55,
+      "yaw_deg": 195.3,
+      "wall": "wall_n"
+    }
+  ]
+}

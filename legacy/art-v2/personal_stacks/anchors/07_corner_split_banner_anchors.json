@@ -1,0 +1,59 @@
+{
+  "tile_id": "07_corner_split",
+  "slot": 7,
+  "cloth_material_slot": "banner_cloth",
+  "banners": [
+    {
+      "id": "BNR_01_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 229.0,
+      "y_px": 193.4,
+      "x_m": -4.586,
+      "y_m": 10.646,
+      "z_m": 4.55,
+      "yaw_deg": 315.0,
+      "wall": "wall_n_e"
+    },
+    {
+      "id": "BNR_01_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 244.6,
+      "y_px": 177.8,
+      "x_m": -1.942,
+      "y_m": 13.29,
+      "z_m": 4.55,
+      "yaw_deg": 135.0,
+      "wall": "wall_n_e"
+    },
+    {
+      "id": "BNR_02_OUT",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "outer",
+      "x_px": 312.2,
+      "y_px": 276.6,
+      "x_m": 9.558,
+      "y_m": -3.498,
+      "z_m": 4.55,
+      "yaw_deg": 315.0,
+      "wall": "wall_n_e"
+    },
+    {
+      "id": "BNR_02_IN",
+      "kind": "wall",
+      "prop": "av_banner_wall",
+      "face": "inner",
+      "x_px": 327.8,
+      "y_px": 261.0,
+      "x_m": 12.202,
+      "y_m": -0.854,
+      "z_m": 4.55,
+      "yaw_deg": 135.0,
+      "wall": "wall_n_e"
+    }
+  ]
+}

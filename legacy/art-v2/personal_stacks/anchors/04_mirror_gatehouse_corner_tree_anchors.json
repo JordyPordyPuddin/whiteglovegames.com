@@ -1,0 +1,790 @@
+{
+  "format": "av.tree_anchors",
+  "version": 2,
+  "tile": "04_mirror_gatehouse_corner",
+  "tile_id": "04_mirror_gatehouse_corner",
+  "slot": 4,
+  "artboard_px": 512,
+  "px_m": 0.17,
+  "layer_m": 0.3,
+  "baked_static_trees": 0,
+  "tree_count": 48,
+  "variant_counts": {
+    "av_tree_oak_ancient": 4,
+    "av_tree_spruce_tall": 6,
+    "av_tree_cedar_shadow": 3,
+    "av_tree_yew_mana": 1,
+    "av_tree_spruce_broad": 32,
+    "av_tree_birch_sentinel": 2
+  },
+  "anchors": [
+    {
+      "id": "TREE_01",
+      "variant": "av_tree_oak_ancient",
+      "pos": [
+        -16.5,
+        -21.5,
+        4.449
+      ],
+      "rot_z": 31.5,
+      "scale": 1.22,
+      "phase_offset": 0.0,
+      "x_px": 158.9,
+      "y_px": 382.5,
+      "ground_layer": 14.83,
+      "yaw_deg": 31.5
+    },
+    {
+      "id": "TREE_02",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        -26.5,
+        -24.5,
+        3.409
+      ],
+      "rot_z": 146.1,
+      "scale": 1.28,
+      "phase_offset": 0.618,
+      "x_px": 100.1,
+      "y_px": 400.1,
+      "ground_layer": 11.36,
+      "yaw_deg": 146.1
+    },
+    {
+      "id": "TREE_03",
+      "variant": "av_tree_cedar_shadow",
+      "pos": [
+        -19.5,
+        -13.0,
+        3.797
+      ],
+      "rot_z": 1.2,
+      "scale": 1.2,
+      "phase_offset": 0.2361,
+      "x_px": 141.3,
+      "y_px": 332.5,
+      "ground_layer": 12.66,
+      "yaw_deg": 1.2
+    },
+    {
+      "id": "TREE_04",
+      "variant": "av_tree_yew_mana",
+      "pos": [
+        8.5,
+        -16.5,
+        0.544
+      ],
+      "rot_z": 33.6,
+      "scale": 1.15,
+      "phase_offset": 0.8541,
+      "x_px": 306.0,
+      "y_px": 353.1,
+      "ground_layer": 1.81,
+      "yaw_deg": 33.6
+    },
+    {
+      "id": "TREE_05",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -40.925,
+        -27.2,
+        0.358
+      ],
+      "rot_z": 311.3,
+      "scale": 1.336,
+      "phase_offset": 0.4721,
+      "x_px": 15.3,
+      "y_px": 416.0,
+      "ground_layer": 1.19,
+      "yaw_deg": 311.3
+    },
+    {
+      "id": "TREE_06",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -40.8,
+        -41.063,
+        0.18
+      ],
+      "rot_z": 152.6,
+      "scale": 1.307,
+      "phase_offset": 0.0902,
+      "x_px": 16.0,
+      "y_px": 497.5,
+      "ground_layer": 0.6,
+      "yaw_deg": 152.6
+    },
+    {
+      "id": "TREE_07",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        13.6,
+        -41.334,
+        0.088
+      ],
+      "rot_z": 29.4,
+      "scale": 1.199,
+      "phase_offset": 0.7082,
+      "x_px": 336.0,
+      "y_px": 499.1,
+      "ground_layer": 0.29,
+      "yaw_deg": 29.4
+    },
+    {
+      "id": "TREE_08",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -41.481,
+        -20.4,
+        0.219
+      ],
+      "rot_z": 16.4,
+      "scale": 1.285,
+      "phase_offset": 0.3262,
+      "x_px": 12.0,
+      "y_px": 376.0,
+      "ground_layer": 0.73,
+      "yaw_deg": 16.4
+    },
+    {
+      "id": "TREE_09",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        27.2,
+        -41.384,
+        0.284
+      ],
+      "rot_z": 284.6,
+      "scale": 1.289,
+      "phase_offset": 0.9443,
+      "x_px": 416.0,
+      "y_px": 499.4,
+      "ground_layer": 0.95,
+      "yaw_deg": 284.6
+    },
+    {
+      "id": "TREE_10",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -6.8,
+        -41.109,
+        0.146
+      ],
+      "rot_z": 15.6,
+      "scale": 1.296,
+      "phase_offset": 0.5623,
+      "x_px": 216.0,
+      "y_px": 497.8,
+      "ground_layer": 0.49,
+      "yaw_deg": 15.6
+    },
+    {
+      "id": "TREE_11",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -40.714,
+        20.4,
+        0.246
+      ],
+      "rot_z": 338.6,
+      "scale": 1.244,
+      "phase_offset": 0.1803,
+      "x_px": 16.5,
+      "y_px": 136.0,
+      "ground_layer": 0.82,
+      "yaw_deg": 338.6
+    },
+    {
+      "id": "TREE_12",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -40.899,
+        6.8,
+        0.074
+      ],
+      "rot_z": 2.9,
+      "scale": 1.336,
+      "phase_offset": 0.7984,
+      "x_px": 15.4,
+      "y_px": 216.0,
+      "ground_layer": 0.25,
+      "yaw_deg": 2.9
+    },
+    {
+      "id": "TREE_13",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        -41.553,
+        -6.8,
+        0.047
+      ],
+      "rot_z": 318.2,
+      "scale": 1.242,
+      "phase_offset": 0.4164,
+      "x_px": 11.6,
+      "y_px": 296.0,
+      "ground_layer": 0.16,
+      "yaw_deg": 318.2
+    },
+    {
+      "id": "TREE_14",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        6.8,
+        -40.834,
+        0.108
+      ],
+      "rot_z": 86.0,
+      "scale": 1.234,
+      "phase_offset": 0.0344,
+      "x_px": 296.0,
+      "y_px": 496.2,
+      "ground_layer": 0.36,
+      "yaw_deg": 86.0
+    },
+    {
+      "id": "TREE_15",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -41.312,
+        13.6,
+        0.101
+      ],
+      "rot_z": 153.4,
+      "scale": 1.302,
+      "phase_offset": 0.6525,
+      "x_px": 13.0,
+      "y_px": 176.0,
+      "ground_layer": 0.34,
+      "yaw_deg": 153.4
+    },
+    {
+      "id": "TREE_16",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -34.0,
+        -40.806,
+        0.259
+      ],
+      "rot_z": 249.9,
+      "scale": 1.221,
+      "phase_offset": 0.2705,
+      "x_px": 56.0,
+      "y_px": 496.0,
+      "ground_layer": 0.86,
+      "yaw_deg": 249.9
+    },
+    {
+      "id": "TREE_17",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        40.79,
+        -40.8,
+        0.078
+      ],
+      "rot_z": 165.1,
+      "scale": 1.315,
+      "phase_offset": 0.8885,
+      "x_px": 495.9,
+      "y_px": 496.0,
+      "ground_layer": 0.26,
+      "yaw_deg": 165.1
+    },
+    {
+      "id": "TREE_18",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -27.2,
+        -41.439,
+        0.398
+      ],
+      "rot_z": 166.4,
+      "scale": 1.338,
+      "phase_offset": 0.5066,
+      "x_px": 96.0,
+      "y_px": 499.8,
+      "ground_layer": 1.33,
+      "yaw_deg": 166.4
+    },
+    {
+      "id": "TREE_19",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -41.168,
+        -34.0,
+        0.18
+      ],
+      "rot_z": 94.7,
+      "scale": 1.329,
+      "phase_offset": 0.1246,
+      "x_px": 13.8,
+      "y_px": 456.0,
+      "ground_layer": 0.6,
+      "yaw_deg": 94.7
+    },
+    {
+      "id": "TREE_20",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -13.6,
+        -41.36,
+        0.174
+      ],
+      "rot_z": 259.8,
+      "scale": 1.314,
+      "phase_offset": 0.7426,
+      "x_px": 176.0,
+      "y_px": 499.3,
+      "ground_layer": 0.58,
+      "yaw_deg": 259.8
+    },
+    {
+      "id": "TREE_21",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -41.188,
+        34.0,
+        0.178
+      ],
+      "rot_z": 30.2,
+      "scale": 1.32,
+      "phase_offset": 0.3607,
+      "x_px": 13.7,
+      "y_px": 56.0,
+      "ground_layer": 0.59,
+      "yaw_deg": 30.2
+    },
+    {
+      "id": "TREE_22",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -17.678,
+        16.262,
+        0.258
+      ],
+      "rot_z": 185.1,
+      "scale": 1.304,
+      "phase_offset": 0.9787,
+      "x_px": 152.0,
+      "y_px": 160.3,
+      "ground_layer": 0.86,
+      "yaw_deg": 185.1
+    },
+    {
+      "id": "TREE_23",
+      "variant": "av_tree_cedar_shadow",
+      "pos": [
+        -2.866,
+        1.032,
+        0.382
+      ],
+      "rot_z": 308.8,
+      "scale": 1.223,
+      "phase_offset": 0.5967,
+      "x_px": 239.1,
+      "y_px": 249.9,
+      "ground_layer": 1.27,
+      "yaw_deg": 308.8
+    },
+    {
+      "id": "TREE_24",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        23.657,
+        -23.374,
+        0.363
+      ],
+      "rot_z": 151.9,
+      "scale": 1.258,
+      "phase_offset": 0.2148,
+      "x_px": 395.2,
+      "y_px": 393.5,
+      "ground_layer": 1.21,
+      "yaw_deg": 151.9
+    },
+    {
+      "id": "TREE_25",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -27.91,
+        29.286,
+        0.297
+      ],
+      "rot_z": 176.2,
+      "scale": 1.25,
+      "phase_offset": 0.8328,
+      "x_px": 91.8,
+      "y_px": 83.7,
+      "ground_layer": 0.99,
+      "yaw_deg": 176.2
+    },
+    {
+      "id": "TREE_26",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -17.313,
+        0.214,
+        0.148
+      ],
+      "rot_z": 74.8,
+      "scale": 1.285,
+      "phase_offset": 0.4508,
+      "x_px": 154.2,
+      "y_px": 254.7,
+      "ground_layer": 0.49,
+      "yaw_deg": 74.8
+    },
+    {
+      "id": "TREE_27",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -28.786,
+        10.535,
+        0.171
+      ],
+      "rot_z": 72.0,
+      "scale": 1.337,
+      "phase_offset": 0.0689,
+      "x_px": 86.7,
+      "y_px": 194.0,
+      "ground_layer": 0.57,
+      "yaw_deg": 72.0
+    },
+    {
+      "id": "TREE_28",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -28.819,
+        -2.711,
+        0.109
+      ],
+      "rot_z": 57.5,
+      "scale": 1.312,
+      "phase_offset": 0.6869,
+      "x_px": 86.5,
+      "y_px": 271.9,
+      "ground_layer": 0.36,
+      "yaw_deg": 57.5
+    },
+    {
+      "id": "TREE_29",
+      "variant": "av_tree_oak_ancient",
+      "pos": [
+        5.766,
+        -28.014,
+        0.437
+      ],
+      "rot_z": 323.7,
+      "scale": 1.154,
+      "phase_offset": 0.305,
+      "x_px": 289.9,
+      "y_px": 420.8,
+      "ground_layer": 1.46,
+      "yaw_deg": 323.7
+    },
+    {
+      "id": "TREE_30",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -7.906,
+        -9.386,
+        1.91
+      ],
+      "rot_z": 123.4,
+      "scale": 1.268,
+      "phase_offset": 0.923,
+      "x_px": 209.5,
+      "y_px": 311.2,
+      "ground_layer": 6.37,
+      "yaw_deg": 123.4
+    },
+    {
+      "id": "TREE_31",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        31.567,
+        -30.738,
+        0.233
+      ],
+      "rot_z": 24.7,
+      "scale": 1.323,
+      "phase_offset": 0.541,
+      "x_px": 441.7,
+      "y_px": 436.8,
+      "ground_layer": 0.78,
+      "yaw_deg": 24.7
+    },
+    {
+      "id": "TREE_32",
+      "variant": "av_tree_oak_ancient",
+      "pos": [
+        6.097,
+        -4.607,
+        0.322
+      ],
+      "rot_z": 285.0,
+      "scale": 1.121,
+      "phase_offset": 0.1591,
+      "x_px": 291.9,
+      "y_px": 283.1,
+      "ground_layer": 1.07,
+      "yaw_deg": 285.0
+    },
+    {
+      "id": "TREE_33",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -20.067,
+        -32.871,
+        0.78
+      ],
+      "rot_z": 343.9,
+      "scale": 1.304,
+      "phase_offset": 0.7771,
+      "x_px": 138.0,
+      "y_px": 449.4,
+      "ground_layer": 2.6,
+      "yaw_deg": 343.9
+    },
+    {
+      "id": "TREE_34",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        15.902,
+        -30.247,
+        0.381
+      ],
+      "rot_z": 84.2,
+      "scale": 1.305,
+      "phase_offset": 0.3951,
+      "x_px": 349.5,
+      "y_px": 433.9,
+      "ground_layer": 1.27,
+      "yaw_deg": 84.2
+    },
+    {
+      "id": "TREE_35",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -9.454,
+        -28.879,
+        0.551
+      ],
+      "rot_z": 257.2,
+      "scale": 1.343,
+      "phase_offset": 0.0132,
+      "x_px": 200.4,
+      "y_px": 425.9,
+      "ground_layer": 1.84,
+      "yaw_deg": 257.2
+    },
+    {
+      "id": "TREE_36",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -33.388,
+        -14.803,
+        0.816
+      ],
+      "rot_z": 80.5,
+      "scale": 1.276,
+      "phase_offset": 0.6312,
+      "x_px": 59.6,
+      "y_px": 343.1,
+      "ground_layer": 2.72,
+      "yaw_deg": 80.5
+    },
+    {
+      "id": "TREE_37",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -31.012,
+        19.22,
+        0.314
+      ],
+      "rot_z": 117.2,
+      "scale": 1.258,
+      "phase_offset": 0.2492,
+      "x_px": 73.6,
+      "y_px": 142.9,
+      "ground_layer": 1.05,
+      "yaw_deg": 117.2
+    },
+    {
+      "id": "TREE_38",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        23.977,
+        -33.707,
+        0.299
+      ],
+      "rot_z": 328.2,
+      "scale": 1.24,
+      "phase_offset": 0.8673,
+      "x_px": 397.0,
+      "y_px": 454.3,
+      "ground_layer": 1.0,
+      "yaw_deg": 328.2
+    },
+    {
+      "id": "TREE_39",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -9.897,
+        5.001,
+        0.263
+      ],
+      "rot_z": 249.4,
+      "scale": 1.279,
+      "phase_offset": 0.4853,
+      "x_px": 197.8,
+      "y_px": 226.6,
+      "ground_layer": 0.88,
+      "yaw_deg": 249.4
+    },
+    {
+      "id": "TREE_40",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        15.492,
+        -20.481,
+        0.544
+      ],
+      "rot_z": 74.9,
+      "scale": 1.319,
+      "phase_offset": 0.1033,
+      "x_px": 347.1,
+      "y_px": 376.5,
+      "ground_layer": 1.81,
+      "yaw_deg": 74.9
+    },
+    {
+      "id": "TREE_41",
+      "variant": "av_tree_cedar_shadow",
+      "pos": [
+        -0.197,
+        -9.594,
+        0.447
+      ],
+      "rot_z": 337.1,
+      "scale": 1.19,
+      "phase_offset": 0.7214,
+      "x_px": 254.8,
+      "y_px": 312.4,
+      "ground_layer": 1.49,
+      "yaw_deg": 337.1
+    },
+    {
+      "id": "TREE_42",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -22.974,
+        21.662,
+        0.327
+      ],
+      "rot_z": 26.5,
+      "scale": 1.241,
+      "phase_offset": 0.3394,
+      "x_px": 120.9,
+      "y_px": 128.6,
+      "ground_layer": 1.09,
+      "yaw_deg": 26.5
+    },
+    {
+      "id": "TREE_43",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -9.766,
+        -18.351,
+        2.948
+      ],
+      "rot_z": 235.2,
+      "scale": 1.284,
+      "phase_offset": 0.9574,
+      "x_px": 198.6,
+      "y_px": 363.9,
+      "ground_layer": 9.83,
+      "yaw_deg": 235.2
+    },
+    {
+      "id": "TREE_44",
+      "variant": "av_tree_spruce_broad",
+      "pos": [
+        -36.421,
+        26.423,
+        0.454
+      ],
+      "rot_z": 44.9,
+      "scale": 1.303,
+      "phase_offset": 0.5755,
+      "x_px": 41.8,
+      "y_px": 100.6,
+      "ground_layer": 1.51,
+      "yaw_deg": 44.9
+    },
+    {
+      "id": "TREE_45",
+      "variant": "av_tree_spruce_tall",
+      "pos": [
+        -33.609,
+        -23.288,
+        1.01
+      ],
+      "rot_z": 285.6,
+      "scale": 1.277,
+      "phase_offset": 0.1935,
+      "x_px": 58.3,
+      "y_px": 393.0,
+      "ground_layer": 3.37,
+      "yaw_deg": 285.6
+    },
+    {
+      "id": "TREE_46",
+      "variant": "av_tree_oak_ancient",
+      "pos": [
+        33.5,
+        33.5,
+        0.14
+      ],
+      "rot_z": 320.0,
+      "scale": 0.72,
+      "phase_offset": 0.8115,
+      "x_px": 453.1,
+      "y_px": 58.9,
+      "ground_layer": 0.47,
+      "yaw_deg": 320.0
+    },
+    {
+      "id": "TREE_47",
+      "variant": "av_tree_birch_sentinel",
+      "pos": [
+        17.5,
+        33.2,
+        0.14
+      ],
+      "rot_z": 28.0,
+      "scale": 0.66,
+      "phase_offset": 0.4296,
+      "x_px": 358.9,
+      "y_px": 60.7,
+      "ground_layer": 0.47,
+      "yaw_deg": 28.0
+    },
+    {
+      "id": "TREE_48",
+      "variant": "av_tree_birch_sentinel",
+      "pos": [
+        33.2,
+        17.5,
+        0.14
+      ],
+      "rot_z": 298.0,
+      "scale": 0.66,
+      "phase_offset": 0.0476,
+      "x_px": 451.3,
+      "y_px": 153.1,
+      "ground_layer": 0.47,
+      "yaw_deg": 298.0
+    }
+  ]
+}
