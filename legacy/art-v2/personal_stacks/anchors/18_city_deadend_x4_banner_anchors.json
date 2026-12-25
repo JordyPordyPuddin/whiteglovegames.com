@@ -1,0 +1,85 @@
+{
+  "tile_id": "18_city_deadend_x4",
+  "slot": 18,
+  "cloth_material_slot": "banner_cloth",
+  "banners": [
+    {
+      "id": "BNR_01_BRG_A",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "A",
+      "x_px": 225.4,
+      "y_px": 240.4,
+      "x_m": -5.2,
+      "y_m": 2.65,
+      "z_m": 6.6,
+      "yaw_deg": 0.0,
+      "wall": "sky_bridge_ew"
+    },
+    {
+      "id": "BNR_01_BRG_B",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "B",
+      "x_px": 225.4,
+      "y_px": 271.6,
+      "x_m": -5.2,
+      "y_m": -2.65,
+      "z_m": 6.6,
+      "yaw_deg": 180.0,
+      "wall": "sky_bridge_ew"
+    },
+    {
+      "id": "BNR_02_BRG_A",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "A",
+      "x_px": 256.0,
+      "y_px": 240.4,
+      "x_m": 0.0,
+      "y_m": 2.65,
+      "z_m": 6.6,
+      "yaw_deg": 0.0,
+      "wall": "sky_bridge_ew"
+    },
+    {
+      "id": "BNR_02_BRG_B",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "B",
+      "x_px": 256.0,
+      "y_px": 271.6,
+      "x_m": 0.0,
+      "y_m": -2.65,
+      "z_m": 6.6,
+      "yaw_deg": 180.0,
+      "wall": "sky_bridge_ew"
+    },
+    {
+      "id": "BNR_03_BRG_A",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "A",
+      "x_px": 286.6,
+      "y_px": 240.4,
+      "x_m": 5.2,
+      "y_m": 2.65,
+      "z_m": 6.6,
+      "yaw_deg": 0.0,
+      "wall": "sky_bridge_ew"
+    },
+    {
+      "id": "BNR_03_BRG_B",
+      "kind": "bridge",
+      "prop": "av_banner_bridge",
+      "face": "B",
+      "x_px": 286.6,
+      "y_px": 271.6,
+      "x_m": 5.2,
+      "y_m": -2.65,
+      "z_m": 6.6,
+      "yaw_deg": 180.0,
+      "wall": "sky_bridge_ew"
+    }
+  ]
+}

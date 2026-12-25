@@ -1,0 +1,83 @@
+{
+  "format": "av.tree_anchors",
+  "version": 2,
+  "tile": "18_city_deadend_x4",
+  "tile_id": "18_city_deadend_x4",
+  "slot": 18,
+  "artboard_px": 512,
+  "px_m": 0.17,
+  "layer_m": 0.3,
+  "baked_static_trees": 0,
+  "tree_count": 4,
+  "variant_counts": {
+    "av_tree_birch_sentinel": 2,
+    "av_tree_oak_ancient": 1,
+    "av_tree_yew_mana": 1
+  },
+  "anchors": [
+    {
+      "id": "TREE_01",
+      "variant": "av_tree_birch_sentinel",
+      "pos": [
+        19.2,
+        29.8,
+        0.42
+      ],
+      "rot_z": 25.0,
+      "scale": 0.72,
+      "phase_offset": 0.0,
+      "x_px": 368.9,
+      "y_px": 80.7,
+      "ground_layer": 1.4,
+      "yaw_deg": 25.0
+    },
+    {
+      "id": "TREE_02",
+      "variant": "av_tree_birch_sentinel",
+      "pos": [
+        -19.5,
+        17.2,
+        0.34
+      ],
+      "rot_z": 140.0,
+      "scale": 0.68,
+      "phase_offset": 0.618,
+      "x_px": 141.3,
+      "y_px": 154.8,
+      "ground_layer": 1.13,
+      "yaw_deg": 140.0
+    },
+    {
+      "id": "TREE_03",
+      "variant": "av_tree_oak_ancient",
+      "pos": [
+        -23.5,
+        -24.8,
+        0.34
+      ],
+      "rot_z": 65.0,
+      "scale": 0.8,
+      "phase_offset": 0.2361,
+      "x_px": 117.8,
+      "y_px": 401.9,
+      "ground_layer": 1.13,
+      "yaw_deg": 65.0
+    },
+    {
+      "id": "TREE_04",
+      "variant": "av_tree_yew_mana",
+      "pos": [
+        22.8,
+        -9.0,
+        0.42
+      ],
+      "rot_z": 210.0,
+      "scale": 0.64,
+      "phase_offset": 0.8541,
+      "x_px": 390.1,
+      "y_px": 308.9,
+      "ground_layer": 1.4,
+      "yaw_deg": 210.0
+    }
+  ]
+}

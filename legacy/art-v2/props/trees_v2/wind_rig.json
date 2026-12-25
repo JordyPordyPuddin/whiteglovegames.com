@@ -1,0 +1,1620 @@
+{
+  "schema": "wind_rig_v1_collection",
+  "collection": "auroraveil_trees_v2",
+  "note": "Combined index of the 6 per-variant <id>_wind_rig.json sidecars; each entry is identical to its per-variant file.",
+  "variants": {
+    "av_tree_oak_ancient": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_oak_ancient",
+      "species": "ancient mossy oak (heavy trunk, thick boughs)",
+      "rigged_glb": "av_tree_oak_ancient_rigged.glb",
+      "rigged_blend": "av_tree_oak_ancient_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches)",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_03_BASE": "TRUNK_03",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_04_BASE": "TRUNK_03",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_01_BASE": "TRUNK_02",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID",
+        "BRANCH_02_BASE": "TRUNK_02",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "TRUNK_02",
+        "02": "TRUNK_02",
+        "03": "TRUNK_03",
+        "04": "TRUNK_03"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.85,
+          "damping": 0.8,
+          "maxBendDeg": 5.0,
+          "windAreaWeight": 0.55,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.7,
+          "damping": 0.75,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.8,
+          "phaseOffset": 0.1,
+          "parentCoupling": 0.35
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.75,
+          "damping": 0.78,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.28
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.62,
+          "damping": 0.72,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.85,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.3
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.5,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.5,
+          "parentCoupling": 0.32
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.85,
+          "damping": 0.8,
+          "maxBendDeg": 5.0,
+          "windAreaWeight": 0.55,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.85,
+          "damping": 0.8,
+          "maxBendDeg": 5.0,
+          "windAreaWeight": 0.55,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.85,
+          "damping": 0.8,
+          "maxBendDeg": 5.0,
+          "windAreaWeight": 0.55,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.7,
+          "damping": 0.75,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.8,
+          "phaseOffset": 0.1,
+          "parentCoupling": 0.35
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.75,
+          "damping": 0.78,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 1.75,
+          "parentCoupling": 0.28,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.62,
+          "damping": 0.72,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.85,
+          "phaseOffset": 1.87,
+          "parentCoupling": 0.3
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.5,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 2.0,
+          "parentCoupling": 0.32
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.75,
+          "damping": 0.78,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 2.6,
+          "parentCoupling": 0.28,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.62,
+          "damping": 0.72,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.85,
+          "phaseOffset": 2.72,
+          "parentCoupling": 0.3
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.5,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 2.85,
+          "parentCoupling": 0.32
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.75,
+          "damping": 0.78,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.28,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.62,
+          "damping": 0.72,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.85,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.3
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.5,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.32
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.75,
+          "damping": 0.78,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 0.9,
+          "parentCoupling": 0.28,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.62,
+          "damping": 0.72,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.85,
+          "phaseOffset": 1.02,
+          "parentCoupling": 0.3
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.5,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.15,
+          "parentCoupling": 0.32
+        }
+      }
+    },
+    "av_tree_birch_sentinel": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_birch_sentinel",
+      "species": "tall slender supple silver birch",
+      "rigged_glb": "av_tree_birch_sentinel_rigged.glb",
+      "rigged_blend": "av_tree_birch_sentinel_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches)",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_04_BASE": "TRUNK_03",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_05_BASE": "TRUNK_03",
+        "BRANCH_05_MID": "BRANCH_05_BASE",
+        "BRANCH_05_TIP": "BRANCH_05_MID",
+        "BRANCH_02_BASE": "TRUNK_02",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID",
+        "BRANCH_03_BASE": "TRUNK_02",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_01_BASE": "TRUNK_01",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "TRUNK_01",
+        "02": "TRUNK_02",
+        "03": "TRUNK_02",
+        "04": "TRUNK_03",
+        "05": "TRUNK_03"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.38,
+          "damping": 0.45,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.28,
+          "damping": 0.4,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.95,
+          "phaseOffset": 0.18,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.45
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.35,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.7,
+          "parentCoupling": 0.5
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.38,
+          "damping": 0.45,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.38,
+          "damping": 0.45,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.38,
+          "damping": 0.45,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.28,
+          "damping": 0.4,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.95,
+          "phaseOffset": 0.18,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 2.1,
+          "parentCoupling": 0.45,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 2.22,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 2.35,
+          "parentCoupling": 0.5
+        },
+        "BRANCH_05_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 2.8,
+          "parentCoupling": 0.45,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_05_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 2.92,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_05_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 3.05,
+          "parentCoupling": 0.5
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.7,
+          "parentCoupling": 0.45,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.82,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.95,
+          "parentCoupling": 0.5
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 1.4,
+          "parentCoupling": 0.45,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.52,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.65,
+          "parentCoupling": 0.5
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.4,
+          "damping": 0.45,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.45,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.3,
+          "damping": 0.38,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.48
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.22,
+          "damping": 0.32,
+          "maxBendDeg": 22.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.5
+        }
+      }
+    },
+    "av_tree_yew_mana": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_yew_mana",
+      "species": "spreading ancient mana-yew (medium-heavy trunk, wide horizontal boughs)",
+      "rigged_glb": "av_tree_yew_mana_rigged.glb",
+      "rigged_blend": "av_tree_yew_mana_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches)",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_03_BASE": "TRUNK_03",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_04_BASE": "TRUNK_03",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_01_BASE": "TRUNK_02",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID",
+        "BRANCH_02_BASE": "TRUNK_02",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "TRUNK_02",
+        "02": "TRUNK_02",
+        "03": "TRUNK_03",
+        "04": "TRUNK_03"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.72,
+          "damping": 0.74,
+          "maxBendDeg": 6.0,
+          "windAreaWeight": 0.5,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.58,
+          "damping": 0.68,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.8,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.35
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.6,
+          "damping": 0.7,
+          "maxBendDeg": 9.0,
+          "windAreaWeight": 0.65,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.32
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.46,
+          "damping": 0.6,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.4,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.52,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.85,
+          "parentCoupling": 0.4
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.72,
+          "damping": 0.74,
+          "maxBendDeg": 6.0,
+          "windAreaWeight": 0.5,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.72,
+          "damping": 0.74,
+          "maxBendDeg": 6.0,
+          "windAreaWeight": 0.5,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.72,
+          "damping": 0.74,
+          "maxBendDeg": 6.0,
+          "windAreaWeight": 0.5,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.58,
+          "damping": 0.68,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.8,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.35
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.6,
+          "damping": 0.7,
+          "maxBendDeg": 9.0,
+          "windAreaWeight": 0.65,
+          "phaseOffset": 0.95,
+          "parentCoupling": 0.32,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.46,
+          "damping": 0.6,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.07,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.52,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.2,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.6,
+          "damping": 0.7,
+          "maxBendDeg": 9.0,
+          "windAreaWeight": 0.65,
+          "phaseOffset": 1.4,
+          "parentCoupling": 0.32,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.46,
+          "damping": 0.6,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.52,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.52,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.65,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.6,
+          "damping": 0.7,
+          "maxBendDeg": 9.0,
+          "windAreaWeight": 0.65,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.32,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.46,
+          "damping": 0.6,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.52,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.6,
+          "damping": 0.7,
+          "maxBendDeg": 9.0,
+          "windAreaWeight": 0.65,
+          "phaseOffset": 0.45,
+          "parentCoupling": 0.32,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.46,
+          "damping": 0.6,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.57,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.52,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.7,
+          "parentCoupling": 0.4
+        }
+      }
+    },
+    "av_tree_cedar_shadow": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_cedar_shadow",
+      "species": "tiered shadow cedar conifer (stiff central spire, 6 graded tiers)",
+      "rigged_glb": "av_tree_cedar_shadow_rigged.glb",
+      "rigged_blend": "av_tree_cedar_shadow_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches)",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_06_BASE": "TRUNK_03",
+        "BRANCH_06_MID": "BRANCH_06_BASE",
+        "BRANCH_06_TIP": "BRANCH_06_MID",
+        "BRANCH_04_BASE": "TRUNK_02",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_05_BASE": "TRUNK_02",
+        "BRANCH_05_MID": "BRANCH_05_BASE",
+        "BRANCH_05_TIP": "BRANCH_05_MID",
+        "BRANCH_02_BASE": "TRUNK_01",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID",
+        "BRANCH_03_BASE": "TRUNK_01",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_01_BASE": "ROOT",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "ROOT",
+        "02": "TRUNK_01",
+        "03": "TRUNK_01",
+        "04": "TRUNK_02",
+        "05": "TRUNK_02",
+        "06": "TRUNK_03"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.9,
+          "damping": 0.82,
+          "maxBendDeg": 4.0,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.62,
+          "damping": 0.66,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.15,
+          "parentCoupling": 0.38
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.66,
+          "damping": 0.7,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.34
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.52,
+          "damping": 0.62,
+          "maxBendDeg": 11.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.3,
+          "parentCoupling": 0.37
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.4,
+          "damping": 0.55,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.6,
+          "parentCoupling": 0.4
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.9,
+          "damping": 0.82,
+          "maxBendDeg": 4.0,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.9,
+          "damping": 0.82,
+          "maxBendDeg": 4.0,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.9,
+          "damping": 0.82,
+          "maxBendDeg": 4.0,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.62,
+          "damping": 0.66,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.15,
+          "parentCoupling": 0.38
+        },
+        "BRANCH_06_BASE": {
+          "stiffness": 0.858,
+          "damping": 0.7,
+          "maxBendDeg": 6.08,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 2.75,
+          "parentCoupling": 0.34,
+          "tier": 6,
+          "parent": "TRUNK_03"
+        },
+        "BRANCH_06_MID": {
+          "stiffness": 0.676,
+          "damping": 0.62,
+          "maxBendDeg": 8.36,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 2.87,
+          "parentCoupling": 0.37,
+          "tier": 6
+        },
+        "BRANCH_06_TIP": {
+          "stiffness": 0.52,
+          "damping": 0.55,
+          "maxBendDeg": 10.64,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 3.0,
+          "parentCoupling": 0.4,
+          "tier": 6
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.713,
+          "damping": 0.7,
+          "maxBendDeg": 7.36,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 1.65,
+          "parentCoupling": 0.34,
+          "tier": 4,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.562,
+          "damping": 0.62,
+          "maxBendDeg": 10.12,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.77,
+          "parentCoupling": 0.37,
+          "tier": 4
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.432,
+          "damping": 0.55,
+          "maxBendDeg": 12.88,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.9,
+          "parentCoupling": 0.4,
+          "tier": 4
+        },
+        "BRANCH_05_BASE": {
+          "stiffness": 0.779,
+          "damping": 0.7,
+          "maxBendDeg": 6.72,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 2.2,
+          "parentCoupling": 0.34,
+          "tier": 5,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_05_MID": {
+          "stiffness": 0.614,
+          "damping": 0.62,
+          "maxBendDeg": 9.24,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 2.32,
+          "parentCoupling": 0.37,
+          "tier": 5
+        },
+        "BRANCH_05_TIP": {
+          "stiffness": 0.472,
+          "damping": 0.55,
+          "maxBendDeg": 11.76,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 2.45,
+          "parentCoupling": 0.4,
+          "tier": 5
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.607,
+          "damping": 0.7,
+          "maxBendDeg": 8.8,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.55,
+          "parentCoupling": 0.34,
+          "tier": 2,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.478,
+          "damping": 0.62,
+          "maxBendDeg": 12.1,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.67,
+          "parentCoupling": 0.37,
+          "tier": 2
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.368,
+          "damping": 0.55,
+          "maxBendDeg": 15.4,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.8,
+          "parentCoupling": 0.4,
+          "tier": 2
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.66,
+          "damping": 0.7,
+          "maxBendDeg": 8.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 1.1,
+          "parentCoupling": 0.34,
+          "tier": 3,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.52,
+          "damping": 0.62,
+          "maxBendDeg": 11.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.22,
+          "parentCoupling": 0.37,
+          "tier": 3
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.4,
+          "damping": 0.55,
+          "maxBendDeg": 14.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.35,
+          "parentCoupling": 0.4,
+          "tier": 3
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.561,
+          "damping": 0.7,
+          "maxBendDeg": 9.6,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.34,
+          "tier": 1,
+          "parent": "ROOT"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.442,
+          "damping": 0.62,
+          "maxBendDeg": 13.2,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.37,
+          "tier": 1
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.55,
+          "maxBendDeg": 16.8,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.4,
+          "tier": 1
+        }
+      }
+    },
+    "av_tree_spruce_tall": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_spruce_tall",
+      "species": "tall slender spruce (12.55 m spire crown, 6 overhanging bough whorls stiffening upward)",
+      "rigged_glb": "av_tree_spruce_tall_rigged.glb",
+      "rigged_blend": "av_tree_spruce_tall_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches); branch chains lag progressively BASE +0.00 s, MID +0.12 s, TIP +0.25 s so trunk snap-back whip travels outward to the tips",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_04_BASE": "TRUNK_02",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_05_BASE": "TRUNK_02",
+        "BRANCH_05_MID": "BRANCH_05_BASE",
+        "BRANCH_05_TIP": "BRANCH_05_MID",
+        "BRANCH_06_BASE": "TRUNK_02",
+        "BRANCH_06_MID": "BRANCH_06_BASE",
+        "BRANCH_06_TIP": "BRANCH_06_MID",
+        "BRANCH_02_BASE": "TRUNK_01",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID",
+        "BRANCH_03_BASE": "TRUNK_01",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_01_BASE": "ROOT",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "ROOT",
+        "02": "TRUNK_01",
+        "03": "TRUNK_01",
+        "04": "TRUNK_02",
+        "05": "TRUNK_02",
+        "06": "TRUNK_02"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.62,
+          "damping": 0.62,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.42,
+          "damping": 0.5,
+          "maxBendDeg": 11.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.16,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.58,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.46,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.39
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.42
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.7,
+          "damping": 0.66,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.5,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.62,
+          "damping": 0.62,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.6,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.52,
+          "damping": 0.56,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.72,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.42,
+          "damping": 0.5,
+          "maxBendDeg": 11.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.16,
+          "parentCoupling": 0.4
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.626,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.9,
+          "parentCoupling": 0.36,
+          "tier": 4,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.497,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.02,
+          "parentCoupling": 0.39,
+          "tier": 4
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.367,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.15,
+          "parentCoupling": 0.42,
+          "tier": 4
+        },
+        "BRANCH_05_BASE": {
+          "stiffness": 0.679,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 1.2,
+          "parentCoupling": 0.36,
+          "tier": 5,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_05_MID": {
+          "stiffness": 0.538,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.32,
+          "parentCoupling": 0.39,
+          "tier": 5
+        },
+        "BRANCH_05_TIP": {
+          "stiffness": 0.398,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.45,
+          "parentCoupling": 0.42,
+          "tier": 5
+        },
+        "BRANCH_06_BASE": {
+          "stiffness": 0.737,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 1.5,
+          "parentCoupling": 0.36,
+          "tier": 6,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_06_MID": {
+          "stiffness": 0.584,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 1.62,
+          "parentCoupling": 0.39,
+          "tier": 6
+        },
+        "BRANCH_06_TIP": {
+          "stiffness": 0.432,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.75,
+          "parentCoupling": 0.42,
+          "tier": 6
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.539,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.3,
+          "parentCoupling": 0.36,
+          "tier": 2,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.428,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.42,
+          "parentCoupling": 0.39,
+          "tier": 2
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.316,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.55,
+          "parentCoupling": 0.42,
+          "tier": 2
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.58,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.6,
+          "parentCoupling": 0.36,
+          "tier": 3,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.46,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.72,
+          "parentCoupling": 0.39,
+          "tier": 3
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.34,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.85,
+          "parentCoupling": 0.42,
+          "tier": 3
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.499,
+          "damping": 0.64,
+          "maxBendDeg": 12.0,
+          "windAreaWeight": 0.7,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.36,
+          "tier": 1,
+          "parent": "ROOT"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.396,
+          "damping": 0.56,
+          "maxBendDeg": 15.0,
+          "windAreaWeight": 0.9,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.39,
+          "tier": 1
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.292,
+          "damping": 0.48,
+          "maxBendDeg": 18.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.42,
+          "tier": 1
+        }
+      }
+    },
+    "av_tree_spruce_broad": {
+      "schema": "wind_rig_v1",
+      "variant": "av_tree_spruce_broad",
+      "species": "broad low-skirted spruce filler (9.54 m wide, stiff broad lower trunk, heavy lower bough skirts, stiffer upper tiers)",
+      "rigged_glb": "av_tree_spruce_broad_rigged.glb",
+      "rigged_blend": "av_tree_spruce_broad_rigged.blend",
+      "units": {
+        "stiffness": "0..1 normalized spring stiffness (higher = stiffer, higher natural frequency (smaller deflection))",
+        "damping": "0..1 normalized damping ratio (higher = heavier settle)",
+        "maxBendDeg": "max bend angle per local X/Z axis, degrees (matches limits_v1)",
+        "windAreaWeight": "0..1 relative wind force / sail area multiplier",
+        "phaseOffset": "seconds offset into the wind gust cycle (desyncs branches); branch chains lag progressively BASE +0.00 s, MID +0.12 s, TIP +0.25 s so trunk snap-back whip travels outward to the tips",
+        "parentCoupling": "0..1 inertial follow of parent motion (branch whip on trunk snap-back); default 0.35"
+      },
+      "bone_matching": "case-insensitive prefix match: TRUNK_*, CROWN, BRANCH_*_BASE, BRANCH_*_MID, BRANCH_*_TIP; ROOT locked",
+      "hierarchy": {
+        "ROOT": null,
+        "TRUNK_01": "ROOT",
+        "TRUNK_02": "TRUNK_01",
+        "TRUNK_03": "TRUNK_02",
+        "CROWN": "TRUNK_03",
+        "BRANCH_05_BASE": "TRUNK_02",
+        "BRANCH_05_MID": "BRANCH_05_BASE",
+        "BRANCH_05_TIP": "BRANCH_05_MID",
+        "BRANCH_06_BASE": "TRUNK_02",
+        "BRANCH_06_MID": "BRANCH_06_BASE",
+        "BRANCH_06_TIP": "BRANCH_06_MID",
+        "BRANCH_02_BASE": "TRUNK_01",
+        "BRANCH_02_MID": "BRANCH_02_BASE",
+        "BRANCH_02_TIP": "BRANCH_02_MID",
+        "BRANCH_03_BASE": "TRUNK_01",
+        "BRANCH_03_MID": "BRANCH_03_BASE",
+        "BRANCH_03_TIP": "BRANCH_03_MID",
+        "BRANCH_04_BASE": "TRUNK_01",
+        "BRANCH_04_MID": "BRANCH_04_BASE",
+        "BRANCH_04_TIP": "BRANCH_04_MID",
+        "BRANCH_01_BASE": "ROOT",
+        "BRANCH_01_MID": "BRANCH_01_BASE",
+        "BRANCH_01_TIP": "BRANCH_01_MID"
+      },
+      "branch_attachment_parent": {
+        "01": "ROOT",
+        "02": "TRUNK_01",
+        "03": "TRUNK_01",
+        "04": "TRUNK_01",
+        "05": "TRUNK_02",
+        "06": "TRUNK_02"
+      },
+      "defaults": {
+        "TRUNK_*": {
+          "stiffness": 0.86,
+          "damping": 0.8,
+          "maxBendDeg": 4.5,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.66,
+          "damping": 0.68,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.15,
+          "parentCoupling": 0.38
+        },
+        "BRANCH_*_BASE": {
+          "stiffness": 0.74,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.32
+        },
+        "BRANCH_*_MID": {
+          "stiffness": 0.56,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.36
+        },
+        "BRANCH_*_TIP": {
+          "stiffness": 0.38,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.4
+        }
+      },
+      "bones": {
+        "ROOT": {
+          "stiffness": 1.0,
+          "damping": 1.0,
+          "maxBendDeg": 0.0,
+          "windAreaWeight": 0.0,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.0,
+          "locked": true
+        },
+        "TRUNK_01": {
+          "stiffness": 0.92,
+          "damping": 0.84,
+          "maxBendDeg": 4.5,
+          "windAreaWeight": 0.4,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_02": {
+          "stiffness": 0.86,
+          "damping": 0.8,
+          "maxBendDeg": 4.5,
+          "windAreaWeight": 0.45,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "TRUNK_03": {
+          "stiffness": 0.8,
+          "damping": 0.76,
+          "maxBendDeg": 4.5,
+          "windAreaWeight": 0.55,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.35
+        },
+        "CROWN": {
+          "stiffness": 0.66,
+          "damping": 0.68,
+          "maxBendDeg": 7.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.15,
+          "parentCoupling": 0.38
+        },
+        "BRANCH_05_BASE": {
+          "stiffness": 0.888,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 1.2,
+          "parentCoupling": 0.32,
+          "tier": 5,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_05_MID": {
+          "stiffness": 0.672,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 1.32,
+          "parentCoupling": 0.36,
+          "tier": 5
+        },
+        "BRANCH_05_TIP": {
+          "stiffness": 0.456,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.45,
+          "parentCoupling": 0.4,
+          "tier": 5
+        },
+        "BRANCH_06_BASE": {
+          "stiffness": 0.962,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 1.5,
+          "parentCoupling": 0.32,
+          "tier": 6,
+          "parent": "TRUNK_02"
+        },
+        "BRANCH_06_MID": {
+          "stiffness": 0.728,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 1.62,
+          "parentCoupling": 0.36,
+          "tier": 6
+        },
+        "BRANCH_06_TIP": {
+          "stiffness": 0.494,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.75,
+          "parentCoupling": 0.4,
+          "tier": 6
+        },
+        "BRANCH_02_BASE": {
+          "stiffness": 0.755,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.3,
+          "parentCoupling": 0.32,
+          "tier": 2,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_02_MID": {
+          "stiffness": 0.571,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 0.42,
+          "parentCoupling": 0.36,
+          "tier": 2
+        },
+        "BRANCH_02_TIP": {
+          "stiffness": 0.365,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.55,
+          "parentCoupling": 0.4,
+          "tier": 2
+        },
+        "BRANCH_03_BASE": {
+          "stiffness": 0.784,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.6,
+          "parentCoupling": 0.32,
+          "tier": 3,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_03_MID": {
+          "stiffness": 0.594,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 0.72,
+          "parentCoupling": 0.36,
+          "tier": 3
+        },
+        "BRANCH_03_TIP": {
+          "stiffness": 0.388,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.85,
+          "parentCoupling": 0.4,
+          "tier": 3
+        },
+        "BRANCH_04_BASE": {
+          "stiffness": 0.829,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.9,
+          "parentCoupling": 0.32,
+          "tier": 4,
+          "parent": "TRUNK_01"
+        },
+        "BRANCH_04_MID": {
+          "stiffness": 0.627,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 1.02,
+          "parentCoupling": 0.36,
+          "tier": 4
+        },
+        "BRANCH_04_TIP": {
+          "stiffness": 0.418,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 1.15,
+          "parentCoupling": 0.4,
+          "tier": 4
+        },
+        "BRANCH_01_BASE": {
+          "stiffness": 0.74,
+          "damping": 0.76,
+          "maxBendDeg": 10.0,
+          "windAreaWeight": 0.75,
+          "phaseOffset": 0.0,
+          "parentCoupling": 0.32,
+          "tier": 1,
+          "parent": "ROOT"
+        },
+        "BRANCH_01_MID": {
+          "stiffness": 0.56,
+          "damping": 0.66,
+          "maxBendDeg": 13.0,
+          "windAreaWeight": 0.92,
+          "phaseOffset": 0.12,
+          "parentCoupling": 0.36,
+          "tier": 1
+        },
+        "BRANCH_01_TIP": {
+          "stiffness": 0.35,
+          "damping": 0.54,
+          "maxBendDeg": 16.0,
+          "windAreaWeight": 1.0,
+          "phaseOffset": 0.25,
+          "parentCoupling": 0.4,
+          "tier": 1
+        }
+      }
+    }
+  }
+}
