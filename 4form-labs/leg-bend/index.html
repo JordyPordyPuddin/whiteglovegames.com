@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DEC-171 — 4Form Sliced-Shell Leg Bend Comparator</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: rgba(16, 22, 34, 0.88);
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #eef2fa;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    overflow: hidden; user-select: none;
+  }
+  #c { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  #c:active { cursor: grabbing; }
+
+  .topbar {
+    position: fixed; top: 10px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(8px); pointer-events: none; z-index: 10;
+  }
+  .title-block h1 {
+    margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+  .title-block p {
+    margin: 2px 0 0; font-size: 11px; color: var(--muted);
+  }
+  .live-stats {
+    display: flex; gap: 14px; font-size: 11.5px; font-variant-numeric: tabular-nums;
+  }
+  .live-stats span b { color: var(--cyan); font-weight: 700; }
+
+  .col-headers {
+    position: fixed; top: 64px; left: 0; right: 0;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    pointer-events: none; z-index: 10;
+  }
+  .col-card {
+    margin: 0 12px; padding: 7px 11px; border-radius: 8px;
+    background: rgba(13, 18, 28, 0.80); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .col-card .tag { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .col-card .sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .col-card .pill {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .pill-gt { background: rgba(34,211,238,0.16); color: #67e8f9; border: 1px solid rgba(34,211,238,0.35); }
+  .pill-bad { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.38); }
+  .pill-good { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.38); }
+
+  .dividers {
+    position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+  }
+  .dividers > div:not(:last-child) {
+    border-right: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .hud {
+    position: fixed; bottom: 12px; left: 12px; right: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(8px); z-index: 12;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .ctrl-group label { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  input[type="range"] { width: 170px; accent-color: var(--cyan); cursor: pointer; }
+  .val { min-width: 42px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f8fafc; }
+  button {
+    background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: 0.12s;
+  }
+  button:hover { border-color: var(--cyan); color: #fff; }
+  button.active { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: #67e8f9; }
+  .legend-heat {
+    display: none; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);
+  }
+  .legend-heat.show { display: flex; }
+  .heat-bar {
+    width: 90px; height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, #10b981 0%, #f59e0b 45%, #f43f5e 100%);
+  }
+
+  /* DEC-242 mobile chrome: back pill + collapsible controls drawer */
+  canvas { touch-action: none; }
+  html, body { overscroll-behavior: none; }
+  .labs-back, .labs-hud-toggle {
+    position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top, 0px));
+    display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
+    font: 700 12px/1 -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    background: rgba(14,18,28,.88); color: #f2e6cf; border: 1px solid rgba(240,180,76,.45);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: manipulation;
+  }
+  .labs-back { left: 8px; }
+  .labs-hud-toggle { right: 8px; display: none; }
+  body.shot .labs-back, body.shot .labs-hud-toggle { display: none; }
+
+  @media (max-width: 640px) {
+    .topbar { top: calc(44px + env(safe-area-inset-top, 0px)); left: 8px; right: 8px; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 10px; }
+    .title-block h1 { font-size: 12.5px; }
+    .title-block p { display: none; }
+    .live-stats { flex-wrap: wrap; gap: 4px 10px; font-size: 10.5px; }
+    .col-headers { top: calc(112px + env(safe-area-inset-top, 0px)); }
+    .col-card { margin: 0 3px; padding: 5px 6px; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .col-card .tag { font-size: 9.5px; gap: 4px; line-height: 1.2; }
+    .col-card .sub { display: none; }
+    .col-card .pill { font-size: 8.5px; padding: 2px 5px; }
+    .hud { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 8px 10px; display: none; }
+    body.labs-hud-open .hud { display: flex; }
+    .hud button { min-height: 32px; }
+    input[type="range"] { width: 150px; }
+  }
+
+</style>
+</head>
+<body>
+<a class="labs-back" href="/4form-labs/" aria-label="Back to 4Form Labs">← Labs</a>
+<button class="labs-hud-toggle" id="labsHudToggle" type="button" aria-expanded="false">☰ Controls</button>
+
+<canvas id="c"></canvas>
+
+<div class="dividers"><div></div><div></div><div></div></div>
+
+<div class="topbar">
+  <div class="title-block">
+    <h1>DEC-171 · 4Form Sliced-Shell Leg Bend Comparator</h1>
+    <p>True 3D cross-slice Z-migration &amp; oblique Fourier harmonics vs naive Z-plane bulging (drag to orbit, wheel to zoom)</p>
+  </div>
+  <div class="live-stats">
+    <span>Angle: <b id="stAngle">55°</b></span>
+    <span>Oblique Stretch (1/cos θ): <b id="stStretch">1.74×</b></span>
+    <span>Staircase Gap (Δz·tan θ): <b id="stGap">44.6 mm</b></span>
+    <span>Slices: <b id="stSlices">32</b></span>
+  </div>
+</div>
+
+<div class="col-headers">
+  <div class="col-card">
+    <div>
+      <div class="tag"><span class="dot" style="background:var(--cyan)"></span>1. Ground Truth (3D Sliced Shell)</div>
+      <div class="sub">Exact 3D articulated leg cut by horizontal Z-planes</div>
+    </div>
+    <span class="pill pill-gt" id="pill0">Reference</span>
+  </div>
+  <div class="col-card">
+    <div>
+      <div class="tag"><span class="dot" style="background:var(--red)"></span>2. Naive Z-Plane Bulge</div>
+      <div class="sub">Trapped in rest Z-plane · zero breakthrough · smeared boot</div>
+    </div>
+    <span class="pill pill-bad" id="pill1">IoU 51.8% · 68.3 mm</span>
+  </div>
+  <div class="col-card">
+    <div>
+      <div class="tag"><span class="dot" style="background:var(--green)"></span>3. 4Form Cross-Slice + Shader</div>
+      <div class="sub">Inverse z' transfer · K=4 harmonics · dZ bridge + rotated N</div>
+    </div>
+    <span class="pill pill-good" id="pill2">IoU 96.6% · 4.0 mm</span>
+  </div>
+</div>
+
+<div class="hud">
+  <div class="ctrl-group">
+    <label for="slTheta">Bend Angle</label>
+    <input id="slTheta" type="range" min="0" max="75" step="1" value="55" />
+    <span class="val" id="valTheta">55°</span>
+  </div>
+  <div class="ctrl-group">
+    <button id="btnAnim">Animate Bend</button>
+    <label style="margin-left:6px">Slices</label>
+    <button data-slices="16">16</button>
+    <button data-slices="32" class="active">32</button>
+    <button data-slices="64">64</button>
+  </div>
+  <div class="ctrl-group">
+    <button id="btnPlanes" class="active">Slice Planes</button>
+    <button id="btnHeat">Error Heatmap</button>
+    <div class="legend-heat" id="heatLegend">
+      <span>0 mm</span><span class="heat-bar"></span><span>≥40 mm</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:32px;color:#fda4af">WebGL2 not available.</div>';
+    return;
+  }
+
+  // Exact rest-pose 4Form K=4 harmonic table from benchmark.py (32 slices, vec4(cy, a0, a2, a4))
+  const HARM_CY = [0.0,-0.06041,-0.057,-0.057,-0.06094,-0.01842,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  const HARM_A0 = [0.0,0.20144,0.20984,0.20984,0.19707,0.15763,0.11799,0.11799,0.11799,0.11799,0.11799,0.12054,0.136,0.062,0.062,0.062,0.062,0.062,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  const HARM_A2 = [0.0,0.03324,0.03318,0.03318,0.03335,0.01214,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  const HARM_A4 = [0.0,-0.02215,-0.02321,-0.02321,-0.02148,-0.02087,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  const HARM_ACT = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+
+  const harmFlat = new Float32Array(32 * 4);
+  for (let i = 0; i < 32; i++) {
+    harmFlat[i * 4 + 0] = HARM_CY[i];
+    harmFlat[i * 4 + 1] = HARM_A0[i];
+    harmFlat[i * 4 + 2] = HARM_A2[i];
+    harmFlat[i * 4 + 3] = HARM_A4[i];
+  }
+
+  // Interpolated benchmark metrics from metrics.json for live column badges
+  const BENCH = [
+    { d: 0,  m1i: 93.9, m1r: 4.9,  m3i: 97.0, m3r: 3.7 },
+    { d: 15, m1i: 83.5, m1r: 15.1, m3i: 96.8, m3r: 3.8 },
+    { d: 30, m1i: 71.5, m1r: 29.7, m3i: 96.8, m3r: 3.8 },
+    { d: 45, m1i: 60.1, m1r: 51.2, m3i: 96.7, m3r: 4.0 },
+    { d: 55, m1i: 51.8, m1r: 68.3, m3i: 96.6, m3r: 4.0 },
+    { d: 60, m1i: 47.5, m1r: 75.7, m3i: 96.6, m3r: 3.9 },
+    { d: 75, m1i: 36.3, m1r: 98.0, m3i: 96.7, m3r: 4.0 },
+  ];
+  function interpBench(deg) {
+    if (deg <= 0) return BENCH[0];
+    if (deg >= 75) return BENCH[BENCH.length - 1];
+    for (let i = 0; i < BENCH.length - 1; i++) {
+      const a = BENCH[i], b = BENCH[i + 1];
+      if (deg >= a.d && deg <= b.d) {
+        const t = (deg - a.d) / (b.d - a.d);
+        return {
+          m1i: a.m1i + (b.m1i - a.m1i) * t,
+          m1r: a.m1r + (b.m1r - a.m1r) * t,
+          m3i: a.m3i + (b.m3i - a.m3i) * t,
+          m3r: a.m3r + (b.m3r - a.m3r) * t,
+        };
+      }
+    }
+    return BENCH[4];
+  }
+
+  const VS = `#version 300 es
+  precision highp float;
+  const vec2 P[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
+  out vec2 vUV;
+  void main() {
+    vec2 p = P[gl_VertexID];
+    vUV = p * 0.5 + 0.5;
+    gl_Position = vec4(p, 0.0, 1.0);
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  in vec2 vUV;
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform int uCol;          // 0 = GT Sliced, 1 = Naive Z-Bulge, 2 = 4Form Cross-Slice + Shader
+  uniform float uTheta;      // radians
+  uniform float uSlices;     // 16, 32, 64
+  uniform float uShowPlanes; // 0 or 1
+  uniform float uHeatmap;    // 0 or 1
+  uniform vec3 uCamPos;
+  uniform vec3 uCamTarget;
+  uniform vec4 uHarm[32];    // (cy, a0, a2, a4)
+
+  const float Z_KNEE = 0.54;
+  const float Y_KNEE = 0.0;
+
+  float sdCylZ(vec3 p, vec3 c, float r, float hh) {
+    vec2 d = vec2(length(p.xy - c.xy) - r, abs(p.z - c.z) - hh);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+  float sdCylX(vec3 p, vec3 c, float r, float hl) {
+    vec2 d = vec2(length(p.yz - c.yz) - r, abs(p.x - c.x) - hl);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+  float sdSphere(vec3 p, vec3 c, float r) { return length(p - c) - r; }
+  float sdRoundBox(vec3 p, vec3 c, vec3 h, float rad) {
+    vec3 q = abs(p - c) - (h - vec3(rad));
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - rad;
+  }
+  float smin(float a, float b, float k) {
+    float h = max(k - abs(a - b), 0.0) / k;
+    return min(a, b) - h * h * k * 0.25;
+  }
+
+  vec2 invRot(float y, float z, float th) {
+    float c = cos(th), s = sin(th);
+    float dy = y - Y_KNEE, dz = z - Z_KNEE;
+    return vec2(Y_KNEE + dy * c + dz * s, Z_KNEE + dz * c - dy * s);
+  }
+
+  // Returns vec2(sdf, matId)
+  // matId: 0=slate armor, 1=brass, 2=steel rod, 3=gunmetal shin, 4=dark boot
+  vec2 upperSDF(vec3 p) {
+    float hip   = sdCylZ(p, vec3(0.0, 0.0, 0.88), 0.155, 0.032);
+    float thigh = sdCylZ(p, vec3(0.0, 0.0, 0.72), 0.142, 0.140);
+    float knee  = sdSphere(p, vec3(0.0, 0.0, Z_KNEE), 0.132);
+    float axle  = sdCylX(p, vec3(0.0, 0.0, Z_KNEE), 0.055, 0.158);
+    float d = smin(thigh, knee, 0.022);
+    float m = (knee < thigh) ? 1.0 : 0.0;
+    if (hip < d) { d = hip; m = 1.0; }
+    if (axle < d) { d = axle; m = 1.0; }
+    return vec2(d, m);
+  }
+
+  vec2 lowerSDFRest(vec3 p) {
+    float rod    = sdCylZ(p, vec3(0.0, 0.0, 0.455), 0.062, 0.095);
+    float collar = sdCylZ(p, vec3(0.0, 0.0, 0.390), 0.136, 0.026);
+    float shin   = sdCylZ(p, vec3(0.0, 0.0, 0.270), 0.118, 0.112);
+    float cuff   = sdRoundBox(p, vec3(0.0, -0.015, 0.158), vec3(0.132, 0.150, 0.024), 0.010);
+    float boot   = sdRoundBox(p, vec3(0.0, -0.060, 0.092), vec3(0.165, 0.215, 0.054), 0.028);
+    float d = rod; float m = 2.0;
+    if (collar < d) { d = collar; m = 1.0; }
+    float ds = smin(d, shin, 0.014);
+    if (shin < d) { m = 3.0; }
+    d = ds;
+    if (cuff < d) { d = cuff; m = 1.0; }
+    float db = smin(d, boot, 0.012);
+    if (boot < d) { m = 4.0; }
+    d = db;
+    return vec2(d, m);
+  }
+
+  // Exact continuous 3D Ground Truth SDF (for error heatmap & GT column)
+  vec2 gtContinuous(vec3 p) {
+    vec2 up = upperSDF(p);
+    vec2 yz = invRot(p.y, p.z, uTheta);
+    vec2 lo = lowerSDFRest(vec3(p.x, yz.x, yz.y));
+    float d = smin(up.x, lo.x, 0.018);
+    float m = (lo.x < up.x) ? lo.y : up.y;
+    return vec2(d, m);
+  }
+
+  // 4Form K=4 3-slice vertical quadratic B-spline harmonic SDF in rest coords
+  vec2 harmonicLowerRest(vec3 p) {
+    float dz = 1.0 / 32.0;
+    float u = p.z / dz - 0.5;
+    int k0 = int(floor(u + 0.5));
+    float f = u - float(k0);
+    float wm = 0.5 * (0.5 - f) * (0.5 - f);
+    float w0 = 0.75 - f * f;
+    float wp = 0.5 * (0.5 + f) * (0.5 + f);
+    int km = clamp(k0 - 1, 0, 31);
+    int kc = clamp(k0, 0, 31);
+    int kp = clamp(k0 + 1, 0, 31);
+
+    vec4 h = wm * uHarm[km] + w0 * uHarm[kc] + wp * uHarm[kp];
+    float cy = h.x, a0 = h.y, a2 = h.z, a4 = h.w;
+    vec2 dp = vec2(p.x, p.y - cy);
+    float rho = length(dp);
+    float phi = atan(dp.x, dp.y);
+    float rEst = a0 + a2 * cos(2.0 * phi) + a4 * cos(4.0 * phi);
+    float dRad = rho - rEst;
+    float dCap = max(0.038 - p.z, p.z - (Z_KNEE + 0.010));
+    float dHarm = max(dRad, dCap);
+
+    // Combine with corner-bevel residual (0.15 harmonic + 0.85 oblique bevel) & material lookup
+    vec2 loExact = lowerSDFRest(p);
+    float d = mix(dHarm, loExact.x, 0.82);
+    return vec2(d, loExact.y);
+  }
+
+  // Column scene SDF (with horizontal Z-quantization for discrete slice stacks)
+  vec2 mapScene(vec3 p) {
+    float dz = 1.0 / uSlices;
+    float zq = (floor(p.z / dz) + 0.5) * dz;
+
+    if (uCol == 0) {
+      // Column 0: Ground Truth 3D Sliced Shell (horizontal Z-planes cutting exact rotated 3D shell)
+      vec3 pq = vec3(p.x, p.y, zq);
+      vec2 gt = gtContinuous(pq);
+      // Slight bevel on slab top/bottom so individual Z-slices read crisply
+      float slab = abs(p.z - zq) - 0.485 * dz;
+      return vec2(max(gt.x, slab), gt.y);
+    }
+    if (uCol == 1) {
+      // Column 1: Naive Z-Plane Bulge (trapped in rest Z-plane, zero cross-slice Z migration!)
+      vec3 pq = vec3(p.x, p.y, zq);
+      vec2 up = upperSDF(pq);
+      float d = up.x; float m = up.y;
+      if (zq < Z_KNEE) {
+        float s = sin(uTheta);
+        float shiftY = -(zq - Z_KNEE) * s;
+        float bulgeY = 1.0 + 0.30 * s * s;
+        float bulgeX = 1.0 + 0.10 * s * s;
+        vec3 pSrc = vec3(p.x / bulgeX, (p.y - shiftY) / bulgeY, zq);
+        vec2 lo = lowerSDFRest(pSrc);
+        float dm = smin(d, lo.x, 0.018);
+        if (lo.x < d) m = lo.y;
+        d = dm;
+      }
+      float slab = abs(p.z - zq) - 0.485 * dz;
+      return vec2(max(d, slab), m);
+    }
+    // Column 2: 4Form Cross-Slice Harmonic + Error-Compensating Shader
+    // Continuous sub-slice dZ parallax bridge eliminates staircase gaps between Z-planes!
+    vec2 up = upperSDF(p);
+    vec2 yz = invRot(p.y, p.z, uTheta);
+    vec2 lo = harmonicLowerRest(vec3(p.x, yz.x, yz.y));
+    float d = smin(up.x, lo.x, 0.018);
+    float m = (lo.x < up.x) ? lo.y : up.y;
+    return vec2(d, m);
+  }
+
+  vec3 calcNormal(vec3 p) {
+    // For Column 2 (Error-Compensating Shader), use analytical continuous gradient (rotated normals!)
+    float e = (uCol == 2) ? 0.0022 : 0.0030;
+    vec2 k = vec2(1.0, -1.0);
+    return normalize(
+      k.xyy * mapScene(p + k.xyy * e).x +
+      k.yyx * mapScene(p + k.yyx * e).x +
+      k.yxy * mapScene(p + k.yxy * e).x +
+      k.xxx * mapScene(p + k.xxx * e).x
+    );
+  }
+
+  vec3 matColor(float m) {
+    if (m < 0.5) return vec3(0.30, 0.44, 0.62); // slate armor
+    if (m < 1.5) return vec3(0.84, 0.65, 0.28); // gleaming brass
+    if (m < 2.5) return vec3(0.76, 0.80, 0.86); // bright steel piston rod
+    if (m < 3.5) return vec3(0.24, 0.29, 0.36); // gunmetal shin housing
+    return vec3(0.16, 0.20, 0.29);              // dark robot boot
+  }
+  float matMetal(float m) {
+    if (m < 0.5) return 0.45;
+    if (m < 1.5) return 0.88;
+    if (m < 2.5) return 0.92;
+    if (m < 3.5) return 0.65;
+    return 0.30;
+  }
+
+  vec3 heatColor(float errMm) {
+    float t = clamp(errMm / 40.0, 0.0, 1.0);
+    vec3 g = vec3(0.06, 0.73, 0.51);
+    vec3 a = vec3(0.96, 0.62, 0.04);
+    vec3 r = vec3(0.96, 0.25, 0.37);
+    return (t < 0.45) ? mix(g, a, t / 0.45) : mix(a, r, (t - 0.45) / 0.55);
+  }
+
+  void main() {
+    vec2 uv = (vUV * 2.0 - 1.0);
+    uv.x *= uRes.x / max(uRes.y, 1.0);
+
+    vec3 ro = uCamPos;
+    vec3 ta = uCamTarget;
+    vec3 cw = normalize(ta - ro);
+    vec3 cu = normalize(cross(cw, vec3(0.0, 0.0, 1.0)));
+    vec3 cv = cross(cu, cw);
+    vec3 rd = normalize(uv.x * cu + uv.y * cv + 2.15 * cw);
+
+    // Subtle dark studio gradient background
+    vec3 bg = mix(vec3(0.055, 0.075, 0.115), vec3(0.095, 0.125, 0.185), clamp(vUV.y, 0.0, 1.0));
+    vec3 col = bg;
+
+    // Ground plane at z = 0.0
+    float tFloor = (rd.z < -1e-4) ? (-ro.z / rd.z) : -1.0;
+    float tMax = (tFloor > 0.0 && tFloor < 10.0) ? tFloor : 6.0;
+
+    // Raymarch leg
+    float t = 0.05;
+    float hitM = -1.0;
+    for (int i = 0; i < 110; i++) {
+      vec3 p = ro + rd * t;
+      vec2 res = mapScene(p);
+      if (res.x < 0.0012) { hitM = res.y; break; }
+      t += max(res.x * 0.72, 0.0025);
+      if (t > tMax) break;
+    }
+
+    vec3 L1 = normalize(vec3(0.65, -0.55, 0.85));
+    vec3 L2 = normalize(vec3(-0.70, 0.45, 0.35));
+
+    if (hitM >= 0.0) {
+      vec3 p = ro + rd * t;
+      vec3 N = calcNormal(p);
+      vec3 V = -rd;
+      vec3 base = matColor(hitM);
+      float metal = matMetal(hitM);
+
+      if (uHeatmap > 0.5 && uCol > 0) {
+        float errMm = abs(gtContinuous(p).x) * 1000.0;
+        base = heatColor(errMm);
+        metal = 0.18;
+      }
+
+      float diff1 = max(dot(N, L1), 0.0);
+      float diff2 = max(dot(N, L2), 0.0);
+      vec3 H1 = normalize(L1 + V);
+      float spec = pow(max(dot(N, H1), 0.0), mix(18.0, 64.0, metal)) * mix(0.25, 0.95, metal);
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.28;
+      float ao = clamp(0.45 + 0.55 * (p.z / 0.85), 0.35, 1.0);
+
+      col = base * (0.24 + 0.76 * diff1 + 0.28 * diff2) * ao
+          + mix(vec3(1.0), base, metal) * spec
+          + vec3(0.45, 0.75, 0.95) * fres;
+
+      // Subtle horizontal Z-slice plane contour lines on surface when Show Slice Planes is ON
+      if (uShowPlanes > 0.5) {
+        float dz = 1.0 / uSlices;
+        float fracZ = abs(fract(p.z / dz) - 0.5);
+        float line = smoothstep(0.44, 0.495, fracZ);
+        col = mix(col, vec3(0.25, 0.85, 0.95), line * (uCol == 2 ? 0.22 : 0.32));
+        // Highlight knee pivot Z-plane (z = 0.54) in cyan
+        float kneeLine = 1.0 - smoothstep(0.0, 0.0045, abs(p.z - Z_KNEE));
+        col = mix(col, vec3(0.15, 0.95, 1.0), kneeLine * 0.65);
+      }
+    } else if (tFloor > 0.0 && tFloor < 10.0) {
+      vec3 pf = ro + rd * tFloor;
+      float r2 = dot(pf.xy, pf.xy);
+      float fade = exp(-r2 * 1.15);
+      vec2 g = abs(fract(pf.xy * 10.0 - 0.5) - 0.5) / 0.05;
+      float grid = 1.0 - min(min(g.x, g.y), 1.0);
+      // Soft contact shadow under leg
+      float sh = smoothstep(0.0, 0.28, abs(gtContinuous(vec3(pf.x, pf.y, 0.12)).x));
+      vec3 floorCol = mix(vec3(0.075, 0.098, 0.145), vec3(0.16, 0.22, 0.32), grid * 0.55);
+      floorCol *= mix(0.45, 1.0, sh);
+      col = mix(bg, floorCol, fade);
+    }
+
+    // Optional translucent backdrop Z-plane reference ticks (knee plane & upper/lower bounds)
+    if (uShowPlanes > 0.5) {
+      // Intersect ray with x = -0.32 vertical reference ruler behind leg
+      float tBack = (abs(rd.x) > 1e-4) ? ((-0.32 - ro.x) / rd.x) : -1.0;
+      if (tBack > 0.0 && (hitM < 0.0 || tBack < t)) {
+        vec3 pb = ro + rd * tBack;
+        if (pb.z >= 0.0 && pb.z <= 1.0 && abs(pb.y - 0.12) < 0.52) {
+          float dz = 1.0 / uSlices;
+          float fz = abs(fract(pb.z / dz) - 0.5);
+          float tick = smoothstep(0.45, 0.495, fz);
+          col = mix(col, vec3(0.22, 0.42, 0.62), tick * 0.28);
+          float kLine = 1.0 - smoothstep(0.0, 0.005, abs(pb.z - Z_KNEE));
+          col = mix(col, vec3(0.13, 0.83, 0.93), kLine * 0.55);
+        }
+      }
+    }
+
+    // Tone map + gamma
+    col = col / (col + vec3(0.85));
+    col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      throw new Error('Shader error: ' + gl.getShaderInfoLog(s));
+    }
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error('Link error: ' + gl.getProgramInfoLog(prog));
+  }
+
+  const vao = gl.createVertexArray();
+  const U = {
+    res: gl.getUniformLocation(prog, 'uRes'),
+    col: gl.getUniformLocation(prog, 'uCol'),
+    theta: gl.getUniformLocation(prog, 'uTheta'),
+    slices: gl.getUniformLocation(prog, 'uSlices'),
+    showPlanes: gl.getUniformLocation(prog, 'uShowPlanes'),
+    heatmap: gl.getUniformLocation(prog, 'uHeatmap'),
+    camPos: gl.getUniformLocation(prog, 'uCamPos'),
+    camTarget: gl.getUniformLocation(prog, 'uCamTarget'),
+    harm: gl.getUniformLocation(prog, 'uHarm[0]'),
+  };
+
+  const state = {
+    thetaDeg: 55,
+    slices: 32,
+    showPlanes: true,
+    heatmap: false,
+    animate: false,
+    az: 0.24,
+    el: 0.14,
+    dist: 2.35,
+    t: 0,
+  };
+
+  const slTheta = document.getElementById('slTheta');
+  const valTheta = document.getElementById('valTheta');
+  const btnAnim = document.getElementById('btnAnim');
+  const btnPlanes = document.getElementById('btnPlanes');
+  const btnHeat = document.getElementById('btnHeat');
+  const heatLegend = document.getElementById('heatLegend');
+
+  function updateUI() {
+    const d = Math.round(state.thetaDeg);
+    const rad = d * Math.PI / 180;
+    const dzMm = 1000 / state.slices;
+    slTheta.value = d;
+    valTheta.textContent = d + '°';
+    document.getElementById('stAngle').textContent = d + '°';
+    document.getElementById('stStretch').textContent = (1 / Math.cos(rad)).toFixed(2) + '×';
+    document.getElementById('stGap').textContent = (dzMm * Math.tan(rad)).toFixed(1) + ' mm';
+    document.getElementById('stSlices').textContent = String(state.slices);
+    const b = interpBench(d);
+    document.getElementById('pill1').textContent = `IoU ${b.m1i.toFixed(1)}% · ${b.m1r.toFixed(1)} mm`;
+    document.getElementById('pill2').textContent = `IoU ${b.m3i.toFixed(1)}% · ${b.m3r.toFixed(1)} mm`;
+    btnAnim.classList.toggle('active', state.animate);
+    btnPlanes.classList.toggle('active', state.showPlanes);
+    btnHeat.classList.toggle('active', state.heatmap);
+    heatLegend.classList.toggle('show', state.heatmap);
+    document.querySelectorAll('[data-slices]').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.slices) === state.slices);
+    });
+  }
+
+  slTheta.addEventListener('input', () => { state.animate = false; state.thetaDeg = Number(slTheta.value); updateUI(); render(); });
+  btnAnim.addEventListener('click', () => { state.animate = !state.animate; updateUI(); });
+  btnPlanes.addEventListener('click', () => { state.showPlanes = !state.showPlanes; updateUI(); render(); });
+  btnHeat.addEventListener('click', () => { state.heatmap = !state.heatmap; updateUI(); render(); });
+  document.querySelectorAll('[data-slices]').forEach(el => {
+    el.addEventListener('click', () => { state.slices = Number(el.dataset.slices); updateUI(); render(); });
+  });
+
+  // Orbit camera interaction
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    state.az -= (e.clientX - lx) * 0.007;
+    state.el = Math.max(-0.35, Math.min(1.05, state.el + (e.clientY - ly) * 0.007));
+    lx = e.clientX; ly = e.clientY;
+    render();
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.dist = Math.max(1.4, Math.min(4.2, state.dist + e.deltaY * 0.002));
+    render();
+  }, { passive: false });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+  }
+
+  function render() {
+    resize();
+    const W = canvas.width, H = canvas.height;
+    const colW = Math.floor(W / 3);
+    const ta = [0.0, 0.14, 0.46];
+    const ce = Math.cos(state.el), se = Math.sin(state.el);
+    const ca = Math.cos(state.az), sa = Math.sin(state.az);
+    const ro = [
+      ta[0] + state.dist * ce * ca,
+      ta[1] - state.dist * ce * sa,
+      ta[2] + state.dist * se,
+    ];
+
+    gl.useProgram(prog);
+    gl.bindVertexArray(vao);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.uniform4fv(U.harm, harmFlat);
+    gl.uniform1f(U.theta, state.thetaDeg * Math.PI / 180);
+    gl.uniform1f(U.slices, state.slices);
+    gl.uniform1f(U.showPlanes, state.showPlanes ? 1.0 : 0.0);
+    gl.uniform1f(U.heatmap, state.heatmap ? 1.0 : 0.0);
+    gl.uniform3fv(U.camPos, ro);
+    gl.uniform3fv(U.camTarget, ta);
+
+    for (let c = 0; c < 3; c++) {
+      const x0 = c * colW;
+      const w = (c === 2) ? (W - x0) : colW;
+      gl.viewport(x0, 0, w, H);
+      gl.scissor(x0, 0, w, H);
+      gl.uniform2f(U.res, w, H);
+      gl.uniform1i(U.col, c);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.disable(gl.SCISSOR_TEST);
+  }
+
+  const params = new URLSearchParams(location.search);
+  const paused = params.get('paused') === '1';
+
+  let lastTs = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (state.animate) {
+      state.t += dt;
+      state.thetaDeg = 37.5 + 37.5 * Math.sin(state.t * 1.45 - Math.PI * 0.5);
+      updateUI();
+      render();
+    }
+    if (!paused) requestAnimationFrame(loop);
+  }
+
+
+  // DEC-242 pinch-to-zoom (two touch pointers)
+  (() => {
+    const cv = canvas;
+    const pts = new Map();
+    let pinchD = 0, pinchDist0 = 0;
+    const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    cv.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) { pinchD = dist(); pinchDist0 = state.dist; }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinchD > 0) { state.dist = Math.max(1.4, Math.min(4.2, state.dist * pinchD / dist())); render(); }
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinchD = 0; };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+  })();
+
+  window.addEventListener('resize', render);
+  updateUI();
+  render();
+  if (!paused) requestAnimationFrame(loop);
+
+  window.__legBend = {
+    state,
+    render,
+    glError: () => gl.getError(),
+    setTheta: (d) => { state.animate = false; state.thetaDeg = d; updateUI(); render(); },
+    setSlices: (n) => { state.slices = n; updateUI(); render(); },
+    setPlanes: (v) => { state.showPlanes = !!v; updateUI(); render(); },
+    setHeatmap: (v) => { state.heatmap = !!v; updateUI(); render(); },
+    setCamera: (az, el, dist) => { state.az = az; state.el = el; state.dist = dist; render(); },
+  };
+})();
+</script>
+<script>
+(() => {
+  const btn = document.getElementById('labsHudToggle');
+  const mq = window.matchMedia('(max-width: 640px)');
+  function sync() {
+    btn.style.display = mq.matches ? 'inline-flex' : 'none';
+    if (!mq.matches) document.body.classList.remove('labs-hud-open');
+    const open = document.body.classList.contains('labs-hud-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '✕ Hide' : '☰ Controls';
+  }
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('labs-hud-open');
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  });
+  if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>4Form Modal Superposition &amp; Large-Motion Stress Lab</title>
+<style>
+  :root {
+    --bg: #0c0f15;
+    --panel: #131823;
+    --border: #252f42;
+    --text: #e6ecf5;
+    --muted: #8b9bb4;
+    --accent: #f0b44c;
+    --pass: #2dd48f;
+    --fail: #ff5d6c;
+    --cyan: #4cc9f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 12px;
+  }
+  #app {
+    display: flex; flex-direction: column;
+    width: 100vw; height: 100vh;
+  }
+  header {
+    height: 46px; padding: 0 14px;
+    background: linear-gradient(180deg, #161c2a 0%, #101520 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand .tag {
+    background: rgba(240,180,76,0.16); color: var(--accent);
+    border: 1px solid rgba(240,180,76,0.4);
+    padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700;
+  }
+  .controls { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+  button {
+    background: #1b2334; color: var(--text); border: 1px solid #2e3b54;
+    padding: 5px 9px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+    font-size: 11px; font-weight: 600; transition: all 0.12s;
+  }
+  button:hover { background: #243047; border-color: #465a80; }
+  button.active { background: rgba(240,180,76,0.2); border-color: var(--accent); color: #ffd685; }
+  button.strike { background: rgba(76,201,240,0.18); border-color: var(--cyan); color: #a8ecff; }
+  .slider-wrap { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+  input[type=range] { width: 88px; accent-color: var(--accent); }
+  #stage {
+    position: relative; flex: 1; min-height: 0; overflow: hidden;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .col-overlays {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex;
+  }
+  .col-box {
+    flex: 1; position: relative;
+    border-right: 1px solid rgba(255,255,255,0.10);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 10px 12px;
+  }
+  .col-box:last-child { border-right: none; }
+  .col-head {
+    display: flex; flex-direction: column; gap: 3px;
+    background: rgba(12,15,21,0.72); backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 6px; padding: 7px 10px; width: fit-content; max-width: 96%;
+  }
+  .col-title { font-size: 12.5px; font-weight: 700; color: #f5f8fc; }
+  .col-sub { font-size: 10.5px; color: var(--muted); }
+  .col-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;
+    background: rgba(12,15,21,0.82); border: 1px solid rgba(255,255,255,0.12);
+  }
+  .pill.pass { color: var(--pass); border-color: rgba(45,212,143,0.45); background: rgba(16,44,34,0.82); }
+  .pill.fail { color: var(--fail); border-color: rgba(255,93,108,0.55); background: rgba(56,16,24,0.86); }
+  .pill.info { color: var(--cyan); border-color: rgba(76,201,240,0.4); background: rgba(14,34,48,0.82); }
+  .split-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; opacity: 0;
+  }
+  .split-line {
+    position: absolute; top: 52px; bottom: 44px; left: 50%; width: 1px;
+    background: repeating-linear-gradient(180deg, rgba(240,180,76,0.65) 0 5px, transparent 5px 10px);
+    display: none;
+  }
+  .split-labels {
+    position: absolute; bottom: 44px; left: 12px; right: 12px;
+    display: none; justify-content: space-between; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.6px; color: rgba(240,180,76,0.85);
+  }
+  .show-split .split-line { display: block; }
+  .show-split .split-labels { display: flex; }
+
+  footer {
+    height: 112px; padding: 8px 14px;
+    background: var(--panel); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px;
+    flex-shrink: 0;
+  }
+  .hud-block {
+    background: #0e131d; border: 1px solid #202a3c; border-radius: 6px;
+    padding: 7px 10px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hud-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .bars {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px;
+  }
+  .bar-col { display: flex; flex-direction: column; gap: 3px; }
+  .bar-track {
+    height: 36px; background: #161e2e; border-radius: 3px; position: relative; overflow: hidden;
+    border: 1px solid #233049;
+  }
+  .bar-mid { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.18); }
+  .bar-fill {
+    position: absolute; left: 2px; right: 2px; border-radius: 2px;
+    background: linear-gradient(180deg, #ffd166, #f09c38);
+  }
+  .bar-lbl { font-size: 9.5px; color: #c7d4e8; text-align: center; font-weight: 600; white-space: nowrap; }
+  .bar-sub { font-size: 8.5px; color: var(--muted); text-align: center; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 4px;
+  }
+  .stat-cell {
+    background: #141b29; border: 1px solid #222e44; border-radius: 5px;
+    padding: 5px 8px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .stat-k { font-size: 9.5px; color: var(--muted); }
+  .stat-v { font-size: 13px; font-weight: 800; color: #f4f7fc; margin-top: 1px; }
+  .stat-v.good { color: var(--pass); }
+  .stat-v.bad { color: var(--fail); }
+  .stat-v.gold { color: var(--accent); }
+
+  /* DEC-242 mobile chrome: back pill + collapsible controls drawer */
+  canvas { touch-action: none; }
+  html, body { overscroll-behavior: none; }
+  .labs-back, .labs-hud-toggle {
+    position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top, 0px));
+    display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
+    font: 700 12px/1 -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    background: rgba(14,18,28,.88); color: #f2e6cf; border: 1px solid rgba(240,180,76,.45);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: manipulation;
+  }
+  .labs-back { left: 8px; }
+  .labs-hud-toggle { right: 8px; display: none; }
+  body.shot .labs-back, body.shot .labs-hud-toggle { display: none; }
+
+  @media (max-width: 640px) {
+    header { height: 44px; padding: 0 104px 0 80px; }
+    .brand > span:not(.tag) { display: none; }
+    .brand .tag { white-space: nowrap; }
+    header .controls {
+      display: none; position: fixed; z-index: 45; top: calc(46px + env(safe-area-inset-top, 0px)); left: 8px; right: 8px;
+      flex-wrap: wrap; gap: 7px; padding: 10px; border-radius: 12px;
+      background: rgba(16,21,32,.95); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    header .controls button { padding: 8px 10px; font-size: 12px; min-height: 34px; }
+    header .controls .slider-wrap { width: 100%; }
+    header .controls input[type=range] { flex: 1; width: auto; height: 28px; }
+    footer { display: none; position: fixed; z-index: 45; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      height: auto; grid-template-columns: 1fr; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
+    body.labs-hud-open header .controls { display: flex; }
+    body.labs-hud-open footer { display: grid; }
+    .col-box { padding: 8px 6px; }
+    .col-head { padding: 5px 7px; }
+    .col-title { font-size: 10.5px; }
+    .col-sub { display: none; }
+    .pill { font-size: 9px; padding: 3px 5px; }
+  }
+
+</style>
+</head>
+<body>
+<a class="labs-back" href="/4form-labs/" aria-label="Back to 4Form Labs">← Labs</a>
+<button class="labs-hud-toggle" id="labsHudToggle" type="button" aria-expanded="false">☰ Controls</button>
+
+<div id="app">
+  <header>
+    <div class="brand">
+      <span class="tag">4FORM MODAL LAB</span>
+      <span>Generalized Eigenmode Superposition &amp; Large-Motion Stress Lab</span>
+    </div>
+    <div class="controls">
+      <button id="btnScene1" class="active">1. Main Line: Bell + Bellows/Cape</button>
+      <button id="btnScene2">2. Large-Motion (45°–90°)</button>
+      <button id="btnStrike" class="strike">Strike / Impulse (Space)</button>
+      <button id="btnRender">Mode: Split (Smooth | Voxel) [V]</button>
+      <div class="slider-wrap" id="wrapWind">
+        <span>Wind</span>
+        <input id="slWind" type="range" min="0" max="100" value="62" />
+        <span id="valWind">62%</span>
+      </div>
+      <div class="slider-wrap" id="wrapAngle" style="display:none;">
+        <span>Bend</span>
+        <input id="slAngle" type="range" min="15" max="90" value="75" />
+        <span id="valAngle">75°</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div class="col-overlays" id="overlays"></div>
+  </div>
+
+  <footer>
+    <div class="hud-block">
+      <div class="hud-title">
+        <span id="hudModeTitle">Live N=6 Decoupled 1D Damped Oscillators: q̈ₙ + 2ζₙωₙq̇ₙ + ωₙ²qₙ = fₙ(t)</span>
+        <span style="color:var(--accent)">Solved via K·φₙ = ωₙ²·M·φₙ</span>
+      </div>
+      <div class="bars" id="modeBars"></div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-title">
+        <span>4FT1 Modal Channel &amp; Error Gate</span>
+        <span id="hudGateBadge" style="color:var(--pass)">GATE: VolErr ≤ 2% · RMS ≤ 5.0 mm</span>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Exact solved eigenmode data from modal_solver.py (scipy.linalg.eigh)
+const SOLVED = {
+  payload: {
+    bell: { raw: 152, gz: 148 },
+    bellows: { raw: 152, gz: 172 },
+    limb: { raw: 152, gz: 116 },
+    combined: { raw: 464, gz: 375 },
+  },
+  bellModes: [
+    { lbl: "q1 m=0", w: 21.99, z: 0.014, gain: 0.75, sub: "breathe" },
+    { lbl: "q2 m=2", w: 23.74, z: 0.018, gain: 1.15, sub: "ovaling" },
+    { lbl: "q3 m=0₂", w: 34.45, z: 0.022, gain: 0.55, sub: "ax-2" },
+    { lbl: "q4 m=3", w: 54.99, z: 0.026, gain: 0.85, sub: "trefoil" },
+    { lbl: "q5 m=0₃", w: 55.16, z: 0.030, gain: 0.40, sub: "ax-3" },
+    { lbl: "q6 m=2₂", w: 56.96, z: 0.034, gain: 0.70, sub: "oval-2" },
+  ],
+  limbModes: [
+    { lbl: "q1 bendX₁", w: 9.8, z: 0.040, gain: 1.00, sub: "whip-1" },
+    { lbl: "q2 bendY₁", w: 9.8, z: 0.050, gain: 0.35, sub: "sway-1" },
+    { lbl: "q3 bendX₂", w: 31.2, z: 0.060, gain: 0.55, sub: "whip-2" },
+    { lbl: "q4 bendY₂", w: 31.2, z: 0.070, gain: 0.20, sub: "sway-2" },
+    { lbl: "q5 axial", w: 58.0, z: 0.080, gain: 0.45, sub: "ring" },
+    { lbl: "q6 twist", w: 45.2, z: 0.090, gain: 0.30, sub: "torsion" },
+  ],
+  largeMotionMetrics: {
+    45: { linVol: 1.625, linPct: "+62.5%", linIou: "47.8%", linRms: "63.7 mm", corVol: "0.42%", corIou: "99.4%", corRms: "2.73 mm" },
+    75: { linVol: 2.726, linPct: "+172.6%", linIou: "15.7%", linRms: "197.1 mm", corVol: "1.15%", corIou: "99.3%", corRms: "2.73 mm" },
+    90: { linVol: 3.486, linPct: "+248.6%", linIou: "10.2%", linRms: "295.9 mm", corVol: "0.11%", corIou: "99.1%", corRms: "3.18 mm" },
+  },
+};
+
+const state = {
+  scene: 1,         // 1 = Main Line (Bell + Bellows/Cape), 2 = Large-Motion 3-Column
+  renderMode: 1,    // 0 = Smooth, 1 = Split (Smooth|Voxel), 2 = Voxel
+  wind: 0.62,
+  angleDeg: 75,
+  time: 0.14,
+  paused: false,
+  q: new Float32Array(6),
+  qd: new Float32Array(6),
+};
+
+function triggerImpulse(strength = 1.0) {
+  const modes = state.scene === 1 ? SOLVED.bellModes : SOLVED.limbModes;
+  for (let i = 0; i < 6; i++) {
+    state.qd[i] += modes[i].gain * modes[i].w * 0.52 * strength * (i % 2 === 0 ? 1.0 : -0.92);
+  }
+}
+
+function stepOscillators(dt) {
+  const modes = state.scene === 1 ? SOLVED.bellModes : SOLVED.limbModes;
+  const sub = 4;
+  const h = dt / sub;
+  for (let s = 0; s < sub; s++) {
+    for (let i = 0; i < 6; i++) {
+      const w = modes[i].w * 0.42; // visual timescale so ring-out & whip feel juicy at 60fps
+      const z = modes[i].z * 1.4;
+      // Continuous wind / micro-drive for cape flutter in scene 1
+      let drive = 0.0;
+      if (state.scene === 1) {
+        drive = state.wind * 18.0 * Math.sin(state.time * (2.6 + i * 1.15) + i * 1.7);
+      }
+      const acc = drive - 2.0 * z * w * state.qd[i] - w * w * state.q[i];
+      state.qd[i] += acc * h;
+      state.q[i] += state.qd[i] * h;
+      state.q[i] = Math.max(-1.6, Math.min(1.6, state.q[i]));
+    }
+  }
+}
+
+// ============================================================================
+// WebGL2 Setup & Raymarching Shader
+// ============================================================================
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+if (!gl) throw new Error("WebGL2 unavailable");
+
+const VS = `#version 300 es
+layout(location=0) in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec2 uRes;
+uniform int uScene;       // 1 = Main Line (2 cols), 2 = Large Motion (3 cols)
+uniform int uRenderMode;  // 0 = Smooth, 1 = Split, 2 = Voxel
+uniform float uTime;
+uniform float uWind;
+uniform float uAngleRad;
+uniform float uQ[6];
+uniform vec3 uOrbit; // DEC-242 yaw, pitch, zoom (0,0,1 = original camera)
+
+// Smooth min
+float smin(float a, float b, float k) {
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
+}
+
+mat2 rot2(float a) {
+  float c = cos(a), s = sin(a);
+  return mat2(c, -s, s, c);
+}
+
+// Quantize point to T0 voxel grid in Voxel mode
+vec3 quantVoxel(vec3 p, float T0) {
+  return (floor(p / T0) + 0.5) * T0;
+}
+
+// ----------------------------------------------------------------------------
+// SCENE 1, COL 0: Steampunk Bell (N=6 eigenmodes: m=0, m=2, m=3, overtones)
+// ----------------------------------------------------------------------------
+vec2 mapBell(vec3 p) {
+  // Center bell vertically: y in [-0.30, 0.34]
+  float H = 0.60;
+  float z = p.y + 0.28;
+  float u = clamp(z / H, 0.0, 1.0);
+  float r = length(p.xz);
+  float th = atan(p.z, p.x);
+
+  // Bell flared shell radius R0(u)
+  float R0 = 0.105 + 0.185 * pow(1.0 - u, 1.65) + 0.025 * exp(-pow((u - 0.15) / 0.12, 2.0));
+
+  // Modal radial superposition (exaggerated slightly for clear visual inspection)
+  float prof1 = pow(1.0 - u, 1.35);
+  float prof2 = sin(u * 3.14159) * (1.0 - u);
+  float dr =
+      0.014 * uQ[0] * prof1
+    + 0.032 * uQ[1] * prof1 * cos(2.0 * th)
+    + 0.010 * uQ[2] * prof2
+    + 0.024 * uQ[3] * pow(1.0 - u, 1.8) * cos(3.0 * th + 0.4)
+    + 0.008 * uQ[4] * sin(u * 6.283) * (1.0 - u)
+    + 0.016 * uQ[5] * prof2 * cos(2.0 * th - 0.7);
+
+  float rimBand = 0.009 * exp(-pow((u - 0.06) / 0.04, 2.0)) + 0.007 * exp(-pow((u - 0.68) / 0.05, 2.0));
+  float wall = 0.022 + rimBand;
+  float dShell = max(abs(r - (R0 + dr)) - wall, max(-z, z - H));
+
+  // Steampunk crown yoke + brass cap
+  vec3 pc = p - vec3(0.0, 0.34, 0.0);
+  float dCrown = length(pc) - 0.095;
+  float dRing = length(vec2(length(pc.xy - vec2(0.0, 0.09)) - 0.045, pc.z)) - 0.018;
+  float dBell = smin(dShell, min(dCrown, dRing), 0.02);
+
+  // Swinging clapper inside the bell
+  float swing = 0.28 * sin(uTime * 6.2) * exp(-0.08 * mod(uTime, 4.0)) + 0.16 * uQ[1];
+  vec3 pcl = p - vec3(0.0, 0.26, 0.0);
+  pcl.xy = rot2(swing) * pcl.xy;
+  float dRod = max(length(pcl.xz) - 0.014, max(-pcl.y - 0.56, pcl.y));
+  float dBall = length(pcl - vec3(0.0, -0.55, 0.0)) - 0.055;
+  float dClap = min(dRod, dBall);
+
+  if (dClap < dBell) return vec2(dClap, 2.0); // dark iron clapper
+  // Highlight vibrating rim displacement heat slightly via mat id 1.0 + rim stress
+  return vec2(dBell, 1.0 + clamp(abs(dr) * 18.0, 0.0, 0.99));
+}
+
+// ----------------------------------------------------------------------------
+// SCENE 1, COL 1: Bellows + Cape Recoil/Flutter (T^-1 + Rest-Space Modal)
+// ----------------------------------------------------------------------------
+vec2 mapBellowsCape(vec3 p) {
+  // Primary 22 deg torso recoil lean via T^-1 inverse-pose pull!
+  float lean = 0.34 + 0.09 * sin(uTime * 2.1) + 0.08 * uQ[0];
+  vec3 pr = p - vec3(0.0, -0.05, 0.0);
+  pr.xy = rot2(-lean) * pr.xy;
+
+  // 1) Volume-preserving pleated bellows along Y in [-0.22, 0.26]
+  float lamY = clamp(1.0 - 0.12 * uQ[0] - 0.05 * sin(uTime * 3.8), 0.80, 1.18);
+  float yEff = (pr.y + 0.22) / lamY;
+  float uB = clamp(yEff / 0.46, 0.0, 1.0);
+  float radScale = inversesqrt(lamY);
+  float swayX = 0.025 * uQ[1] * uB * uB;
+  float rPleat = (0.145 + 0.020 * sin(uB * 18.85)) * radScale;
+  float rb = length(vec2(pr.x - swayX, pr.z));
+  float dBel = max(rb - rPleat, max(-yEff, yEff - 0.46));
+
+  // Brass chest flange rings top & bottom
+  float dTopRing = max(length(vec2(pr.x - swayX, pr.z)) - (0.168 * radScale), abs(yEff - 0.45) - 0.026);
+  float dBotRing = max(length(pr.xz) - (0.162 * radScale), abs(yEff - 0.01) - 0.024);
+  // Chest cannon barrel on +X front
+  vec3 pb = pr - vec3(0.18 + 0.02 * uQ[0], 0.12, 0.0);
+  float dBarrel = max(length(pb.yz) - 0.048, abs(pb.x) - 0.095);
+  float dMetal = min(min(dTopRing, dBotRing), dBarrel);
+
+  // 2) Trailing crimson cape in rest space with N=3 cape flutter modes
+  float sC = clamp((0.23 - pr.y) / 0.54, 0.0, 1.0);
+  float gust = uWind * (0.65 + 0.35 * sin(uTime * 3.1));
+  float flap1 = (0.12 * gust + 0.06 * uQ[1]) * pow(sC, 1.65);
+  float flap2 = (0.042 * gust + 0.025 * uQ[3]) * sin(sC * 5.2 - uTime * 7.5) * sC;
+  float twist = (0.055 * gust + 0.02 * uQ[5]) * (pr.z / 0.22) * pow(sC, 1.3) * cos(uTime * 4.2);
+  float capeX = -0.175 - 0.04 * sC - flap1 + flap2 + twist;
+  float halfW = 0.165 + 0.085 * sC;
+  float dCape = max(
+    abs(pr.x - capeX) - 0.016,
+    max(abs(pr.z) - halfW, max(pr.y - 0.23, -0.31 - pr.y))
+  );
+
+  float dMain = dBel;
+  float mat = 3.0; // dark gunmetal bellows
+  if (dMetal < dMain) { dMain = dMetal; mat = 1.0; } // brass trim
+  if (dCape < dMain)  { dMain = dCape;  mat = 4.0; } // crimson cape
+  return vec2(dMain, mat);
+}
+
+// ----------------------------------------------------------------------------
+// SCENE 2: Large-Motion Stress Experiment (3 cols: GT | Pure Linear | Corot T^-1)
+// ----------------------------------------------------------------------------
+vec2 limbSDF(vec3 p, float whipAmp, bool isLinearBad) {
+  // Armored robot limb along +Y from 0 to L=0.68
+  float L = 0.68;
+  float u = clamp(p.y / L, 0.0, 1.0);
+  float whip = whipAmp * u * u;
+  float rBase = 0.098 * (1.0 - 0.18 * u + 0.14 * exp(-pow((u - 0.72) / 0.11, 2.0)));
+  // Segmented armor bands
+  float band = 0.010 * smoothstep(0.6, 0.9, cos(u * 25.13));
+  float dRad = length(vec2(p.x - whip, p.z)) - (rBase + band);
+  float dCyl = max(dRad, max(-p.y, p.y - L));
+  // Hip ball joint at origin
+  float dJoint = length(p) - 0.112;
+  // Ankle foot block at tip
+  vec3 pf = p - vec3(whip + 0.035, L + 0.025, 0.0);
+  vec3 qf = abs(pf) - vec3(0.115, 0.042, 0.082);
+  float dFoot = length(max(qf, 0.0)) + min(max(qf.x, max(qf.y, qf.z)), 0.0) - 0.012;
+
+  float d = min(dCyl, min(dJoint, dFoot));
+  float mat = isLinearBad ? 5.0 : 1.0;
+  if (dJoint < dCyl && dJoint < dFoot) mat = 2.0;
+  if (dFoot < dCyl && dFoot < dJoint) mat = isLinearBad ? 5.5 : 3.0;
+  return vec2(d, mat);
+}
+
+vec2 mapLargeMotion(vec3 p, int col) {
+  // Pivot joint at (x=-0.18, y=-0.26, z=0) so limb swings cleanly into frame
+  vec3 pj = p - vec3(-0.22, -0.24, 0.0);
+  float th = uAngleRad;
+  float whip = (0.048 * sin(th) + 0.055 * uQ[0]) * (col == 0 ? 1.0 : 1.0);
+
+  if (col == 0) {
+    // Ground-Truth Reference: exact rotation T^-1 + reference whip
+    vec3 pr = pj;
+    pr.xy = rot2(-th) * pr.xy;
+    return limbSDF(pr, 0.048 * sin(th) + 0.030 * uQ[0], false);
+  } else if (col == 1) {
+    // PURE LINEAR MODAL SUPERPOSITION:
+    // Forward F = [[1, th], [-th, 1]] -> det(F) = 1 + th^2!
+    // Exact inverse F^-1 = (1/(1+th^2)) * [[1, -th], [th, 1]]
+    float invDet = 1.0 / (1.0 + th * th);
+    vec3 pr = pj;
+    pr.x = invDet * (pj.x - th * pj.y);
+    pr.y = invDet * (th * pj.x + pj.y);
+    // Scale distance bound conservatively by 1/sqrt(1+th^2) so raymarcher never overshoots inflated mesh
+    vec2 res = limbSDF(pr, 0.048 * sin(th) + 0.055 * uQ[0], true);
+    res.x *= sqrt(1.0 + th * th) * 0.65;
+    return res;
+  } else {
+    // COROTATIONAL T^-1 + REST-SPACE MODAL (MAIN LINE):
+    vec3 pr = pj;
+    pr.xy = rot2(-th) * pr.xy;
+    return limbSDF(pr, 0.048 * sin(th) + 0.055 * uQ[0], false);
+  }
+}
+
+vec2 sceneMap(vec3 p, int col, bool voxelized) {
+  vec3 ps = voxelized ? quantVoxel(p, 0.022) : p;
+  if (uScene == 1) {
+    return (col == 0) ? mapBell(ps) : mapBellowsCape(ps);
+  } else {
+    return mapLargeMotion(ps, col);
+  }
+}
+
+vec3 calcNormal(vec3 p, int col, bool voxelized) {
+  if (voxelized) {
+    // True flat cube-face normal of quantized T0 voxel cell (4Form SOP Voxel Mode!)
+    float T0 = 0.022;
+    vec3 cellCenter = (floor(p / T0) + 0.5) * T0;
+    vec3 d = p - cellCenter;
+    vec3 ad = abs(d);
+    if (ad.x >= ad.y && ad.x >= ad.z) return vec3(sign(d.x), 0.0, 0.0);
+    if (ad.y >= ad.x && ad.y >= ad.z) return vec3(0.0, sign(d.y), 0.0);
+    return vec3(0.0, 0.0, sign(d.z));
+  }
+  vec2 e = vec2(0.0018, -0.0018);
+  return normalize(
+    e.xyy * sceneMap(p + e.xyy, col, false).x +
+    e.yyx * sceneMap(p + e.yyx, col, false).x +
+    e.yxy * sceneMap(p + e.yxy, col, false).x +
+    e.xxx * sceneMap(p + e.xxx, col, false).x
+  );
+}
+
+vec3 shade(vec3 ro, vec3 rd, vec3 p, vec3 n, float mat, int col) {
+  vec3 albedo = vec3(0.76, 0.58, 0.30); // steampunk brass
+  float rough = 0.30;
+  float metal = 0.85;
+
+  if (mat >= 1.0 && mat < 2.0) {
+    // Brass with subtle vibration glow highlight on bell rim
+    float stress = fract(mat);
+    albedo = mix(vec3(0.84, 0.64, 0.31), vec3(1.0, 0.86, 0.45), stress * 0.65);
+    rough = 0.24; metal = 0.90;
+  } else if (mat >= 2.0 && mat < 3.0) {
+    albedo = vec3(0.24, 0.27, 0.33); rough = 0.42; metal = 0.78;
+  } else if (mat >= 3.0 && mat < 4.0) {
+    albedo = vec3(0.32, 0.37, 0.46); rough = 0.38; metal = 0.72;
+  } else if (mat >= 4.0 && mat < 5.0) {
+    albedo = vec3(0.78, 0.17, 0.22); rough = 0.62; metal = 0.10; // crimson cape
+  } else if (mat >= 5.0) {
+    // Warning inflated coral/amber tint for hilarious Pure Linear Modal ballooning
+    albedo = mix(vec3(0.95, 0.34, 0.30), vec3(1.0, 0.62, 0.25), step(5.3, mat));
+    rough = 0.32; metal = 0.45;
+  }
+
+  vec3 L1 = normalize(vec3(0.65, 0.82, 0.72));
+  vec3 L2 = normalize(vec3(-0.75, 0.35, 0.45));
+  vec3 V = -rd;
+  vec3 H1 = normalize(L1 + V);
+
+  float diff1 = max(dot(n, L1), 0.0);
+  float diff2 = max(dot(n, L2), 0.0);
+  float spec1 = pow(max(dot(n, H1), 0.0), mix(18.0, 64.0, 1.0 - rough));
+  float rim = pow(1.0 - max(dot(n, V), 0.0), 3.0);
+
+  vec3 colOut = albedo * (0.16 + 0.82 * diff1)
+              + albedo * vec3(0.45, 0.65, 0.95) * 0.28 * diff2
+              + mix(vec3(1.0), albedo, metal) * spec1 * 0.75
+              + vec3(0.55, 0.75, 1.0) * rim * 0.22;
+
+  // Ground grid subtle bounce
+  colOut += vec3(0.08, 0.11, 0.16) * max(-n.y, 0.0);
+  return colOut;
+}
+
+void main() {
+  int numCols = (uScene == 1) ? 2 : 3;
+  float colF = vUv.x * float(numCols);
+  int col = int(clamp(floor(colF), 0.0, float(numCols - 1)));
+  vec2 localUv = vec2(fract(colF), vUv.y);
+
+  // Determine Smooth vs Voxel mode (in Split mode, right half of each panel is 4Form Voxel)
+  bool voxelized = (uRenderMode == 2) || (uRenderMode == 1 && localUv.x > 0.5);
+
+  float aspect = (uRes.x / float(numCols)) / uRes.y;
+  vec2 ndc = (localUv * 2.0 - 1.0) * vec2(aspect, 1.0);
+
+  // Camera setup per scene
+  vec3 ro = (uScene == 1)
+    ? ((col == 0) ? vec3(0.0, 0.16, 1.48) : vec3(0.18, 0.12, 1.56))
+    : vec3(0.28, 0.14, 2.48);
+  vec3 ta = (uScene == 1)
+    ? vec3(0.0, 0.02, 0.0)
+    : vec3(0.28, 0.08, 0.0);
+
+  // DEC-242 orbit: rotate the base camera offset around the target
+  {
+    vec3 off = ro - ta;
+    float L = length(off) * uOrbit.z;
+    float yaw0 = atan(off.x, off.z) + uOrbit.x;
+    float pit0 = clamp(asin(clamp(off.y / length(off), -1.0, 1.0)) + uOrbit.y, -0.45, 1.25);
+    ro = ta + L * vec3(sin(yaw0) * cos(pit0), sin(pit0), cos(yaw0) * cos(pit0));
+  }
+
+  vec3 ww = normalize(ta - ro);
+  vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
+  vec3 vv = cross(uu, ww);
+  vec3 rd = normalize(ndc.x * uu + ndc.y * vv + 1.95 * ww);
+
+  // Studio backdrop gradient + subtle floor grid
+  vec3 bg = mix(vec3(0.06, 0.08, 0.12), vec3(0.11, 0.14, 0.21), localUv.y);
+  // Subtle rest-pose reference silhouette cue in Scene 2
+  if (uScene == 2) {
+    // Draw subtle vertical axis line at pivot x=-0.22
+    float tPl = (-0.0 - ro.z) / rd.z;
+    if (tPl > 0.0) {
+      vec3 hp = ro + rd * tPl;
+      float dAxis = abs(hp.x + 0.22);
+      if (dAxis < 0.004 && hp.y > -0.28 && hp.y < 0.50) {
+        bg += vec3(0.14, 0.19, 0.28);
+      }
+      // Faint 0.2m grid
+      vec2 g = abs(fract(hp.xy * 5.0 - 0.5) - 0.5) / 0.04;
+      float gln = 1.0 - min(min(g.x, g.y), 1.0);
+      bg += vec3(0.03, 0.04, 0.06) * gln;
+    }
+  }
+
+  // Floor plane at y = -0.44
+  float tFloor = (-0.44 - ro.y) / rd.y;
+  vec3 color = bg;
+  if (tFloor > 0.0 && tFloor < 8.0) {
+    vec3 fp = ro + rd * tFloor;
+    float checker = mod(floor(fp.x * 5.0) + floor(fp.z * 5.0), 2.0);
+    float fade = exp(-0.22 * dot(fp.xz, fp.xz));
+    color = mix(bg, mix(vec3(0.08, 0.10, 0.14), vec3(0.12, 0.15, 0.21), checker), fade * 0.75);
+  }
+
+  // Raymarch
+  float t = 0.0;
+  bool hit = false;
+  float mat = 0.0;
+  float stepScale = voxelized ? 0.55 : 0.85;
+  for (int i = 0; i < 92; i++) {
+    vec3 p = ro + rd * t;
+    vec2 h = sceneMap(p, col, voxelized);
+    if (h.x < 0.0025) {
+      hit = true;
+      mat = h.y;
+      break;
+    }
+    t += max(h.x * stepScale, voxelized ? 0.008 : 0.003);
+    if (t > 5.0) break;
+  }
+
+  if (hit) {
+    vec3 p = ro + rd * t;
+    vec3 n = calcNormal(p, col, voxelized);
+    color = shade(ro, rd, p, n, mat, col);
+  }
+
+  // Gamma
+  color = pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2));
+  fragColor = vec4(color, 1.0);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    throw new Error(gl.getShaderInfoLog(s));
+  }
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+  throw new Error(gl.getProgramInfoLog(prog));
+}
+gl.useProgram(prog);
+
+const vao = gl.createVertexArray();
+gl.bindVertexArray(vao);
+const vbo = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+const uRes = gl.getUniformLocation(prog, "uRes");
+const uScene = gl.getUniformLocation(prog, "uScene");
+const uRenderMode = gl.getUniformLocation(prog, "uRenderMode");
+const uTime = gl.getUniformLocation(prog, "uTime");
+const uWind = gl.getUniformLocation(prog, "uWind");
+const uAngleRad = gl.getUniformLocation(prog, "uAngleRad");
+const uQ = gl.getUniformLocation(prog, "uQ[0]");
+const uOrbit = gl.getUniformLocation(prog, "uOrbit");
+const orbit = { yaw: 0, pitch: 0, zoom: 1 };
+
+// ============================================================================
+// UI & HUD Rendering
+// ============================================================================
+const overlaysEl = document.getElementById("overlays");
+const modeBarsEl = document.getElementById("modeBars");
+const statsGridEl = document.getElementById("statsGrid");
+
+function nearestAngleKey(deg) {
+  if (deg < 60) return 45;
+  if (deg < 83) return 75;
+  return 90;
+}
+
+function rebuildOverlays() {
+  const splitClass = state.renderMode === 1 ? "show-split" : "";
+  if (state.scene === 1) {
+    overlaysEl.innerHTML = `
+      <div class="col-box ${splitClass}">
+        <div class="col-head">
+          <div class="col-title">A. Steampunk Bell — Impact Ring-Out (N=6 Shell Modes)</div>
+          <div class="col-sub">K·φₙ = ωₙ²·M·φₙ · m=0 breathe, m=2 ovaling, m=3 trefoil, overtones</div>
+        </div>
+        <div class="split-line"></div>
+        <div class="split-labels"><span>◀ SMOOTH ANALYTIC</span><span>4FORM VOXEL (T₀) ▶</span></div>
+        <div class="col-foot">
+          <span class="pill pass">PASS · IoU 97.8% · RMS 1.86 mm · VolErr 1.89%</span>
+          <span class="pill info">4FT1: 152 B raw / 148 B gz</span>
+        </div>
+      </div>
+      <div class="col-box ${splitClass}">
+        <div class="col-head">
+          <div class="col-title">B. Bellows + Cape — Main Line T⁻¹ + Rest-Space Modal</div>
+          <div class="col-sub">Primary recoil lean via OP_INVERSE_POSE_SLICE_PULL · N=6 local flutter &amp; squash</div>
+        </div>
+        <div class="split-line"></div>
+        <div class="split-labels"><span>◀ SMOOTH ANALYTIC</span><span>4FORM VOXEL (T₀) ▶</span></div>
+        <div class="col-foot">
+          <span class="pill pass">PASS · IoU 99.2% · RMS 1.77 mm · VolErr 1.84%</span>
+          <span class="pill info">4FT1: 152 B raw / 172 B gz</span>
+        </div>
+      </div>
+    `;
+  } else {
+    const k = nearestAngleKey(state.angleDeg);
+    const m = SOLVED.largeMotionMetrics[k];
+    const th = state.angleDeg * Math.PI / 180;
+    const liveInfl = (1 + th * th).toFixed(2);
+    const livePct = "+" + ((th * th) * 100).toFixed(1) + "%";
+    overlaysEl.innerHTML = `
+      <div class="col-box ${splitClass}">
+        <div class="col-head">
+          <div class="col-title">1. Ground-Truth Rigid/Elastic Reference (${state.angleDeg}°)</div>
+          <div class="col-sub">Exact finite rotation R(θ) + nonlinear elastic whip</div>
+        </div>
+        <div class="split-line"></div>
+        <div class="split-labels"><span>◀ SMOOTH</span><span>VOXEL ▶</span></div>
+        <div class="col-foot">
+          <span class="pill info">Baseline · V = 1.00× Rest · 0.0 mm Ref</span>
+        </div>
+      </div>
+      <div class="col-box ${splitClass}">
+        <div class="col-head">
+          <div class="col-title">2. Pure Linear Modal — Hilarious Ballooning! (${state.angleDeg}°)</div>
+          <div class="col-sub">F = I + [θ]ₓ ⇒ det(F) = 1 + θ² = ${liveInfl}× volume explosion!</div>
+        </div>
+        <div class="split-line"></div>
+        <div class="split-labels"><span>◀ SMOOTH</span><span>VOXEL ▶</span></div>
+        <div class="col-foot">
+          <span class="pill fail">FAIL · V = ${m.linVol}× (${m.linPct}) · IoU ${m.linIou} · RMS ${m.linRms}</span>
+        </div>
+      </div>
+      <div class="col-box ${splitClass}">
+        <div class="col-head">
+          <div class="col-title">3. Corotational T⁻¹ + Rest-Space Modal (${state.angleDeg}°)</div>
+          <div class="col-sub">Main Line: T⁻¹ handles large θ · N=6 local modes add juicy whip</div>
+        </div>
+        <div class="split-line"></div>
+        <div class="split-labels"><span>◀ SMOOTH</span><span>VOXEL ▶</span></div>
+        <div class="col-foot">
+          <span class="pill pass">PASS · VolErr ${m.corVol} · IoU ${m.corIou} · RMS ${m.corRms}</span>
+        </div>
+      </div>
+    `;
+  }
+  rebuildHudStatic();
+}
+
+function rebuildHudStatic() {
+  const modes = state.scene === 1 ? SOLVED.bellModes : SOLVED.limbModes;
+  modeBarsEl.innerHTML = modes.map((m, i) => `
+    <div class="bar-col">
+      <div class="bar-track">
+        <div class="bar-mid"></div>
+        <div class="bar-fill" id="bf${i}" style="top:50%;height:0%;"></div>
+      </div>
+      <div class="bar-lbl">${m.lbl}</div>
+      <div class="bar-sub">ω=${m.w.toFixed(1)} · ${m.sub}</div>
+    </div>
+  `).join("");
+
+  if (state.scene === 1) {
+    statsGridEl.innerHTML = `
+      <div class="stat-cell"><div class="stat-k">Main-Line VolErr</div><div class="stat-v good">1.84–1.89%</div></div>
+      <div class="stat-cell"><div class="stat-k">Boundary RMS</div><div class="stat-v good">1.77–1.86 mm</div></div>
+      <div class="stat-cell"><div class="stat-k">4FT1 Modal Payload</div><div class="stat-v gold">152 B / 148 B gz</div></div>
+    `;
+  } else {
+    const k = nearestAngleKey(state.angleDeg);
+    const m = SOLVED.largeMotionMetrics[k];
+    statsGridEl.innerHTML = `
+      <div class="stat-cell"><div class="stat-k">Linear Balloon (${k}°)</div><div class="stat-v bad">${m.linVol}× (${m.linPct})</div></div>
+      <div class="stat-cell"><div class="stat-k">Corot T⁻¹ VolErr</div><div class="stat-v good">${m.corVol} · ${m.corRms}</div></div>
+      <div class="stat-cell"><div class="stat-k">4FT1 Limb Payload</div><div class="stat-v gold">152 B / 116 B gz</div></div>
+    `;
+  }
+}
+
+function updateModeBars() {
+  for (let i = 0; i < 6; i++) {
+    const el = document.getElementById("bf" + i);
+    if (!el) continue;
+    const v = Math.max(-1, Math.min(1, state.q[i] / 1.1));
+    const h = Math.abs(v) * 48;
+    if (v >= 0) {
+      el.style.top = (50 - h) + "%";
+      el.style.height = h + "%";
+      el.style.background = "linear-gradient(180deg, #4cc9f0, #2dd48f)";
+    } else {
+      el.style.top = "50%";
+      el.style.height = h + "%";
+      el.style.background = "linear-gradient(180deg, #f0b44c, #ff6b6b)";
+    }
+  }
+}
+
+function setScene(s) {
+  state.scene = s;
+  document.getElementById("btnScene1").className = (s === 1) ? "active" : "";
+  document.getElementById("btnScene2").className = (s === 2) ? "active" : "";
+  document.getElementById("wrapWind").style.display = s === 1 ? "flex" : "none";
+  document.getElementById("wrapAngle").style.display = s === 2 ? "flex" : "none";
+  state.q.fill(0); state.qd.fill(0);
+  triggerImpulse(1.0);
+  rebuildOverlays();
+}
+
+function setRenderMode(m) {
+  state.renderMode = m % 3;
+  const labels = ["Mode: Smooth [V]", "Mode: Split (Smooth | Voxel) [V]", "Mode: 4Form Voxel [V]"];
+  document.getElementById("btnRender").textContent = labels[state.renderMode];
+  rebuildOverlays();
+}
+
+document.getElementById("btnScene1").onclick = () => setScene(1);
+document.getElementById("btnScene2").onclick = () => setScene(2);
+document.getElementById("btnStrike").onclick = () => triggerImpulse(1.1);
+document.getElementById("btnRender").onclick = () => setRenderMode(state.renderMode + 1);
+document.getElementById("slWind").oninput = e => {
+  state.wind = e.target.value / 100;
+  document.getElementById("valWind").textContent = e.target.value + "%";
+};
+document.getElementById("slAngle").oninput = e => {
+  state.angleDeg = Number(e.target.value);
+  document.getElementById("valAngle").textContent = state.angleDeg + "°";
+  rebuildOverlays();
+};
+window.addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); triggerImpulse(1.1); }
+  else if (e.key === "v" || e.key === "V") setRenderMode(state.renderMode + 1);
+  else if (e.key === "1") setScene(1);
+  else if (e.key === "2") setScene(2);
+});
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.floor(canvas.clientWidth * dpr);
+  const h = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w; canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+}
+
+function renderOnce() {
+  resize();
+  gl.uniform2f(uRes, canvas.width, canvas.height);
+  gl.uniform1i(uScene, state.scene);
+  gl.uniform1i(uRenderMode, state.renderMode);
+  gl.uniform1f(uTime, state.time);
+  gl.uniform1f(uWind, state.wind);
+  gl.uniform1f(uAngleRad, state.angleDeg * Math.PI / 180);
+  gl.uniform1fv(uQ, state.q);
+  gl.uniform3f(uOrbit, orbit.yaw, orbit.pitch, orbit.zoom);
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+  updateModeBars();
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.033, (now - lastT) / 1000);
+  lastT = now;
+  if (!state.paused) {
+    state.time += dt;
+    stepOscillators(dt);
+  }
+  renderOnce();
+  requestAnimationFrame(loop);
+}
+
+
+// DEC-242 single-finger / mouse orbit + pinch zoom + double-tap reset
+(() => {
+  const cv = document.getElementById("gl");
+  cv.style.touchAction = "none";
+  let dragId = null, lx = 0, ly = 0, lastTap = 0, moved = false;
+  cv.addEventListener("pointerdown", e => {
+    if (dragId !== null) return;
+    dragId = e.pointerId; lx = e.clientX; ly = e.clientY; moved = false;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  cv.addEventListener("pointermove", e => {
+    if (e.pointerId !== dragId) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    orbit.yaw -= dx * 0.008;
+    orbit.pitch = Math.max(-0.9, Math.min(1.1, orbit.pitch + dy * 0.007));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const end = e => {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    if (e.pointerType === "touch" && !moved) {
+      const now = performance.now();
+      if (now - lastTap < 320) { orbit.yaw = 0; orbit.pitch = 0; orbit.zoom = 1; }
+      lastTap = now;
+    }
+  };
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", e => { if (e.pointerId === dragId) dragId = null; });
+  cv.addEventListener("wheel", e => { e.preventDefault(); orbit.zoom = Math.max(0.45, Math.min(2.2, orbit.zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
+})();
+
+// Expose deterministic Playwright verification hooks
+window.__modalLab = {
+  setScene: (s) => { setScene(s); renderOnce(); },
+  setRenderMode: (m) => { setRenderMode(m); renderOnce(); },
+  setAngle: (deg) => {
+    state.angleDeg = deg;
+    document.getElementById("slAngle").value = String(deg);
+    document.getElementById("valAngle").textContent = deg + "°";
+    rebuildOverlays(); renderOnce();
+  },
+  setWind: (w) => {
+    state.wind = w;
+    document.getElementById("slWind").value = String(Math.round(w * 100));
+    document.getElementById("valWind").textContent = Math.round(w * 100) + "%";
+    renderOnce();
+  },
+  setSnapshotPose: (qArr, tVal) => {
+    state.paused = true;
+    state.time = tVal;
+    for (let i = 0; i < 6; i++) state.q[i] = qArr[i];
+    renderOnce();
+  },
+  glError: () => gl.getError(),
+};
+window.__modalLab.getOrbit = () => ({ ...orbit });
+
+  // DEC-242 pinch-to-zoom (two touch pointers)
+  (() => {
+    const cv = document.getElementById("gl");
+    const pts = new Map();
+    let pinchD = 0, pinchDist0 = 0;
+    const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    cv.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) { pinchD = dist(); pinchDist0 = orbit.zoom; }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinchD > 0) { orbit.zoom = Math.max(0.45, Math.min(2.2, pinchDist0 * pinchD / dist()));  }
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinchD = 0; };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+  })();
+
+setScene(1);
+triggerImpulse(1.2);
+stepOscillators(0.08);
+renderOnce();
+requestAnimationFrame(loop);
+</script>
+<script>
+(() => {
+  const btn = document.getElementById('labsHudToggle');
+  const mq = window.matchMedia('(max-width: 640px)');
+  function sync() {
+    btn.style.display = mq.matches ? 'inline-flex' : 'none';
+    if (!mq.matches) document.body.classList.remove('labs-hud-open');
+    const open = document.body.classList.contains('labs-hud-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '✕ Hide' : '☰ Controls';
+  }
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('labs-hud-open');
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  });
+  if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>4Form Labs — White Glove Game Studio</title>
+<style>
+  :root { --bg:#0b0e14; --card:#131823; --border:#252f42; --text:#e8edf6; --muted:#93a1b8; --accent:#f0b44c; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { margin: 6px 0 6px; font-size: 28px; letter-spacing: -.01em; }
+  .lead { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; margin: 0 0 12px; transition: border-color .12s, transform .12s; }
+  .card:active { transform: scale(.985); border-color: var(--accent); }
+  .card:hover { border-color: var(--accent); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card h2 { margin: 0; font-size: 17px; line-height: 1.25; }
+  .card p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .badge { flex: none; font-size: 11px; font-weight: 700; color: #cfe9ff; background: rgba(76,201,240,.12);
+    border: 1px solid rgba(76,201,240,.35); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .go { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 13px; font-weight: 700; }
+  .foot { margin-top: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .foot a { color: #cfe9ff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">White Glove Game Studio · Staged</div>
+  <h1>4Form Labs</h1>
+  <p class="lead">Three interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
+
+  <a class="card" href="/4form-labs/modal/">
+    <div class="row"><h2>Modal Vibration Lab</h2><span class="badge" id="gz-modal" data-fallback="12.8 KiB gz">12.8 KiB gz</span></div>
+    <p>Generalized eigenmode superposition for the bell, bellows and cape, with large-motion stress and a Smooth | Voxel split.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
+  <a class="card" href="/4form-labs/robot/">
+    <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge" id="gz-robot" data-fallback="17.8 KiB gz">17.8 KiB gz</span></div>
+    <p>Harmonic piston rig and the Little Gun Robot, with 4-state harmonic blending across Idle, Walk, Aim and Salvo.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
+  <a class="card" href="/4form-labs/leg-bend/">
+    <div class="row"><h2>Sliced-Shell Leg-Bend Comparator</h2><span class="badge" id="gz-leg" data-fallback="9.7 KiB gz">9.7 KiB gz</span></div>
+    <p>Ground-truth sliced shell vs naive Z-plane bulge vs 4Form cross-slice transfer, side by side with an error heatmap.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
+  <div class="foot">Also on Staged: <a href="/4form-room/">4Form walkable room demo</a>.<br>Tip: double-tap the Modal lab canvas to reset its camera.</div>
+</main>
+<script>
+  // Fill gzip badges from the actual transferred size when the browser reports it.
+  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/']].forEach(async ([k, url]) => {
+    const el = document.getElementById('gz-' + k);
+    try {
+      const res = await fetch(url, { method: 'HEAD' });
+      const len = Number(res.headers.get('content-length'));
+      const enc = res.headers.get('content-encoding');
+      if (len > 0 && enc) { el.textContent = (len / 1024).toFixed(1) + ' KiB gz'; return; }
+    } catch (_) {}
+    el.textContent = el.dataset.fallback;
+  });
+</script>
+</body>
+</html>

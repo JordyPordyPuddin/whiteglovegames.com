@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>4Form Harmonic Piston + Little Gun Robot</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e8ecf3}
+  #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+  #c:active{cursor:grabbing}
+  .panel{position:fixed;background:rgba(16,20,30,.82);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #ui{top:14px;left:14px;width:262px;font-size:12.5px}
+  #ui h1{font-size:15px;margin:0 0 2px;letter-spacing:.2px}
+  #ui .sub{color:#9fb0c8;font-size:11px;margin-bottom:8px}
+  .row{display:flex;gap:6px;margin:5px 0;align-items:center}
+  .lbl{color:#aebbd0;width:74px;flex:none}
+  button{background:#232b3d;color:#e8ecf3;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 8px;font-size:12px;cursor:pointer;flex:1}
+  button:hover{background:#2d3750}
+  button.on{background:#e08a2e;border-color:#ffc27a;color:#1a1208;font-weight:600}
+  button.fire{background:#b8322a;border-color:#ff7a6a;font-weight:700}
+  input[type=range]{flex:1}
+  #ro{left:14px;bottom:14px;width:330px;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#d7e2f2}
+  #ro b{color:#ffc27a}
+  #title{right:16px;top:14px;font-size:13px;color:#c9d4e6;text-align:right}
+  #title b{display:block;font-size:17px;color:#fff}
+  body.shot .panel{display:none}
+
+  /* DEC-242 mobile chrome: back pill + collapsible controls drawer */
+  canvas { touch-action: none; }
+  html, body { overscroll-behavior: none; }
+  .labs-back, .labs-hud-toggle {
+    position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top, 0px));
+    display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
+    font: 700 12px/1 -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    background: rgba(14,18,28,.88); color: #f2e6cf; border: 1px solid rgba(240,180,76,.45);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: manipulation;
+  }
+  .labs-back { left: 8px; }
+  .labs-hud-toggle { right: 8px; display: none; }
+  body.shot .labs-back, body.shot .labs-hud-toggle { display: none; }
+
+  @media (max-width: 640px) {
+    #title { display: none; }
+    body:not(.labs-hud-open) #ui, body:not(.labs-hud-open) #ro { display: none; }
+    body.labs-hud-open #ui { top: calc(46px + env(safe-area-inset-top, 0px)); left: 8px; right: 8px; width: auto; max-height: 58vh; overflow-y: auto; }
+    body.labs-hud-open #ui button { min-height: 32px; }
+    body.labs-hud-open #ro { left: 8px; right: 8px; width: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 10px; overflow-x: auto; }
+  }
+
+</style>
+</head>
+<body>
+<a class="labs-back" href="/4form-labs/" aria-label="Back to 4Form Labs">← Labs</a>
+<button class="labs-hud-toggle" id="labsHudToggle" type="button" aria-expanded="false">☰ Controls</button>
+
+<canvas id="c"></canvas>
+<div class="panel" id="ui">
+  <h1>4Form Studio · Harmonic Rig</h1>
+  <div class="sub">Native 4Form · analytic primitives + CSG + Fourier EFD tubes · no Blender</div>
+  <div class="row"><span class="lbl">Scene</span>
+    <button data-scene="piston">Piston</button><button data-scene="robot">Robot</button><button data-scene="both">Both</button></div>
+  <div class="row"><span class="lbl">Render</span>
+    <button data-mode="smooth">Smooth 4Form</button><button data-mode="voxel">Voxel 4Form</button></div>
+  <div class="row"><span class="lbl">Octave</span>
+    <button data-oct="1">1x</button><button data-oct="4">4x</button><button data-oct="16">16x</button><button data-oct="64">64x</button></div>
+  <div class="row"><button class="fire" id="btnFire">🔥 Fire Guns (Space)</button></div>
+  <div class="row"><span class="lbl">Piston speed</span><input type="range" id="slSpeed" min="0.1" max="3" step="0.05" value="1"></div>
+  <div class="row"><span class="lbl">Stroke</span><input type="range" id="slStroke" min="0.3" max="1.3" step="0.01" value="1"></div>
+  <div class="row"><span class="lbl">State</span>
+    <button data-state="idle" class="on">Idle</button><button data-state="walk">Walk</button></div>
+  <div class="row"><span class="lbl"></span>
+    <button data-state="aim">Aim</button><button data-state="salvo">Salvo</button></div>
+  <div class="row"><span class="lbl"></span><button id="btnAuto">Auto-Cycle Demo</button></div>
+  <div class="row"><span class="lbl">Blend time</span><input type="range" id="slBlend" min="0.15" max="1.2" step="0.05" value="0.45"><span id="blendVal">0.45s</span></div>
+  <div class="row"><span class="lbl">Export</span>
+    <button id="btnJson">robot .json</button><button id="btnBin">robot .efd.bin</button></div>
+</div>
+<div class="panel" id="ro"></div>
+<div class="panel" id="title"><b id="tName">Little Gun Robot</b><span id="tMode">Smooth 4Form</span></div>
+
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+precision highp int;
+out vec4 fragColor;
+uniform vec2 u_res;
+uniform vec3 u_ro, u_ta;
+uniform float u_time, u_vox, u_scene;
+uniform vec4 u_rip[4];
+uniform int u_np;
+uniform vec4 u_pA[96];
+uniform vec4 u_pB[96];
+uniform vec4 u_pC[96];
+uniform vec4 u_pD[96];
+uniform vec4 u_pE[96];
+uniform int u_nt;
+uniform vec4 u_tA[8];
+uniform vec4 u_tB[8];
+uniform vec4 u_tS[128];
+uniform vec4 u_tH[128];
+
+const float PI = 3.14159265;
+
+vec3 rotE(vec3 p, vec3 r){
+  float c = cos(r.x), s = sin(r.x);
+  p = vec3(p.x, c*p.y + s*p.z, -s*p.y + c*p.z);
+  c = cos(r.y); s = sin(r.y);
+  p = vec3(c*p.x + s*p.z, p.y, -s*p.x + c*p.z);
+  c = cos(r.z); s = sin(r.z);
+  p = vec3(c*p.x - s*p.y, s*p.x + c*p.y, p.z);
+  return p;
+}
+float sdSphere(vec3 p, float r){ return length(p) - r; }
+float sdBox(vec3 p, vec3 b, float r){
+  vec3 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
+}
+float sdCyl(vec2 q, float r, float h){
+  vec2 d = abs(q) - vec2(r, h);
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+}
+float sdCone(vec3 p, float r1, float r2, float h){
+  vec2 q = vec2(length(p.xz), p.y);
+  vec2 k1 = vec2(r2, h), k2 = vec2(r2 - r1, 2.0*h);
+  vec2 ca = vec2(q.x - min(q.x, (q.y < 0.0) ? r1 : r2), abs(q.y) - h);
+  vec2 cb = q - k1 + k2 * clamp(dot(k1 - q, k2) / dot(k2, k2), 0.0, 1.0);
+  float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+  return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+}
+float sdWedge(vec3 p, vec3 b){
+  float d = sdBox(p, b, 0.0);
+  float pl = (p.y * b.z + p.z * b.y) / length(vec2(b.y, b.z));
+  return max(d, pl);
+}
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){
+  vec3 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
+  return length(pa - ba * h) - r;
+}
+
+float evalTube(int t, vec3 P){
+  vec4 A = u_tA[t];
+  vec3 c = A.xyz;
+  float R = A.w;
+  if (length(P - c) - R > 0.35) return length(P - c) - R;
+  int base = t * 16;
+  float best = 1e9; float bu = 0.0;
+  vec3 pp = u_tS[base].xyz;
+  for (int i = 0; i < 15; i++){
+    vec3 pn = u_tS[base + i + 1].xyz;
+    vec3 e = pn - pp;
+    vec3 pa = P - pp;
+    float e2 = dot(e, e);
+    float f = e2 > 1e-10 ? clamp(dot(pa, e) / e2, 0.0, 1.0) : 0.0;
+    vec3 q = pa - e * f;
+    float d2 = dot(q, q);
+    if (d2 < best){ best = d2; bu = (float(i) + f) / 15.0; }
+    pp = pn;
+  }
+  float su = bu * 15.0;
+  int i1 = min(14, int(floor(su)));
+  float f = su - float(i1);
+  vec4 s0 = u_tS[base + i1];
+  vec4 s1 = u_tS[base + i1 + 1];
+  vec3 sp = mix(s0.xyz, s1.xyz, f);
+  float a0 = mix(s0.w, s1.w, f);
+  vec3 T = normalize(s1.xyz - s0.xyz);
+  vec3 up = abs(T.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 N = normalize(cross(up, T));
+  vec3 B = cross(T, N);
+  vec3 v = P - sp;
+  float lx = dot(v, N), ly = dot(v, B);
+  float rho = length(vec2(lx, ly));
+  float th = atan(ly, lx);
+  int K = int(u_tB[t].w + 0.5);
+  float r = a0;
+  for (int k = 1; k <= 16; k++){
+    if (k > K) break;
+    vec4 h0 = u_tH[base + i1];
+    vec4 h1 = u_tH[base + i1 + 1];
+    float ak, bk;
+    if (k == 1){ ak = mix(h0.x, h1.x, f); bk = mix(h0.y, h1.y, f); }
+    else if (k == 4){ ak = mix(h0.z, h1.z, f); bk = mix(h0.w, h1.w, f); }
+    else { ak = 0.0; bk = 0.0; }
+    r += ak * cos(float(k) * th) + bk * sin(float(k) * th);
+  }
+  // axial end caps
+  float y0 = u_tS[base].y, y1 = u_tS[base + 15].y;
+  float dAx = max(y0 - P.y, P.y - y1);
+  float dRad = rho - max(r, 0.01);
+  vec2 dd = vec2(dRad, dAx);
+  return min(max(dd.x, dd.y), 0.0) + length(max(dd, 0.0));
+}
+
+float evalPrim(int i, vec3 P){
+  vec4 A = u_pA[i];
+  vec3 p = rotE(P - u_pB[i].xyz, u_pC[i].xyz);
+  int ty = int(A.x + 0.5);
+  vec4 D = u_pD[i];
+  if (ty == 0) return sdSphere(p, D.x);
+  if (ty == 1) return sdBox(p, D.xyz, D.w);
+  if (ty == 2) return sdCyl(vec2(length(p.xz), p.y), D.x, D.y);
+  if (ty == 3) return sdCyl(vec2(length(p.xy), p.z), D.x, D.y);
+  if (ty == 4) return sdCyl(vec2(length(p.yz), p.x), D.x, D.y);
+  if (ty == 5) return sdCone(p, D.x, D.y, D.z);
+  if (ty == 6) return sdWedge(p, D.xyz);
+  if (ty == 7) return sdCapsule(p, vec3(0.0), D.xyz, D.w);
+  return 1e3;
+}
+
+vec2 opMerge(vec2 acc, float d, float mat, float op, float k){
+  if (op < 0.5){
+    if (d < acc.x) return vec2(d, mat);
+    return acc;
+  } else if (op < 1.5){
+    k = max(k, 1e-4);
+    float h = clamp(0.5 + 0.5 * (d - acc.x) / k, 0.0, 1.0);
+    float dm = mix(d, acc.x, h) - k * h * (1.0 - h);
+    return vec2(dm, h > 0.5 ? acc.y : mat);
+  } else if (op < 2.5){
+    if (-d > acc.x) return vec2(-d, mat);
+    return acc;
+  } else if (op < 3.5){
+    k = max(k, 1e-4);
+    float h = clamp(0.5 - 0.5 * (acc.x + d) / k, 0.0, 1.0);
+    float dm = mix(acc.x, -d, h) + k * h * (1.0 - h);
+    return vec2(dm, h > 0.5 ? mat : acc.y);
+  } else {
+    if (d > acc.x) return vec2(d, acc.y);
+    return acc;
+  }
+}
+
+vec2 mapScene(vec3 P){
+  vec2 acc = vec2(1e3, 0.0);
+  bool started = false;
+  for (int i = 0; i < 96; i++){
+    if (i >= u_np) break;
+    vec4 A = u_pA[i];
+    float d = evalPrim(i, P);
+    if (!started){ acc = vec2(d, A.z); started = true; continue; }
+    acc = opMerge(acc, d, A.z, A.y, A.w);
+  }
+  for (int t = 0; t < 8; t++){
+    if (t >= u_nt) break;
+    vec4 B = u_tB[t];
+    float d = evalTube(t, P);
+    if (!started){ acc = vec2(d, B.z); started = true; continue; }
+    acc = opMerge(acc, d, B.z, B.x, B.y);
+  }
+  return acc;
+}
+
+float voxelSize(){ return 0.16 / u_vox; }
+vec2 mapV(vec3 P){
+  if (u_vox < 0.5) return mapScene(P);
+  float vs = voxelSize();
+  vec3 q = (floor(P / vs) + 0.5) * vs;
+  return mapScene(q);
+}
+
+vec3 normalAt(vec3 p){
+  if (u_vox > 0.5){
+    float vs = voxelSize();
+    vec3 q = floor(p / vs);
+    vec3 f = p / vs - q;
+    // face normal = axis closest to a cell boundary
+    vec3 dl = f, dh = 1.0 - f;
+    vec3 m = min(dl, dh);
+    if (m.x <= m.y && m.x <= m.z) return vec3(dl.x < dh.x ? -1.0 : 1.0, 0.0, 0.0);
+    if (m.y <= m.z) return vec3(0.0, dl.y < dh.y ? -1.0 : 1.0, 0.0);
+    return vec3(0.0, 0.0, dl.z < dh.z ? -1.0 : 1.0);
+  }
+  vec2 e = vec2(0.0012, 0.0);
+  return normalize(vec3(
+    mapScene(p + e.xyy).x - mapScene(p - e.xyy).x,
+    mapScene(p + e.yxy).x - mapScene(p - e.yxy).x,
+    mapScene(p + e.yyx).x - mapScene(p - e.yyx).x));
+}
+
+float shadow(vec3 ro, vec3 rd, float tmax){
+  float res = 1.0;
+  float t = 0.03;
+  for (int i = 0; i < 48; i++){
+    float h = mapScene(ro + rd * t).x;
+    res = min(res, 9.0 * h / t);
+    t += clamp(h, 0.02, 0.18);
+    if (res < 0.01 || t > tmax) break;
+  }
+  return clamp(res, 0.0, 1.0);
+}
+float ao(vec3 p, vec3 n){
+  float occ = 0.0, sca = 1.0;
+  for (int i = 0; i < 5; i++){
+    float h = 0.02 + 0.09 * float(i);
+    float d = mapScene(p + n * h).x;
+    occ += (h - d) * sca;
+    sca *= 0.72;
+  }
+  return clamp(1.0 - 1.6 * occ, 0.0, 1.0);
+}
+
+// materials: rgb, metallic, emissive
+void material(float id, out vec3 alb, out float met, out float emi, out float rough){
+  int m = int(id + 0.5);
+  alb = vec3(0.8); met = 0.0; emi = 0.0; rough = 0.45;
+  if (m == 0){ alb = vec3(0.86, 0.30, 0.12); met = 0.15; rough = 0.38; }          // painted orange armor
+  else if (m == 1){ alb = vec3(0.93, 0.66, 0.24); met = 1.0; rough = 0.28; }      // brass
+  else if (m == 2){ alb = vec3(0.72, 0.75, 0.80); met = 1.0; rough = 0.25; }      // steel
+  else if (m == 3){ alb = vec3(0.16, 0.18, 0.22); met = 0.85; rough = 0.38; }     // gunmetal
+  else if (m == 4){ alb = vec3(0.10, 0.85, 0.95); met = 0.0; emi = 1.6; rough = 0.3; } // cyan glow
+  else if (m == 5){ alb = vec3(1.0, 0.95, 0.55); met = 0.0; emi = 2.4; rough = 0.3; }  // eyes
+  else if (m == 6){ alb = vec3(1.0, 0.42, 0.10); met = 0.0; emi = 2.0; rough = 0.3; }  // reactor / chamber
+  else if (m == 7){ alb = vec3(0.20, 0.55, 0.62); met = 0.1; rough = 0.5; }       // bellows teal rubber
+  else if (m == 8){ alb = vec3(1.0, 0.78, 0.30); met = 0.0; emi = 4.0; rough = 0.5; }  // muzzle flash
+  else if (m == 9){ alb = vec3(0.10, 0.16, 0.30); met = 0.2; rough = 0.4; }       // navy trim
+  else if (m == 10){ alb = vec3(0.92, 0.90, 0.84); met = 0.05; rough = 0.35; }    // cream
+  else if (m == 11){ alb = vec3(0.05, 0.06, 0.08); met = 0.3; rough = 0.6; }      // bore dark
+  else if (m == 12){ alb = vec3(0.55, 0.58, 0.64); met = 1.0; rough = 0.32; }     // piston steel
+  else if (m == 13){ alb = vec3(0.20, 0.42, 0.78); met = 0.2; rough = 0.36; }     // blue armor
+}
+
+vec3 sky(vec3 rd){
+  float h = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+  return mix(vec3(0.16, 0.18, 0.24), vec3(0.40, 0.46, 0.58), h);
+}
+
+float rippleGlow(vec3 p){
+  float g = 0.0;
+  for (int i = 0; i < 4; i++){
+    vec4 r = u_rip[i];
+    if (r.w <= 0.0) continue;
+    float d = length(p - r.xyz);
+    float ring = exp(-pow((d - r.w) * 5.0, 2.0));
+    g += ring * exp(-r.w * 0.9);
+  }
+  return g;
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec3 fw = normalize(u_ta - u_ro);
+  vec3 rt = normalize(cross(fw, vec3(0.0, 1.0, 0.0)));
+  vec3 up = cross(rt, fw);
+  vec3 rd = normalize(fw * 1.55 + rt * uv.x + up * uv.y);
+  vec3 ro = u_ro;
+
+  float t = 0.0;
+  bool hit = false;
+  vec2 res = vec2(0.0);
+  float eps = u_vox > 0.5 ? voxelSize() * 0.35 : 0.0012;
+  for (int i = 0; i < 150; i++){
+    vec3 p = ro + rd * t;
+    res = mapV(p);
+    if (res.x < eps){ hit = true; break; }
+    t += max(res.x * (u_vox > 0.5 ? 0.55 : 0.8), eps * 0.6);
+    if (t > 40.0) break;
+  }
+  // floor
+  float tf = -ro.y / rd.y;
+  bool floorHit = rd.y < 0.0 && tf > 0.0 && (!hit || tf < t);
+  vec3 col;
+  if (floorHit){
+    vec3 p = ro + rd * tf;
+    float dist = length(p.xz);
+    vec3 base = mix(vec3(0.46, 0.47, 0.50), vec3(0.20, 0.22, 0.27), smoothstep(1.5, 11.0, dist));
+    // soft grid
+    vec2 g = abs(fract(p.xz * 1.0 - 0.5) - 0.5) / fwidth(p.xz);
+    float line = 1.0 - min(min(g.x, g.y), 1.0);
+    base = mix(base, base * 0.82, line * 0.5 * (1.0 - smoothstep(3.0, 9.0, dist)));
+    vec3 n = vec3(0.0, 1.0, 0.0);
+    vec3 L = normalize(vec3(-0.55, 0.85, 0.45));
+    float sh = shadow(p + n * 0.01, L, 8.0);
+    // contact darkening
+    float aoF = clamp(mapScene(p + vec3(0.0, 0.12, 0.0)).x / 0.12, 0.0, 1.0);
+    float dif = max(dot(n, L), 0.0);
+    col = base * (0.42 + 0.58 * dif * sh) * mix(0.55, 1.0, aoF);
+    float rg = rippleGlow(p);
+    col += vec3(1.0, 0.55, 0.2) * rg * 0.9;
+    float fog = smoothstep(7.0, 16.0, tf);
+    col = mix(col, sky(rd), fog);
+  } else if (hit){
+    vec3 p = ro + rd * t;
+    vec3 n = normalAt(p);
+    if (u_vox > 0.5){
+      // use the voxel center's material
+      float vs = voxelSize();
+      p = (floor(p / vs) + 0.5) * vs - n * vs * 0.5;
+    }
+    float mid = mapScene(p).y;
+    vec3 alb; float met, emi, rough;
+    material(mid, alb, met, emi, rough);
+    vec3 L = normalize(vec3(-0.55, 0.85, 0.45));
+    vec3 R = normalize(vec3(0.75, 0.35, -0.65));
+    float sh = shadow(p + n * 0.012, L, 8.0);
+    float occ = ao(p, n);
+    float dif = max(dot(n, L), 0.0);
+    float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0) * max(dot(n, R) * 0.5 + 0.5, 0.0);
+    vec3 H = normalize(L - rd);
+    float spec = pow(max(dot(n, H), 0.0), mix(90.0, 18.0, rough));
+    vec3 H2 = normalize(R - rd);
+    float spec2 = pow(max(dot(n, H2), 0.0), 40.0);
+    vec3 amb = mix(vec3(0.20, 0.19, 0.22), vec3(0.42, 0.46, 0.55), n.y * 0.5 + 0.5);
+    vec3 diffCol = alb * (1.0 - met * 0.85);
+    col = diffCol * (amb * occ + vec3(1.0, 0.86, 0.68) * dif * sh * 1.25);
+    vec3 specTint = mix(vec3(1.0), alb, met);
+    col += specTint * spec * sh * mix(0.25, 1.1, met);
+    col += mix(vec3(0.55, 0.75, 1.0), alb, met) * spec2 * 0.45;
+    col += mix(vec3(0.45, 0.68, 1.0), alb, met * 0.6) * rim * 0.55 * occ;
+    // fake env reflection for metals
+    if (met > 0.3){
+      vec3 rr = reflect(rd, n);
+      col += alb * sky(rr) * met * 0.35 * occ;
+    }
+    col += alb * emi;
+    float rg = rippleGlow(p);
+    col += vec3(1.0, 0.62, 0.25) * rg * 1.4;
+    col = mix(col, sky(rd), smoothstep(12.0, 30.0, t));
+  } else {
+    col = sky(rd);
+  }
+  col = col / (col + vec3(0.85)) * 1.55;
+  col = pow(col, vec3(1.0 / 2.2));
+  fragColor = vec4(col, 1.0);
+}
+</script>
+<script id="vs" type="x-shader/x-vertex">#version 300 es
+void main(){
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}
+</script>
+<script>
+(function(){
+'use strict';
+const Q = new URLSearchParams(location.search);
+const LIMIT = Q.has('np') ? parseInt(Q.get('np'),10) : 999; const NOTUBES = Q.get('notubes') === '1';
+const SHOT = Q.get('shot') === '1';
+if (SHOT) document.body.classList.add('shot');
+
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+if (!gl) { console.error('WebGL2 unavailable'); return; }
+
+function compile(type, src){
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error('shader: ' + gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, document.getElementById('vs').textContent));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error('link: ' + gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const U = {};
+['u_res','u_ro','u_ta','u_time','u_vox','u_scene','u_rip','u_np','u_pA','u_pB','u_pC','u_pD','u_pE','u_nt','u_tA','u_tB','u_tS','u_tH'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+const vao = gl.createVertexArray();
+
+// ---------------- scene state ----------------
+const S = {
+  scene: Q.get('scene') || 'robot',
+  mode: Q.get('mode') || 'smooth',
+  oct: parseInt(Q.get('oct') || '16', 10),
+  speed: 1.0, stroke: 1.0,
+  walk: true,
+  time: 0, crank: 0, walkPhase: 0,
+  fireAt: -100,
+  yaw: 0.62, pitch: 0.20, dist: 6.2,
+  paused: Q.get('paused') === '1',
+};
+if (S.scene === 'piston'){ S.yaw = 0.55; S.pitch = 0.12; S.dist = 5.4; }
+if (S.scene === 'both'){ S.yaw = 0.35; S.pitch = 0.18; S.dist = 9.2; }
+
+const MAXP = 96, MAXT = 8;
+const pA = new Float32Array(MAXP*4), pB = new Float32Array(MAXP*4), pC = new Float32Array(MAXP*4), pD = new Float32Array(MAXP*4), pE = new Float32Array(MAXP*4);
+const tA = new Float32Array(MAXT*4), tB = new Float32Array(MAXT*4), tS = new Float32Array(MAXT*16*4), tH = new Float32Array(MAXT*16*4);
+let prims = [], tubes = [];
+
+// type: sphere0 box1 cylY2 cylZ3 cylX4 cone5 wedge6 capsule7
+// op: union0 smoothUnion1 subtract2 smoothSubtract3 intersect4
+function P(type, op, mat, k, pos, rot, dims, name){
+  prims.push({ type, op, mat, k, pos, rot: rot || [0,0,0], dims, name: name || '' });
+}
+const SPH=0, BOX=1, CY=2, CZ=3, CX=4, CONE=5, WEDGE=6, CAPS=7;
+const UNION=0, SMIN=1, SUB=2, SSUB=3, INTER=4;
+const M_ARMOR=0, M_BRASS=1, M_STEEL=2, M_GUN=3, M_CYAN=4, M_EYE=5, M_CORE=6, M_BELLOW=7, M_FLASH=8, M_NAVY=9, M_CREAM=10, M_DARK=11, M_PST=12, M_BLUE=13;
+
+// ---------------- harmonic piston math ----------------
+// Crank radius r, rod length L. Exact slider: s(th) = r cos th + sqrt(L^2 - r^2 sin^2 th)
+// Fourier: s(th) ~= c0 + c1 cos th + c2 cos 2th, c0 = L - r^2/(4L), c1 = r, c2 = r^2/(4L)
+const CR = { r: 0.30, L: 1.05 };
+function sliderFourier(th, r, L){
+  const c0 = L - r*r/(4*L), c1 = r, c2 = r*r/(4*L);
+  return c0 + c1*Math.cos(th) + c2*Math.cos(2*th);
+}
+function sliderExact(th, r, L){ return r*Math.cos(th) + Math.sqrt(L*L - r*r*Math.sin(th)*Math.sin(th)); }
+function coeffs(r, L){ return { c0: L - r*r/(4*L), c1: r, c2: r*r/(4*L) }; }
+
+// ---------------- PART 1: piston rig ----------------
+function buildPiston(ox, oz, th, stroke){
+  const r = CR.r * stroke, L = CR.L;
+  const crankY = 0.62;
+  const s = sliderFourier(th, r, L);
+  const pinY = crankY + s;           // wrist pin height
+  // base + crank
+  P(BOX, UNION, M_GUN, 0, [ox, 0.07, oz], [0,0,0], [0.95, 0.07, 0.62, 0.03], 'base plate');
+  P(CY, UNION, M_NAVY, 0, [ox, 0.17, oz], [0,0,0], [0.62, 0.04], 'base riser');
+  // crank supports
+  P(BOX, UNION, M_STEEL, 0, [ox - 0.0, 0.40, oz - 0.34], [0,0,0], [0.10, 0.24, 0.05, 0.02], 'crank bearing rear');
+  P(BOX, UNION, M_STEEL, 0, [ox, 0.40, oz + 0.34], [0,0,0], [0.10, 0.24, 0.05, 0.02], 'crank bearing front');
+  // flywheel / crank disc facing camera-ish (axis Z)
+  P(CZ, UNION, M_BRASS, 0, [ox, crankY, oz - 0.26], [0,0,0], [0.40, 0.05], 'flywheel');
+  P(CZ, UNION, M_GUN, 0, [ox, crankY, oz - 0.32], [0,0,0], [0.12, 0.03], 'flywheel hub');
+  // crank pin orbiting
+  const cpx = ox + r * Math.sin(th), cpy = crankY + r * Math.cos(th);
+  P(CZ, UNION, M_STEEL, 0, [cpx, cpy, oz], [0,0,0], [0.07, 0.30], 'crank pin');
+  P(CZ, UNION, M_BRASS, 0, [ox + r*Math.sin(th)*0.55, crankY + r*Math.cos(th)*0.55, oz - 0.20], [0, 0, 0], [0.06, 0.02], 'crank web');
+  // connecting rod from crank pin to wrist pin
+  const dx = ox - cpx, dy = pinY - cpy;
+  const rodLen = Math.hypot(dx, dy);
+  const ang = Math.atan2(dx, dy); // tilt about Z
+  P(CAPS, UNION, M_STEEL, 0, [(cpx + ox)/2, (cpy + pinY)/2, oz], [0, 0, -ang], [Math.sin(-ang)*0 , 0, 0, 0.055], 'rod-placeholder');
+  // capsule along local +Y rotated: use capsule from a=0 to b
+  prims.pop();
+  // capsule primitive goes from local origin to dims.xyz; build in local, rotate about Z by -ang so +Y points to pin
+  const dirx = dx / rodLen, diry = dy / rodLen;
+  // rotation about Z: local +Y -> (sin? ) we set rot z so that (0,1,0) maps to (dirx, diry)
+  const rz = Math.atan2(-dirx, diry);
+  P(CAPS, UNION, M_STEEL, 0, [cpx, cpy, oz], [0, 0, rz], [0, rodLen, 0, 0.058], 'connecting rod');
+  P(CZ, UNION, M_BRASS, 0, [cpx, cpy, oz], [0,0,0], [0.10, 0.07], 'big end');
+  P(CZ, UNION, M_BRASS, 0, [ox, pinY, oz], [0,0,0], [0.09, 0.12], 'wrist pin');
+
+  const headH = 0.20;
+  const headY = pinY + 0.16;
+
+  // cylinder housing: outer cylinder minus bore, minus front cutaway window
+  const hBot = 1.62, hTop = 2.78;
+  const hMid = (hBot + hTop) / 2, hHalf = (hTop - hBot) / 2;
+  P(CY, UNION, M_BLUE, 0, [ox, hMid, oz], [0,0,0], [0.46, hHalf], 'cylinder housing');
+  P(CY, SUB, M_DARK, 0, [ox, hMid, oz], [0,0,0], [0.35, hHalf + 0.05], 'hollow bore');
+  // front cutaway window (camera side +z) so the piston head is visible
+  P(BOX, SUB, M_DARK, 0, [ox, hMid - 0.06, oz + 0.46], [0,0,0], [0.31, hHalf - 0.08, 0.30, 0.0], 'inspection window');
+  // piston head added AFTER the bore cut so the CSG bore does not erase it
+  P(CY, UNION, M_BRASS, 0, [ox, headY, oz], [0,0,0], [0.335, headH], 'piston head');
+  P(CY, UNION, M_GUN, 0, [ox, headY + 0.07, oz], [0,0,0], [0.342, 0.02], 'piston ring');
+  P(CY, UNION, M_GUN, 0, [ox, headY - 0.07, oz], [0,0,0], [0.342, 0.02], 'piston ring');
+  P(CY, UNION, M_STEEL, 0, [ox, (pinY + headY) / 2 - 0.05, oz], [0,0,0], [0.07, 0.14], 'piston skirt rod');
+  // brass flanges
+  P(CY, UNION, M_BRASS, 0, [ox, hBot + 0.04, oz], [0,0,0], [0.52, 0.045], 'lower flange');
+  P(CY, UNION, M_BRASS, 0, [ox, hTop - 0.04, oz], [0,0,0], [0.52, 0.045], 'upper flange');
+  P(CY, SUB, M_DARK, 0, [ox, hBot + 0.04, oz], [0,0,0], [0.35, 0.08], 'flange bore');
+  P(CY, SUB, M_DARK, 0, [ox, hTop - 0.04, oz], [0,0,0], [0.35, 0.08], 'flange bore');
+  // cylinder head cap
+  P(CY, UNION, M_NAVY, 0, [ox, hTop + 0.07, oz], [0,0,0], [0.40, 0.07], 'cylinder head');
+  P(SPH, UNION, M_BRASS, 0, [ox, hTop + 0.18, oz], [0,0,0], [0.09], 'head bolt');
+
+  // axial cooling fins: 14 thin radial plates, skipping the front window sector
+  const NF = 16;
+  for (let i = 0; i < NF; i++){
+    const a = (i / NF) * Math.PI * 2;
+    // skip fins that would sit in the front window (around +z, angle ~ PI/2 in xz? define)
+    const fx = Math.sin(a), fz = Math.cos(a);
+    if (fz > 0.80 && Math.abs(fx) < 0.62) continue;
+    const rr = 0.46 + 0.13;
+    P(BOX, UNION, M_BLUE, 0, [ox + fx * (0.46 + 0.12), hMid, oz + fz * (0.46 + 0.12)], [0, a, 0], [0.022, hHalf - 0.14, 0.13, 0.006], 'cooling fin');
+  }
+  // support columns from base to housing
+  P(CY, UNION, M_STEEL, 0, [ox - 0.40, (0.2 + hBot)/2, oz - 0.30], [0,0,0], [0.045, (hBot - 0.2)/2], 'column');
+  P(CY, UNION, M_STEEL, 0, [ox + 0.40, (0.2 + hBot)/2, oz - 0.30], [0,0,0], [0.045, (hBot - 0.2)/2], 'column');
+
+  // Fourier bellows sleeve around the rod between crank area and housing bottom
+  const bTop = hBot - 0.02;
+  const bBot = pinY - 0.30;
+  buildBellows(ox, oz, Math.min(bBot, bTop - 0.25), bTop, th, 'Piston_Fourier_Bellows');
+  return { s, pinY, headY, r, L };
+}
+
+function buildBellows(ox, oz, y0, y1, th, name){
+  const len = Math.max(0.2, y1 - y0);
+  const rest = 0.95;
+  const vol = Math.sqrt(rest / len); // volume preserving radial scale
+  const comp = Math.max(0, Math.min(1, (rest - len) / 0.45));
+  const st = [];
+  const folds = 5;
+  for (let i = 0; i < 16; i++){
+    const u = i / 15;
+    const y = y0 + (y1 - y0) * u;
+    const wave = Math.cos(2 * Math.PI * folds * u);
+    const a0 = (0.20 + (0.055 + 0.035 * comp) * wave) * vol;
+    // ak: k=4 circumferential harmonic gives a 4-lobed spring rib, modulated axially
+    const a4 = 0.018 * vol * (0.5 + 0.5 * wave) * (1 + 0.6 * comp);
+    st.push({ p: [ox, y, oz], a0, a4 });
+  }
+  tubes.push({ name, op: UNION, k: 0.02, mat: M_BELLOW, kHarm: 4, stations: st, y0, y1 });
+}
+
+// ---------------- PART 2: robot + harmonic animation states ----------------
+function kick(ft){
+  if (ft < 0 || ft > 1.4) return 0;
+  const a = Math.min(1, ft / 0.035);
+  return a * Math.exp(-3.6 * ft) * Math.cos(2 * Math.PI * 1.35 * ft);
+}
+function flashAmt(ft){
+  if (ft < 0 || ft > 0.22) return 0;
+  return 1 - ft / 0.22;
+}
+
+// Each animation state is a harmonic target vector.
+const STATE_NAMES = ['idle', 'walk', 'aim', 'salvo'];
+const STATE_TARGETS = {
+  idle:  { stance: 0.30, crouch: 0.00, lean: 0.00,  gunElev: -0.42, stride: 0.0, armSwing: 0.0, bob: 0.022, bobRate: 2.0, headScan: 0.38, antenna: 0.05, charge: 0.15, salvo: 0.0, rate: 1.0 },
+  walk:  { stance: 0.30, crouch: 0.04, lean: 0.08,  gunElev: -0.12, stride: 1.0, armSwing: 1.0, bob: 0.055, bobRate: 2.0, headScan: 0.06, antenna: 0.16, charge: 0.25, salvo: 0.0, rate: 3.4 },
+  aim:   { stance: 0.46, crouch: 0.17, lean: 0.20,  gunElev: 0.0, stride: 0.0, armSwing: 0.0, bob: 0.010, bobRate: 2.0, headScan: 0.0,  antenna: 0.03, charge: 1.0,  salvo: 0.0, rate: 1.0 },
+  salvo: { stance: 0.48, crouch: 0.20, lean: 0.24,  gunElev: 0.0, stride: 0.0, armSwing: 0.0, bob: 0.012, bobRate: 2.0, headScan: 0.0,  antenna: 0.04, charge: 1.0,  salvo: 1.0, rate: 1.0 },
+};
+const POSE_KEYS = Object.keys(STATE_TARGETS.idle);
+const blend = {
+  target: 'idle',
+  from: null,          // pose snapshot at switch time
+  fromW: null,         // weight snapshot
+  t: 1e9,              // time since switch
+  weights: { idle: 1, walk: 0, aim: 0, salvo: 0 },
+  pose: Object.assign({}, STATE_TARGETS.idle),
+  phase: 0,
+  auto: false,
+  autoT: 0,
+  blendTime: 0.45,
+  salvoClock: 0,
+};
+function smoothstep01(x){ x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+function setRobotState(name){
+  if (!STATE_TARGETS[name] || name === blend.target) return;
+  updateBlend(0);
+  blend.from = Object.assign({}, blend.pose);
+  blend.fromW = Object.assign({}, blend.weights);
+  blend.target = name;
+  blend.t = 0;
+}
+function updateBlend(dt){
+  blend.t += dt;
+  const T = Math.max(0.05, blend.blendTime);
+  // critically-damped-style ease: smoothstep over blend time, continuous
+  const a = smoothstep01(blend.t / T);
+  const tgt = STATE_TARGETS[blend.target];
+  const from = blend.from || tgt;
+  for (const k of POSE_KEYS) blend.pose[k] = from[k] + (tgt[k] - from[k]) * a;
+  const fw = blend.fromW || blend.weights;
+  for (const s of STATE_NAMES) blend.weights[s] = fw[s] + ((s === blend.target ? 1 : 0) - fw[s]) * a;
+  blend.phase += dt * blend.pose.rate * S.speed;
+  blend.salvoClock += dt;
+  if (blend.auto){
+    blend.autoT += dt;
+    if (blend.autoT > 2.6){
+      blend.autoT = 0;
+      const i = STATE_NAMES.indexOf(blend.target);
+      setRobotState(STATE_NAMES[(i + 1) % STATE_NAMES.length]);
+    }
+  }
+}
+
+function buildRobot(ox, oz, ft){
+  const P0 = blend.pose;
+  const ph = blend.phase;
+  const salvo = P0.salvo;
+  // salvo schedule: alternating arm shots every 0.22 s, chest blast every 0.88 s
+  const period = 0.22;
+  const sc = blend.salvoClock;
+  const shotIdx = Math.floor(sc / period);
+  const shotT = sc - shotIdx * period;
+  const leftShot = (shotIdx % 2 === 0);
+  const chestPeriod = 0.88;
+  const chestT = sc - Math.floor(sc / chestPeriod) * chestPeriod;
+  const manualFt = ft;
+
+  const bob = P0.bob * Math.cos(P0.bobRate * ph) - salvo * 0.05 * Math.max(0, kick(chestT));
+  const crouch = P0.crouch + 0.02 * P0.stride * (0.5 - 0.5 * Math.cos(2 * ph));
+  const hipY = 1.00 - crouch + bob;
+  const lean = P0.lean;
+
+  function leg(side){
+    const lp = side < 0 ? ph : ph + Math.PI;
+    const sw = Math.sin(lp) * P0.stride;
+    const lift = Math.max(0, Math.sin(lp)) * 0.13 * P0.stride;
+    const zf = sw * 0.20;
+    const x = ox + side * P0.stance;
+    // compression of the knee piston: crouch shortens the exposed rod
+    P(BOX, UNION, M_NAVY, 0, [x, 0.10 + lift, oz + zf + 0.07], [0,0,0], [0.21, 0.10, 0.30, 0.045], 'boot');
+    P(BOX, UNION, M_BRASS, 0, [x, 0.20 + lift, oz + zf], [0,0,0], [0.16, 0.025, 0.19, 0.01], 'ankle cuff');
+    const kneeY = 0.58 + lift * 0.6 - crouch * 0.35;
+    const shinBot = 0.21 + lift;
+    const zLeg = oz + zf * 0.5;
+    P(CY, UNION, M_STEEL, 0, [x, (shinBot + kneeY) / 2, zLeg], [0,0,0], [0.125, Math.max(0.05, (kneeY - shinBot) / 2)], 'shin piston housing');
+    P(CY, UNION, M_BRASS, 0, [x, kneeY - 0.03, zLeg], [0,0,0], [0.14, 0.03], 'shin collar');
+    // exposed harmonic piston rod between knee and hip
+    P(CY, UNION, M_PST, 0, [x, (kneeY + hipY) / 2, oz + zf * 0.25], [0,0,0], [0.06, Math.max(0.03, (hipY - kneeY) / 2)], 'knee piston rod');
+    P(SPH, SMIN, M_BRASS, 0.03, [x, kneeY, zLeg], [0,0,0], [0.14], 'knee joint');
+    P(CY, SMIN, M_ARMOR, 0.03, [x, hipY - 0.10, oz + zf * 0.15], [0,0,0], [0.15, 0.11], 'thigh housing');
+    P(CY, UNION, M_BRASS, 0, [x, hipY - 0.01, oz], [0,0,0], [0.16, 0.03], 'hip collar');
+  }
+  leg(-1);
+  leg(1);
+
+  // pelvis + torso (lean shifts torso forward)
+  const tz = oz + lean * 0.35;
+  P(BOX, UNION, M_NAVY, 0, [ox, hipY + 0.05, oz + lean * 0.15], [lean * 0.5, 0, 0], [0.42, 0.12, 0.31, 0.05], 'pelvis');
+  const ty = hipY + 0.52;
+  P(BOX, SMIN, M_ARMOR, 0.06, [ox, ty, tz], [lean * 0.6, 0, 0], [0.54, 0.40, 0.37, 0.08], 'torso');
+  // beveled chest plate (upper chest, above the cannon)
+  P(BOX, UNION, M_CREAM, 0, [ox, ty + 0.27, tz + 0.34], [lean * 0.6, 0, 0], [0.40, 0.09, 0.05, 0.03], 'chest plate');
+  P(BOX, UNION, M_NAVY, 0, [ox - 0.52, ty + 0.08, tz], [0,0,0], [0.03, 0.18, 0.20, 0.01], 'side vent');
+  P(BOX, UNION, M_NAVY, 0, [ox + 0.52, ty + 0.08, tz], [0,0,0], [0.03, 0.18, 0.20, 0.01], 'side vent');
+
+  // ---- CHEST CANNON (centerpiece) ----
+  const charge = P0.charge;
+  const ext = 0.10 * charge; // extends forward while charging in Aim
+  let chestKick = 0, chestFlash = 0;
+  if (salvo > 0.01){ chestKick = Math.max(0, kick(chestT)) * salvo; chestFlash = flashAmt(chestT) * salvo; }
+  if (manualFt >= 0){ chestKick = Math.max(chestKick, Math.max(0, kick(manualFt))); chestFlash = Math.max(chestFlash, flashAmt(manualFt)); }
+  const ck = chestKick * 0.20;
+  const cy = ty - 0.08;
+  const chestZ = tz + 0.30 + ext;
+  // recessed armored housing with bore cutout
+  P(CZ, UNION, M_GUN, 0, [ox, cy, chestZ + 0.02], [0,0,0], [0.30, 0.13], 'chest cannon housing');
+  P(CZ, SUB, M_DARK, 0, [ox, cy, chestZ + 0.10], [0,0,0], [0.24, 0.10], 'chest housing recess');
+  P(CZ, UNION, M_BRASS, 0, [ox, cy, chestZ + 0.14], [0,0,0], [0.31, 0.035], 'chest cannon ring');
+  // heavy brass/steel barrel protruding
+  P(CZ, UNION, M_STEEL, 0, [ox, cy, chestZ + 0.30 - ck], [0,0,0], [0.19, 0.20], 'chest barrel');
+  P(CZ, UNION, M_BRASS, 0, [ox, cy, chestZ + 0.48 - ck], [0,0,0], [0.245, 0.055], 'chest muzzle collar');
+  P(CZ, SUB, M_DARK, 0, [ox, cy, chestZ + 0.46 - ck], [0,0,0], [0.135, 0.24], 'chest bore');
+  // glowing internal chamber
+  P(CZ, UNION, charge > 0.6 ? M_CORE : M_CYAN, 0, [ox, cy, chestZ + 0.27 - ck], [0,0,0], [0.12, 0.025], 'chest chamber glow');
+  // harmonic recoil piston under the barrel
+  P(CZ, UNION, M_BRASS, 0, [ox, cy - 0.27, chestZ + 0.14 - ck * 0.5], [0,0,0], [0.05, 0.16], 'chest recoil piston');
+  P(CZ, UNION, M_STEEL, 0, [ox, cy - 0.27, chestZ + 0.02], [0,0,0], [0.075, 0.06], 'chest recoil cylinder');
+  if (chestFlash > 0){
+    const fz = chestZ + 0.56 - ck + 0.18 * chestFlash;
+    P(SPH, UNION, M_FLASH, 0, [ox, cy, fz], [0,0,0], [0.20 + 0.20 * chestFlash], 'chest muzzle flash');
+    P(CONE, UNION, M_FLASH, 0, [ox, cy, fz + 0.26 * chestFlash], [Math.PI/2, 0, 0], [0.26 * chestFlash + 0.06, 0.02, 0.30 * chestFlash + 0.06], 'chest flash cone');
+  }
+
+  // shoulder pauldrons smooth merged
+  P(SPH, SMIN, M_BLUE, 0.07, [ox - 0.64, ty + 0.30, tz], [0,0,0], [0.26], 'left pauldron');
+  P(SPH, SMIN, M_BLUE, 0.07, [ox + 0.64, ty + 0.30, tz], [0,0,0], [0.26], 'right pauldron');
+  P(SPH, UNION, M_BRASS, 0, [ox - 0.64, ty + 0.51, tz], [0,0,0], [0.06], 'pauldron rivet');
+  P(SPH, UNION, M_BRASS, 0, [ox + 0.64, ty + 0.51, tz], [0,0,0], [0.06], 'pauldron rivet');
+
+  // arms + guns
+  function arm(side){
+    const lp = side < 0 ? ph : ph + Math.PI;
+    const sw = -Math.sin(lp) * P0.armSwing; // opposite arm swing
+    const x = ox + side * 0.74;
+    const elev = P0.gunElev;
+    const ay = ty + 0.02 + elev * 0.10;
+    const zoff = sw * 0.16 + tz - oz;
+    P(CX, UNION, M_STEEL, 0, [ox + side * 0.62, ty + 0.12, tz], [0,0,0], [0.075, 0.11], 'arm mount piston');
+    P(CAPS, SMIN, M_ARMOR, 0.04, [x, ty + 0.12, tz], [0, 0, 0], [0, ay - ty - 0.34, 0.12 + zoff * 0.3, 0.11], 'upper arm');
+    // forearm harmonic piston, pitched by gun elevation
+    const fy = ay - 0.22;
+    P(CZ, UNION, M_STEEL, 0, [x, fy, oz + 0.16 + zoff], [elev, 0, 0], [0.11, 0.15], 'forearm piston');
+    P(CZ, UNION, M_BRASS, 0, [x, fy - Math.sin(elev) * 0.14, oz + 0.30 + zoff + Math.cos(elev) * 0.0], [elev, 0, 0], [0.125, 0.025], 'forearm collar');
+    // recoil
+    let gk = 0, gf = 0;
+    if (salvo > 0.01 && ((side < 0) === leftShot)){ gk = Math.max(0, kick(shotT)) * salvo; gf = flashAmt(shotT) * salvo; }
+    if (manualFt >= 0){ gk = Math.max(gk, Math.max(0, kick(manualFt))); gf = Math.max(gf, flashAmt(manualFt)); }
+    const rec = gk * 0.15;
+    // local gun coordinates: forward along pitched axis
+    const ce = Math.cos(elev), se = Math.sin(elev);
+    const base = [x, fy, oz + 0.30 + zoff - rec * ce];
+    const at = (fwd, up) => [base[0], base[1] + fwd * se * -1 * -1 + up * ce, base[2] + fwd * ce - up * se];
+    const rot = [elev, 0, 0];
+    let q = at(0.16, 0.0);
+    P(BOX, UNION, M_GUN, 0, q, rot, [0.15, 0.14, 0.26, 0.035], 'gun receiver');
+    q = at(0.54, 0.02);
+    P(CZ, UNION, M_STEEL, 0, q, rot, [0.085, 0.19], 'gun barrel');
+    q = at(0.72, 0.02);
+    P(CZ, UNION, M_BRASS, 0, q, rot, [0.12, 0.045], 'muzzle collar');
+    P(CZ, SUB, M_DARK, 0, q, rot, [0.058, 0.09], 'gun bore');
+    q = at(0.20, 0.17);
+    P(BOX, UNION, M_BRASS, 0, q, rot, [0.028, 0.045, 0.11, 0.008], 'gun sight');
+    q = at(0.16, 0.0); q[0] += side * 0.155;
+    P(BOX, UNION, M_CYAN, 0, q, rot, [0.012, 0.05, 0.15, 0.005], 'gun glow strip');
+    q = at(0.08, -0.17);
+    P(CZ, UNION, M_BRASS, 0, q, rot, [0.038, 0.13], 'gun recoil piston');
+    if (gf > 0){
+      q = at(0.80 + 0.10 * gf, 0.02);
+      P(SPH, UNION, M_FLASH, 0, q, rot, [0.10 + 0.09 * gf], 'gun muzzle flash');
+      q = at(0.94 + 0.16 * gf, 0.02);
+      P(CONE, UNION, M_FLASH, 0, q, [elev + Math.PI/2, 0, 0], [0.13 * gf + 0.03, 0.01, 0.16 * gf + 0.03], 'gun flash cone');
+    }
+  }
+  arm(-1);
+  arm(1);
+
+  // neck + head
+  const scan = P0.headScan * Math.sin(ph * 0.7);
+  P(CY, UNION, M_STEEL, 0, [ox, ty + 0.46, tz], [0,0,0], [0.12, 0.06], 'neck');
+  const hy = ty + 0.80;
+  const hx = ox;
+  P(SPH, SMIN, M_ARMOR, 0.05, [hx, hy, tz], [0, scan, 0], [0.41], 'helmet');
+  P(CY, UNION, M_NAVY, 0, [hx, hy + 0.33, tz], [0,0,0], [0.20, 0.045], 'helmet crest');
+  // recessed visor rotated by head scan
+  const cs = Math.cos(scan), ss = Math.sin(scan);
+  const hp = (lx, ly, lz) => [hx + lx * cs + lz * ss, hy + ly, tz - lx * ss + lz * cs];
+  P(BOX, SUB, M_DARK, 0, hp(0, 0.03, 0.40), [0, scan, 0], [0.31, 0.14, 0.12, 0.03], 'visor recess');
+  P(BOX, UNION, M_GUN, 0, hp(0, 0.03, 0.30), [0, scan, 0], [0.30, 0.13, 0.03, 0.02], 'visor glass');
+  P(SPH, UNION, M_EYE, 0, hp(-0.13, 0.04, 0.335), [0,0,0], [0.068], 'left eye');
+  P(SPH, UNION, M_EYE, 0, hp(0.13, 0.04, 0.335), [0,0,0], [0.068], 'right eye');
+  P(SPH, UNION, M_BRASS, 0, hp(-0.39, -0.05, 0.04), [0,0,0], [0.065], 'ear bolt');
+  P(SPH, UNION, M_BRASS, 0, hp(0.39, -0.05, 0.04), [0,0,0], [0.065], 'ear bolt');
+  P(BOX, UNION, M_NAVY, 0, hp(0, -0.22, 0.34), [0, scan, 0], [0.14, 0.045, 0.04, 0.015], 'mouth grille');
+
+  // antenna Fourier tube, bobbing
+  const bobA = P0.antenna * Math.sin(ph * 2.2);
+  const sway = P0.antenna * 1.2 * Math.sin(ph * 1.7);
+  const st = [];
+  for (let i = 0; i < 16; i++){
+    const u = i / 15;
+    const y = hy + 0.36 + u * (0.46 - 0.05 * Math.abs(Math.sin(ph * 2.2)) * P0.antenna * 4);
+    const x = hx + sway * u * u;
+    const z = tz + bobA * u;
+    let a0 = 0.028;
+    if (u > 0.78) a0 = 0.028 + 0.075 * Math.sin((u - 0.78) / 0.22 * Math.PI);
+    st.push({ p: [x, y, z], a0: Math.max(a0, 0.022), a4: 0 });
+  }
+  tubes.push({ name: 'Robot_Fourier_Antenna', op: UNION, k: 0.01, mat: M_BRASS, kHarm: 4, stations: st });
+  const tip = st[15].p;
+  P(SPH, UNION, M_CYAN, 0, [tip[0], tip[1] + 0.02, tip[2]], [0,0,0], [0.075], 'antenna tip');
+  P(CY, UNION, M_CYAN, 0, [ox, ty + 0.12, tz - 0.38], [Math.PI/2, 0, 0], [0.10, 0.02], 'back reactor');
+
+  return { chestFlash, chestT };
+}
+
+// ---------------- build ----------------
+let lastPiston = null;
+function rebuild(){
+  prims = []; tubes = [];
+  const th = S.crank;
+  if (S.scene === 'piston'){
+    lastPiston = buildPiston(0, 0, th, S.stroke);
+  } else if (S.scene === 'robot'){
+    buildRobot(0, 0, S.time - S.fireAt);
+  } else {
+    lastPiston = buildPiston(-1.9, 0, th, S.stroke);
+    buildRobot(1.7, 0, S.time - S.fireAt);
+  }
+}
+
+function upload(){
+  const np = Math.min(prims.length, MAXP, LIMIT);
+  for (let i = 0; i < np; i++){
+    const p = prims[i];
+    pA.set([p.type, p.op, p.mat, p.k], i*4);
+    pB.set([p.pos[0], p.pos[1], p.pos[2], 0], i*4);
+    pC.set([p.rot[0], p.rot[1], p.rot[2], 0], i*4);
+    const d = p.dims;
+    pD.set([d[0] || 0, d[1] || 0, d[2] || 0, d[3] || 0], i*4);
+  }
+  const nt = NOTUBES ? 0 : Math.min(tubes.length, MAXT);
+  for (let t = 0; t < nt; t++){
+    const tb = tubes[t];
+    let cx=0, cy=0, cz=0;
+    tb.stations.forEach(s => { cx += s.p[0]; cy += s.p[1]; cz += s.p[2]; });
+    cx/=16; cy/=16; cz/=16;
+    let R = 0.1;
+    tb.stations.forEach(s => { R = Math.max(R, Math.hypot(s.p[0]-cx, s.p[1]-cy, s.p[2]-cz) + s.a0 + Math.abs(s.a4) + 0.05); });
+    tA.set([cx, cy, cz, R], t*4);
+    tB.set([tb.op, tb.k, tb.mat, tb.kHarm], t*4);
+    for (let i = 0; i < 16; i++){
+      const s = tb.stations[i];
+      tS.set([s.p[0], s.p[1], s.p[2], s.a0], (t*16+i)*4);
+      tH.set([0, 0, s.a4 || 0, 0], (t*16+i)*4);
+    }
+  }
+  gl.uniform1i(U.u_np, np);
+  gl.uniform4fv(U.u_pA, pA); gl.uniform4fv(U.u_pB, pB); gl.uniform4fv(U.u_pC, pC); gl.uniform4fv(U.u_pD, pD);
+  gl.uniform1i(U.u_nt, nt);
+  gl.uniform4fv(U.u_tA, tA); gl.uniform4fv(U.u_tB, tB); gl.uniform4fv(U.u_tS, tS); gl.uniform4fv(U.u_tH, tH);
+  return { np, nt };
+}
+
+// ripples
+const ripples = [];
+function fire(){
+  S.fireAt = S.time;
+  ripples.length = 0;
+  ripples.push({ t0: S.time });
+}
+function rippleUniform(){
+  const out = new Float32Array(16);
+  const ft = S.time - S.fireAt;
+  if (ft >= 0 && ft < 1.6){
+    // origins depend on scene
+    const spots = [];
+    if (S.scene !== 'piston'){
+      const rx = S.scene === 'both' ? 1.7 : 0;
+      spots.push([rx, 1.38, 1.0], [rx - 0.70, 1.34, 1.2], [rx + 0.70, 1.34, 1.2]);
+    } else {
+      spots.push([0, 2.9, 0]);
+    }
+    spots.slice(0, 4).forEach((s, i) => {
+      out.set([s[0], s[1], s[2], 0.15 + ft * 2.2], i*4);
+    });
+  }
+  return out;
+}
+
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, SHOT ? 1 : 1.5);
+  const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+
+function camera(){
+  let target;
+  if (S.scene === 'piston') target = [0, 1.55, 0];
+  else if (S.scene === 'robot') target = [0, 1.45, 0.1];
+  else target = [-0.1, 1.5, 0];
+  const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const ro = [
+    target[0] + Math.sin(S.yaw) * cp * S.dist,
+    target[1] + sp * S.dist,
+    target[2] + Math.cos(S.yaw) * cp * S.dist,
+  ];
+  return { ro, ta: target };
+}
+
+let frames = 0;
+function render(){
+  resize();
+  rebuild();
+  gl.useProgram(prog);
+  gl.bindVertexArray(vao);
+  const counts = upload();
+  const cam = camera();
+  gl.uniform2f(U.u_res, canvas.width, canvas.height);
+  gl.uniform3fv(U.u_ro, cam.ro);
+  gl.uniform3fv(U.u_ta, cam.ta);
+  gl.uniform1f(U.u_time, S.time);
+  gl.uniform1f(U.u_vox, S.mode === 'voxel' ? S.oct : 0);
+  gl.uniform1f(U.u_scene, 0);
+  gl.uniform4fv(U.u_rip, rippleUniform());
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  frames++;
+  updateReadout(counts);
+}
+
+// ---------------- readout + exports ----------------
+function q12(v){ return Math.max(-32768, Math.min(32767, Math.round(v * 4096))); }
+function encodeEfd2(list){
+  // EFD2: header 8B; per tube 8B + 16 stations * (4 + 2*kEff) int16
+  let total = 8;
+  const keffs = list.map(tb => {
+    let maxNZ = 0;
+    tb.stations.forEach(s => { if (Math.abs(s.a4) > 0) maxNZ = Math.max(maxNZ, 4); });
+    const kEff = maxNZ === 0 ? 0 : 4;
+    total += 8 + 16 * (4 + 2 * kEff) * 2;
+    return kEff;
+  });
+  const buf = new ArrayBuffer(total);
+  const dv = new DataView(buf);
+  dv.setUint8(0, 69); dv.setUint8(1, 70); dv.setUint8(2, 68); dv.setUint8(3, 50);
+  dv.setUint8(4, list.length); dv.setUint8(5, 16); dv.setUint8(6, 0); dv.setUint8(7, 1);
+  let off = 8;
+  list.forEach((tb, t) => {
+    const kEff = keffs[t];
+    dv.setInt8(off++, -1);
+    dv.setUint8(off++, tb.op === SUB ? 1 : 0);
+    dv.setUint8(off++, tb.mat);
+    dv.setUint8(off++, kEff);
+    dv.setUint16(off, Math.round(tb.k * 4096), true); off += 2;
+    dv.setUint16(off, Math.round(0.5 * 4096), true); off += 2;
+    tb.stations.forEach(s => {
+      dv.setInt16(off, q12(s.p[0]), true); off += 2;
+      dv.setInt16(off, q12(s.p[1]), true); off += 2;
+      dv.setInt16(off, q12(s.p[2]), true); off += 2;
+      dv.setInt16(off, q12(s.a0), true); off += 2;
+      for (let k = 0; k < kEff; k++){ dv.setInt16(off, q12(k === 3 ? (s.a4 || 0) : 0), true); off += 2; }
+      for (let k = 0; k < kEff; k++){ dv.setInt16(off, 0, true); off += 2; }
+    });
+  });
+  return new Uint8Array(buf);
+}
+function exportJson(list){
+  return JSON.stringify({
+    format: 'whiteglove-fourier-clay-v0.2', stations: 16, compressPct: 0,
+    tubes: list.map(tb => ({
+      name: tb.name, parentId: -1, attachU: 0.5, kHarm: 4, op: tb.op === SUB ? 1 : 0, kBlend: tb.k, matId: tb.mat,
+      spine: tb.stations.map(s => s.p.map(v => +v.toFixed(5))),
+      a0: tb.stations.map(s => +s.a0.toFixed(5)),
+      ak: tb.stations.flatMap(s => [0, 0, 0, +(s.a4 || 0).toFixed(5)]),
+      bk: tb.stations.flatMap(() => [0, 0, 0, 0]),
+    }))
+  }, null, 2);
+}
+const TYPE_NAME = ['PRIM_SPHERE','PRIM_BOX','PRIM_CYLINDER','PRIM_CYLINDER','PRIM_CYLINDER','PRIM_CONE','PRIM_WEDGE','PRIM_CAPSULE'];
+const OP_NAME = ['OP_UNION','OP_UNION_SMOOTH','OP_SUBTRACT','OP_SUBTRACT_SMOOTH','OP_INTERSECT'];
+function hybridManifest(name){
+  const c = coeffs(CR.r * S.stroke, CR.L);
+  return {
+    format: '4FM1-style-hybrid-manifest',
+    version: 1,
+    asset: name,
+    note: 'Authoring manifest for Declan\'s 4FM1 container: analytic DEC-168 primitives + CSG merging + Fourier EFD tubes. Not the packed binary.',
+    units: 'm',
+    harmonicRig: {
+      crankSlider: 'y(theta) = c0 + c1*cos(theta) + c2*cos(2*theta)',
+      crankRadius: +(CR.r * S.stroke).toFixed(5), rodLength: CR.L,
+      c0: +c.c0.toFixed(5), c1: +c.c1.toFixed(5), c2: +c.c2.toFixed(5),
+      bellows: 'a0(u,t) = (0.20 + (0.055 + 0.035*comp)*cos(2*pi*5*u)) * sqrt(Lrest/L(t)); a4(u,t) = 0.018*sqrt(Lrest/L(t))*(0.5+0.5*cos(2*pi*5*u))*(1+0.6*comp)',
+      recoil: 'kick(t) = min(1, t/0.035) * exp(-3.6 t) * cos(2*pi*1.35 t)',
+    },
+    primitives: prims.map((p, i) => ({
+      id: i, name: p.name, prim: TYPE_NAME[p.type], axis: p.type === CY ? 'Y' : p.type === CZ ? 'Z' : p.type === CX ? 'X' : undefined,
+      op: i === 0 ? 'OP_BASE' : OP_NAME[p.op], blendK: p.k, matId: p.mat,
+      pos: p.pos.map(v => +v.toFixed(4)), rotEulerXYZ: p.rot.map(v => +v.toFixed(4)), dims: p.dims.map(v => +v.toFixed(4)),
+    })),
+    fourierTubes: tubes.map(tb => ({ name: tb.name, prim: 'PRIM_EFD_TUBE', op: OP_NAME[tb.op], kHarm: tb.kHarm, stations: 16, matId: tb.mat })),
+  };
+}
+function b64(u8){ let s = ''; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+
+async function gzLen(u8){
+  if (typeof CompressionStream === 'undefined') return -1;
+  const cs = new CompressionStream('gzip');
+  const w = cs.writable.getWriter(); w.write(u8); w.close();
+  return (await new Response(cs.readable).arrayBuffer()).byteLength;
+}
+
+let readoutTick = 0;
+function updateReadout(counts){
+  if ((readoutTick++ % 6) !== 0) return;
+  const th = S.crank;
+  const r = CR.r * S.stroke, L = CR.L;
+  const c = coeffs(r, L);
+  const sf = sliderFourier(th, r, L), se = sliderExact(th, r, L);
+  const bin = encodeEfd2(tubes);
+  const el = document.getElementById('ro');
+  const ft = S.time - S.fireAt;
+  el.innerHTML =
+    '<b>Harmonic piston rig</b>\n' +
+    'y(θ) = c0 + c1·cos θ + c2·cos 2θ\n' +
+    'c0=' + c.c0.toFixed(4) + '  c1=' + c.c1.toFixed(4) + '  c2=' + c.c2.toFixed(4) + '\n' +
+    'θ=' + (th % (Math.PI*2)).toFixed(2) + '  y=' + sf.toFixed(4) + '  exact=' + se.toFixed(4) + '\n' +
+    'err=' + Math.abs(sf - se).toExponential(2) + ' m\n' +
+    '<b>Scene budget (live)</b>\n' +
+    'analytic prims=' + counts.np + '  EFD tubes=' + counts.nt + '\n' +
+    'EFD2 tubes raw=' + bin.length + ' B\n' +
+    'fire t=' + (ft >= 0 && ft < 2 ? ft.toFixed(2) : '—') + '  recoil=' + kick(ft).toFixed(3);
+  document.getElementById('tName').textContent = S.scene === 'piston' ? 'Harmonic Piston' : S.scene === 'robot' ? 'Little Gun Robot' : 'Piston + Little Gun Robot';
+  document.getElementById('tMode').textContent = (S.mode === 'voxel' ? 'Voxel 4Form · ' + S.oct + 'x octave' : 'Smooth 4Form');
+  document.querySelectorAll('[data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === S.scene));
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
+  document.querySelectorAll('[data-oct]').forEach(b => b.classList.toggle('on', +b.dataset.oct === S.oct));
+  document.querySelectorAll('[data-state]').forEach(b => b.classList.toggle('on', b.dataset.state === blend.target));
+  document.getElementById('btnAuto').classList.toggle('on', blend.auto);
+  const bars = STATE_NAMES.map(s => {
+    const w = blend.weights[s];
+    const n = Math.round(w * 14);
+    return s.padEnd(5) + ' [' + '█'.repeat(n) + '░'.repeat(14 - n) + '] ' + w.toFixed(2);
+  }).join('\n');
+  el.innerHTML += '\n<b>Harmonic state blend → ' + blend.target + '</b>\n' + bars;
+}
+
+// ---------------- UI ----------------
+document.querySelectorAll('[data-scene]').forEach(b => b.onclick = () => {
+  S.scene = b.dataset.scene;
+  if (S.scene === 'piston'){ S.yaw = 0.55; S.pitch = 0.12; S.dist = 5.4; }
+  else if (S.scene === 'robot'){ S.yaw = 0.62; S.pitch = 0.20; S.dist = 6.2; }
+  else { S.yaw = 0.35; S.pitch = 0.18; S.dist = 9.2; }
+  render();
+});
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; render(); });
+document.querySelectorAll('[data-oct]').forEach(b => b.onclick = () => { S.oct = +b.dataset.oct; S.mode = 'voxel'; render(); });
+document.getElementById('btnFire').onclick = () => { fire(); };
+document.getElementById('slSpeed').oninput = e => { S.speed = +e.target.value; };
+document.getElementById('slStroke').oninput = e => { S.stroke = +e.target.value; };
+document.querySelectorAll('[data-state]').forEach(b => b.onclick = () => { blend.auto = false; setRobotState(b.dataset.state); if (S.paused) render(); });
+document.getElementById('btnAuto').onclick = () => { blend.auto = !blend.auto; blend.autoT = 0; };
+document.getElementById('slBlend').oninput = e => { blend.blendTime = +e.target.value; document.getElementById('blendVal').textContent = blend.blendTime.toFixed(2) + 's'; };
+function download(name, data, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name; a.click();
+}
+document.getElementById('btnJson').onclick = () => { rebuild(); download('robot_4form.json', exportJson(tubes), 'application/json'); };
+document.getElementById('btnBin').onclick = () => { rebuild(); download('robot_4form.efd.bin', encodeEfd2(tubes), 'application/octet-stream'); };
+
+window.addEventListener('keydown', e => { if (e.code === 'Space'){ e.preventDefault(); fire(); } });
+let drag = null;
+let touchPts = 0;
+canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touchPts++; if (touchPts > 1) { drag = null; return; } drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', e => { if (e.pointerType === 'touch') touchPts = Math.max(0, touchPts - 1); });
+canvas.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') touchPts = Math.max(0, touchPts - 1); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  S.yaw -= (e.clientX - drag[0]) * 0.008;
+  S.pitch = Math.max(-0.2, Math.min(1.2, S.pitch + (e.clientY - drag[1]) * 0.006));
+  drag = [e.clientX, e.clientY];
+  if (S.paused) render();
+});
+canvas.addEventListener('pointerup', () => drag = null);
+canvas.addEventListener('pointercancel', () => drag = null);
+canvas.style.touchAction = 'none';
+canvas.addEventListener('wheel', e => { e.preventDefault(); S.dist = Math.max(2.5, Math.min(18, S.dist * (1 + e.deltaY * 0.001))); if (S.paused) render(); }, { passive: false });
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!S.paused){
+    S.time += dt;
+    S.crank += dt * S.speed * 2.4;
+    updateBlend(dt);
+    render();
+  }
+  requestAnimationFrame(loop);
+}
+render();
+requestAnimationFrame(loop);
+
+window.__4form = {
+  state: S,
+  setScene(s){ S.scene = s; if (s === 'piston'){ S.yaw = 0.55; S.pitch = 0.12; S.dist = 5.4; } else if (s === 'robot'){ S.yaw = 0.62; S.pitch = 0.20; S.dist = 6.2; } else { S.yaw = 0.35; S.pitch = 0.18; S.dist = 9.2; } },
+  setMode(m, oct){ S.mode = m; if (oct) S.oct = oct; },
+  setCamera(yaw, pitch, dist){ S.yaw = yaw; S.pitch = pitch; if (dist) S.dist = dist; },
+  setTime(t, crank, walk){ S.time = t; if (crank !== undefined) S.crank = crank; if (walk !== undefined) S.walkPhase = walk; },
+  fireAt(t){ S.fireAt = t; },
+  setState(n){ blend.auto = false; setRobotState(n); },
+  stepBlend(dt){ updateBlend(dt); S.time += dt; S.crank += dt * S.speed * 2.4; },
+  blendInfo(){ return { target: blend.target, weights: Object.assign({}, blend.weights), pose: Object.assign({}, blend.pose), phase: blend.phase, t: blend.t }; },
+  setBlendTime(v){ blend.blendTime = v; },
+  fire,
+  render,
+  counts(){ rebuild(); return { prims: prims.length, tubes: tubes.length, names: prims.map(p => p.name) }; },
+  dump(){ rebuild(); return { prims: JSON.parse(JSON.stringify(prims)), tubes: JSON.parse(JSON.stringify(tubes)) }; },
+  glError(){ return gl.getError(); },
+  exportAll(){
+    const out = {};
+    const save = { scene: S.scene, time: S.time, crank: S.crank, walk: S.walkPhase, fire: S.fireAt };
+    // rest pose exports
+    S.time = 0; S.crank = 0.6; S.walkPhase = 0; S.fireAt = -100; S.walk = false;
+    S.scene = 'piston'; rebuild();
+    out.pistonJson = exportJson(tubes);
+    out.pistonBin = b64(encodeEfd2(tubes));
+    out.pistonManifest = JSON.stringify(hybridManifest('harmonic_piston'), null, 2);
+    S.scene = 'robot'; rebuild();
+    out.robotJson = exportJson(tubes);
+    out.robotBin = b64(encodeEfd2(tubes));
+    out.robotManifest = JSON.stringify(hybridManifest('little_gun_robot'), null, 2);
+    out.robotPrimCount = prims.length;
+    S.scene = save.scene; S.time = save.time; S.crank = save.crank; S.walkPhase = save.walk; S.fireAt = save.fire;
+    return out;
+  },
+  math(){
+    const r = CR.r * S.stroke, L = CR.L;
+    let maxErr = 0;
+    for (let i = 0; i < 360; i++){ const th = i / 360 * Math.PI * 2; maxErr = Math.max(maxErr, Math.abs(sliderFourier(th, r, L) - sliderExact(th, r, L))); }
+    return { ...coeffs(r, L), r, L, maxErr };
+  }
+};
+  // DEC-242 pinch-to-zoom (two touch pointers)
+  (() => {
+    const cv = document.getElementById('c');
+    const pts = new Map();
+    let pinchD = 0, pinchDist0 = 0;
+    const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    cv.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) { pinchD = dist(); pinchDist0 = S.dist; }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinchD > 0) { S.dist = Math.max(2.5, Math.min(18, pinchDist0 * pinchD / dist())); if (S.paused) render(); }
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinchD = 0; };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+  })();
+})();
+</script>
+<script>
+(() => {
+  const btn = document.getElementById('labsHudToggle');
+  const mq = window.matchMedia('(max-width: 640px)');
+  function sync() {
+    btn.style.display = mq.matches ? 'inline-flex' : 'none';
+    if (!mq.matches) document.body.classList.remove('labs-hud-open');
+    const open = document.body.classList.contains('labs-hud-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '✕ Hide' : '☰ Controls';
+  }
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('labs-hud-open');
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  });
+  if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>
