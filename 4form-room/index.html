@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>4Form Walkable Room — Mobile Performance & Material Demo</title>
+<style>
+  :root{
+    --bg:#090a0f; --panel:rgba(15,17,24,.82); --border:rgba(255,255,255,.12);
+    --ink:#f2ede2; --muted:#a6a095; --accent:#e09a4b; --ok:#34d399; --warn:#fbbf24; --hot:#fb7185;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+
+  /* Always-visible compact perf pill (top-left) */
+  #perf{
+    position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
+    z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+    padding:6px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--border);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-variant-numeric:tabular-nums;
+    max-width:calc(100vw - 126px);pointer-events:none;
+  }
+  .pf-fps{font-weight:700;font-size:14px;color:var(--ok)}
+  .pf-item{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .pf-item b{color:var(--ink);font-weight:600}
+  .lod-tag{padding:1px 6px;border-radius:5px;font-size:11px;font-weight:700;background:rgba(52,211,153,.18);color:var(--ok)}
+  .lod-tag.t2{background:rgba(251,191,36,.18);color:var(--warn)}
+  .lod-tag.t4{background:rgba(251,113,133,.18);color:var(--hot)}
+
+  /* Collapsible controls drawer (top-right) */
+  #ctlWrap{
+    position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+    z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  }
+  #ctlToggle{
+    appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--ink);
+    padding:7px 11px;border-radius:10px;font:600 12px/1 system-ui,sans-serif;cursor:pointer;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;
+  }
+  #ctlToggle:active{transform:scale(.97)}
+  #drawer{
+    width:min(272px,calc(100vw - 20px));max-height:calc(100vh - 70px);overflow-y:auto;
+    background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:9px;
+  }
+  #drawer.collapsed{display:none}
+  .sec-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+  .btn{
+    appearance:none;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);
+    padding:6px 5px;border-radius:7px;font:600 11.5px/1.1 system-ui,sans-serif;cursor:pointer;text-align:center;
+  }
+  .btn.active{background:var(--accent);border-color:var(--accent);color:#140e07}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+  .row label{color:var(--muted)}
+  input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
+  select{
+    background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--border);
+    border-radius:7px;padding:5px 7px;font-size:12px;width:100%;
+  }
+  .chk{display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer}
+  .chk input{accent-color:var(--accent);width:15px;height:15px;margin:0}
+  .hint{font-size:10.5px;color:var(--muted);line-height:1.35;border-top:1px solid var(--border);padding-top:7px}
+
+  /* Quick viewpoint pills (bottom-right) */
+  #views{
+    position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right));
+    z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:calc(100vw - 145px);
+  }
+  .vpill{
+    appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--ink);
+    padding:7px 10px;border-radius:999px;font:600 11.5px/1 system-ui,sans-serif;cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .vpill.active{border-color:var(--accent);color:var(--accent)}
+
+  /* Virtual thumbstick (bottom-left) */
+  #stick{
+    position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));
+    z-index:20;width:108px;height:108px;border-radius:50%;
+    background:rgba(15,17,24,.45);border:1.5px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);touch-action:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #stickKnob{
+    width:42px;height:42px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,rgba(240,185,110,.88),rgba(190,115,48,.72));
+    border:1px solid rgba(255,255,255,.35);box-shadow:0 3px 12px rgba(0,0,0,.45);
+    transform:translate(0px,0px);pointer-events:none;
+  }
+  #stickLabel{
+    position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);
+    font-size:10px;color:rgba(242,237,226,.55);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;
+  }
+
+  /* Split divider line */
+  #splitLine{
+    position:fixed;top:0;bottom:0;left:50%;width:2px;background:rgba(224,154,75,.75);
+    z-index:15;pointer-events:none;display:none;
+  }
+  #splitLine::before,#splitLine::after{
+    position:absolute;bottom:54px;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.05em;
+    padding:4px 7px;border-radius:6px;background:rgba(15,17,24,.82);border:1px solid var(--border);color:var(--ink);
+  }
+  #splitLine::before{content:"SMOOTH ANALYTIC";right:8px}
+  #splitLine::after{content:"4FORM VOXELS";left:8px}
+
+  #err{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;
+    background:#0c0d12;color:#fca5a5;z-index:99;text-align:center;font-size:14px;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="splitLine"></div>
+
+<div id="perf">
+  <span class="pf-fps" id="pfFps">-- FPS</span>
+  <span class="pf-item"><b id="pfMs">--</b> ms <span style="opacity:.75">(p95 <b id="pfP95">--</b>)</span></span>
+  <span class="pf-item"><b id="pfRes">--</b></span>
+  <span class="lod-tag" id="pfLod">T+1</span>
+  <span class="pf-item"><b id="pfProx">--</b> proxies</span>
+</div>
+
+<div id="ctlWrap">
+  <button id="ctlToggle" type="button" aria-expanded="false">Controls ▾</button>
+  <div id="drawer">
+    <div>
+      <div class="sec-title">4Form Render Mode</div>
+      <div class="seg" id="modeSeg">
+        <button class="btn active" data-mode="0" type="button">Smooth</button>
+        <button class="btn" data-mode="1" type="button">Voxels</button>
+        <button class="btn" data-mode="2" type="button">Split</button>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">Render Scale (DEC-178 Mobile)</div>
+      <div class="seg" id="scaleSeg">
+        <button class="btn active" data-scale="auto" type="button">Auto</button>
+        <button class="btn" data-scale="0.6" type="button">0.6×</button>
+        <button class="btn" data-scale="0.8" type="button">0.8×</button>
+        <button class="btn" data-scale="1.0" type="button">1.0×</button>
+        <button class="btn" data-scale="native" type="button">Native</button>
+      </div>
+    </div>
+    <div>
+      <div class="row"><label for="sWeather">Erosion / Weathering</label><span id="vWeather">0.80</span></div>
+      <input id="sWeather" type="range" min="0" max="1.5" step="0.05" value="0.80">
+    </div>
+    <div>
+      <div class="sec-title">Timber Species (RGB Curve)</div>
+      <select id="selSpecies">
+        <option value="0" selected>Aged Oak (Warm Earlywood)</option>
+        <option value="1">Dark Walnut (Deep Heartwood)</option>
+        <option value="2">Bleached Cedar (Silvered)</option>
+        <option value="3">Hewn Pine (High Contrast)</option>
+      </select>
+    </div>
+    <label class="chk"><input id="chkLife" type="checkbox" checked> Wood Lifecycle (Rot / Mildew / Moss)</label>
+    <label class="chk"><input id="chkLod" type="checkbox"> LOD Band Overlay (T+1 / 2× / 4×)</label>
+    <div class="hint">
+      <b>Touch:</b> Drag right side to look · Left stick to walk.<br>
+      <b>Desktop:</b> Drag to look · WASD / Arrows to walk.<br>
+      Proxies skip 100% of empty-air raymarching.
+    </div>
+  </div>
+</div>
+
+<div id="views">
+  <button class="vpill active" data-view="0" type="button">Center</button>
+  <button class="vpill" data-view="1" type="button">Timber Beam</button>
+  <button class="vpill" data-view="2" type="button">Metal Sconce</button>
+  <button class="vpill" data-view="3" type="button">Hearth</button>
+</div>
+
+<div id="stick" aria-label="Move joystick">
+  <div id="stickKnob"></div>
+  <span id="stickLabel">Walk</span>
+</div>
+
+<div id="err"></div>
+
+<script>
+(() => {
+"use strict";
+
+const canvas = document.getElementById("gl");
+const errEl = document.getElementById("err");
+const gl = canvas.getContext("webgl2", {
+  antialias: false,
+  alpha: false,
+  depth: true,
+  powerPreference: "high-performance",
+  preserveDrawingBuffer: true
+});
+if (!gl) {
+  errEl.style.display = "flex";
+  errEl.textContent = "WebGL2 is required for this 4Form room demo.";
+  return;
+}
+
+// =========================================================================
+// 1. PROCEDURAL COMPACT RGB TEXTURES + AUTO COLOUR-DISTRIBUTION CALIBRATION
+//    (Bachari universal_v1 spec: 2% and 98% percentiles of L + warm chroma)
+// =========================================================================
+function hash2(x, y, s) {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+function vnoise2(x, y, px, py, s) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const x0 = ((xi % px) + px) % px, x1 = (x0 + 1) % px;
+  const y0 = ((yi % py) + py) % py, y1 = (y0 + 1) % py;
+  const a = hash2(x0, y0, s), b = hash2(x1, y0, s);
+  const c = hash2(x0, y1, s), d = hash2(x1, y1, s);
+  return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
+}
+function fbm2(x, y, px, py, s, oct = 4) {
+  let sum = 0, amp = 0.5, f = 1, norm = 0;
+  for (let i = 0; i < oct; i++) {
+    sum += amp * vnoise2(x * f, y * f, px * f, py * f, s + i * 31);
+    norm += amp; amp *= 0.5; f *= 2;
+  }
+  return sum / norm;
+}
+
+function calibrateRGB(data, w, h, lw, cw) {
+  const vals = new Float32Array(w * h);
+  for (let i = 0, p = 0; i < vals.length; i++, p += 4) {
+    const r = data[p] / 255, g = data[p + 1] / 255, b = data[p + 2] / 255;
+    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    vals[i] = lw * L + cw * (r - b);
+  }
+  vals.sort();
+  const lo = vals[Math.floor(vals.length * 0.02)];
+  const hi = vals[Math.floor(vals.length * 0.98)];
+  return [lw, cw, lo, Math.max(hi, lo + 0.02)];
+}
+
+const WOOD_SPECIES = [
+  // 0: Aged Oak
+  {
+    name: "Aged Oak",
+    early: [0.56, 0.38, 0.20], late: [0.24, 0.14, 0.07], pore: [0.14, 0.09, 0.05],
+    curve: [0.08, 0.14, 0.26, 0.44, 0.68, 0.86, 0.95, 1.00], calW: [0.75, 0.35], seed: 11
+  },
+  // 1: Dark Walnut
+  {
+    name: "Dark Walnut",
+    early: [0.34, 0.22, 0.13], late: [0.13, 0.08, 0.05], pore: [0.07, 0.04, 0.03],
+    curve: [0.05, 0.10, 0.22, 0.40, 0.64, 0.84, 0.94, 1.00], calW: [0.80, 0.25], seed: 29
+  },
+  // 2: Bleached Cedar
+  {
+    name: "Bleached Cedar",
+    early: [0.60, 0.54, 0.46], late: [0.31, 0.25, 0.19], pore: [0.18, 0.15, 0.12],
+    curve: [0.10, 0.18, 0.32, 0.52, 0.74, 0.90, 0.97, 1.00], calW: [0.90, 0.15], seed: 47
+  },
+  // 3: Hewn Pine
+  {
+    name: "Hewn Pine",
+    early: [0.70, 0.52, 0.29], late: [0.33, 0.19, 0.09], pore: [0.22, 0.13, 0.07],
+    curve: [0.04, 0.10, 0.24, 0.48, 0.76, 0.92, 0.98, 1.00], calW: [0.70, 0.40], seed: 73
+  }
+];
+
+function makeWoodTexture(speciesIdx) {
+  const sp = WOOD_SPECIES[speciesIdx];
+  const W = 256, H = 256;
+  const data = new Uint8Array(W * H * 4);
+  for (let y = 0; y < H; y++) {
+    const v = y / H;
+    for (let x = 0; x < W; x++) {
+      const u = x / W;
+      const warp = fbm2(u * 4, v * 2, 4, 2, sp.seed, 4) * 0.18;
+      const rings = Math.sin((u + warp) * Math.PI * 2 * 9.0);
+      const ringT = Math.pow(0.5 + 0.5 * rings, 1.45);
+      const fibers = fbm2(u * 32, v * 4, 32, 4, sp.seed + 101, 3);
+      const rays = fbm2(u * 6, v * 24, 6, 24, sp.seed + 203, 2);
+      const poreMask = Math.max(0, 1.0 - Math.abs(fibers - 0.22) * 16.0) * (1.0 - ringT * 0.4);
+      let r = sp.late[0] + (sp.early[0] - sp.late[0]) * ringT;
+      let g = sp.late[1] + (sp.early[1] - sp.late[1]) * ringT;
+      let b = sp.late[2] + (sp.early[2] - sp.late[2]) * ringT;
+      const fMod = 0.84 + 0.30 * fibers + 0.08 * (rays - 0.5);
+      r = r * fMod * (1 - poreMask * 0.55) + sp.pore[0] * poreMask * 0.55;
+      g = g * fMod * (1 - poreMask * 0.55) + sp.pore[1] * poreMask * 0.55;
+      b = b * fMod * (1 - poreMask * 0.55) + sp.pore[2] * poreMask * 0.55;
+      const p = (y * W + x) * 4;
+      data[p] = Math.max(0, Math.min(255, (r * 255) | 0));
+      data[p + 1] = Math.max(0, Math.min(255, (g * 255) | 0));
+      data[p + 2] = Math.max(0, Math.min(255, (b * 255) | 0));
+      data[p + 3] = 255;
+    }
+  }
+  const cal = calibrateRGB(data, W, H, sp.calW[0], sp.calW[1]);
+  return { data, W, H, cal, curve: sp.curve };
+}
+
+function makeMetalTexture() {
+  // Stylized embossed filigree / rosette + fluted border + hammer marks
+  const W = 256, H = 256;
+  const data = new Uint8Array(W * H * 4);
+  for (let y = 0; y < H; y++) {
+    const v = y / H;
+    const dy = (v - 0.5) * 2.0;
+    for (let x = 0; x < W; x++) {
+      const u = x / W;
+      const dx = (u - 0.5) * 2.0;
+      const r = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+      // Raised outer double-bead border
+      const edge = Math.max(Math.abs(dx), Math.abs(dy));
+      const border1 = Math.exp(-Math.pow((edge - 0.88) / 0.055, 2));
+      const border2 = Math.exp(-Math.pow((edge - 0.74) / 0.04, 2)) * 0.75;
+      // Central 8-petal embossed rosette + ring
+      const petal = Math.exp(-Math.pow((r - (0.34 + 0.10 * Math.cos(ang * 8.0))) / 0.075, 2));
+      const boss = Math.exp(-Math.pow(r / 0.16, 2)) * 0.95;
+      // Corner scrollwork dots
+      const cx = Math.abs(dx) - 0.56, cy = Math.abs(dy) - 0.56;
+      const rivet = Math.exp(-Math.pow(Math.hypot(cx, cy) / 0.09, 2)) * 0.9;
+      // Subtle peened hammer texture
+      const ham = fbm2(u * 14, v * 14, 14, 14, 307, 3);
+      const crest = Math.min(1.0, Math.max(border1, border2, petal, boss, rivet) + (ham - 0.5) * 0.22);
+      // Encode as warm metallic ornament RGB (bright gold-bronze crests, dark verdigris/soot channels)
+      const cr = 0.12 + 0.78 * crest;
+      const cg = 0.11 + 0.64 * crest;
+      const cb = 0.09 + 0.42 * crest;
+      const p = (y * W + x) * 4;
+      data[p] = Math.max(0, Math.min(255, (cr * 255) | 0));
+      data[p + 1] = Math.max(0, Math.min(255, (cg * 255) | 0));
+      data[p + 2] = Math.max(0, Math.min(255, (cb * 255) | 0));
+      data[p + 3] = 255;
+    }
+  }
+  const cal = calibrateRGB(data, W, H, 0.82, 0.25);
+  const curve = [0.02, 0.08, 0.22, 0.45, 0.68, 0.85, 0.96, 1.00];
+  return { data, W, H, cal, curve };
+}
+
+function makeStoneTexture() {
+  // Dressed medieval limestone/hearthstone with strata, mineral flecks & warm/cool variation
+  const W = 256, H = 256;
+  const data = new Uint8Array(W * H * 4);
+  for (let y = 0; y < H; y++) {
+    const v = y / H;
+    for (let x = 0; x < W; x++) {
+      const u = x / W;
+      const strata = fbm2(u * 3, v * 10, 3, 10, 501, 4);
+      const grain = fbm2(u * 16, v * 16, 16, 16, 613, 3);
+      const fleck = fbm2(u * 32, v * 32, 32, 32, 719, 2);
+      const vBase = 0.28 + 0.34 * strata + 0.16 * (grain - 0.5) + 0.10 * (fleck - 0.5);
+      const warm = 0.04 * (strata - 0.5);
+      const r = vBase + warm + 0.02;
+      const g = vBase + warm * 0.4;
+      const b = vBase - warm * 0.5 - 0.02;
+      const p = (y * W + x) * 4;
+      data[p] = Math.max(0, Math.min(255, (r * 255) | 0));
+      data[p + 1] = Math.max(0, Math.min(255, (g * 255) | 0));
+      data[p + 2] = Math.max(0, Math.min(255, (b * 255) | 0));
+      data[p + 3] = 255;
+    }
+  }
+  const cal = calibrateRGB(data, W, H, 0.90, 0.12);
+  const curve = [0.95, 0.84, 0.68, 0.50, 0.34, 0.20, 0.10, 0.04]; // dark veins erode slightly faster
+  return { data, W, H, cal, curve };
+}
+
+function uploadTex(texObj, existingTex) {
+  const tex = existingTex || gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, texObj.W, texObj.H, 0, gl.RGBA, gl.UNSIGNED_BYTE, texObj.data);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  return tex;
+}
+
+let woodAsset = makeWoodTexture(0);
+const metalAsset = makeMetalTexture();
+const stoneAsset = makeStoneTexture();
+const woodTex = uploadTex(woodAsset);
+const metalTex = uploadTex(metalAsset);
+const stoneTex = uploadTex(stoneAsset);
+
+// =========================================================================
+// 2. ROOM PRIMITIVE PROXIES (~5.4m x 4.6m x 3.2m Medieval Study / Tavern)
+//    matId: 0=Timber, 1=Embossed Metal, 2=Hewn Stone, 3=Emissive (Fire/Flame/Moon)
+//    axis:  0=X-along, 1=Y-along (vertical), 2=Z-along
+//    extra: for Timber: dampness (0..1); for Metal: 0=Bronze, 1=Iron, 2=Brass;
+//           for Stone: 0=Wall/Ashlar, 1=Floor Flagstone, 2=Hearth; for Emissive: 0=Fire, 1=Sconce, 2=MoonWindow
+// =========================================================================
+const PRIMS = [];
+function addBox(cx, cy, cz, hx, hy, hz, matId, seed, axis = 1, extra = 0) {
+  PRIMS.push({ cx, cy, cz, hx, hy, hz, matId, seed, axis, extra });
+}
+function addBounds(x0, y0, z0, x1, y1, z1, matId, seed, axis = 1, extra = 0) {
+  addBox((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5,
+         Math.abs(x1 - x0) * 0.5, Math.abs(y1 - y0) * 0.5, Math.abs(z1 - z0) * 0.5,
+         matId, seed, axis, extra);
+}
+
+// --- HEWN STONE SHELL & HEARTH ---
+// Flagstone floor
+addBounds(-2.8, -0.18, -2.4,  2.8,  0.00,  2.4, 2, 101, 0, 1.0);
+// North wall (z = -2.3) split around hearth recess (x in [-0.72, 0.72], y in [0, 1.24])
+addBounds(-2.8, 0.0, -2.48, -0.72, 3.25, -2.26, 2, 102, 0, 0.0);
+addBounds( 0.72, 0.0, -2.48,  2.8,  3.25, -2.26, 2, 103, 0, 0.0);
+addBounds(-0.72, 1.24, -2.48,  0.72, 3.25, -2.26, 2, 104, 0, 0.0);
+// Hearth back wall, jambs, heavy mantel lintel & raised apron
+addBounds(-0.76, 0.0, -2.70,  0.76, 1.30, -2.52, 2, 105, 0, 2.0); // fireback
+addBounds(-0.96, 0.0, -2.44, -0.68, 1.28, -1.96, 2, 106, 1, 2.0); // left jamb
+addBounds( 0.68, 0.0, -2.44,  0.96, 1.28, -1.96, 2, 107, 1, 2.0); // right jamb
+addBounds(-1.08, 1.24, -2.44,  1.08, 1.54, -1.90, 2, 108, 0, 2.0); // mantel lintel
+addBounds(-1.12, 0.0, -2.44,  1.12, 0.11, -1.66, 2, 109, 0, 2.0); // hearth apron
+addBounds(-0.66, 1.54, -2.42,  0.66, 3.16, -2.02, 2, 110, 1, 2.0); // chimney breast
+// Glowing hearth ember log bed
+addBounds(-0.48, 0.11, -2.44,  0.48, 0.44, -2.14, 3, 901, 0, 0.0);
+
+// South wall (z = +2.3)
+addBounds(-2.8, 0.0, 2.26, 2.8, 3.25, 2.48, 2, 111, 0, 0.0);
+// East wall (x = +2.7) around oak door (z in [-0.08, 0.98], y in [0, 2.18])
+addBounds(2.66, 0.0, -2.4,  2.88, 3.25, -0.08, 2, 112, 2, 0.0);
+addBounds(2.66, 0.0,  0.98, 2.88, 3.25,  2.4,  2, 113, 2, 0.0);
+addBounds(2.66, 2.18, -0.08, 2.88, 3.25, 0.98, 2, 114, 2, 0.0);
+// West wall (x = -2.7) around high moonlit window (z in [-0.68, 0.38], y in [1.46, 2.54])
+addBounds(-2.88, 0.0, -2.4,  -2.66, 3.25, -0.68, 2, 115, 2, 0.0);
+addBounds(-2.88, 0.0,  0.38, -2.66, 3.25,  2.4,  2, 116, 2, 0.0);
+addBounds(-2.88, 0.0, -0.68, -2.66, 1.46,  0.38, 2, 117, 2, 0.0);
+addBounds(-2.88, 2.54, -0.68, -2.66, 3.25, 0.38, 2, 118, 2, 0.0);
+// Moonlit window pane glow
+addBounds(-2.86, 1.48, -0.64, -2.74, 2.52, 0.34, 3, 902, 2, 2.0);
+
+// --- ROUGH-HEWN TIMBER STRUCTURE ---
+// 4 corner structural posts (damp floor contact = 1.0)
+addBounds(-2.66, 0.0, -2.28, -2.38, 3.16, -2.00, 0, 201, 1, 1.0);
+addBounds( 2.38, 0.0, -2.28,  2.66, 3.16, -2.00, 0, 202, 1, 1.0);
+addBounds(-2.66, 0.0,  2.00, -2.38, 3.16,  2.28, 0, 203, 1, 1.0);
+addBounds( 2.38, 0.0,  2.00,  2.66, 3.16,  2.28, 0, 204, 1, 1.0);
+// Mid-wall timber pilasters
+addBounds(-2.66, 0.0, -0.92, -2.44, 3.06, -0.68, 0, 205, 1, 0.9);
+addBounds(-2.66, 0.0,  0.38, -2.44, 3.06,  0.62, 0, 206, 1, 0.9);
+// Wall timber wainscoting planks (West, South, North flanks)
+addBounds(-2.66, 0.0, -2.00, -2.56, 1.02,  2.00, 0, 207, 2, 0.85);
+addBounds(-2.38, 0.0,  2.16,  2.38, 1.02,  2.26, 0, 208, 0, 0.80);
+addBounds(-2.38, 0.0, -2.26, -1.04, 1.02, -2.16, 0, 209, 0, 0.70);
+addBounds( 1.04, 0.0, -2.26,  2.38, 1.02, -2.16, 0, 210, 0, 0.70);
+// Overhead ceiling tie beams (spanning X) & ceiling decking
+addBounds(-2.66, 2.86, -1.56,  2.66, 3.12, -1.32, 0, 211, 0, 0.0);
+addBounds(-2.66, 2.86, -0.56,  2.66, 3.12, -0.32, 0, 212, 0, 0.0);
+addBounds(-2.66, 2.86,  0.42,  2.66, 3.12,  0.66, 0, 213, 0, 0.0);
+addBounds(-2.66, 2.86,  1.42,  2.66, 3.12,  1.66, 0, 214, 0, 0.0);
+addBounds(-2.72, 3.12, -2.32,  2.72, 3.30,  2.32, 0, 215, 2, 0.0); // ceiling planks
+// Window timber sill, lintel & cross mullions
+addBounds(-2.72, 1.38, -0.72, -2.50, 1.50,  0.42, 0, 216, 2, 0.25);
+addBounds(-2.72, 2.50, -0.72, -2.50, 2.64,  0.42, 0, 217, 2, 0.0);
+addBounds(-2.72, 1.50, -0.20, -2.62, 2.50, -0.10, 0, 218, 1, 0.0); // vertical mullion
+addBounds(-2.72, 1.96, -0.68, -2.62, 2.06,  0.38, 0, 219, 2, 0.0); // horizontal mullion
+// Heavy oak door on East wall + frame
+addBounds(2.58, 0.0, -0.06,  2.72, 2.16,  0.96, 0, 220, 1, 0.45);
+addBounds(2.52, 0.0, -0.18,  2.68, 2.24, -0.04, 0, 221, 1, 0.60); // door frame L
+addBounds(2.52, 0.0,  0.94,  2.68, 2.24,  1.08, 0, 222, 1, 0.60); // door frame R
+addBounds(2.52, 2.14, -0.18, 2.68, 2.30,  1.08, 0, 223, 2, 0.0);  // door lintel
+// Central heavy rough-hewn timber table (centered at x=0, z=-0.12)
+addBounds(-0.80, 0.70, -0.56,  0.80, 0.80,  0.32, 0, 224, 0, 0.15); // tabletop
+addBounds(-0.70, 0.00, -0.48, -0.56, 0.70, -0.34, 0, 225, 1, 0.65); // leg FL
+addBounds( 0.56, 0.00, -0.48,  0.70, 0.70, -0.34, 0, 226, 1, 0.65); // leg FR
+addBounds(-0.70, 0.00,  0.10, -0.56, 0.70,  0.24, 0, 227, 1, 0.65); // leg BL
+addBounds( 0.56, 0.00,  0.10,  0.70, 0.70,  0.24, 0, 228, 1, 0.65); // leg BR
+addBounds(-0.62, 0.22, -0.16,  0.62, 0.32, -0.06, 0, 229, 0, 0.35); // stretcher
+
+// --- EMBOSSED METAL (C13 CONDUCTOR PBR) ---
+// 4 ornate wall-mounted embossed bronze/iron lantern sconces + glowing flame cores
+const SCONCES = [
+  { x: -1.42, y: 1.82, z: -2.22, nx: 0, nz: 1, seed: 301 },
+  { x:  1.42, y: 1.82, z: -2.22, nx: 0, nz: 1, seed: 302 },
+  { x: -2.62, y: 1.82, z:  1.22, nx: 1, nz: 0, seed: 303 },
+  { x:  2.62, y: 1.82, z: -1.12, nx: -1, nz: 0, seed: 304 }
+];
+for (const sc of SCONCES) {
+  if (sc.nz !== 0) {
+    // Embossed bronze backplate
+    addBox(sc.x, sc.y, sc.z + sc.nz * 0.03, 0.13, 0.22, 0.035, 1, sc.seed, 1, 0.0);
+    // Lantern crown/base
+    addBox(sc.x, sc.y - 0.06, sc.z + sc.nz * 0.16, 0.09, 0.04, 0.09, 1, sc.seed + 10, 0, 1.0);
+    // Flame core
+    addBox(sc.x, sc.y + 0.05, sc.z + sc.nz * 0.16, 0.055, 0.085, 0.055, 3, sc.seed + 20, 1, 1.0);
+  } else {
+    addBox(sc.x + sc.nx * 0.03, sc.y, sc.z, 0.035, 0.22, 0.13, 1, sc.seed, 1, 0.0);
+    addBox(sc.x + sc.nx * 0.16, sc.y - 0.06, sc.z, 0.09, 0.04, 0.09, 1, sc.seed + 10, 2, 1.0);
+    addBox(sc.x + sc.nx * 0.16, sc.y + 0.05, sc.z, 0.055, 0.085, 0.055, 3, sc.seed + 20, 1, 1.0);
+  }
+}
+// Embossed iron strap hinges & lockplate on oak door (East wall)
+addBounds(2.53, 1.62,  0.02, 2.60, 1.78, 0.72, 1, 321, 2, 1.0); // upper strap hinge
+addBounds(2.53, 0.44,  0.02, 2.60, 0.60, 0.72, 1, 322, 2, 1.0); // lower strap hinge
+addBounds(2.52, 0.96,  0.74, 2.60, 1.24, 0.92, 1, 323, 1, 0.0); // embossed bronze lockplate
+// Overhead embossed brass chandelier ring (4 bars forming square ring + central drop rod)
+const chY = 2.34, chZ = -0.12, chR = 0.56;
+addBounds(-chR, chY - 0.055, chZ - chR,  chR, chY + 0.055, chZ - chR + 0.09, 1, 331, 0, 2.0);
+addBounds(-chR, chY - 0.055, chZ + chR - 0.09, chR, chY + 0.055, chZ + chR, 1, 332, 0, 2.0);
+addBounds(-chR, chY - 0.055, chZ - chR + 0.09, -chR + 0.09, chY + 0.055, chZ + chR - 0.09, 1, 333, 2, 2.0);
+addBounds( chR - 0.09, chY - 0.055, chZ - chR + 0.09, chR, chY + 0.055, chZ + chR - 0.09, 1, 334, 2, 2.0);
+addBox(0.0, 2.74, chZ, 0.045, 0.38, 0.045, 1, 335, 1, 1.0); // suspension rod
+// Embossed bronze centerpiece tray on table
+addBox(0.0, 0.822, -0.12, 0.28, 0.024, 0.18, 1, 336, 0, 2.0);
+
+document.getElementById("pfProx").textContent = String(PRIMS.length);
+
+// =========================================================================
+// 3. BUILD BATCHED PROXY-BOX GEOMETRY (Back-face culled AABB proxies)
+// =========================================================================
+const CUBE_VERTS = [
+  // +X
+  1,-1,-1,  1, 1,-1,  1, 1, 1,   1,-1,-1,  1, 1, 1,  1,-1, 1,
+  // -X
+ -1,-1, 1, -1, 1, 1, -1, 1,-1,  -1,-1, 1, -1, 1,-1, -1,-1,-1,
+  // +Y
+ -1, 1,-1, -1, 1, 1,  1, 1, 1,  -1, 1,-1,  1, 1, 1,  1, 1,-1,
+  // -Y
+ -1,-1, 1, -1,-1,-1,  1,-1,-1,  -1,-1, 1,  1,-1,-1,  1,-1, 1,
+  // +Z
+ -1,-1, 1,  1,-1, 1,  1, 1, 1,  -1,-1, 1,  1, 1, 1, -1, 1, 1,
+  // -Z
+  1,-1,-1, -1,-1,-1, -1, 1,-1,   1,-1,-1, -1, 1,-1,  1, 1,-1
+];
+
+const FLOATS_PER_VERT = 13; // pos(3) + center(3) + half(3) + meta(4)
+const vboData = new Float32Array(PRIMS.length * 36 * FLOATS_PER_VERT);
+let ptr = 0;
+for (const pr of PRIMS) {
+  // Pad proxy slightly (2mm) so micro-emboss never clips at box boundary
+  const hx = pr.hx + 0.002, hy = pr.hy + 0.002, hz = pr.hz + 0.002;
+  for (let i = 0; i < 36; i++) {
+    const ux = CUBE_VERTS[i * 3], uy = CUBE_VERTS[i * 3 + 1], uz = CUBE_VERTS[i * 3 + 2];
+    vboData[ptr++] = pr.cx + ux * hx;
+    vboData[ptr++] = pr.cy + uy * hy;
+    vboData[ptr++] = pr.cz + uz * hz;
+    vboData[ptr++] = pr.cx;
+    vboData[ptr++] = pr.cy;
+    vboData[ptr++] = pr.cz;
+    vboData[ptr++] = pr.hx;
+    vboData[ptr++] = pr.hy;
+    vboData[ptr++] = pr.hz;
+    vboData[ptr++] = pr.matId;
+    vboData[ptr++] = pr.seed;
+    vboData[ptr++] = pr.axis;
+    vboData[ptr++] = pr.extra;
+  }
+}
+
+const vao = gl.createVertexArray();
+gl.bindVertexArray(vao);
+const vbo = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+gl.bufferData(gl.ARRAY_BUFFER, vboData, gl.STATIC_DRAW);
+const stride = FLOATS_PER_VERT * 4;
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 24);
+gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, stride, 36);
+gl.bindVertexArray(null);
+
+// =========================================================================
+// 4. WEBGL2 TWO-TIER 4FORM SHADER (Proxy Raymarch + DEC-178 LOD + C13 PBR)
+// =========================================================================
+const VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aCenter;
+layout(location=2) in vec3 aHalf;
+layout(location=3) in vec4 aMeta;
+uniform mat4 uViewProj;
+out vec3 vWorldPos;
+flat out vec3 vCenter;
+flat out vec3 vHalf;
+flat out vec4 vMeta;
+void main(){
+  vWorldPos = aPos;
+  vCenter = aCenter;
+  vHalf = aHalf;
+  vMeta = aMeta;
+  gl_Position = uViewProj * vec4(aPos, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+
+in vec3 vWorldPos;
+flat in vec3 vCenter;
+flat in vec3 vHalf;
+flat in vec4 vMeta;
+
+uniform mat4 uViewProj;
+uniform vec3 uCamPos;
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uWeather;
+uniform int uMode;       // 0=Smooth, 1=Voxels, 2=Split
+uniform float uLifecycle;
+uniform float uLodVis;
+
+uniform sampler2D uWoodTex;
+uniform sampler2D uMetalTex;
+uniform sampler2D uStoneTex;
+uniform vec4 uWoodCal;
+uniform vec4 uMetalCal;
+uniform vec4 uStoneCal;
+uniform vec4 uWoodC0, uWoodC1;
+uniform vec4 uMetalC0, uMetalC1;
+uniform vec4 uStoneC0, uStoneC1;
+
+out vec4 fragColor;
+
+float hash1(float n){ return fract(sin(n * 127.1 + 311.7) * 43758.5453); }
+float hash3(vec3 p){
+  p = fract(p * 0.1031);
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+float n3(vec3 p){
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash3(i), hash3(i+vec3(1,0,0)), f.x), mix(hash3(i+vec3(0,1,0)), hash3(i+vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash3(i+vec3(0,0,1)), hash3(i+vec3(1,0,1)), f.x), mix(hash3(i+vec3(0,1,1)), hash3(i+vec3(1,1,1)), f.x), f.y),
+    f.z
+  );
+}
+
+// Branchless 8-knot piecewise-linear colour-distribution curve (Bachari universal_v1)
+float evalCurve8(vec4 c0, vec4 c1, float t){
+  float x = clamp(t, 0.0, 1.0) * 7.0;
+  int idx = int(min(floor(x), 6.0));
+  float f = x - float(idx);
+  float a = (idx==0)?c0.x:(idx==1)?c0.y:(idx==2)?c0.z:(idx==3)?c0.w:(idx==4)?c1.x:(idx==5)?c1.y:c1.z;
+  float b = (idx==0)?c0.y:(idx==1)?c0.z:(idx==2)?c0.w:(idx==3)?c1.x:(idx==4)?c1.y:(idx==5)?c1.z:c1.w;
+  return clamp(mix(a, b, f), 0.0, 1.0);
+}
+float colorCoord(vec3 rgb, vec4 cal){
+  float L = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+  float s = cal.x * L + cal.y * (rgb.r - rgb.b);
+  return clamp((s - cal.z) / max(cal.w - cal.z, 1e-4), 0.0, 1.0);
+}
+
+// Orient local point so grain/primary axis is along +Z
+vec3 toAxisFrame(vec3 lp, float axis){
+  if (axis < 0.5) return vec3(lp.y, lp.z, lp.x); // X-along
+  if (axis < 1.5) return vec3(lp.x, lp.z, lp.y); // Y-along (vertical)
+  return lp;                                     // Z-along
+}
+vec3 halfAxisFrame(vec3 h, float axis){
+  if (axis < 0.5) return vec3(h.y, h.z, h.x);
+  if (axis < 1.5) return vec3(h.x, h.z, h.y);
+  return h;
+}
+
+float sdBox(vec3 p, vec3 b){
+  vec3 q = abs(p) - b;
+  return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+}
+
+// TIER 1: Cheap analytic macro SDF (ZERO texture fetches)
+float macroSDF(vec3 p){
+  vec3 lp = p - vCenter;
+  float mat = vMeta.x;
+  float seed = vMeta.y;
+  float bev = (mat < 0.5) ? 0.012 : (mat < 1.5) ? 0.008 : (mat < 2.5) ? 0.010 : 0.004;
+  vec3 b = max(vHalf - vec3(bev), vec3(0.003));
+  float d = sdBox(lp, b) - bev;
+  if (mat < 0.5) {
+    // Subtle hewn timber adze wave along beam
+    vec3 af = toAxisFrame(lp, vMeta.z);
+    float adze = (sin(af.z * 7.5 + seed * 1.7) * cos(af.x * 11.0 + seed) * 0.0045) * uWeather;
+    d += adze;
+  } else if (mat > 1.5 && mat < 2.5) {
+    // Subtle hewn stone block cleavage/joint relief
+    float jx = smoothstep(0.018, 0.0, abs(fract(p.x * 1.35 + floor(p.y * 2.2) * 0.5) - 0.5));
+    float jy = smoothstep(0.016, 0.0, abs(fract(p.y * 2.2) - 0.5));
+    float jz = smoothstep(0.018, 0.0, abs(fract(p.z * 1.35 + floor(p.y * 2.2) * 0.5) - 0.5));
+    float joint = (vMeta.w > 0.5 && vMeta.w < 1.5)
+      ? max(smoothstep(0.016, 0.0, abs(fract(p.x * 1.25 + floor(p.z * 1.25) * 0.45) - 0.5)),
+            smoothstep(0.016, 0.0, abs(fract(p.z * 1.25) - 0.5)))
+      : max(jy, max(jx, jz));
+    d += joint * 0.0075 * (0.5 + 0.5 * uWeather);
+  }
+  return d;
+}
+
+// TIER 2: Texture + 8-knot colour-distribution curve relief (sampled ONLY at/near hit)
+struct SurfInfo {
+  vec3 albedo;
+  float relief;     // signed displacement in metres (+ = raised, - = carved divot/recess)
+  float curveVal;   // softness (wood/stone) or crest (metal)
+  float rough;
+  float metalness;
+  float ao;
+  vec3 patina;
+};
+
+SurfInfo evalSurface(vec3 p, vec3 macroN, float pbrWeight){
+  SurfInfo s;
+  s.albedo = vec3(0.5); s.relief = 0.0; s.curveVal = 0.5; s.rough = 0.7; s.metalness = 0.0; s.ao = 1.0; s.patina = vec3(0.0);
+  vec3 lp = p - vCenter;
+  float mat = vMeta.x;
+  float seed = vMeta.y;
+
+  if (mat < 0.5) {
+    // --- ROUGH-HEWN TIMBER (Universal RGB Grain + 8-Knot Softness Curve + Checks + Lifecycle) ---
+    vec3 af = toAxisFrame(lp, vMeta.z);
+    vec3 ah = halfAxisFrame(vHalf, vMeta.z);
+    vec2 pith = vec2(hash1(seed + 1.0) - 0.5, hash1(seed + 2.0) - 0.5) * min(ah.x, ah.y) * 0.65;
+    pith += vec2(sin(af.z * 1.1 + seed), cos(af.z * 0.9 + seed)) * 0.025;
+    vec2 dPith = af.xy - pith;
+    float rPith = length(dPith);
+    float ang = atan(dPith.y, dPith.x) + af.z * 0.35;
+    vec2 uv = vec2(rPith * 4.8 + sin(ang * 2.0) * 0.08 + hash1(seed + 5.0), af.z * 0.55 + hash1(seed + 6.0));
+    vec3 rgb = texture(uWoodTex, uv).rgb;
+    float t = colorCoord(rgb, uWoodCal);
+    float soft = evalCurve8(uWoodC0, uWoodC1, t);
+
+    // Seeded radial check crack passing through pith
+    float cAng = hash1(seed + 9.0) * 6.2831853;
+    float da = abs(atan(sin(ang - cAng), cos(ang - cAng)));
+    float crackW = (0.045 + 0.04 * soft) * clamp(uWeather, 0.2, 1.5);
+    float crack = smoothstep(crackW, 0.0, da) * smoothstep(0.02, 0.09, rPith) * smoothstep(0.35, 0.75, n3(af * 3.5 + seed));
+    // Softness-driven fiber divots (11.6mm T+1 scale)
+    float divot = -0.0115 * uWeather * soft * (0.65 + 0.35 * n3(af * 9.0 + seed));
+    float relief = divot - crack * 0.018;
+
+    // 4-Channel Wood Lifecycle Gradient (rot / mildew / moss near damp floor bases)
+    vec3 col = pow(rgb, vec3(2.15)); // linearize
+    float rough = mix(0.62, 0.90, soft);
+    float ao = 1.0 - crack * 0.65 - soft * 0.18 * uWeather;
+    if (uLifecycle > 0.5 && vMeta.w > 0.1) {
+      float damp = vMeta.w * smoothstep(0.88, 0.02, p.y) * clamp(uWeather, 0.25, 1.5);
+      float patchN = n3(p * 4.5 + seed);
+      float rotMask = damp * soft * smoothstep(0.28, 0.78, patchN);
+      float mossMask = damp * smoothstep(0.55, 0.90, n3(p * 7.2 + vec3(13.0, 0.0, 7.0))) * smoothstep(0.42, 0.02, p.y);
+      col = mix(col, col * vec3(0.38, 0.33, 0.28), rotMask * 0.75); // dark rot/mildew
+      col = mix(col, vec3(0.09, 0.17, 0.05), mossMask * 0.85);       // damp moss
+      relief -= rotMask * 0.008;
+      rough = mix(rough, 0.95, max(rotMask, mossMask));
+    }
+    s.albedo = col;
+    s.relief = relief;
+    s.curveVal = soft;
+    s.rough = rough;
+    s.ao = clamp(ao, 0.25, 1.0);
+  }
+  else if (mat < 1.5) {
+    // --- EMBOSSED METAL (Universal Ornament RGB + Emboss/Patina Curve + C13 Conductor PBR) ---
+    vec3 an = abs(macroN);
+    vec2 uv;
+    if (an.x > an.y && an.x > an.z) uv = (lp.zy / max(vHalf.zy, vec2(0.04))) * 0.5 + 0.5;
+    else if (an.y > an.z)           uv = (lp.xz / max(vHalf.xz, vec2(0.04))) * 0.5 + 0.5;
+    else                            uv = (lp.xy / max(vHalf.xy, vec2(0.04))) * 0.5 + 0.5;
+    // Tile along long strap hinges / chandelier bars
+    vec2 aspect = (an.x > an.y && an.x > an.z) ? vHalf.zy : (an.y > an.z) ? vHalf.xz : vHalf.xy;
+    float ratio = max(aspect.x, aspect.y) / max(min(aspect.x, aspect.y), 0.02);
+    if (ratio > 2.2) {
+      if (aspect.x > aspect.y) uv.x *= round(ratio * 0.65);
+      else uv.y *= round(ratio * 0.65);
+    }
+    vec3 rgb = texture(uMetalTex, uv).rgb;
+    float t = colorCoord(rgb, uMetalCal);
+    float crest = evalCurve8(uMetalC0, uMetalC1, t);
+
+    // Metal species F0 (C13 conductor reflectance): 0=Bronze, 1=Forged Iron, 2=Aged Brass
+    vec3 F0 = (vMeta.w < 0.5) ? vec3(0.76, 0.46, 0.24)
+            : (vMeta.w < 1.5) ? vec3(0.54, 0.56, 0.60)
+                              : vec3(0.92, 0.72, 0.32);
+    vec3 patCol = (vMeta.w < 0.5) ? vec3(0.09, 0.19, 0.16)
+                : (vMeta.w < 1.5) ? vec3(0.11, 0.07, 0.05)
+                                  : vec3(0.14, 0.16, 0.09);
+    float patMask = (1.0 - crest) * clamp(0.35 + 0.45 * uWeather, 0.0, 0.92);
+    s.albedo = mix(F0, patCol, patMask);
+    s.patina = patCol;
+    s.metalness = mix(0.95, 0.18, patMask);
+    s.rough = mix(0.24, 0.78, patMask);
+    s.relief = (crest - 0.35) * 0.011 * (0.6 + 0.5 * uWeather);
+    s.curveVal = crest;
+    s.ao = mix(0.42, 1.0, crest);
+  }
+  else if (mat < 2.5) {
+    // --- HEWN STONE (Cleavage planes + RGB stone curve + top/edge weathering) ---
+    vec3 an = abs(macroN);
+    vec2 uv = (an.y > 0.6) ? p.xz * 0.55 : (an.x > 0.6) ? p.zy * 0.55 : p.xy * 0.55;
+    vec3 rgb = texture(uStoneTex, uv + hash1(seed) * 0.37).rgb;
+    float t = colorCoord(rgb, uStoneCal);
+    float soft = evalCurve8(uStoneC0, uStoneC1, t);
+    vec3 col = pow(rgb, vec3(2.1));
+    // Hearth soot darkening near fireplace opening
+    if (vMeta.w > 1.5) {
+      float soot = smoothstep(0.95, 0.12, length(p - vec3(0.0, 0.75, -2.25)));
+      col *= mix(1.0, 0.32, soot);
+    }
+    // Slight warm tint on floor flagstones + damp edge patina
+    if (vMeta.w > 0.5 && vMeta.w < 1.5) {
+      col *= vec3(0.86, 0.84, 0.80);
+    }
+    // Mortar/cleavage recess
+    float cleav = (n3(p * 3.8 + seed) - 0.5) * 0.009 * uWeather;
+    s.albedo = col;
+    s.relief = -0.008 * soft * uWeather + cleav;
+    s.curveVal = soft;
+    s.rough = mix(0.76, 0.94, soft);
+    s.ao = 1.0 - soft * 0.22 * uWeather;
+  }
+  else {
+    // Emissive (hearth embers, sconce flame, moonlit window)
+    s.albedo = vec3(1.0);
+    s.rough = 1.0;
+  }
+  return s;
+}
+
+// Combined solid SDF for 3D DDA Voxel Mode
+float voxelSolidSDF(vec3 p, vec3 approxN){
+  float dm = macroSDF(p);
+  if (dm > 0.035) return dm;
+  SurfInfo si = evalSurface(p, approxN, 0.0);
+  return dm - si.relief;
+}
+
+// Atmospheric room lighting (flickering hearth + 4 lantern sconces + cool moonlight sliver)
+vec3 shadeRoom(vec3 p, vec3 N, vec3 V, SurfInfo s, float pbrWeight){
+  float flick1 = 0.88 + 0.12 * sin(uTime * 7.3) * cos(uTime * 11.7);
+  float flick2 = 0.92 + 0.08 * sin(uTime * 5.9 + 1.7);
+
+  // Ambient interior bounce (warm hearth bounce below, cool moonlight bounce from west)
+  vec3 amb = mix(vec3(0.095, 0.072, 0.054), vec3(0.065, 0.075, 0.105), N.y * 0.5 + 0.5);
+  amb += vec3(0.030, 0.040, 0.065) * max(0.0, N.x); // cool bounce from West window
+  vec3 lit = s.albedo * amb * (1.0 - s.metalness * 0.65);
+
+  // Specular F0 (C13 conductor metal uses albedo as F0)
+  vec3 F0 = mix(vec3(0.04), s.albedo, s.metalness);
+  float specPow = mix(64.0, 6.0, s.rough * s.rough);
+
+  // Light 0: Hearth fire (0, 0.42, -2.02)
+  {
+    vec3 lp = vec3(0.0, 0.44, -1.96);
+    vec3 L = lp - p;
+    float d2 = dot(L, L) + 0.18;
+    float dist = sqrt(d2);
+    L /= dist;
+    float ndl = max(dot(N, L), 0.0);
+    vec3 lc = vec3(2.85, 1.18, 0.36) * flick1 / (0.35 + d2 * 0.85);
+    vec3 H = normalize(L + V);
+    float ndh = max(dot(N, H), 0.0);
+    float ndv = max(dot(N, V), 0.05);
+    vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+    float spec = pow(ndh, specPow) * (specPow + 8.0) * 0.04;
+    lit += lc * ndl * (s.albedo * (1.0 - s.metalness) * 0.65 + F * spec * (0.45 + 0.55 * pbrWeight));
+  }
+
+  // Light 1..4: 4 Wall Lantern Sconces (warm amber)
+  vec3 sconcePos[4];
+  sconcePos[0] = vec3(-1.42, 1.87, -2.02);
+  sconcePos[1] = vec3( 1.42, 1.87, -2.02);
+  sconcePos[2] = vec3(-2.42, 1.87,  1.22);
+  sconcePos[3] = vec3( 2.42, 1.87, -1.12);
+  for (int i = 0; i < 4; i++) {
+    vec3 L = sconcePos[i] - p;
+    float d2 = dot(L, L) + 0.14;
+    float dist = sqrt(d2);
+    L /= dist;
+    float ndl = max(dot(N, L), 0.0);
+    if (ndl > 0.001) {
+      vec3 lc = vec3(1.18, 0.72, 0.30) * flick2 / (0.30 + d2 * 1.15);
+      vec3 H = normalize(L + V);
+      float ndh = max(dot(N, H), 0.0);
+      vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+      float spec = pow(ndh, specPow) * (specPow + 8.0) * 0.035;
+      lit += lc * ndl * (s.albedo * (1.0 - s.metalness) * 0.65 + F * spec);
+    }
+  }
+
+  // Light 5: Overhead Chandelier soft warm fill (0, 2.26, -0.12)
+  {
+    vec3 L = vec3(0.0, 2.26, -0.12) - p;
+    float d2 = dot(L, L) + 0.30;
+    L /= sqrt(d2);
+    float ndl = max(dot(N, L), 0.0);
+    vec3 lc = vec3(0.95, 0.66, 0.36) / (0.50 + d2 * 0.75);
+    vec3 H = normalize(L + V);
+    vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+    float spec = pow(max(dot(N, H), 0.0), specPow) * (specPow + 8.0) * 0.03;
+    lit += lc * ndl * (s.albedo * (1.0 - s.metalness) * 0.65 + F * spec);
+  }
+
+  // Light 6: Cool moonlight sliver from West high window (-2.65, 2.02, -0.15)
+  {
+    vec3 L = vec3(-2.65, 2.02, -0.15) - p;
+    float d2 = dot(L, L) + 0.25;
+    L /= sqrt(d2);
+    float ndl = max(dot(N, L), 0.0);
+    vec3 lc = vec3(0.42, 0.62, 1.05) / (0.45 + d2 * 0.55);
+    vec3 H = normalize(L + V);
+    vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+    float spec = pow(max(dot(N, H), 0.0), specPow) * (specPow + 8.0) * 0.035;
+    lit += lc * ndl * (s.albedo * (1.0 - s.metalness) * 0.62 + F * spec);
+  }
+
+  // C13 Environment reflection cue for conductor metals
+  if (s.metalness > 0.25) {
+    vec3 R = reflect(-V, N);
+    float envGrad = smoothstep(-0.3, 0.8, R.y);
+    vec3 envCol = mix(vec3(0.28, 0.14, 0.05), vec3(0.14, 0.18, 0.28), envGrad);
+    float hearthRef = pow(max(dot(R, normalize(vec3(0.0, 0.4, -2.0) - p)), 0.0), 8.0);
+    envCol += vec3(0.95, 0.45, 0.12) * hearthRef * flick1;
+    vec3 Fv = F0 + (1.0 - F0) * pow(1.0 - max(dot(N, V), 0.0), 5.0);
+    lit += Fv * envCol * s.metalness * (1.0 - s.rough * 0.72) * 0.65;
+  }
+
+  // Corner & floor contact AO (gentle room grounding)
+  float wallDist = min(min(2.70 - abs(p.x), 2.30 - abs(p.z)), min(p.y, 3.20 - p.y));
+  float roomAO = mix(0.68, 1.0, smoothstep(0.0, 0.42, wallDist));
+  return lit * s.ao * roomAO;
+}
+
+void main(){
+  vec3 ro = uCamPos;
+  vec3 rd = normalize(vWorldPos - uCamPos);
+
+  // Exact ray-AABB intersection against this primitive's bounding proxy
+  vec3 bMin = vCenter - vHalf - vec3(0.002);
+  vec3 bMax = vCenter + vHalf + vec3(0.002);
+  vec3 invD = 1.0 / (rd + vec3(1e-8));
+  vec3 t0 = (bMin - ro) * invD;
+  vec3 t1 = (bMax - ro) * invD;
+  vec3 tsm = min(t0, t1);
+  vec3 tbg = max(t0, t1);
+  float tNear = max(max(tsm.x, max(tsm.y, tsm.z)), 0.04);
+  float tFar  = min(tbg.x, min(tbg.y, tbg.z));
+  if (tNear >= tFar) discard;
+
+  // Emissive primitives (hearth fire, sconce flames, moonlit window)
+  if (vMeta.x > 2.5) {
+    float tHit = (vMeta.w > 1.5) ? tNear : 0.5 * (tNear + tFar);
+    vec3 hitP = ro + rd * tHit;
+    vec3 lp = (hitP - vCenter) / max(vHalf, vec3(0.001));
+    vec3 col;
+    if (vMeta.w < 0.5) {
+      // Sculpted hearth ember mound + flickering flame tongues
+      float fl = n3(hitP * 10.0 + vec3(0.0, -uTime * 5.2, 0.0));
+      float h = lp.y * 0.5 + 0.5; // 0 at hearth bed, 1 at top
+      float rad = length(vec2(lp.x * 0.95, lp.z * 0.85));
+      float mask = (1.0 - h * 0.72) + (fl - 0.45) * 0.55 - rad;
+      if (mask < 0.08) discard;
+      float core = smoothstep(0.08, 0.62, mask);
+      col = mix(vec3(1.8, 0.28, 0.03), vec3(3.4, 1.95, 0.42), core * (1.15 - h * 0.45));
+    } else if (vMeta.w < 1.5) {
+      // Teardrop lantern flame core
+      float h = lp.y * 0.5 + 0.5;
+      float rad = length(vec2(lp.x, lp.z)) + h * 0.45;
+      if (rad > 0.92) discard;
+      float fl = 0.90 + 0.10 * sin(uTime * 9.0 + vMeta.y);
+      col = mix(vec3(2.2, 0.85, 0.18), vec3(3.4, 2.4, 0.95), smoothstep(0.92, 0.15, rad)) * fl;
+    } else {
+      // Cool moonlit window glass
+      float g = smoothstep(1.48, 2.52, hitP.y);
+      col = mix(vec3(0.22, 0.36, 0.62), vec3(0.70, 0.86, 1.22), g);
+    }
+    vec4 cp = uViewProj * vec4(hitP, 1.0);
+    gl_FragDepth = clamp((cp.z / cp.w) * 0.5 + 0.5, 0.0, 0.99999);
+    col = col / (1.0 + col * 0.55);
+    fragColor = vec4(pow(max(col, 0.0), vec3(1.0 / 2.2)), 1.0);
+    return;
+  }
+
+  // TIER 1: Fast analytic macro march inside [tNear, tFar] (ZERO texture fetches)
+  float t = tNear;
+  bool hit = false;
+  for (int i = 0; i < 16; i++) {
+    float d = macroSDF(ro + rd * t);
+    if (d < 0.0025) { hit = true; break; }
+    t += max(d, 0.004);
+    if (t > tFar) break;
+  }
+  if (!hit) discard;
+
+  // DEC-178 Distance LOD Regression
+  float voxelPitch = (t < 1.8) ? 0.0116 : (t < 4.0) ? 0.0232 : 0.0464;
+  float pbrWeight  = (t < 1.8) ? 1.0    : (t < 4.0) ? 0.35   : 0.0;
+  int lodTier      = (t < 1.8) ? 0      : (t < 4.0) ? 1      : 2;
+
+  bool useVoxels = (uMode == 1) || (uMode == 2 && gl_FragCoord.x >= uRes.x * 0.5);
+
+  vec3 hitP = ro + rd * t;
+  vec3 N;
+  SurfInfo surf;
+
+  // Macro box-aligned normal estimate
+  vec3 qn = (hitP - vCenter) / max(vHalf, vec3(0.001));
+  vec3 aq = abs(qn);
+  vec3 boxN = (aq.x > aq.y && aq.x > aq.z) ? vec3(sign(qn.x), 0.0, 0.0)
+            : (aq.y > aq.z)                ? vec3(0.0, sign(qn.y), 0.0)
+                                           : vec3(0.0, 0.0, sign(qn.z));
+
+  if (useVoxels) {
+    // --- PURE 3D DDA 4FORM VOXEL MODE (strictly axis-aligned flat cube-face normals) ---
+    float tStart = max(tNear, t - voxelPitch * 2.2);
+    vec3 p0 = ro + rd * tStart;
+    vec3 cell = floor(p0 / voxelPitch);
+    vec3 stepDir = sign(rd);
+    vec3 invR = 1.0 / (abs(rd) + vec3(1e-7));
+    vec3 tDelta = voxelPitch * invR;
+    vec3 nextBound = (cell + step(vec3(0.0), rd)) * voxelPitch;
+    vec3 tMax = (nextBound - p0) / (rd + vec3(1e-8));
+    // Dominant axis fallback if starting inside solid voxel
+    vec3 ard = abs(rd);
+    vec3 lastMask = (ard.x > ard.y && ard.x > ard.z) ? vec3(1,0,0)
+                  : (ard.y > ard.z)                  ? vec3(0,1,0)
+                                                     : vec3(0,0,1);
+    float tVox = tStart;
+    bool vHit = false;
+    for (int i = 0; i < 24; i++) {
+      vec3 cWorld = (cell + 0.5) * voxelPitch;
+      if (voxelSolidSDF(cWorld, boxN) <= 0.0) {
+        vHit = true;
+        hitP = ro + rd * tVox;
+        // Pure axis-aligned flat cube-face normal (ZERO smooth-normal blending)
+        N = -stepDir * lastMask;
+        // Per-cell shading evaluated strictly at voxel center
+        surf = evalSurface(cWorld, boxN, pbrWeight);
+        t = tVox;
+        break;
+      }
+      if (tMax.x < tMax.y && tMax.x < tMax.z) {
+        tVox = tStart + tMax.x; tMax.x += tDelta.x; cell.x += stepDir.x; lastMask = vec3(1,0,0);
+      } else if (tMax.y < tMax.z) {
+        tVox = tStart + tMax.y; tMax.y += tDelta.y; cell.y += stepDir.y; lastMask = vec3(0,1,0);
+      } else {
+        tVox = tStart + tMax.z; tMax.z += tDelta.z; cell.z += stepDir.z; lastMask = vec3(0,0,1);
+      }
+      if (tVox > tFar + voxelPitch) break;
+    }
+    if (!vHit) discard;
+  } else {
+    // --- TIER 2 SMOOTH ANALYTIC MODE (Micro-relief + curve-driven PBR normals at hit only) ---
+    // Fast macro normal (4-tap tetrahedron only on close/mid; instant boxN at 4x far LOD)
+    vec3 mN = boxN;
+    if (pbrWeight > 0.05) {
+      float eM = 0.0025;
+      vec2 k = vec2(1.0, -1.0);
+      mN = normalize(
+        k.xyy * macroSDF(hitP + k.xyy * eM) +
+        k.yyx * macroSDF(hitP + k.yyx * eM) +
+        k.yxy * macroSDF(hitP + k.yxy * eM) +
+        k.xxx * macroSDF(hitP + k.xxx * eM) + boxN * 1e-4
+      );
+    }
+    // Single Tier-2 surface evaluation at hit
+    surf = evalSurface(hitP, mN, pbrWeight);
+
+    if (pbrWeight > 0.05) {
+      // Tangent-plane micro-normal from Tier-2 curve relief (DEC-178 high-zoom PBR)
+      vec3 up = (abs(mN.y) < 0.9) ? vec3(0,1,0) : vec3(1,0,0);
+      vec3 T = normalize(cross(up, mN));
+      vec3 B = cross(mN, T);
+      float eps = voxelPitch * 0.45;
+      float rT = evalSurface(hitP + T * eps, mN, pbrWeight).relief;
+      float rB = evalSurface(hitP + B * eps, mN, pbrWeight).relief;
+      float bumpStrength = (vMeta.x > 0.5 && vMeta.x < 1.5) ? 2.4 : 1.75;
+      vec3 dN = T * ((surf.relief - rT) / eps) + B * ((surf.relief - rB) / eps);
+      N = normalize(mN + dN * (bumpStrength * pbrWeight));
+    } else {
+      N = mN;
+    }
+  }
+
+  // Write accurate hardware depth so overlapping proxies occlude cleanly
+  vec4 clipPos = uViewProj * vec4(hitP, 1.0);
+  gl_FragDepth = clamp((clipPos.z / clipPos.w) * 0.5 + 0.5, 0.0, 0.99999);
+
+  vec3 col = shadeRoom(hitP, N, -rd, surf, pbrWeight);
+
+  // Optional DEC-178 LOD Band Overlay
+  if (uLodVis > 0.5) {
+    vec3 lodTint = (lodTier == 0) ? vec3(0.18, 0.85, 0.65)
+                 : (lodTier == 1) ? vec3(0.95, 0.72, 0.16)
+                                  : vec3(0.95, 0.32, 0.44);
+    col = mix(col, lodTint * (0.28 + 0.72 * dot(col, vec3(0.3, 0.5, 0.2))), 0.52);
+  }
+
+  // Warm atmospheric distance fog (subtle indoor hearth haze)
+  float fog = 1.0 - exp(-t * t * 0.0085);
+  col = mix(col, vec3(0.055, 0.042, 0.035), clamp(fog, 0.0, 0.35));
+
+  // ACES-like filmic tone map + sRGB gamma
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function compileShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    throw new Error(gl.getShaderInfoLog(s) || "Shader compile error");
+  }
+  return s;
+}
+
+const tComp0 = performance.now();
+let prog;
+try {
+  const vs = compileShader(gl.VERTEX_SHADER, VS);
+  const fs = compileShader(gl.FRAGMENT_SHADER, FS);
+  prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(gl.getProgramInfoLog(prog) || "Program link error");
+  }
+} catch (e) {
+  errEl.style.display = "flex";
+  errEl.textContent = "WebGL2 Shader Error: " + e.message;
+  console.error(e);
+  return;
+}
+const shaderCompileMs = +(performance.now() - tComp0).toFixed(1);
+window.__4FORM_STATS = { shaderCompileMs, proxyCount: PRIMS.length };
+
+const U = {};
+for (const name of [
+  "uViewProj","uCamPos","uRes","uTime","uWeather","uMode","uLifecycle","uLodVis",
+  "uWoodTex","uMetalTex","uStoneTex","uWoodCal","uMetalCal","uStoneCal",
+  "uWoodC0","uWoodC1","uMetalC0","uMetalC1","uStoneC0","uStoneC1"
+]) U[name] = gl.getUniformLocation(prog, name);
+
+// =========================================================================
+// 5. CAMERA, COLLISION, VIEWPOINTS & MOBILE TOUCH / DESKTOP INPUT
+// =========================================================================
+const VIEWPOINTS = [
+  { name: "Center",       pos: [ 0.00, 1.56,  1.68], yaw:  0.00, pitch: -0.10 },
+  { name: "Timber Beam",  pos: [-1.35, 1.12, -1.05], yaw: -0.78, pitch: -0.14 },
+  { name: "Metal Sconce", pos: [ 1.18, 1.78, -1.36], yaw:  0.24, pitch:  0.04 },
+  { name: "Hearth",       pos: [ 0.00, 1.22, -0.78], yaw:  0.00, pitch: -0.16 }
+];
+
+const cam = {
+  x: VIEWPOINTS[0].pos[0], y: VIEWPOINTS[0].pos[1], z: VIEWPOINTS[0].pos[2],
+  yaw: VIEWPOINTS[0].yaw, pitch: VIEWPOINTS[0].pitch,
+  vyaw: 0, vpitch: 0,
+  target: null
+};
+
+const state = {
+  mode: 0,
+  scaleMode: "auto",
+  autoScale: window.innerWidth <= 640 ? 0.72 : 0.90,
+  weather: 0.80,
+  species: 0,
+  lifecycle: true,
+  lodVis: false
+};
+
+// Perspective + Look matrix (column-major WebGL)
+function buildViewProj(aspect) {
+  const fov = (aspect < 0.85 ? 68 : 60) * Math.PI / 180;
+  const f = 1.0 / Math.tan(fov * 0.5);
+  const near = 0.04, far = 25.0;
+  const nf = 1 / (near - far);
+
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  // Forward vector (yaw=0 looks along -Z)
+  const fx = sy * cp, fy = sp, fz = -cy * cp;
+  // Right = normalize(cross(forward, up(0,1,0)))
+  let rx = -fz, ry = 0, rz = fx;
+  const rl = Math.hypot(rx, rz) || 1;
+  rx /= rl; rz /= rl;
+  // True up = cross(right, forward)
+  const ux = ry * fz - rz * fy;
+  const uy = rz * fx - rx * fz;
+  const uz = rx * fy - ry * fx;
+
+  const tx = -(rx * cam.x + ry * cam.y + rz * cam.z);
+  const ty = -(ux * cam.x + uy * cam.y + uz * cam.z);
+  const tz =  (fx * cam.x + fy * cam.y + fz * cam.z);
+
+  const p00 = f / aspect, p11 = f, p22 = (far + near) * nf, p32 = 2 * far * near * nf;
+  return new Float32Array([
+    p00 * rx,  p11 * ux, -p22 * fx,  fx,
+    p00 * ry,  p11 * uy, -p22 * fy,  fy,
+    p00 * rz,  p11 * uz, -p22 * fz,  fz,
+    p00 * tx,  p11 * ty,  p22 * tz + p32, -tz
+  ]);
+}
+
+function clampPosition(nx, nz) {
+  nx = Math.max(-2.18, Math.min(2.18, nx));
+  nz = Math.max(-1.62, Math.min(1.88, nz));
+  // Soft AABB collision around central timber table ([-0.98, 0.98] x [-0.74, 0.50])
+  if (nx > -0.98 && nx < 0.98 && nz > -0.74 && nz < 0.50) {
+    const dxL = Math.abs(nx - (-0.98)), dxR = Math.abs(0.98 - nx);
+    const dzF = Math.abs(nz - (-0.74)), dzB = Math.abs(0.50 - nz);
+    const m = Math.min(dxL, dxR, dzF, dzB);
+    if (m === dxL) nx = -0.98;
+    else if (m === dxR) nx = 0.98;
+    else if (m === dzF) nz = -0.74;
+    else nz = 0.50;
+  }
+  cam.x = nx; cam.z = nz;
+}
+
+// Drag-to-look (Pointer events: handles both mouse & touch cleanly)
+let lookId = null, lastLX = 0, lastLY = 0;
+canvas.addEventListener("pointerdown", (e) => {
+  if (lookId !== null) return;
+  lookId = e.pointerId;
+  lastLX = e.clientX; lastLY = e.clientY;
+  cam.target = null;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== lookId) return;
+  const dx = e.clientX - lastLX, dy = e.clientY - lastLY;
+  lastLX = e.clientX; lastLY = e.clientY;
+  const sens = e.pointerType === "touch" ? 0.0052 : 0.0040;
+  cam.vyaw = -dx * sens;
+  cam.vpitch = -dy * sens;
+  cam.yaw += cam.vyaw;
+  cam.pitch = Math.max(-1.15, Math.min(1.15, cam.pitch + cam.vpitch));
+});
+function endLook(e) { if (e.pointerId === lookId) lookId = null; }
+canvas.addEventListener("pointerup", endLook);
+canvas.addEventListener("pointercancel", endLook);
+
+// Virtual Thumbstick (bottom-left)
+const stickEl = document.getElementById("stick");
+const knobEl = document.getElementById("stickKnob");
+let stickId = null, stickX = 0, stickY = 0;
+function updateStick(clientX, clientY) {
+  const rect = stickEl.getBoundingClientRect();
+  const cx = rect.left + rect.width * 0.5, cy = rect.top + rect.height * 0.5;
+  const maxR = rect.width * 0.36;
+  let dx = clientX - cx, dy = clientY - cy;
+  const len = Math.hypot(dx, dy);
+  if (len > maxR) { dx = dx / len * maxR; dy = dy / len * maxR; }
+  knobEl.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+  stickX = dx / maxR;
+  stickY = -dy / maxR; // up = forward (+1)
+}
+stickEl.addEventListener("pointerdown", (e) => {
+  e.stopPropagation();
+  stickId = e.pointerId;
+  cam.target = null;
+  stickEl.setPointerCapture(e.pointerId);
+  updateStick(e.clientX, e.clientY);
+});
+stickEl.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== stickId) return;
+  updateStick(e.clientX, e.clientY);
+});
+function endStick(e) {
+  if (e.pointerId !== stickId) return;
+  stickId = null; stickX = 0; stickY = 0;
+  knobEl.style.transform = "translate(0px,0px)";
+}
+stickEl.addEventListener("pointerup", endStick);
+stickEl.addEventListener("pointercancel", endStick);
+
+// Keyboard WASD / Arrow keys
+const keys = new Set();
+window.addEventListener("keydown", (e) => {
+  if (["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) {
+    keys.add(e.code); cam.target = null;
+  }
+});
+window.addEventListener("keyup", (e) => keys.delete(e.code));
+
+// =========================================================================
+// 6. UI CONTROLS & AUTO-COLLAPSE ON <= 640px
+// =========================================================================
+const drawer = document.getElementById("drawer");
+const ctlToggle = document.getElementById("ctlToggle");
+function setDrawer(open) {
+  drawer.classList.toggle("collapsed", !open);
+  ctlToggle.setAttribute("aria-expanded", String(open));
+  ctlToggle.textContent = open ? "Controls ▴" : "Controls ▾";
+}
+setDrawer(window.innerWidth > 640);
+ctlToggle.addEventListener("click", () => setDrawer(drawer.classList.contains("collapsed")));
+
+const splitLine = document.getElementById("splitLine");
+document.getElementById("modeSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-mode]");
+  if (!b) return;
+  state.mode = Number(b.dataset.mode);
+  for (const el of document.querySelectorAll("#modeSeg .btn")) el.classList.toggle("active", el === b);
+  splitLine.style.display = state.mode === 2 ? "block" : "none";
+});
+
+document.getElementById("scaleSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-scale]");
+  if (!b) return;
+  state.scaleMode = b.dataset.scale;
+  for (const el of document.querySelectorAll("#scaleSeg .btn")) el.classList.toggle("active", el === b);
+  resizeCanvas();
+});
+
+const sWeather = document.getElementById("sWeather");
+const vWeather = document.getElementById("vWeather");
+sWeather.addEventListener("input", () => {
+  state.weather = parseFloat(sWeather.value);
+  vWeather.textContent = state.weather.toFixed(2);
+});
+
+document.getElementById("selSpecies").addEventListener("change", (e) => {
+  state.species = Number(e.target.value);
+  woodAsset = makeWoodTexture(state.species);
+  uploadTex(woodAsset, woodTex);
+});
+
+document.getElementById("chkLife").addEventListener("change", (e) => { state.lifecycle = e.target.checked; });
+document.getElementById("chkLod").addEventListener("change", (e) => { state.lodVis = e.target.checked; });
+
+document.getElementById("views").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-view]");
+  if (!b) return;
+  const idx = Number(b.dataset.view);
+  const vp = VIEWPOINTS[idx];
+  cam.target = { x: vp.pos[0], y: vp.pos[1], z: vp.pos[2], yaw: vp.yaw, pitch: vp.pitch };
+  for (const el of document.querySelectorAll("#views .vpill")) el.classList.toggle("active", el === b);
+});
+
+// Expose tiny debug hook for automated QA screenshots (no dev-tools UI)
+window.__setRoomState = (opts) => {
+  if (opts.view !== undefined) {
+    const vp = VIEWPOINTS[opts.view];
+    cam.x = vp.pos[0]; cam.y = vp.pos[1]; cam.z = vp.pos[2];
+    cam.yaw = vp.yaw; cam.pitch = vp.pitch; cam.target = null;
+    for (const el of document.querySelectorAll("#views .vpill")) {
+      el.classList.toggle("active", Number(el.dataset.view) === opts.view);
+    }
+  }
+  if (opts.mode !== undefined) {
+    state.mode = opts.mode;
+    for (const el of document.querySelectorAll("#modeSeg .btn")) {
+      el.classList.toggle("active", Number(el.dataset.mode) === opts.mode);
+    }
+    splitLine.style.display = state.mode === 2 ? "block" : "none";
+  }
+  if (opts.drawer !== undefined) setDrawer(opts.drawer);
+  if (opts.lodVis !== undefined) {
+    state.lodVis = opts.lodVis;
+    document.getElementById("chkLod").checked = opts.lodVis;
+  }
+};
+
+// =========================================================================
+// 7. ADAPTIVE RENDER RESOLUTION & PERF HUD
+// =========================================================================
+const pfFps = document.getElementById("pfFps");
+const pfMs = document.getElementById("pfMs");
+const pfP95 = document.getElementById("pfP95");
+const pfRes = document.getElementById("pfRes");
+const pfLod = document.getElementById("pfLod");
+
+let curScale = state.autoScale;
+function getEffectiveDPR() {
+  const rawDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  if (state.scaleMode === "native") return rawDpr;
+  if (state.scaleMode === "auto") return Math.max(0.55, Math.min(rawDpr, rawDpr * curScale));
+  return parseFloat(state.scaleMode);
+}
+
+let bufW = 1, bufH = 1;
+function resizeCanvas() {
+  const dpr = getEffectiveDPR();
+  bufW = Math.max(160, Math.round(window.innerWidth * dpr));
+  bufH = Math.max(160, Math.round(window.innerHeight * dpr));
+  if (canvas.width !== bufW || canvas.height !== bufH) {
+    canvas.width = bufW;
+    canvas.height = bufH;
+  }
+  gl.viewport(0, 0, bufW, bufH);
+  pfRes.textContent = `${bufW}×${bufH} @${dpr.toFixed(2)}`;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// Compute approximate forward-center distance to nearest room wall/table for live LOD pill
+function estimateCenterDist() {
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const dx = sy * cp, dy = sp, dz = -cy * cp;
+  let tMin = 6.0;
+  if (Math.abs(dx) > 1e-4) tMin = Math.min(tMin, ((dx > 0 ? 2.66 : -2.66) - cam.x) / dx);
+  if (Math.abs(dz) > 1e-4) tMin = Math.min(tMin, ((dz > 0 ? 2.26 : -2.26) - cam.z) / dz);
+  if (Math.abs(dy) > 1e-4) tMin = Math.min(tMin, ((dy > 0 ? 3.12 : 0.0) - cam.y) / dy);
+  return Math.max(0.2, tMin);
+}
+
+const frameTimes = [];
+let lastT = performance.now();
+let hudAccum = 0;
+
+function tick(now) {
+  const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
+  const frameMs = now - lastT;
+  lastT = now;
+
+  // Smooth viewpoint glide
+  if (cam.target) {
+    const k = Math.min(1, dt * 6.5);
+    cam.x += (cam.target.x - cam.x) * k;
+    cam.y += (cam.target.y - cam.y) * k;
+    cam.z += (cam.target.z - cam.z) * k;
+    cam.yaw += (cam.target.yaw - cam.yaw) * k;
+    cam.pitch += (cam.target.pitch - cam.pitch) * k;
+    if (Math.hypot(cam.target.x - cam.x, cam.target.z - cam.z) < 0.01 &&
+        Math.abs(cam.target.yaw - cam.yaw) < 0.01) cam.target = null;
+  } else {
+    // Gentle look inertia when released
+    if (lookId === null && (Math.abs(cam.vyaw) > 1e-4 || Math.abs(cam.vpitch) > 1e-4)) {
+      cam.yaw += cam.vyaw;
+      cam.pitch = Math.max(-1.15, Math.min(1.15, cam.pitch + cam.vpitch));
+      cam.vyaw *= Math.pow(0.002, dt);
+      cam.vpitch *= Math.pow(0.002, dt);
+    }
+    // Walk + strafe (touch stick + WASD/arrows)
+    let fwd = stickY, str = stickX;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) fwd += 1;
+    if (keys.has("KeyS") || keys.has("ArrowDown")) fwd -= 1;
+    if (keys.has("KeyD") || keys.has("ArrowRight")) str += 1;
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) str -= 1;
+    const ml = Math.hypot(fwd, str);
+    if (ml > 0.02) {
+      const s = Math.min(1, ml) * 1.95 * dt / ml;
+      const fx = Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
+      const rx = Math.cos(cam.yaw), rz = Math.sin(cam.yaw);
+      clampPosition(cam.x + (fx * fwd + rx * str) * s, cam.z + (fz * fwd + rz * str) * s);
+    }
+    // Gently settle eye height toward 1.56m if walking manually
+    if (ml > 0.05) cam.y += (1.56 - cam.y) * Math.min(1, dt * 3.0);
+  }
+
+  // Render batched bounding proxies (back-face culled so camera-inside-proxy works!)
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LESS);
+  gl.enable(gl.CULL_FACE);
+  gl.cullFace(gl.FRONT);
+  gl.clearColor(0.035, 0.038, 0.055, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  gl.useProgram(prog);
+  gl.bindVertexArray(vao);
+
+  const vpMat = buildViewProj(bufW / bufH);
+  gl.uniformMatrix4fv(U.uViewProj, false, vpMat);
+  gl.uniform3f(U.uCamPos, cam.x, cam.y, cam.z);
+  gl.uniform2f(U.uRes, bufW, bufH);
+  gl.uniform1f(U.uTime, now * 0.001);
+  gl.uniform1f(U.uWeather, state.weather);
+  gl.uniform1i(U.uMode, state.mode);
+  gl.uniform1f(U.uLifecycle, state.lifecycle ? 1.0 : 0.0);
+  gl.uniform1f(U.uLodVis, state.lodVis ? 1.0 : 0.0);
+
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, woodTex);  gl.uniform1i(U.uWoodTex, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, metalTex); gl.uniform1i(U.uMetalTex, 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, stoneTex); gl.uniform1i(U.uStoneTex, 2);
+
+  gl.uniform4fv(U.uWoodCal, woodAsset.cal);
+  gl.uniform4fv(U.uMetalCal, metalAsset.cal);
+  gl.uniform4fv(U.uStoneCal, stoneAsset.cal);
+  gl.uniform4fv(U.uWoodC0, woodAsset.curve.slice(0, 4));
+  gl.uniform4fv(U.uWoodC1, woodAsset.curve.slice(4, 8));
+  gl.uniform4fv(U.uMetalC0, metalAsset.curve.slice(0, 4));
+  gl.uniform4fv(U.uMetalC1, metalAsset.curve.slice(4, 8));
+  gl.uniform4fv(U.uStoneC0, stoneAsset.curve.slice(0, 4));
+  gl.uniform4fv(U.uStoneC1, stoneAsset.curve.slice(4, 8));
+
+  gl.drawArrays(gl.TRIANGLES, 0, PRIMS.length * 36);
+
+  // Rolling perf telemetry + Auto scale adjustment
+  frameTimes.push(frameMs);
+  if (frameTimes.length > 60) frameTimes.shift();
+  hudAccum += dt;
+  if (hudAccum >= 0.25 && frameTimes.length >= 4) {
+    hudAccum = 0;
+    const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+    const sorted = [...frameTimes].sort((a, b) => a - b);
+    const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
+    const fps = 1000 / Math.max(avg, 0.1);
+    pfFps.textContent = `${Math.round(fps)} FPS`;
+    pfFps.style.color = fps >= 50 ? "var(--ok)" : fps >= 28 ? "var(--warn)" : "var(--hot)";
+    pfMs.textContent = avg.toFixed(1);
+    pfP95.textContent = p95.toFixed(1);
+
+    const cd = estimateCenterDist();
+    if (cd < 1.8) { pfLod.textContent = "T+1 11.6mm"; pfLod.className = "lod-tag"; }
+    else if (cd < 4.0) { pfLod.textContent = "2× 23.2mm"; pfLod.className = "lod-tag t2"; }
+    else { pfLod.textContent = "4× 46.4mm"; pfLod.className = "lod-tag t4"; }
+
+    window.__4FORM_STATS.fps = +fps.toFixed(1);
+    window.__4FORM_STATS.avgMs = +avg.toFixed(2);
+    window.__4FORM_STATS.p95Ms = +p95.toFixed(2);
+    window.__4FORM_STATS.res = `${bufW}x${bufH}`;
+
+    // Gentle auto-scale controller when in Auto mode
+    if (state.scaleMode === "auto" && frameTimes.length >= 20) {
+      if (avg > 24 && curScale > 0.58) { curScale = Math.max(0.55, curScale - 0.06); resizeCanvas(); }
+      else if (avg < 13 && curScale < 1.0) { curScale = Math.min(1.0, curScale + 0.04); resizeCanvas(); }
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
