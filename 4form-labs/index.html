@@ -32,7 +32,7 @@
 <main>
   <div class="eyebrow">White Glove Game Studio · Staged</div>
   <h1>4Form Labs</h1>
-  <p class="lead">Three interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
+  <p class="lead">Five interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
 
   <a class="card" href="/4form-labs/modal/">
     <div class="row"><h2>Modal Vibration Lab</h2><span class="badge" id="gz-modal" data-fallback="12.8 KiB gz">12.8 KiB gz</span></div>
@@ -52,11 +52,24 @@
     <span class="go">Open lab →</span>
   </a>
 
+
+  <a class="card" href="./reactive/">
+    <div class="row"><h2>Reactive 4FA1 Harbor (DEC-183)</h2><span class="badge" id="gz-reactive" data-fallback="92.1 KiB gz">92.1 KiB gz</span></div>
+    <p>Hybrid live cache with 0.2 ms dirty edits, plus wind, tide, ripples, storm, and the sweeping lighthouse beacon.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
+  <a class="card" href="./pbr-conjoined/">
+    <div class="row"><h2>City Seed-PBR &amp; Unlinked Conjoined Forms</h2><span class="badge" id="gz-pbr" data-fallback="22.8 KiB gz">22.8 KiB gz</span></div>
+    <p>Pure color + PBR cracks, weathering, and grain with 0.000 mm drift, and touching plus non-touching forms resolving together.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
   <div class="foot">Also on Staged: <a href="/4form-room/">4Form walkable room demo</a>.<br>Tip: double-tap the Modal lab canvas to reset its camera.</div>
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });

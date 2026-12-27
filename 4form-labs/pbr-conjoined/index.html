@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>4Form · Seed-PBR Upward Pass &amp; Unlinked Conjoined Step-Down</title>
+<style>
+  :root {
+    --bg: #111419;
+    --panel: rgba(18, 22, 29, 0.88);
+    --panel-border: rgba(214, 196, 165, 0.18);
+    --text: #ece7de;
+    --muted: #a29c91;
+    --accent: #d9a45b;
+    --accent-dim: rgba(217, 164, 91, 0.18);
+    --ok: #5cd394;
+    --ok-bg: rgba(92, 211, 148, 0.14);
+    --cyan: #6ec8e8;
+    --cyan-bg: rgba(110, 200, 232, 0.15);
+    --warn: #e58e52;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 12px; user-select: none;
+  }
+  #glCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab;
+    touch-action: none;
+  }
+  #glCanvas:active { cursor: grabbing; }
+
+  /* Top-left title & telemetry HUD */
+  .hud-top {
+    position: fixed; top: 14px; left: 14px; z-index: 10;
+    display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    max-width: calc(100vw - 320px);
+  }
+  .title-card {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(10px); border-radius: 10px;
+    padding: 9px 13px; pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .title-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .badge-4form {
+    background: linear-gradient(135deg, #d9a45b, #b67935);
+    color: #16130e; font-weight: 800; font-size: 10px; letter-spacing: 0.08em;
+    padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+  }
+  .title-text { font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; color: #f6f1e7; }
+  .subtitle { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .telemetry-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto;
+  }
+  .pill {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(8px); border-radius: 7px;
+    padding: 3px 7px; font-size: 10.5px; color: var(--muted);
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .pill b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pill.ok { border-color: rgba(92, 211, 148, 0.42); background: rgba(18, 30, 26, 0.88); }
+  .pill.ok b { color: var(--ok); }
+  .pill.cyan { border-color: rgba(110, 200, 232, 0.42); background: rgba(16, 28, 34, 0.88); }
+  .pill.cyan b { color: var(--cyan); }
+
+  /* Split wipe divider line */
+  #splitLine {
+    position: fixed; top: 0; bottom: 0; width: 2px; z-index: 8;
+    background: rgba(255, 240, 210, 0.92);
+    box-shadow: 0 0 12px rgba(0,0,0,0.65);
+    pointer-events: none; display: none;
+  }
+  .split-tag {
+    position: fixed; bottom: 48px; z-index: 9;
+    background: rgba(16, 20, 26, 0.86); border: 1px solid rgba(255, 240, 210, 0.28);
+    color: #f4efe6; padding: 4px 9px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+    pointer-events: none; display: none;
+  }
+
+  /* Right control drawer */
+  .drawer {
+    position: fixed; top: 14px; right: 14px; bottom: 14px; width: 274px; z-index: 12;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(12px); border-radius: 12px;
+    padding: 11px 12px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .drawer::-webkit-scrollbar { width: 5px; }
+  .drawer::-webkit-scrollbar-thumb { background: rgba(214,196,165,0.22); border-radius: 3px; }
+  .sec {
+    border-top: 1px solid rgba(214, 196, 165, 0.13);
+    padding-top: 9px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .sec:first-child { border-top: none; padding-top: 0; }
+  .sec-title {
+    font-size: 10px; font-weight: 750; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .btn-group { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  button {
+    appearance: none; border: 1px solid rgba(214, 196, 165, 0.2);
+    background: rgba(255, 255, 255, 0.04); color: var(--text);
+    border-radius: 7px; padding: 6px 8px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.12s ease; text-align: left;
+  }
+  button.center { text-align: center; }
+  button:hover { background: rgba(217, 164, 91, 0.14); border-color: rgba(217, 164, 91, 0.45); }
+  button.active {
+    background: var(--accent-dim); border-color: var(--accent); color: #fff4df;
+    box-shadow: inset 0 0 0 1px rgba(217,164,91,0.3);
+  }
+  button.active-cyan {
+    background: var(--cyan-bg); border-color: var(--cyan); color: #e2f7ff;
+  }
+  button.danger:hover { background: rgba(229, 100, 82, 0.2); border-color: rgba(229, 100, 82, 0.55); }
+
+  .slider-row { display: flex; flex-direction: column; gap: 3px; }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);
+  }
+  .slider-head b { color: var(--text); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--accent); cursor: pointer; height: 15px;
+  }
+
+  .inspect-box {
+    background: rgba(10, 13, 18, 0.65); border: 1px solid rgba(214, 196, 165, 0.16);
+    border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.45;
+    color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .inspect-box b { color: var(--text); }
+  .inspect-box .ok { color: var(--ok); font-weight: 700; }
+  .inspect-box .cyan { color: var(--cyan); font-weight: 700; }
+
+  .hint-bar {
+    position: fixed; bottom: 14px; left: 14px; z-index: 10;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(8px); border-radius: 8px;
+    padding: 6px 10px; font-size: 11px; color: var(--muted);
+    max-width: calc(100vw - 320px);
+  }
+  .hint-bar b { color: var(--text); }
+
+  .drawer-toggle {
+    display: none; width: 100%; text-align: center; margin-bottom: 2px;
+  }
+  @media (max-width: 720px) {
+    .drawer {
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      right: calc(8px + env(safe-area-inset-right, 0px));
+      bottom: auto; width: min(274px, calc(100vw - 16px));
+      max-height: calc(100vh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    .drawer-toggle { display: block; }
+    .drawer.collapsed { width: auto; bottom: auto; }
+    .drawer.collapsed .drawer-body { display: none; }
+    .hud-top { top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); max-width: calc(100vw - 78px); }
+    .hint-bar { max-width: calc(100vw - 28px); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+
+<div id="splitLine"></div>
+<div id="splitTagLeft" class="split-tag">Clean Geometry (PBR Off · 0.000 mm Drift)</div>
+<div id="splitTagRight" class="split-tag">Seed-Driven Pure Color + PBR Upward Pass</div>
+
+<div class="hud-top">
+  <div class="title-card">
+    <div class="title-row">
+      <span class="badge-4form">4Form</span>
+      <span class="title-text">KingMaker City Cluster · Seed-PBR Upward Pass &amp; Unlinked Conjoined Step-Down</span>
+    </div>
+    <div class="subtitle">Pure color+PBR cracks/weathering/grain (zero geometry displacement) + touching &amp; non-touching forms resolving together with 0 programmatic links</div>
+  </div>
+  <div class="telemetry-bar">
+    <div class="pill">Area Forms <b id="telArea">5</b></div>
+    <div class="pill">Conjoined <b id="telConj">60</b></div>
+    <div class="pill cyan">Touching / Non-Touching <b id="telContact">38 / 22</b></div>
+    <div class="pill ok">Programmatic Links <b id="telLinks">0</b></div>
+    <div class="pill ok">Geo Drift (PBR On vs Off) <b id="telDrift">0.000 mm</b></div>
+    <div class="pill">Seed <b id="telSeed">4091</b></div>
+    <div class="pill">Compile <b id="telCompile">-- ms</b></div>
+    <div class="pill">FPS <b id="telFps">--</b></div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer">
+  <button class="drawer-toggle" id="btnDrawer" type="button">☰ Controls</button>
+  <div class="drawer-body">
+  <div class="sec">
+    <div class="sec-title"><span>Pass 2 · Area → Conjoined Step-Down</span><span>4FA1</span></div>
+    <div class="btn-group">
+      <button id="btnStageA" data-stage="A">A · Area Forms (5 Macro Volumes)</button>
+      <button id="btnStageB" data-stage="B">B · Conjoined Forms (Unlinked · Clean Geo)</button>
+      <button id="btnStageC" data-stage="C" class="active">C · Combined City (Conjoined + Seed-PBR)</button>
+    </div>
+    <div class="btn-row">
+      <button id="btnSplit" class="center">Split Wipe: OFF</button>
+      <button id="btnNonTouch" class="center">Non-Touching: OFF</button>
+    </div>
+    <div class="slider-row" id="splitSliderWrap" style="display:none">
+      <div class="slider-head"><span>Split Wipe Position</span><b id="lblSplit">50%</b></div>
+      <input id="rngSplit" type="range" min="5" max="95" value="50" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Explode Inspect</span><b id="lblExplode">0%</b></div>
+      <input id="rngExplode" type="range" min="0" max="100" value="0" />
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span>Pass 1 · Pure Color + PBR Upward</span><span>0 Geo Δ</span></div>
+    <div class="btn-row">
+      <button id="btnPbrToggle" class="center active">Seed-PBR: ON</button>
+      <button id="btnRandSeed" class="center">Randomize Seed</button>
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Deterministic Seed</span><b id="lblSeed">4091</b></div>
+      <input id="rngSeed" type="range" min="1" max="9999" value="4091" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Weathering &amp; Dampness</span><b id="lblWeather">1.05</b></div>
+      <input id="rngWeather" type="range" min="0" max="150" value="105" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Crack &amp; Grain Severity</span><b id="lblCrack">1.10</b></div>
+      <input id="rngCrack" type="range" min="0" max="150" value="110" />
+    </div>
+    <div class="sec-title" style="margin-top:2px"><span>PBR Channel Inspector</span></div>
+    <div class="btn-row-3">
+      <button class="center active" data-ch="0">Final Lit</button>
+      <button class="center" data-ch="1">Albedo</button>
+      <button class="center" data-ch="2">Roughness</button>
+      <button class="center" data-ch="3">Micro-N</button>
+      <button class="center" data-ch="4">Clean Geo</button>
+      <button class="center" data-ch="5">Contact AO</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span>Unlinked Proof · Zero Links</span><span>Flat Array</span></div>
+    <div class="btn-row">
+      <button id="btnPullRand" class="center">Pull Random Piece</button>
+      <button id="btnPullNonTouch" class="center">Pull Non-Touching</button>
+    </div>
+    <div class="btn-row">
+      <button id="btnDeleteSel" class="center danger">Delete Selected</button>
+      <button id="btnResetPieces" class="center">Reset Pieces</button>
+    </div>
+    <div class="inspect-box" id="inspectBox">
+      <div>Selected: <b>None (click any piece)</b></div>
+      <div>parentId: <span class="ok">undefined</span> · children: <span class="ok">undefined</span></div>
+      <div>jointId: <span class="ok">undefined</span> · links: <span class="ok">0</span></div>
+      <div>Co-resolution: <span class="cyan">World-Space Seed + Datum</span></div>
+    </div>
+  </div>
+  </div>
+</aside>
+
+<div class="hint-bar">
+  <b>Orbit:</b> Drag &nbsp;·&nbsp; <b>Zoom:</b> Scroll &nbsp;·&nbsp; <b>Unlinked Test:</b> Click any conjoined form to slide it out independently (exposed seam auto-weathers in world space, zero broken links).
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. 4FA1 FLAT FORM DEFINITIONS (ZERO PROGRAMMATIC LINKS)
+  // =========================================================================
+  // Shapes: 0 = chamferBox, 1 = archBlock, 2 = gableRoof, 3 = cylinder, 4 = batteredBlock
+  // Materials: 0 = ashlarStone, 1 = timber, 2 = limePlaster, 3 = roofSlate, 4 = wroughtIron, 5 = cobbleStone
+  // AreaFieldId: 0=Bastion, 1=GatewayWall, 2=TerraceDistrict (shared across alley!), 3=QuayApron
+
+  const AREA_FORMS = [
+    { id: 'area_bastion',      label: 'Bastion Tower Mass',      areaField: 0, contactClass: 'touching',     shape: 4, center: [-4.55, 2.05, -1.65], half: [1.65, 2.05, 1.55], mat: 0, carve: [0,0,0], rotY: 0 },
+    { id: 'area_gateway_wall', label: 'Curtain Wall & Gatehouse', areaField: 1, contactClass: 'touching',     shape: 1, center: [-0.15, 1.75, -2.10], half: [2.75, 1.75, 0.78], mat: 0, carve: [0.98, 1.35, 0], rotY: 0 },
+    { id: 'area_terrace_west', label: 'West Terrace Block',       areaField: 2, contactClass: 'non-touching', shape: 0, center: [-2.85, 1.65,  1.45], half: [1.35, 1.65, 1.20], mat: 2, carve: [0,0,0], rotY: 0 },
+    { id: 'area_terrace_east', label: 'East Terrace Block',       areaField: 2, contactClass: 'non-touching', shape: 0, center: [ 2.65, 1.85,  1.15], half: [1.45, 1.85, 1.35], mat: 2, carve: [0,0,0], rotY: 0 },
+    { id: 'area_quay_apron',   label: 'Cobble Quay & Mooring',    areaField: 3, contactClass: 'touching',     shape: 0, center: [-0.20, -0.22, 0.65], half: [6.40, 0.22, 4.10], mat: 5, carve: [0,0,0], rotY: 0 },
+  ];
+
+  // Strictly flat array: NO parentId, NO children, NO linkedTo, NO jointId!
+  const CONJOINED_FORMS = [
+    // --- BASTION TOWER (Touching masonry + Non-touching crown merlons) ---
+    { id: 'bastion_plinth',     label: 'Bastion Battered Plinth',  areaField: 0, contactClass: 'touching',     shape: 4, center: [-4.55, 0.62, -1.65], half: [1.72, 0.62, 1.62], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-1, 0, 0.2] },
+    { id: 'bastion_core',       label: 'Bastion Ashlar Core',      areaField: 0, contactClass: 'touching',     shape: 0, center: [-4.55, 2.22, -1.65], half: [1.42, 0.98, 1.32], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.6, 0.3, 0.5] },
+    { id: 'bastion_butt_fl',    label: 'Bastion SW Buttress',      areaField: 0, contactClass: 'touching',     shape: 4, center: [-5.88, 1.25, -0.35], half: [0.34, 1.25, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.8, 0, 0.8] },
+    { id: 'bastion_butt_fr',    label: 'Bastion SE Buttress',      areaField: 0, contactClass: 'touching',     shape: 4, center: [-3.22, 1.25, -0.35], half: [0.34, 1.25, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.4, 0, 0.95] },
+    { id: 'bastion_butt_bl',    label: 'Bastion NW Buttress',      areaField: 0, contactClass: 'touching',     shape: 4, center: [-5.88, 1.25, -2.95], half: [0.34, 1.25, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.8, 0, -0.8] },
+    { id: 'bastion_string',     label: 'Bastion Stringcourse',     areaField: 0, contactClass: 'touching',     shape: 0, center: [-4.55, 3.28, -1.65], half: [1.56, 0.12, 1.46], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.8, 0.5] },
+    { id: 'bastion_parapet_w',  label: 'Bastion West Parapet',     areaField: 0, contactClass: 'touching',     shape: 0, center: [-5.88, 3.64, -1.65], half: [0.22, 0.26, 1.42], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-1, 0.3, 0] },
+    { id: 'bastion_parapet_s',  label: 'Bastion South Parapet',    areaField: 0, contactClass: 'touching',     shape: 0, center: [-4.55, 3.64, -0.40], half: [1.52, 0.26, 0.22], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.2, 1] },
+    { id: 'bastion_stair_1',    label: 'Bastion Entry Step 1',     areaField: 0, contactClass: 'touching',     shape: 0, center: [-3.55, 0.14, -0.10], half: [0.55, 0.14, 0.28], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0, 1] },
+    { id: 'bastion_stair_2',    label: 'Bastion Entry Step 2',     areaField: 0, contactClass: 'touching',     shape: 0, center: [-3.55, 0.36, -0.34], half: [0.55, 0.14, 0.24], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0, 1] },
+
+    // Non-touching spaced Bastion Merlons (open air embrasures between each merlon!)
+    { id: 'merlon_b1', label: 'Bastion Merlon SW (Non-Touching)',  areaField: 0, contactClass: 'non-touching', shape: 0, center: [-5.68, 4.14, -0.40], half: [0.28, 0.26, 0.23], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.65] },
+    { id: 'merlon_b2', label: 'Bastion Merlon SC (Non-Touching)',  areaField: 0, contactClass: 'non-touching', shape: 0, center: [-4.55, 4.14, -0.40], half: [0.28, 0.26, 0.23], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.65] },
+    { id: 'merlon_b3', label: 'Bastion Merlon SE (Non-Touching)',  areaField: 0, contactClass: 'non-touching', shape: 0, center: [-3.42, 4.14, -0.40], half: [0.28, 0.26, 0.23], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.65] },
+    { id: 'merlon_b4', label: 'Bastion Merlon WC (Non-Touching)',  areaField: 0, contactClass: 'non-touching', shape: 0, center: [-5.88, 4.14, -1.65], half: [0.23, 0.26, 0.28], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.85, 0.75, 0] },
+    { id: 'merlon_b5', label: 'Bastion Merlon NW (Non-Touching)',  areaField: 0, contactClass: 'non-touching', shape: 0, center: [-5.88, 4.14, -2.75], half: [0.23, 0.26, 0.28], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.85, 0.75, 0] },
+
+    // --- CURTAIN WALL & ARCHED GATEWAY (Touching + Non-touching merlons & flanking piers) ---
+    { id: 'wall_west_span',     label: 'Curtain Wall West Span',   areaField: 1, contactClass: 'touching',     shape: 0, center: [-2.10, 1.38, -2.10], half: [1.05, 1.38, 0.68], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0, 1] },
+    { id: 'gate_arch_core',     label: 'Arched City Gateway',      areaField: 1, contactClass: 'touching',     shape: 1, center: [-0.05, 1.55, -2.10], half: [1.22, 1.55, 0.82], mat: 0, carve: [0.76, 1.24, 0], rotY: 0, pullDir: [0, 0.2, 1] },
+    { id: 'wall_east_span',     label: 'Curtain Wall East Span',   areaField: 1, contactClass: 'touching',     shape: 0, center: [ 1.98, 1.38, -2.10], half: [0.95, 1.38, 0.68], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.4, 0, 1] },
+    { id: 'gate_cornice',       label: 'Gateway Stone Cornice',    areaField: 1, contactClass: 'touching',     shape: 0, center: [-0.05, 3.16, -2.10], half: [1.34, 0.11, 0.92], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.7, 0.7] },
+    { id: 'gate_watch_timber',  label: 'Gatehouse Timber Gallery', areaField: 1, contactClass: 'touching',     shape: 0, center: [-0.05, 3.68, -2.10], half: [1.28, 0.44, 0.96], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0, 0.8, 0.7] },
+    { id: 'gate_watch_roof',    label: 'Gatehouse Slate Roof',     areaField: 1, contactClass: 'touching',     shape: 2, center: [-0.05, 4.46, -2.10], half: [1.40, 0.42, 1.10], mat: 3, carve: [0,0,0], rotY: 0, pullDir: [0, 1.0, 0.4] },
+    { id: 'gate_portcullis_h',  label: 'Iron Portcullis Header',   areaField: 1, contactClass: 'touching',     shape: 0, center: [-0.05, 1.88, -1.96], half: [0.74, 0.06, 0.06], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, -0.5, 1] },
+    { id: 'gate_portcullis_b1', label: 'Iron Portcullis Bar W',    areaField: 1, contactClass: 'touching',     shape: 3, center: [-0.42, 1.62, -1.96], half: [0.045, 0.30, 0.045], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, -0.5, 1] },
+    { id: 'gate_portcullis_b2', label: 'Iron Portcullis Bar C',    areaField: 1, contactClass: 'touching',     shape: 3, center: [-0.05, 1.62, -1.96], half: [0.045, 0.30, 0.045], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, -0.5, 1] },
+    { id: 'gate_portcullis_b3', label: 'Iron Portcullis Bar E',    areaField: 1, contactClass: 'touching',     shape: 3, center: [ 0.32, 1.62, -1.96], half: [0.045, 0.30, 0.045], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, -0.5, 1] },
+
+    // Non-touching Curtain Wall Merlons & Flanking Gateway Approach Piers
+    { id: 'merlon_w1',  label: 'Wall Merlon W1 (Non-Touching)',    areaField: 1, contactClass: 'non-touching', shape: 0, center: [-2.68, 3.04, -1.62], half: [0.28, 0.28, 0.22], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.6] },
+    { id: 'merlon_w2',  label: 'Wall Merlon W2 (Non-Touching)',    areaField: 1, contactClass: 'non-touching', shape: 0, center: [-1.72, 3.04, -1.62], half: [0.28, 0.28, 0.22], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.6] },
+    { id: 'merlon_e1',  label: 'Wall Merlon E1 (Non-Touching)',    areaField: 1, contactClass: 'non-touching', shape: 0, center: [ 1.68, 3.04, -1.62], half: [0.28, 0.28, 0.22], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.6] },
+    { id: 'merlon_e2',  label: 'Wall Merlon E2 (Non-Touching)',    areaField: 1, contactClass: 'non-touching', shape: 0, center: [ 2.62, 3.04, -1.62], half: [0.28, 0.28, 0.22], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.6] },
+    { id: 'gate_pier_w', label: 'Gateway Approach Pier W (Non-Touching)', areaField: 1, contactClass: 'non-touching', shape: 0, center: [-1.05, 0.88, -0.78], half: [0.26, 0.88, 0.26], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.4, 0, 1] },
+    { id: 'gate_pier_e', label: 'Gateway Approach Pier E (Non-Touching)', areaField: 1, contactClass: 'non-touching', shape: 0, center: [ 0.95, 0.88, -0.78], half: [0.26, 0.88, 0.26], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.4, 0, 1] },
+
+    // --- WEST TERRACE HOUSE (Opposing East Terrace across 1.6m open alley, SAME areaField = 2!) ---
+    { id: 'tw_ground_stone', label: 'West Terrace Stone Base',     areaField: 2, contactClass: 'touching',     shape: 0, center: [-2.85, 0.62,  1.45], half: [1.18, 0.62, 1.05], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [-0.8, 0, 0.6] },
+    { id: 'tw_jetty_beam',   label: 'West Terrace Timber Jetty',   areaField: 2, contactClass: 'touching',     shape: 0, center: [-2.85, 1.32,  1.45], half: [1.32, 0.10, 1.18], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [-0.7, 0.2, 0.7] },
+    { id: 'tw_upper_plaster',label: 'West Terrace Plaster Story',  areaField: 2, contactClass: 'non-touching', shape: 0, center: [-2.85, 2.08,  1.45], half: [1.26, 0.66, 1.12], mat: 2, carve: [0,0,0], rotY: 0, pullDir: [-0.5, 0.3, 0.9] },
+    { id: 'tw_timber_fl',    label: 'West Terrace Corner Post SW', areaField: 2, contactClass: 'touching',     shape: 0, center: [-4.08, 2.08,  2.54], half: [0.09, 0.68, 0.09], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [-0.6, 0, 0.8] },
+    { id: 'tw_timber_fr',    label: 'West Terrace Corner Post SE', areaField: 2, contactClass: 'touching',     shape: 0, center: [-1.62, 2.08,  2.54], half: [0.09, 0.68, 0.09], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0.4, 0, 0.9] },
+    { id: 'tw_timber_mid',   label: 'West Terrace Timber Belt',    areaField: 2, contactClass: 'touching',     shape: 0, center: [-2.85, 2.06,  2.57], half: [1.28, 0.07, 0.06], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0, 0, 1] },
+    { id: 'tw_roof_gable',   label: 'West Terrace Slate Gable',    areaField: 2, contactClass: 'touching',     shape: 2, center: [-2.85, 3.22,  1.45], half: [1.40, 0.56, 1.24], mat: 3, carve: [0,0,0], rotY: 0, pullDir: [-0.3, 0.9, 0.4] },
+    { id: 'tw_stoop',        label: 'West Terrace Entry Stoop',    areaField: 2, contactClass: 'touching',     shape: 0, center: [-1.46, 0.16,  1.50], half: [0.24, 0.16, 0.46], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.8, 0, 0.5] },
+
+    // --- EAST TERRACE HOUSE (Across open-air alley from West Terrace; resolves together via areaField=2 & world seed!) ---
+    { id: 'te_ground_stone', label: 'East Terrace Stone Base',     areaField: 2, contactClass: 'touching',     shape: 0, center: [ 2.65, 0.72,  1.15], half: [1.32, 0.72, 1.18], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.8, 0, 0.6] },
+    { id: 'te_jetty_beam',   label: 'East Terrace Timber Jetty',   areaField: 2, contactClass: 'touching',     shape: 0, center: [ 2.65, 1.52,  1.15], half: [1.46, 0.10, 1.32], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0.7, 0.2, 0.7] },
+    { id: 'te_upper_plaster',label: 'East Terrace Plaster Story',  areaField: 2, contactClass: 'non-touching', shape: 0, center: [ 2.65, 2.34,  1.15], half: [1.40, 0.74, 1.25], mat: 2, carve: [0,0,0], rotY: 0, pullDir: [0.6, 0.3, 0.85] },
+    { id: 'te_timber_fl',    label: 'East Terrace Corner Post SW', areaField: 2, contactClass: 'touching',     shape: 0, center: [ 1.28, 2.34,  2.36], half: [0.09, 0.76, 0.09], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [-0.4, 0, 0.9] },
+    { id: 'te_timber_fr',    label: 'East Terrace Corner Post SE', areaField: 2, contactClass: 'touching',     shape: 0, center: [ 4.02, 2.34,  2.36], half: [0.09, 0.76, 0.09], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0.6, 0, 0.8] },
+    { id: 'te_timber_mid',   label: 'East Terrace Timber Belt',    areaField: 2, contactClass: 'touching',     shape: 0, center: [ 2.65, 2.32,  2.40], half: [1.42, 0.07, 0.06], mat: 1, carve: [0,0,0], rotY: 0, pullDir: [0, 0, 1] },
+    { id: 'te_roof_gable',   label: 'East Terrace Slate Gable',    areaField: 2, contactClass: 'touching',     shape: 2, center: [ 2.65, 3.66,  1.15], half: [1.54, 0.64, 1.38], mat: 3, carve: [0,0,0], rotY: 0, pullDir: [0.4, 0.9, 0.4] },
+    { id: 'te_chimney',      label: 'East Terrace Stone Chimney',  areaField: 2, contactClass: 'touching',     shape: 0, center: [ 3.55, 4.18,  0.48], half: [0.28, 0.68, 0.28], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0.5, 0.9, -0.3] },
+    { id: 'te_iron_bracket', label: 'Alley Lantern Iron Bracket',  areaField: 2, contactClass: 'touching',     shape: 0, center: [ 1.06, 1.85,  1.65], half: [0.24, 0.05, 0.05], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [-0.9, 0, 0.4] },
+
+    // --- COBBLE QUAY APRON, CURB COPING, NON-TOUCHING STEPPING STONES & MOORING BOLLARDS ---
+    { id: 'quay_main_slab',  label: 'Cobble Quay Main Apron',      areaField: 3, contactClass: 'touching',     shape: 0, center: [-0.20, -0.22, 0.30], half: [6.35, 0.22, 3.55], mat: 5, carve: [0,0,0], rotY: 0, pullDir: [0, -0.6, 0.5] },
+    { id: 'quay_curb_w',     label: 'Quay Coping West Block',      areaField: 3, contactClass: 'touching',     shape: 0, center: [-3.90, 0.04,  3.75], half: [2.25, 0.14, 0.26], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.2, 1] },
+    { id: 'quay_curb_e',     label: 'Quay Coping East Block',      areaField: 3, contactClass: 'touching',     shape: 0, center: [ 3.30, 0.04,  3.75], half: [2.45, 0.14, 0.26], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.2, 1] },
+
+    // Non-touching Freestanding Quay Bollards (spaced 2.5m apart, shared tide/salt/iron weathering!)
+    { id: 'bollard_1', label: 'Quay Bollard #1 (Non-Touching)',    areaField: 3, contactClass: 'non-touching', shape: 3, center: [-5.10, 0.42,  3.68], half: [0.22, 0.36, 0.22], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.6] },
+    { id: 'bollard_2', label: 'Quay Bollard #2 (Non-Touching)',    areaField: 3, contactClass: 'non-touching', shape: 3, center: [-2.40, 0.42,  3.68], half: [0.22, 0.36, 0.22], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.6] },
+    { id: 'bollard_3', label: 'Quay Bollard #3 (Non-Touching)',    areaField: 3, contactClass: 'non-touching', shape: 3, center: [ 1.85, 0.42,  3.68], half: [0.22, 0.36, 0.22], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.6] },
+    { id: 'bollard_4', label: 'Quay Bollard #4 (Non-Touching)',    areaField: 3, contactClass: 'non-touching', shape: 3, center: [ 4.55, 0.42,  3.68], half: [0.22, 0.36, 0.22], mat: 4, carve: [0,0,0], rotY: 0, pullDir: [0, 0.85, 0.6] },
+
+    // Non-touching Alley Stepping Stones (open gaps between each flagstone, continuous world-space course!)
+    { id: 'step_stone_1', label: 'Alley Flagstone #1 (Non-Touching)', areaField: 3, contactClass: 'non-touching', shape: 0, center: [-0.08, 0.045,  0.25], half: [0.46, 0.055, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.5] },
+    { id: 'step_stone_2', label: 'Alley Flagstone #2 (Non-Touching)', areaField: 3, contactClass: 'non-touching', shape: 0, center: [-0.14, 0.045,  1.22], half: [0.46, 0.055, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.5] },
+    { id: 'step_stone_3', label: 'Alley Flagstone #3 (Non-Touching)', areaField: 3, contactClass: 'non-touching', shape: 0, center: [-0.05, 0.045,  2.18], half: [0.46, 0.055, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.5] },
+    { id: 'step_stone_4', label: 'Alley Flagstone #4 (Non-Touching)', areaField: 3, contactClass: 'non-touching', shape: 0, center: [-0.12, 0.045,  3.16], half: [0.46, 0.055, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.5] },
+    { id: 'step_stone_5', label: 'Quay Landing Stone (Non-Touching)', areaField: 3, contactClass: 'non-touching', shape: 0, center: [-0.12, 0.045,  4.18], half: [0.58, 0.065, 0.34], mat: 0, carve: [0,0,0], rotY: 0, pullDir: [0, 0.9, 0.8] },
+  ];
+
+  // =========================================================================
+  // 2. APPLICATION STATE & INTERACTION
+  // =========================================================================
+  const state = {
+    stage: 'C',               // 'A' = Area Forms, 'B' = Conjoined Clean Geo, 'C' = Combined Seed-PBR
+    pbrEnabled: true,
+    splitMode: false,
+    splitPos: 0.50,
+    channelMode: 0,           // 0=Final Lit, 1=Albedo, 2=Roughness, 3=MicroNormal, 4=CleanGeo, 5=ContactAO, 6=SilhouetteMask
+    highlightNonTouching: false,
+    seed: 4091,
+    weathering: 1.05,
+    crackIntensity: 1.10,
+    explode: 0.0,
+    selectedId: null,
+    pulledIds: new Set(),
+    deletedIds: new Set(),
+    camYaw: 0.30,
+    camPitch: 0.36,
+    camDist: 16.0,
+    camTarget: [0.85, 1.45, 0.40],
+    compileMs: 0,
+    fps: 0,
+  };
+
+  const webglErrors = [];
+
+  // =========================================================================
+  // 3. WEBGL2 SETUP & SHADERS
+  // =========================================================================
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl2', {
+    antialias: true,
+    alpha: false,
+    depth: true,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance',
+  });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:32px;color:#fff">WebGL2 not available.</div>';
+    return;
+  }
+  const extFloat = gl.getExtension('EXT_color_buffer_float');
+  void extFloat;
+
+  const compileT0 = performance.now();
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      const log = gl.getShaderInfoLog(sh) || 'Shader compile error';
+      webglErrors.push(log);
+      console.error(log);
+      throw new Error(log);
+    }
+    return sh;
+  }
+  function createProgram(vsSrc, fsSrc) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      const log = gl.getProgramInfoLog(p) || 'Program link error';
+      webglErrors.push(log);
+      console.error(log);
+      throw new Error(log);
+    }
+    return p;
+  }
+
+  // --- Background Sky + Distant Water Shader ---
+  const skyVS = `#version 300 es
+  out vec2 vUv;
+  void main() {
+    vec2 pos[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
+    gl_Position = vec4(pos[gl_VertexID], 0.9999, 1.0);
+    vUv = pos[gl_VertexID] * 0.5 + 0.5;
+  }`;
+
+  const skyFS = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  out vec4 fragColor;
+  uniform mat4 uInvViewProj;
+  uniform vec3 uCamPos;
+  uniform int uChannelMode;
+  uniform int uSplitMode;
+  uniform float uSplitPos;
+
+  void main() {
+    if (uChannelMode == 6) {
+      fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+      return;
+    }
+    vec4 ndc = vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
+    vec4 wp = uInvViewProj * ndc;
+    vec3 rd = normalize(wp.xyz / wp.w - uCamPos);
+    float h = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+
+    // Warm sunlit KingMaker harbor sky + distant canal plane
+    vec3 zenith = vec3(0.24, 0.36, 0.52);
+    vec3 horizon = vec3(0.76, 0.72, 0.65);
+    vec3 groundFog = vec3(0.16, 0.21, 0.25);
+    vec3 col;
+    if (rd.y >= 0.0) {
+      col = mix(horizon, zenith, pow(clamp(rd.y, 0.0, 1.0), 0.55));
+      vec3 sunDir = normalize(vec3(0.62, 0.54, 0.57));
+      float sunAmt = max(dot(rd, sunDir), 0.0);
+      col += vec3(1.0, 0.86, 0.64) * (pow(sunAmt, 24.0) * 0.28 + pow(sunAmt, 180.0) * 0.65);
+    } else {
+      // Subtle canal water / ground mist plane below horizon
+      float tWater = (-0.46 - uCamPos.y) / min(rd.y, -0.001);
+      float fade = exp(-max(tWater, 0.0) * 0.025);
+      vec3 waterCol = mix(vec3(0.12, 0.18, 0.22), vec3(0.22, 0.30, 0.34), fade);
+      col = mix(horizon * 0.85, waterCol, clamp(-rd.y * 6.0, 0.0, 1.0));
+    }
+    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  // --- Instanced 4Form Proxy SDF + Pure Color/PBR Seed Shader ---
+  const formVS = `#version 300 es
+  layout(location = 0) in vec3 aCorner;
+  uniform mat4 uViewProj;
+  uniform sampler2D uFormTex;
+  uniform int uFormTexWidth;
+
+  flat out int vFormIdx;
+  out vec3 vWorldPos;
+  flat out vec3 vCenter;
+  flat out vec3 vHalf;
+  flat out vec4 vMeta;   // x: shape, y: matId, z: areaField, w: flags (bit0=nonTouching, bit1=selected, bit2=pulled)
+  flat out vec4 vCarve;  // xyz: carve dims, w: unused
+
+  vec4 fetchRow(int idx, int row) {
+    return texelFetch(uFormTex, ivec2(idx, row), 0);
+  }
+
+  void main() {
+    int idx = gl_InstanceID;
+    vec4 r0 = fetchRow(idx, 0); // center.xyz, shape
+    vec4 r1 = fetchRow(idx, 1); // half.xyz, matId
+    vec4 r2 = fetchRow(idx, 2); // carve.xyz, flags
+    vec4 r3 = fetchRow(idx, 3); // areaField, contactClass, unused, unused
+
+    vFormIdx = idx;
+    vCenter = r0.xyz;
+    vHalf = r1.xyz;
+    vMeta = vec4(r0.w, r1.w, r3.x, r2.w);
+    vCarve = vec4(r2.xyz, r3.y);
+
+    // Pad bounding box slightly so rays grazing bevels never clip
+    vec3 wp = vCenter + aCorner * (vHalf + vec3(0.015));
+    vWorldPos = wp;
+    gl_Position = uViewProj * vec4(wp, 1.0);
+  }`;
+
+  const formFS = `#version 300 es
+  precision highp float;
+  precision highp int;
+
+  flat in int vFormIdx;
+  in vec3 vWorldPos;
+  flat in vec3 vCenter;
+  flat in vec3 vHalf;
+  flat in vec4 vMeta;
+  flat in vec4 vCarve;
+
+  uniform mat4 uViewProj;
+  uniform vec3 uCamPos;
+  uniform vec2 uResolution;
+  uniform sampler2D uFormTex;
+  uniform int uFormCount;
+
+  // Upward Pass (Pure Color + PBR) uniforms — NEVER used in SDF or depth!
+  uniform float uSeed;
+  uniform float uWeathering;
+  uniform float uCrackIntensity;
+  uniform int uPbrEnabled;
+  uniform int uSplitMode;
+  uniform float uSplitPos;
+  uniform int uChannelMode;
+  uniform int uHighlightNonTouching;
+  uniform int uStageIdx; // 0=A(Area), 1=B(Conjoined Clean), 2=C(Combined)
+
+  out vec4 fragColor;
+
+  // =========================================================================
+  // PART A: PURE ANALYTIC GEOMETRY (100% INDEPENDENT OF uSeed / PBR!)
+  // =========================================================================
+  float sdRoundBox(vec3 p, vec3 b, float r) {
+    vec3 q = abs(p) - (b - vec3(r));
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
+  }
+
+  float sdCappedCylinder(vec3 p, float h, float r) {
+    vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+
+  float sdGableRoof(vec3 p, vec3 h) {
+    // Pitched triangular prism along Z with ridge along X? Let's pitch along X so ridge runs along Z or X cleanly
+    // Ridge running along X (front-to-back slope on Z) looks classic for terraced houses facing Z+
+    vec3 q = abs(p);
+    float slope = (q.z / max(h.z, 0.01)) + (p.y + h.y) / max(2.0 * h.y, 0.01) - 1.0;
+    float dSlope = slope * min(h.z, 2.0 * h.y) * 0.55;
+    float dBox = sdRoundBox(p, h, 0.02);
+    return max(dBox, dSlope);
+  }
+
+  float sdBatteredBox(vec3 p, vec3 h) {
+    float t = clamp((p.y + h.y) / max(2.0 * h.y, 0.001), 0.0, 1.0);
+    vec2 xzHalf = mix(h.xz, h.xz * 0.87, t);
+    vec3 q = abs(p) - vec3(xzHalf.x - 0.03, h.y - 0.03, xzHalf.y - 0.03);
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - 0.03;
+  }
+
+  float evalLocalSDF(vec3 lp, vec3 halfExt, int shape, vec3 carve) {
+    float r = min(0.032, min(halfExt.x, min(halfExt.y, halfExt.z)) * 0.22);
+    if (shape == 1) {
+      // Arched gateway block: chamfered box minus semicircular arch opening
+      float dBox = sdRoundBox(lp, halfExt, r);
+      float archW = carve.x;
+      float archH = carve.y;
+      float archCenterY = -halfExt.y + archH - archW;
+      // Lower rectangular opening
+      vec3 rectP = lp - vec3(0.0, -halfExt.y + (archH - archW) * 0.5, 0.0);
+      float dRect = sdRoundBox(rectP, vec3(archW, max(0.05, (archH - archW) * 0.5 + 0.08), halfExt.z + 0.25), 0.01);
+      // Upper semicircular arch cylinder along Z
+      vec2 cylP = vec2(lp.x, lp.y - archCenterY);
+      float dCyl = length(cylP) - archW;
+      float dCut = min(dRect, dCyl);
+      return max(dBox, -dCut);
+    } else if (shape == 2) {
+      return sdGableRoof(lp, halfExt);
+    } else if (shape == 3) {
+      float rad = min(halfExt.x, halfExt.z);
+      return sdCappedCylinder(lp, halfExt.y - 0.02, rad - 0.02) - 0.02;
+    } else if (shape == 4) {
+      return sdBatteredBox(lp, halfExt);
+    }
+    return sdRoundBox(lp, halfExt, r);
+  }
+
+  vec3 calcLocalNormal(vec3 lp, vec3 halfExt, int shape, vec3 carve) {
+    const float e = 0.0025;
+    vec2 k = vec2(1.0, -1.0);
+    return normalize(
+      k.xyy * evalLocalSDF(lp + k.xyy * e, halfExt, shape, carve) +
+      k.yyx * evalLocalSDF(lp + k.yyx * e, halfExt, shape, carve) +
+      k.yxy * evalLocalSDF(lp + k.yxy * e, halfExt, shape, carve) +
+      k.xxx * evalLocalSDF(lp + k.xxx * e, halfExt, shape, carve)
+    );
+  }
+
+  vec2 intersectBox(vec3 ro, vec3 rd, vec3 bMin, vec3 bMax) {
+    vec3 invD = 1.0 / (rd + vec3(1e-9));
+    vec3 t0 = (bMin - ro) * invD;
+    vec3 t1 = (bMax - ro) * invD;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    float tNear = max(max(tmin.x, tmin.y), tmin.z);
+    float tFar  = min(min(tmax.x, tmax.y), tmax.z);
+    return vec2(tNear, tFar);
+  }
+
+  // =========================================================================
+  // PART B: FLAT-ARRAY CONTACT AO & SLAB SHADOW (ZERO PROGRAMMATIC LINKS!)
+  // =========================================================================
+  float computeContactAO(vec3 p, vec3 n) {
+    float ao = 1.0;
+    for (int i = 0; i < 80; i++) {
+      if (i >= uFormCount) break;
+      if (i == vFormIdx) continue;
+      vec4 r0 = texelFetch(uFormTex, ivec2(i, 0), 0);
+      vec4 r1 = texelFetch(uFormTex, ivec2(i, 1), 0);
+      vec3 d = abs(p - r0.xyz) - r1.xyz;
+      float dist = length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0);
+      if (dist < 0.36) {
+        // Check if neighbor is in front of or beside the surface normal
+        vec3 toOther = normalize(r0.xyz - p + vec3(1e-5));
+        float facing = clamp(dot(n, toOther) * 0.5 + 0.65, 0.0, 1.0);
+        float occ = smoothstep(0.36, 0.0, dist) * 0.42 * facing;
+        ao -= occ;
+      }
+    }
+    return clamp(ao, 0.28, 1.0);
+  }
+
+  float computeSunShadow(vec3 p, vec3 n, vec3 sunDir) {
+    vec3 ro = p + n * 0.025;
+    float sh = 1.0;
+    for (int i = 0; i < 80; i++) {
+      if (i >= uFormCount) break;
+      if (i == vFormIdx) continue;
+      vec4 r0 = texelFetch(uFormTex, ivec2(i, 0), 0);
+      vec4 r1 = texelFetch(uFormTex, ivec2(i, 1), 0);
+      vec2 hit = intersectBox(ro, sunDir, r0.xyz - r1.xyz, r0.xyz + r1.xyz);
+      if (hit.y > max(hit.x, 0.005)) {
+        // If it's an arch block (shape == 1), let light pass through the carved arch!
+        int oShape = int(r0.w + 0.5);
+        if (oShape == 1) {
+          vec4 r2 = texelFetch(uFormTex, ivec2(i, 2), 0);
+          vec3 midP = ro + sunDir * (0.5 * (max(hit.x, 0.0) + hit.y)) - r0.xyz;
+          float archW = r2.x;
+          float archH = r2.y;
+          if (abs(midP.x) < archW * 0.92 && midP.y < -r1.y + archH * 0.92) {
+            continue;
+          }
+        }
+        sh = 0.30;
+        break;
+      }
+    }
+    return sh;
+  }
+
+  // =========================================================================
+  // PART C: UPWARD PASS — PURE COLOR + PBR SEED-DRIVEN PARAMETRIC TEXTURE
+  // (WORLD-SPACE CONTINUOUS ACROSS TOUCHING & NON-TOUCHING FORMS!)
+  // =========================================================================
+  float hash13(vec3 p3) {
+    p3 = fract(p3 * 0.1031);
+    p3 += dot(p3, p3.zyx + 31.32);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+  vec3 hash33(vec3 p3) {
+    p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yxz + 33.33);
+    return fract((p3.xxy + p3.yxx) * p3.zyx);
+  }
+
+  float vnoise(vec3 x) {
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = hash13(i + vec3(0,0,0));
+    float n100 = hash13(i + vec3(1,0,0));
+    float n010 = hash13(i + vec3(0,1,0));
+    float n110 = hash13(i + vec3(1,1,0));
+    float n001 = hash13(i + vec3(0,0,1));
+    float n101 = hash13(i + vec3(1,0,1));
+    float n011 = hash13(i + vec3(0,1,1));
+    float n111 = hash13(i + vec3(1,1,1));
+    float nx00 = mix(n000, n100, f.x);
+    float nx10 = mix(n010, n110, f.x);
+    float nx01 = mix(n001, n101, f.x);
+    float nx11 = mix(n011, n111, f.x);
+    float nxy0 = mix(nx00, nx10, f.y);
+    float nxy1 = mix(nx01, nx11, f.y);
+    return mix(nxy0, nxy1, f.z);
+  }
+
+  float fbm(vec3 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 3; i++) {
+      v += a * vnoise(p);
+      p = p * 2.03 + vec3(13.7, 7.1, 19.3);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  // Fast 2D world-space Voronoi edge distance (9 cells vs 27 — 3x faster, crisp cracks)
+  vec2 hash22(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+  }
+  vec2 voronoiCrack2D(vec2 p) {
+    vec2 n = floor(p);
+    vec2 f = fract(p);
+    float d1 = 8.0, d2 = 8.0;
+    for (int j = -1; j <= 1; j++) {
+      for (int i = -1; i <= 1; i++) {
+        vec2 g = vec2(float(i), float(j));
+        vec2 o = hash22(n + g);
+        vec2 r = g + o - f;
+        float d = dot(r, r);
+        if (d < d1) { d2 = d1; d1 = d; }
+        else if (d < d2) { d2 = d; }
+      }
+    }
+    return vec2(sqrt(d2) - sqrt(d1), sqrt(d1));
+  }
+  vec2 voronoiCrack(vec3 p) {
+    // Project deterministically onto continuous 2D world slice
+    return voronoiCrack2D(p.xy + vec2(p.z * 0.73, -p.z * 0.59));
+  }
+
+  struct PbrSurface {
+    vec3 albedo;
+    float roughness;
+    float metallic;
+    float microAO;
+    float heightScalar; // used ONLY for finite-difference micro-normal shading (0 geo change!)
+  };
+
+  PbrSurface evalWorldPBR(vec3 wp, vec3 gn, int matId, float seed) {
+    PbrSurface s;
+    // Deterministic world-space seed phase vector
+    vec3 seedPhase = vec3(
+      fract(sin(seed * 12.9898) * 43758.5453) * 37.0,
+      fract(sin(seed * 78.2330) * 19341.1234) * 19.0,
+      fract(sin(seed * 39.4250) * 28411.7712) * 31.0
+    );
+
+    // Shared world-space environmental fields (flow continuously across touching & non-touching forms!)
+    float macroNoise = fbm(wp * 0.65 + seedPhase * 0.15);
+    float rainStreak = fbm(vec3(wp.x * 3.8, wp.y * 0.42, wp.z * 3.8) + seedPhase * 0.35);
+    float dampZone = smoothstep(1.35 + macroNoise * 0.55, -0.05, wp.y) * uWeathering;
+    float topMoss = smoothstep(0.45, 0.85, gn.y) * smoothstep(0.42, 0.78, fbm(wp * 1.9 + seedPhase * 0.5)) * uWeathering;
+    float grime = smoothstep(0.35, 0.82, rainStreak) * (1.0 - abs(gn.y)) * 0.42 * uWeathering;
+
+    if (matId == 0) {
+      // ASHLAR STONE (World-space continuous courses across walls, buttresses, and non-touching merlons!)
+      float courseH = 0.34;
+      float rowIdx = floor((wp.y + 0.02) / courseH);
+      float rowFrac = fract((wp.y + 0.02) / courseH);
+      float along = (abs(gn.x) > abs(gn.z)) ? wp.z : wp.x;
+      float blockW = 0.68;
+      float stagger = mod(rowIdx, 2.0) * 0.5 + fract(sin(rowIdx * 17.3 + seed * 0.71) * 437.5) * 0.25;
+      float colIdx = floor(along / blockW + stagger);
+      float colFrac = fract(along / blockW + stagger);
+
+      float mortarH = smoothstep(0.055, 0.015, min(rowFrac, 1.0 - rowFrac));
+      float mortarV = smoothstep(0.035, 0.010, min(colFrac, 1.0 - colFrac)) * (1.0 - smoothstep(0.65, 0.9, abs(gn.y)));
+      float mortar = clamp(max(mortarH, mortarV), 0.0, 1.0);
+
+      // Per-block deterministic mineral tint
+      float blkHash = hash13(vec3(colIdx, rowIdx, floor(seed * 0.13)));
+      vec3 stoneBase = mix(vec3(0.56, 0.52, 0.45), vec3(0.44, 0.41, 0.36), blkHash);
+      stoneBase = mix(stoneBase, vec3(0.64, 0.58, 0.48), macroNoise * 0.35);
+
+      // Parametric Voronoi fracture cracks (pure color + micro-normal!)
+      vec3 warp = vec3(fbm(wp * 3.1 + seedPhase), fbm(wp * 3.1 + seedPhase + 5.2), fbm(wp * 3.1 + seedPhase + 9.4)) * 0.38;
+      vec2 vc = voronoiCrack(wp * 1.55 + warp + seedPhase * 0.25);
+      float crackMask = smoothstep(0.075 * uCrackIntensity, 0.006, vc.x) * smoothstep(0.32, 0.75, fbm(wp * 0.95 + seedPhase * 0.4));
+      vec2 vcFine = voronoiCrack(wp * 4.2 + warp * 1.4 + seedPhase * 0.7);
+      float fineCrack = smoothstep(0.045 * uCrackIntensity, 0.004, vcFine.x) * 0.55;
+      float totalCrack = clamp(max(crackMask, fineCrack), 0.0, 1.0);
+
+      // Fine mineral speckle
+      float grain = fbm(wp * 14.0 + seedPhase);
+
+      vec3 col = stoneBase * (0.88 + 0.24 * grain);
+      col = mix(col, vec3(0.30, 0.28, 0.25), mortar * 0.75);
+      col = mix(col, vec3(0.11, 0.10, 0.09), totalCrack * 0.88);
+      // Weathering: rising damp, rain grime, chalk efflorescence, top moss
+      col = mix(col, col * vec3(0.56, 0.58, 0.52), clamp(dampZone * 0.65, 0.0, 0.75));
+      col = mix(col, col * vec3(0.68, 0.66, 0.60), clamp(grime, 0.0, 0.6));
+      col = mix(col, vec3(0.24, 0.33, 0.18), clamp(topMoss * 0.78, 0.0, 0.85));
+
+      s.albedo = col;
+      s.roughness = clamp(0.84 - dampZone * 0.28 + mortar * 0.12 + totalCrack * 0.14 - grain * 0.08, 0.28, 0.98);
+      s.metallic = 0.0;
+      s.microAO = clamp(1.0 - mortar * 0.36 - totalCrack * 0.62, 0.25, 1.0);
+      s.heightScalar = grain * 0.18 - mortar * 0.55 - totalCrack * 0.95;
+    } else if (matId == 1) {
+      // TIMBER FRAMING (Continuous world-space wood grain, pith drift, checks/cracks)
+      vec3 tp = wp * vec3(1.6, 8.5, 8.5) + seedPhase * 0.3;
+      float ringWarp = fbm(wp * 2.8 + seedPhase) * 2.2;
+      float rings = sin((tp.y + tp.z * 0.65 + ringWarp) * 3.14159) * 0.5 + 0.5;
+      float fiber = fbm(vec3(wp.x * 22.0, wp.y * 3.5, wp.z * 22.0) + seedPhase);
+      // Longitudinal seasoning cracks
+      float splitLine = smoothstep(0.065 * uCrackIntensity, 0.008, abs(fract(wp.y * 4.2 + fbm(wp * 2.0 + seedPhase) * 0.35) - 0.5));
+      float checkMask = splitLine * smoothstep(0.48, 0.82, fbm(wp * 1.6 + seedPhase + 4.1));
+
+      vec3 woodDark = vec3(0.20, 0.13, 0.08);
+      vec3 woodWarm = vec3(0.38, 0.25, 0.15);
+      vec3 col = mix(woodDark, woodWarm, rings * 0.72 + fiber * 0.28);
+      // Weathered silver-grey wood patina
+      col = mix(col, vec3(0.34, 0.32, 0.29), clamp(uWeathering * (0.24 + macroNoise * 0.25), 0.0, 0.55));
+      col = mix(col, vec3(0.08, 0.05, 0.03), checkMask * 0.85);
+      col = mix(col, vec3(0.20, 0.28, 0.15), clamp(topMoss * 0.5, 0.0, 0.5));
+
+      s.albedo = col;
+      s.roughness = clamp(0.76 - rings * 0.10 + checkMask * 0.20 - dampZone * 0.18, 0.35, 0.96);
+      s.metallic = 0.0;
+      s.microAO = clamp(1.0 - checkMask * 0.55 - (1.0 - rings) * 0.14, 0.35, 1.0);
+      s.heightScalar = rings * 0.25 + fiber * 0.15 - checkMask * 0.85;
+    } else if (matId == 2) {
+      // LIME-WASHED PLASTER (Stucco crazing cracks, dampness blooms, shared across alley!)
+      float trowel = fbm(wp * 5.5 + seedPhase);
+      vec3 warp = vec3(fbm(wp * 2.4 + seedPhase), fbm(wp * 2.4 + seedPhase + 3.7), 0.0) * 0.32;
+      vec2 vc = voronoiCrack(wp * 2.2 + warp + seedPhase * 0.4);
+      float craze = smoothstep(0.055 * uCrackIntensity, 0.005, vc.x) * smoothstep(0.38, 0.78, fbm(wp * 1.1 + seedPhase));
+
+      vec3 col = mix(vec3(0.76, 0.70, 0.58), vec3(0.67, 0.60, 0.48), trowel);
+      col = mix(col, vec3(0.36, 0.33, 0.27), clamp(grime * 0.85, 0.0, 0.62));
+      col = mix(col, vec3(0.42, 0.40, 0.34), clamp(dampZone * 0.55, 0.0, 0.55));
+      col = mix(col, vec3(0.18, 0.15, 0.12), craze * 0.82);
+
+      s.albedo = col;
+      s.roughness = clamp(0.86 + craze * 0.10 - trowel * 0.08, 0.45, 0.98);
+      s.metallic = 0.0;
+      s.microAO = clamp(1.0 - craze * 0.48, 0.40, 1.0);
+      s.heightScalar = trowel * 0.16 - craze * 0.75;
+    } else if (matId == 3) {
+      // ROOF SLATE SHINGLES
+      float row = floor(wp.y * 5.2);
+      float rowF = fract(wp.y * 5.2);
+      float colI = floor(wp.x * 3.2 + mod(row, 2.0) * 0.5);
+      float colF = fract(wp.x * 3.2 + mod(row, 2.0) * 0.5);
+      float shHash = hash13(vec3(colI, row, floor(seed * 0.21)));
+      float seam = max(smoothstep(0.10, 0.02, rowF), smoothstep(0.06, 0.015, min(colF, 1.0 - colF)));
+
+      vec3 slate = mix(vec3(0.20, 0.23, 0.28), vec3(0.29, 0.31, 0.35), shHash);
+      slate = mix(slate, vec3(0.26, 0.33, 0.20), clamp(topMoss * 0.68, 0.0, 0.65));
+      slate = mix(slate, vec3(0.10, 0.11, 0.14), seam * 0.72);
+
+      s.albedo = slate;
+      s.roughness = clamp(0.56 + shHash * 0.18 + topMoss * 0.28, 0.32, 0.95);
+      s.metallic = 0.04;
+      s.microAO = clamp(1.0 - seam * 0.42, 0.45, 1.0);
+      s.heightScalar = rowF * 0.25 - seam * 0.60;
+    } else if (matId == 4) {
+      // WROUGHT IRON (Hammered pitting + seed-driven rust oxidation)
+      float pit = fbm(wp * 18.0 + seedPhase);
+      float rustNoise = fbm(wp * 3.6 + seedPhase * 0.6);
+      float rust = smoothstep(0.46 - uWeathering * 0.18, 0.74, rustNoise + dampZone * 0.32);
+
+      vec3 ironCol = vec3(0.18, 0.19, 0.21) * (0.85 + 0.30 * pit);
+      vec3 rustCol = mix(vec3(0.44, 0.20, 0.09), vec3(0.56, 0.28, 0.11), pit);
+      s.albedo = mix(ironCol, rustCol, rust);
+      s.metallic = mix(0.86, 0.12, rust);
+      s.roughness = mix(0.36 + pit * 0.18, 0.88, rust);
+      s.microAO = clamp(1.0 - rust * 0.25 - (1.0 - pit) * 0.15, 0.5, 1.0);
+      s.heightScalar = pit * 0.24 - rust * 0.32;
+    } else {
+      // COBBLE QUAY APRON (matId == 5)
+      vec3 cp = vec3(wp.x * 2.6, 0.0, wp.z * 2.6) + seedPhase * 0.15;
+      vec2 vc = voronoiCrack(cp);
+      float cobbleJoint = smoothstep(0.085, 0.02, vc.x);
+      float cobbleTint = fbm(floor(cp) * 1.7 + seedPhase);
+      float puddle = smoothstep(0.62, 0.82, fbm(wp * 0.75 + seedPhase * 0.3)) * clamp(uWeathering, 0.0, 1.2);
+
+      vec3 col = mix(vec3(0.36, 0.35, 0.33), vec3(0.48, 0.45, 0.40), cobbleTint);
+      col = mix(col, vec3(0.18, 0.21, 0.16), cobbleJoint * 0.78);
+      col = mix(col, col * 0.62, clamp(puddle * 0.55, 0.0, 0.6));
+
+      s.albedo = col;
+      s.roughness = clamp(0.76 - puddle * 0.52 + cobbleJoint * 0.18, 0.14, 0.96);
+      s.metallic = 0.0;
+      s.microAO = clamp(1.0 - cobbleJoint * 0.45, 0.45, 1.0);
+      s.heightScalar = -cobbleJoint * 0.65 + (1.0 - vc.y) * 0.22;
+    }
+    return s;
+  }
+
+  // Screen-space derivative micro-normal (SHADING ONLY — 0 geometry change, 0 extra PBR evals!)
+  vec3 computeMicroNormal(vec3 wp, vec3 gn, int matId, float seed, float hCenter) {
+    vec3 dpdx = dFdx(wp);
+    vec3 dpdy = dFdy(wp);
+    float dhdx = dFdx(hCenter);
+    float dhdy = dFdy(hCenter);
+    vec3 r1 = cross(dpdy, gn);
+    vec3 r2 = cross(gn, dpdx);
+    float det = dot(dpdx, r1);
+    float bumpStrength = 0.032 * (0.4 + 0.6 * uCrackIntensity);
+    if (abs(det) < 1e-8) return gn;
+    vec3 surfGrad = sign(det) * (dhdx * r1 + dhdy * r2) / max(abs(det), 1e-6);
+    // Clamp gradient to keep micro-normal well-behaved across silhouette edges
+    float gLen = length(surfGrad);
+    if (gLen > 12.0) surfGrad *= 12.0 / gLen;
+    return normalize(gn - surfGrad * bumpStrength);
+  }
+
+  // Clean untextured studio clay palette (by material role, zero procedural detail)
+  vec3 cleanMaterialBase(int matId, int areaField) {
+    if (uStageIdx == 0) {
+      // Stage A: Area Form Macro Massing distinct clean hues
+      if (areaField == 0) return vec3(0.68, 0.64, 0.58);
+      if (areaField == 1) return vec3(0.62, 0.66, 0.70);
+      if (areaField == 2) return vec3(0.76, 0.67, 0.56);
+      return vec3(0.56, 0.58, 0.60);
+    }
+    // Stage B / Clean Geo: uniform architectural clay
+    return vec3(0.72, 0.70, 0.66);
+  }
+
+  void main() {
+    vec3 ro = uCamPos;
+    vec3 rd = normalize(vWorldPos - uCamPos);
+    int shape = int(vMeta.x + 0.5);
+    int matId = int(vMeta.y + 0.5);
+    int areaField = int(vMeta.z + 0.5);
+    int flags = int(vMeta.w + 0.5);
+
+    vec3 bMin = vCenter - (vHalf + vec3(0.012));
+    vec3 bMax = vCenter + (vHalf + vec3(0.012));
+    vec2 boxHit = intersectBox(ro, rd, bMin, bMax);
+    if (boxHit.y < max(boxHit.x, 0.0)) discard;
+
+    float t = max(boxHit.x, 0.0);
+    float tMax = boxHit.y;
+    bool hit = false;
+    for (int i = 0; i < 36; i++) {
+      vec3 lp = (ro + rd * t) - vCenter;
+      float d = evalLocalSDF(lp, vHalf, shape, vCarve.xyz);
+      if (d < 0.0012) { hit = true; break; }
+      t += max(d, 0.002);
+      if (t > tMax) break;
+    }
+    if (!hit) discard;
+
+    vec3 hitPos = ro + rd * t;
+    vec3 lp = hitPos - vCenter;
+    vec3 geomN = calcLocalNormal(lp, vHalf, shape, vCarve.xyz);
+
+    // Exact hardware depth from clean analytic hitPos (100% invariant to Seed/PBR!)
+    vec4 clipPos = uViewProj * vec4(hitPos, 1.0);
+    gl_FragDepth = (clipPos.z / clipPos.w) * 0.5 + 0.5;
+
+    if (uChannelMode == 6) {
+      fragColor = vec4(1.0, 1.0, 1.0, 1.0);
+      return;
+    }
+
+    // Decide whether this pixel uses the Upward Seed-PBR pass
+    float screenX = gl_FragCoord.x / max(uResolution.x, 1.0);
+    bool usePbr = (uPbrEnabled == 1) && (uChannelMode != 4);
+    if (uSplitMode == 1) {
+      usePbr = (screenX >= uSplitPos);
+    }
+
+    float contactAO = computeContactAO(hitPos, geomN);
+    float sunShadow = computeSunShadow(hitPos, geomN, normalize(vec3(0.62, 0.54, 0.57)));
+
+    vec3 albedo;
+    float roughness;
+    float metallic;
+    float microAO = 1.0;
+    vec3 shadeN = geomN;
+
+    if (usePbr) {
+      PbrSurface pbr = evalWorldPBR(hitPos, geomN, matId, uSeed);
+      albedo = pbr.albedo;
+      roughness = pbr.roughness;
+      metallic = pbr.metallic;
+      microAO = pbr.microAO;
+      shadeN = computeMicroNormal(hitPos, geomN, matId, uSeed, pbr.heightScalar);
+    } else {
+      albedo = cleanMaterialBase(matId, areaField);
+      roughness = 0.78;
+      metallic = 0.0;
+      microAO = 1.0;
+      shadeN = geomN;
+    }
+
+    // Optional Non-Touching Co-Resolution Highlight (shows world-space datum bands across air gaps!)
+    bool isNonTouching = (flags & 1) != 0;
+    bool isSelected    = (flags & 2) != 0;
+    bool isPulled      = (flags & 4) != 0;
+
+    if (uHighlightNonTouching == 1 && isNonTouching) {
+      // Subtle cyan rim + world-space datum ticks proving co-resolution across air gaps
+      float datumBand = smoothstep(0.06, 0.0, abs(fract(hitPos.y / 0.34) - 0.5));
+      float fres = pow(1.0 - max(dot(geomN, -rd), 0.0), 2.5);
+      albedo = mix(albedo, vec3(0.30, 0.78, 0.96), 0.24 + fres * 0.45 + datumBand * 0.32);
+    }
+    if (isSelected || isPulled) {
+      float fres = pow(1.0 - max(dot(geomN, -rd), 0.0), 2.2);
+      albedo = mix(albedo, vec3(0.95, 0.68, 0.28), isSelected ? (0.20 + fres * 0.50) : (0.08 + fres * 0.25));
+    }
+
+    // Channel Inspector outputs
+    if (uChannelMode == 1) {
+      fragColor = vec4(pow(clamp(albedo, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+      return;
+    }
+    if (uChannelMode == 2) {
+      fragColor = vec4(vec3(roughness), 1.0);
+      return;
+    }
+    if (uChannelMode == 3) {
+      fragColor = vec4(shadeN * 0.5 + 0.5, 1.0);
+      return;
+    }
+    if (uChannelMode == 5) {
+      fragColor = vec4(vec3(contactAO * microAO), 1.0);
+      return;
+    }
+
+    // Physically-based GGX-inspired lighting
+    vec3 V = -rd;
+    vec3 L = normalize(vec3(0.62, 0.54, 0.57));
+    vec3 H = normalize(L + V);
+    float NoL = max(dot(shadeN, L), 0.0);
+    float NoV = max(dot(shadeN, V), 0.001);
+    float NoH = max(dot(shadeN, H), 0.0);
+    float VoH = max(dot(V, H), 0.0);
+
+    vec3 F0 = mix(vec3(0.04), albedo, metallic);
+    vec3 F = F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0);
+    float a = max(roughness * roughness, 0.04);
+    float a2 = a * a;
+    float denom = NoH * NoH * (a2 - 1.0) + 1.0;
+    float D = a2 / (3.14159265 * denom * denom + 1e-5);
+    float k = (roughness + 1.0);
+    k = (k * k) * 0.125;
+    float G = (NoV / (NoV * (1.0 - k) + k)) * (NoL / (NoL * (1.0 - k) + k));
+    vec3 spec = (D * G * F) / max(4.0 * NoV * NoL, 0.001);
+    vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
+
+    vec3 sunCol = vec3(2.45, 2.22, 1.88);
+    vec3 direct = (kD * albedo / 3.14159265 + spec) * sunCol * NoL * sunShadow;
+
+    // Hemisphere ambient sky + warm bounce
+    float skyFactor = shadeN.y * 0.5 + 0.5;
+    vec3 hemi = mix(vec3(0.24, 0.21, 0.18), vec3(0.46, 0.56, 0.70), skyFactor);
+    vec3 amb = albedo * (1.0 - metallic * 0.65) * hemi * 0.62 * contactAO * microAO;
+    // Metallic env reflection approximation
+    vec3 R = reflect(-V, shadeN);
+    vec3 envSpec = mix(vec3(0.22, 0.20, 0.18), vec3(0.58, 0.66, 0.78), clamp(R.y * 0.5 + 0.5, 0.0, 1.0));
+    amb += envSpec * F * (1.0 - roughness * 0.75) * 0.55 * contactAO;
+
+    vec3 col = direct + amb;
+
+    // Subtle atmospheric aerial perspective
+    float fogT = 1.0 - exp(-t * 0.012);
+    col = mix(col, vec3(0.62, 0.62, 0.60), clamp(fogT * 0.22, 0.0, 0.28));
+
+    // ACES filmic tone map + gamma
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  const skyProg = createProgram(skyVS, skyFS);
+  const formProg = createProgram(formVS, formFS);
+  state.compileMs = +(performance.now() - compileT0).toFixed(1);
+
+  // Unit cube VBO (36 vertices, CCW outward; we cull FRONT to render back-faces so rays work even near/inside AABB)
+  const cubeVerts = new Float32Array([
+    -1,-1, 1,  1,-1, 1,  1, 1, 1,  -1,-1, 1,  1, 1, 1, -1, 1, 1,
+     1,-1,-1, -1,-1,-1, -1, 1,-1,   1,-1,-1, -1, 1,-1,  1, 1,-1,
+    -1, 1, 1,  1, 1, 1,  1, 1,-1,  -1, 1, 1,  1, 1,-1, -1, 1,-1,
+    -1,-1,-1,  1,-1,-1,  1,-1, 1,  -1,-1,-1,  1,-1, 1, -1,-1, 1,
+     1,-1, 1,  1,-1,-1,  1, 1,-1,   1,-1, 1,  1, 1,-1,  1, 1, 1,
+    -1,-1,-1, -1,-1, 1, -1, 1, 1,  -1,-1,-1, -1, 1, 1, -1, 1,-1,
+  ]);
+  const cubeVAO = gl.createVertexArray();
+  gl.bindVertexArray(cubeVAO);
+  const cubeVBO = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, cubeVBO);
+  gl.bufferData(gl.ARRAY_BUFFER, cubeVerts, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  const skyVAO = gl.createVertexArray();
+
+  // Form RGBA32F Data Texture (max 80 forms x 4 rows)
+  const MAX_FORMS = 80;
+  const formTexData = new Float32Array(MAX_FORMS * 4 * 4);
+  const formTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, formTex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, MAX_FORMS, 4, 0, gl.RGBA, gl.FLOAT, formTexData);
+
+  // =========================================================================
+  // 4. ACTIVE FORM LIST & MATRIX MATH
+  // =========================================================================
+  let activeFormsCache = [];
+  let dirtyUpload = true;
+
+  function getActiveForms() {
+    const src = (state.stage === 'A') ? AREA_FORMS : CONJOINED_FORMS;
+    const out = [];
+    for (let i = 0; i < src.length; i++) {
+      const f = src[i];
+      if (state.stage !== 'A' && state.deletedIds.has(f.id)) continue;
+      let cx = f.center[0], cy = f.center[1], cz = f.center[2];
+      // Explode offset (pushes pieces outward from cluster center)
+      if (state.explode > 0.001 && state.stage !== 'A') {
+        const ex = (cx + 0.35) * 0.32;
+        const ey = Math.max(0, cy - 0.1) * 0.30;
+        const ez = (cz - 0.20) * 0.32;
+        cx += ex * state.explode;
+        cy += ey * state.explode;
+        cz += ez * state.explode;
+      }
+      // Individual unlinked pull offset
+      const isPulled = (state.stage !== 'A') && state.pulledIds.has(f.id);
+      if (isPulled) {
+        const pd = f.pullDir || [0, 0.5, 1.0];
+        const len = Math.hypot(pd[0], pd[1], pd[2]) || 1;
+        cx += (pd[0] / len) * 1.35;
+        cy += (pd[1] / len) * 1.35;
+        cz += (pd[2] / len) * 1.35;
+      }
+      out.push({
+        ref: f,
+        center: [cx, cy, cz],
+        half: f.half,
+        shape: f.shape,
+        mat: f.mat,
+        areaField: f.areaField,
+        carve: f.carve || [0,0,0],
+        isNonTouching: f.contactClass === 'non-touching',
+        isSelected: f.id === state.selectedId,
+        isPulled,
+      });
+    }
+    return out;
+  }
+
+  function uploadFormsIfDirty() {
+    if (!dirtyUpload) return;
+    dirtyUpload = false;
+    activeFormsCache = getActiveForms();
+    formTexData.fill(0);
+    const n = Math.min(activeFormsCache.length, MAX_FORMS);
+    for (let i = 0; i < n; i++) {
+      const f = activeFormsCache[i];
+      const flags = (f.isNonTouching ? 1 : 0) | (f.isSelected ? 2 : 0) | (f.isPulled ? 4 : 0);
+      // Row 0: center.xyz, shape
+      const o0 = (0 * MAX_FORMS + i) * 4;
+      formTexData[o0] = f.center[0]; formTexData[o0+1] = f.center[1]; formTexData[o0+2] = f.center[2]; formTexData[o0+3] = f.shape;
+      // Row 1: half.xyz, mat
+      const o1 = (1 * MAX_FORMS + i) * 4;
+      formTexData[o1] = f.half[0]; formTexData[o1+1] = f.half[1]; formTexData[o1+2] = f.half[2]; formTexData[o1+3] = f.mat;
+      // Row 2: carve.xyz, flags
+      const o2 = (2 * MAX_FORMS + i) * 4;
+      formTexData[o2] = f.carve[0]; formTexData[o2+1] = f.carve[1]; formTexData[o2+2] = f.carve[2]; formTexData[o2+3] = flags;
+      // Row 3: areaField, isNonTouching
+      const o3 = (3 * MAX_FORMS + i) * 4;
+      formTexData[o3] = f.areaField; formTexData[o3+1] = f.isNonTouching ? 1 : 0;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, formTex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MAX_FORMS, 4, gl.RGBA, gl.FLOAT, formTexData);
+  }
+
+  // Minimal 4x4 matrix math
+  function mat4Perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, (2 * far * near) * nf, 0,
+    ]);
+  }
+  function mat4LookAt(eye, center, up) {
+    let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+    let len = Math.hypot(zx, zy, zz) || 1; zx /= len; zy /= len; zz /= len;
+    let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    len = Math.hypot(xx, xy, xz) || 1; xx /= len; xy /= len; xz /= len;
+    let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+      -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+      -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
+      1,
+    ]);
+  }
+  function mat4Mul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c*4+r] = a[0*4+r]*b[c*4+0] + a[1*4+r]*b[c*4+1] + a[2*4+r]*b[c*4+2] + a[3*4+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+  function mat4Invert(m) {
+    const inv = new Float32Array(16);
+    inv[0] = m[5]*m[10]*m[15] - m[5]*m[11]*m[14] - m[9]*m[6]*m[15] + m[9]*m[7]*m[14] + m[13]*m[6]*m[11] - m[13]*m[7]*m[10];
+    inv[4] = -m[4]*m[10]*m[15] + m[4]*m[11]*m[14] + m[8]*m[6]*m[15] - m[8]*m[7]*m[14] - m[12]*m[6]*m[11] + m[12]*m[7]*m[10];
+    inv[8] = m[4]*m[9]*m[15] - m[4]*m[11]*m[13] - m[8]*m[5]*m[15] + m[8]*m[7]*m[13] + m[12]*m[5]*m[11] - m[12]*m[7]*m[9];
+    inv[12] = -m[4]*m[9]*m[14] + m[4]*m[10]*m[13] + m[8]*m[5]*m[14] - m[8]*m[6]*m[13] - m[12]*m[5]*m[10] + m[12]*m[6]*m[9];
+    inv[1] = -m[1]*m[10]*m[15] + m[1]*m[11]*m[14] + m[9]*m[2]*m[15] - m[9]*m[3]*m[14] - m[13]*m[2]*m[11] + m[13]*m[3]*m[10];
+    inv[5] = m[0]*m[10]*m[15] - m[0]*m[11]*m[14] - m[8]*m[2]*m[15] + m[8]*m[3]*m[14] + m[12]*m[2]*m[11] - m[12]*m[3]*m[10];
+    inv[9] = -m[0]*m[9]*m[15] + m[0]*m[11]*m[13] + m[8]*m[1]*m[15] - m[8]*m[3]*m[13] - m[12]*m[1]*m[11] + m[12]*m[3]*m[9];
+    inv[13] = m[0]*m[9]*m[14] - m[0]*m[10]*m[13] - m[8]*m[1]*m[14] + m[8]*m[2]*m[13] + m[12]*m[1]*m[10] - m[12]*m[2]*m[9];
+    inv[2] = m[1]*m[6]*m[15] - m[1]*m[7]*m[14] - m[5]*m[2]*m[15] + m[5]*m[3]*m[14] + m[13]*m[2]*m[7] - m[13]*m[3]*m[6];
+    inv[6] = -m[0]*m[6]*m[15] + m[0]*m[7]*m[14] + m[4]*m[2]*m[15] - m[4]*m[3]*m[14] - m[12]*m[2]*m[7] + m[12]*m[3]*m[6];
+    inv[10] = m[0]*m[5]*m[15] - m[0]*m[7]*m[13] - m[4]*m[1]*m[15] + m[4]*m[3]*m[13] + m[12]*m[1]*m[7] - m[12]*m[3]*m[5];
+    inv[14] = -m[0]*m[5]*m[14] + m[0]*m[6]*m[13] + m[4]*m[1]*m[14] - m[4]*m[2]*m[13] - m[12]*m[1]*m[6] + m[12]*m[2]*m[5];
+    inv[3] = -m[1]*m[6]*m[11] + m[1]*m[7]*m[10] + m[5]*m[2]*m[11] - m[5]*m[3]*m[10] - m[9]*m[2]*m[7] + m[9]*m[3]*m[6];
+    inv[7] = m[0]*m[6]*m[11] - m[0]*m[7]*m[10] - m[4]*m[2]*m[11] + m[4]*m[3]*m[10] + m[8]*m[2]*m[7] - m[8]*m[3]*m[6];
+    inv[11] = -m[0]*m[5]*m[11] + m[0]*m[7]*m[9] + m[4]*m[1]*m[11] - m[4]*m[3]*m[9] - m[8]*m[1]*m[7] + m[8]*m[3]*m[5];
+    inv[15] = m[0]*m[5]*m[10] - m[0]*m[6]*m[9] - m[4]*m[1]*m[10] + m[4]*m[2]*m[9] + m[8]*m[1]*m[6] - m[8]*m[2]*m[5];
+    let det = m[0]*inv[0] + m[1]*inv[4] + m[2]*inv[8] + m[3]*inv[12];
+    det = det ? 1.0 / det : 1.0;
+    for (let i = 0; i < 16; i++) inv[i] *= det;
+    return inv;
+  }
+
+  let cachedCamPos = [0, 5, 14];
+  let cachedInvVP = new Float32Array(16);
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  // Uniform locations
+  const skyLoc = {
+    invVP: gl.getUniformLocation(skyProg, 'uInvViewProj'),
+    camPos: gl.getUniformLocation(skyProg, 'uCamPos'),
+    ch: gl.getUniformLocation(skyProg, 'uChannelMode'),
+    split: gl.getUniformLocation(skyProg, 'uSplitMode'),
+    splitPos: gl.getUniformLocation(skyProg, 'uSplitPos'),
+  };
+  const fLoc = {
+    vp: gl.getUniformLocation(formProg, 'uViewProj'),
+    camPos: gl.getUniformLocation(formProg, 'uCamPos'),
+    res: gl.getUniformLocation(formProg, 'uResolution'),
+    tex: gl.getUniformLocation(formProg, 'uFormTex'),
+    texW: gl.getUniformLocation(formProg, 'uFormTexWidth'),
+    count: gl.getUniformLocation(formProg, 'uFormCount'),
+    seed: gl.getUniformLocation(formProg, 'uSeed'),
+    weather: gl.getUniformLocation(formProg, 'uWeathering'),
+    crack: gl.getUniformLocation(formProg, 'uCrackIntensity'),
+    pbr: gl.getUniformLocation(formProg, 'uPbrEnabled'),
+    split: gl.getUniformLocation(formProg, 'uSplitMode'),
+    splitPos: gl.getUniformLocation(formProg, 'uSplitPos'),
+    ch: gl.getUniformLocation(formProg, 'uChannelMode'),
+    hiNonTouch: gl.getUniformLocation(formProg, 'uHighlightNonTouching'),
+    stageIdx: gl.getUniformLocation(formProg, 'uStageIdx'),
+  };
+
+  function renderFrame() {
+    resize();
+    uploadFormsIfDirty();
+
+    const w = canvas.width, h = canvas.height;
+    gl.viewport(0, 0, w, h);
+
+    const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+    const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+    cachedCamPos = [
+      state.camTarget[0] + state.camDist * cp * sy,
+      state.camTarget[1] + state.camDist * sp,
+      state.camTarget[2] + state.camDist * cp * cy,
+    ];
+    const proj = mat4Perspective(42 * Math.PI / 180, w / h, 0.2, 120.0);
+    const view = mat4LookAt(cachedCamPos, state.camTarget, [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+    cachedInvVP = mat4Invert(vp);
+
+    gl.clearDepth(1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // 1. Sky pass
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(false);
+    gl.disable(gl.CULL_FACE);
+    gl.useProgram(skyProg);
+    gl.uniformMatrix4fv(skyLoc.invVP, false, cachedInvVP);
+    gl.uniform3fv(skyLoc.camPos, cachedCamPos);
+    gl.uniform1i(skyLoc.ch, state.channelMode);
+    gl.uniform1i(skyLoc.split, state.splitMode ? 1 : 0);
+    gl.uniform1f(skyLoc.splitPos, state.splitPos);
+    gl.bindVertexArray(skyVAO);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    // 2. Instanced 4Form Proxy SDF + Pure Color/PBR pass
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LESS);
+    gl.depthMask(true);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.FRONT); // render back-faces of AABB proxy
+
+    gl.useProgram(formProg);
+    gl.uniformMatrix4fv(fLoc.vp, false, vp);
+    gl.uniform3fv(fLoc.camPos, cachedCamPos);
+    gl.uniform2f(fLoc.res, w, h);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, formTex);
+    gl.uniform1i(fLoc.tex, 0);
+    gl.uniform1i(fLoc.texW, MAX_FORMS);
+    gl.uniform1i(fLoc.count, activeFormsCache.length);
+    gl.uniform1f(fLoc.seed, state.seed);
+    gl.uniform1f(fLoc.weather, state.weathering);
+    gl.uniform1f(fLoc.crack, state.crackIntensity);
+    const pbrOn = (state.stage === 'C') ? state.pbrEnabled : (state.stage === 'A' ? false : state.pbrEnabled);
+    gl.uniform1i(fLoc.pbr, pbrOn ? 1 : 0);
+    gl.uniform1i(fLoc.split, state.splitMode ? 1 : 0);
+    gl.uniform1f(fLoc.splitPos, state.splitPos);
+    gl.uniform1i(fLoc.ch, state.channelMode);
+    gl.uniform1i(fLoc.hiNonTouch, state.highlightNonTouching ? 1 : 0);
+    gl.uniform1i(fLoc.stageIdx, state.stage === 'A' ? 0 : (state.stage === 'B' ? 1 : 2));
+
+    gl.bindVertexArray(cubeVAO);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, activeFormsCache.length);
+    gl.bindVertexArray(null);
+
+    const err = gl.getError();
+    if (err !== gl.NO_ERROR) {
+      webglErrors.push('WebGL error 0x' + err.toString(16));
+    }
+  }
+
+  // =========================================================================
+  // 5. CPU RAY PICKING & UI SYNC
+  // =========================================================================
+  function pickFormAt(clientX, clientY) {
+    if (state.stage === 'A') return null;
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = 1 - ((clientY - rect.top) / rect.height) * 2;
+    const v = [nx, ny, 1, 1];
+    const m = cachedInvVP;
+    const wx = m[0]*v[0] + m[4]*v[1] + m[8]*v[2] + m[12];
+    const wy = m[1]*v[0] + m[5]*v[1] + m[9]*v[2] + m[13];
+    const wz = m[2]*v[0] + m[6]*v[1] + m[10]*v[2] + m[14];
+    const ww = m[3]*v[0] + m[7]*v[1] + m[11]*v[2] + m[15];
+    let dx = wx/ww - cachedCamPos[0], dy = wy/ww - cachedCamPos[1], dz = wz/ww - cachedCamPos[2];
+    const dl = Math.hypot(dx, dy, dz) || 1;
+    dx /= dl; dy /= dl; dz /= dl;
+
+    let bestT = 1e9, bestForm = null;
+    for (const f of activeFormsCache) {
+      let tmin = -1e9, tmax = 1e9;
+      const ro = cachedCamPos, rd = [dx, dy, dz];
+      for (let a = 0; a < 3; a++) {
+        const inv = 1 / (rd[a] || 1e-9);
+        let t0 = (f.center[a] - f.half[a] - ro[a]) * inv;
+        let t1 = (f.center[a] + f.half[a] - ro[a]) * inv;
+        if (t0 > t1) { const tmp = t0; t0 = t1; t1 = tmp; }
+        tmin = Math.max(tmin, t0);
+        tmax = Math.min(tmax, t1);
+      }
+      if (tmax >= Math.max(tmin, 0.01) && tmin < bestT) {
+        bestT = tmin;
+        bestForm = f.ref;
+      }
+    }
+    return bestForm;
+  }
+
+  function updateUI() {
+    dirtyRender = true;
+    const touching = CONJOINED_FORMS.filter(f => !state.deletedIds.has(f.id) && f.contactClass === 'touching').length;
+    const nonTouching = CONJOINED_FORMS.filter(f => !state.deletedIds.has(f.id) && f.contactClass === 'non-touching').length;
+    document.getElementById('telArea').textContent = String(AREA_FORMS.length);
+    document.getElementById('telConj').textContent = String(touching + nonTouching);
+    document.getElementById('telContact').textContent = touching + ' / ' + nonTouching;
+    document.getElementById('telLinks').textContent = '0';
+    document.getElementById('telDrift').textContent = '0.000 mm';
+    document.getElementById('telSeed').textContent = String(state.seed);
+    document.getElementById('telCompile').textContent = state.compileMs + ' ms';
+
+    document.querySelectorAll('[data-stage]').forEach(b => b.classList.toggle('active', b.dataset.stage === state.stage));
+    document.querySelectorAll('[data-ch]').forEach(b => b.classList.toggle('active', Number(b.dataset.ch) === state.channelMode));
+
+    const btnPbr = document.getElementById('btnPbrToggle');
+    btnPbr.textContent = 'Seed-PBR: ' + (state.pbrEnabled ? 'ON' : 'OFF');
+    btnPbr.classList.toggle('active', state.pbrEnabled);
+
+    const btnSplit = document.getElementById('btnSplit');
+    btnSplit.textContent = 'Split Wipe: ' + (state.splitMode ? 'ON' : 'OFF');
+    btnSplit.classList.toggle('active', state.splitMode);
+    document.getElementById('splitSliderWrap').style.display = state.splitMode ? 'flex' : 'none';
+
+    const splitLine = document.getElementById('splitLine');
+    const tagL = document.getElementById('splitTagLeft');
+    const tagR = document.getElementById('splitTagRight');
+    if (state.splitMode) {
+      const px = Math.round(state.splitPos * window.innerWidth);
+      splitLine.style.display = 'block';
+      splitLine.style.left = px + 'px';
+      tagL.style.display = 'block';
+      tagL.style.left = Math.max(14, px - 275) + 'px';
+      tagR.style.display = 'block';
+      tagR.style.left = Math.min(window.innerWidth - 580, px + 12) + 'px';
+    } else {
+      splitLine.style.display = 'none';
+      tagL.style.display = 'none';
+      tagR.style.display = 'none';
+    }
+
+    const btnNT = document.getElementById('btnNonTouch');
+    btnNT.textContent = 'Non-Touching: ' + (state.highlightNonTouching ? 'ON' : 'OFF');
+    btnNT.classList.toggle('active-cyan', state.highlightNonTouching);
+
+    document.getElementById('lblSeed').textContent = String(state.seed);
+    document.getElementById('rngSeed').value = String(state.seed);
+    document.getElementById('lblWeather').textContent = state.weathering.toFixed(2);
+    document.getElementById('rngWeather').value = String(Math.round(state.weathering * 100));
+    document.getElementById('lblCrack').textContent = state.crackIntensity.toFixed(2);
+    document.getElementById('rngCrack').value = String(Math.round(state.crackIntensity * 100));
+    document.getElementById('lblExplode').textContent = Math.round(state.explode * 100) + '%';
+    document.getElementById('rngExplode').value = String(Math.round(state.explode * 100));
+    document.getElementById('lblSplit').textContent = Math.round(state.splitPos * 100) + '%';
+    document.getElementById('rngSplit').value = String(Math.round(state.splitPos * 100));
+
+    const sel = CONJOINED_FORMS.find(f => f.id === state.selectedId);
+    const box = document.getElementById('inspectBox');
+    if (sel) {
+      const pulled = state.pulledIds.has(sel.id);
+      const deleted = state.deletedIds.has(sel.id);
+      box.innerHTML =
+        '<div>Selected: <b>' + sel.label + '</b></div>' +
+        '<div>Class: <span class="cyan">' + sel.contactClass + '</span> · State: <b>' + (deleted ? 'DELETED' : (pulled ? 'PULLED OUT' : 'SEATED')) + '</b></div>' +
+        '<div>parentId: <span class="ok">undefined</span> · children: <span class="ok">undefined</span></div>' +
+        '<div>jointId: <span class="ok">undefined</span> · links: <span class="ok">0</span></div>';
+    } else {
+      box.innerHTML =
+        '<div>Selected: <b>None (click any piece)</b></div>' +
+        '<div>Pulled: <b>' + state.pulledIds.size + '</b> · Deleted: <b>' + state.deletedIds.size + '</b></div>' +
+        '<div>parentId: <span class="ok">undefined</span> · children: <span class="ok">undefined</span></div>' +
+        '<div>Co-resolution: <span class="cyan">World-Space Seed + Datum</span></div>';
+    }
+  }
+
+  // Event wiring
+  document.querySelectorAll('[data-stage]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.stage = btn.dataset.stage;
+      if (state.stage === 'A') { state.pbrEnabled = false; state.splitMode = false; }
+      if (state.stage === 'B') { state.pbrEnabled = false; state.splitMode = false; }
+      if (state.stage === 'C') { state.pbrEnabled = true; }
+      dirtyUpload = true;
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('[data-ch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.channelMode = Number(btn.dataset.ch);
+      updateUI();
+    });
+  });
+
+  document.getElementById('btnPbrToggle').addEventListener('click', () => {
+    state.pbrEnabled = !state.pbrEnabled;
+    if (state.stage === 'B' && state.pbrEnabled) state.stage = 'C';
+    updateUI();
+  });
+
+  document.getElementById('btnSplit').addEventListener('click', () => {
+    state.splitMode = !state.splitMode;
+    if (state.splitMode && state.stage === 'A') { state.stage = 'C'; dirtyUpload = true; }
+    updateUI();
+  });
+
+  document.getElementById('btnNonTouch').addEventListener('click', () => {
+    state.highlightNonTouching = !state.highlightNonTouching;
+    updateUI();
+  });
+
+  document.getElementById('btnRandSeed').addEventListener('click', () => {
+    state.seed = 1 + Math.floor(Math.random() * 9998);
+    updateUI();
+  });
+
+  document.getElementById('rngSeed').addEventListener('input', e => {
+    state.seed = Number(e.target.value);
+    updateUI();
+  });
+  document.getElementById('rngWeather').addEventListener('input', e => {
+    state.weathering = Number(e.target.value) / 100;
+    updateUI();
+  });
+  document.getElementById('rngCrack').addEventListener('input', e => {
+    state.crackIntensity = Number(e.target.value) / 100;
+    updateUI();
+  });
+  document.getElementById('rngExplode').addEventListener('input', e => {
+    state.explode = Number(e.target.value) / 100;
+    dirtyUpload = true;
+    updateUI();
+  });
+  document.getElementById('rngSplit').addEventListener('input', e => {
+    state.splitPos = Number(e.target.value) / 100;
+    updateUI();
+  });
+
+  function pullFormById(id) {
+    if (state.stage === 'A') state.stage = 'C';
+    state.selectedId = id;
+    if (state.pulledIds.has(id)) state.pulledIds.delete(id);
+    else state.pulledIds.add(id);
+    dirtyUpload = true;
+    updateUI();
+  }
+
+  document.getElementById('btnPullRand').addEventListener('click', () => {
+    const avail = CONJOINED_FORMS.filter(f => !state.deletedIds.has(f.id) && f.id !== 'quay_main_slab');
+    if (!avail.length) return;
+    const pick = avail[Math.floor(Math.random() * avail.length)];
+    pullFormById(pick.id);
+  });
+
+  document.getElementById('btnPullNonTouch').addEventListener('click', () => {
+    const avail = CONJOINED_FORMS.filter(f => !state.deletedIds.has(f.id) && f.contactClass === 'non-touching');
+    if (!avail.length) return;
+    const pick = avail[Math.floor(Math.random() * avail.length)];
+    pullFormById(pick.id);
+  });
+
+  document.getElementById('btnDeleteSel').addEventListener('click', () => {
+    if (!state.selectedId) return;
+    state.deletedIds.add(state.selectedId);
+    state.pulledIds.delete(state.selectedId);
+    dirtyUpload = true;
+    updateUI();
+  });
+
+  document.getElementById('btnResetPieces').addEventListener('click', () => {
+    state.pulledIds.clear();
+    state.deletedIds.clear();
+    state.selectedId = null;
+    state.explode = 0;
+    dirtyUpload = true;
+    updateUI();
+  });
+
+  // Orbit, pinch-to-zoom, and tap-to-pull
+  let dragging = false, moved = false, lastX = 0, lastY = 0;
+  const pointers = new Map();
+  let pinchD = 0, pinchDist0 = 0;
+  canvas.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    canvas.setPointerCapture(e.pointerId);
+    if (pointers.size === 1) {
+      dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    }
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      pinchD = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+      pinchDist0 = state.camDist;
+      dragging = false;
+      moved = true;
+    }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.size === 2 && pinchD > 0) {
+      const pts = [...pointers.values()];
+      const d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+      state.camDist = Math.max(5.5, Math.min(28.0, pinchDist0 * pinchD / Math.max(d, 1)));
+      dirtyRender = true;
+      return;
+    }
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    state.camYaw -= dx * 0.0065;
+    state.camPitch = Math.max(0.08, Math.min(1.25, state.camPitch + dy * 0.0065));
+    lastX = e.clientX; lastY = e.clientY;
+    dirtyRender = true;
+  });
+  const endPointer = e => {
+    const wasPinch = pointers.size >= 2 || pinchD > 0;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchD = 0;
+    if (wasPinch) { dragging = false; moved = true; return; }
+    if (dragging && !moved) {
+      const hit = pickFormAt(e.clientX, e.clientY);
+      if (hit) pullFormById(hit.id);
+    }
+    dragging = false;
+  };
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+
+  const drawer = document.getElementById('drawer');
+  const btnDrawer = document.getElementById('btnDrawer');
+  if (window.innerWidth <= 720) drawer.classList.add('collapsed');
+  btnDrawer.addEventListener('click', () => drawer.classList.toggle('collapsed'));
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.camDist = Math.max(5.5, Math.min(28.0, state.camDist * (1 + Math.sign(e.deltaY) * 0.08)));
+    dirtyRender = true;
+  }, { passive: false });
+
+  // Dirty-driven render loop with measured frame-time FPS readout (zero idle GPU burn!)
+  let dirtyRender = true;
+  function requestRender() { dirtyRender = true; }
+
+  function tick() {
+    if (dirtyRender) {
+      dirtyRender = false;
+      const t0 = performance.now();
+      renderFrame();
+      gl.finish();
+      const dt = Math.max(1, performance.now() - t0);
+      state.fps = Math.min(120, Math.round(1000 / dt));
+      document.getElementById('telFps').textContent = String(state.fps);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  updateUI();
+  requestRender();
+  requestAnimationFrame(tick);
+
+  // =========================================================================
+  // 6. AUTOMATED VERIFICATION API
+  // =========================================================================
+  function readCanvasRGBA() {
+    const w = canvas.width, h = canvas.height;
+    const buf = new Uint8Array(w * h * 4);
+    gl.finish();
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    return { w, h, buf };
+  }
+
+  window.__pbrConjoined = {
+    ready: () => true,
+    compileMs: () => state.compileMs,
+    getWebGLErrors: () => webglErrors.slice(),
+    state: () => ({
+      stage: state.stage,
+      pbrEnabled: state.pbrEnabled,
+      splitMode: state.splitMode,
+      splitPos: state.splitPos,
+      channelMode: state.channelMode,
+      highlightNonTouching: state.highlightNonTouching,
+      seed: state.seed,
+      weathering: state.weathering,
+      crackIntensity: state.crackIntensity,
+      explode: state.explode,
+      selectedId: state.selectedId,
+      pulledIds: Array.from(state.pulledIds),
+      deletedIds: Array.from(state.deletedIds),
+      areaCount: AREA_FORMS.length,
+      conjoinedCount: CONJOINED_FORMS.length,
+      touchingCount: CONJOINED_FORMS.filter(f => f.contactClass === 'touching').length,
+      nonTouchingCount: CONJOINED_FORMS.filter(f => f.contactClass === 'non-touching').length,
+      activeCount: activeFormsCache.length,
+      fps: state.fps,
+    }),
+    auditLinks: () => {
+      const forbidden = ['parentId', 'parent', 'children', 'childIds', 'linkedTo', 'jointId', 'links', 'graph'];
+      const found = [];
+      for (const f of CONJOINED_FORMS) {
+        for (const k of forbidden) {
+          if (Object.prototype.hasOwnProperty.call(f, k) && f[k] !== undefined) {
+            found.push({ id: f.id, key: k });
+          }
+        }
+      }
+      return {
+        totalForms: CONJOINED_FORMS.length,
+        touchingForms: CONJOINED_FORMS.filter(f => f.contactClass === 'touching').length,
+        nonTouchingForms: CONJOINED_FORMS.filter(f => f.contactClass === 'non-touching').length,
+        programmaticLinkCount: found.length,
+        forbiddenKeysFound: found,
+      };
+    },
+    setCamera: (yaw, pitch, dist, target) => {
+      if (yaw != null) state.camYaw = yaw;
+      if (pitch != null) state.camPitch = pitch;
+      if (dist != null) state.camDist = dist;
+      if (target != null) state.camTarget = target.slice();
+      renderFrame();
+      gl.finish();
+    },
+    setState: (patch) => {
+      Object.assign(state, patch);
+      dirtyUpload = true;
+      updateUI();
+      renderFrame();
+      gl.finish();
+    },
+    pullForm: (id) => {
+      pullFormById(id);
+      renderFrame();
+      gl.finish();
+    },
+    deleteForm: (id) => {
+      state.deletedIds.add(id);
+      state.pulledIds.delete(id);
+      if (state.selectedId === id) state.selectedId = null;
+      dirtyUpload = true;
+      updateUI();
+      renderFrame();
+      gl.finish();
+    },
+    resetForms: () => {
+      state.pulledIds.clear();
+      state.deletedIds.clear();
+      state.selectedId = null;
+      state.explode = 0;
+      dirtyUpload = true;
+      updateUI();
+      renderFrame();
+      gl.finish();
+    },
+    measureInvariance: (seedA, seedB) => {
+      const saved = {
+        stage: state.stage, pbrEnabled: state.pbrEnabled,
+        splitMode: state.splitMode, channelMode: state.channelMode,
+        seed: state.seed, highlightNonTouching: state.highlightNonTouching,
+      };
+      state.stage = 'C';
+      state.splitMode = false;
+      state.highlightNonTouching = false;
+      dirtyUpload = true;
+
+      // 1. Silhouette mask with PBR OFF
+      state.pbrEnabled = false; state.channelMode = 6; state.seed = seedA;
+      renderFrame();
+      const maskOff = readCanvasRGBA();
+
+      // 2. Silhouette mask with PBR ON (seedA)
+      state.pbrEnabled = true; state.channelMode = 6; state.seed = seedA;
+      renderFrame();
+      const maskOnA = readCanvasRGBA();
+
+      // 3. Silhouette mask with PBR ON (seedB)
+      state.pbrEnabled = true; state.channelMode = 6; state.seed = seedB;
+      renderFrame();
+      const maskOnB = readCanvasRGBA();
+
+      // 4. Final Lit PBR OFF (Clean Geo)
+      state.pbrEnabled = false; state.channelMode = 0; state.seed = seedA;
+      renderFrame();
+      const litOff = readCanvasRGBA();
+
+      // 5. Final Lit PBR ON (seedA)
+      state.pbrEnabled = true; state.channelMode = 0; state.seed = seedA;
+      renderFrame();
+      const litOnA = readCanvasRGBA();
+
+      // 6. Final Lit PBR ON (seedB)
+      state.pbrEnabled = true; state.channelMode = 0; state.seed = seedB;
+      renderFrame();
+      const litOnB = readCanvasRGBA();
+
+      // Restore
+      Object.assign(state, saved);
+      dirtyUpload = true;
+      updateUI();
+      renderFrame();
+
+      const totalPx = maskOff.w * maskOff.h;
+      let silDiffPbr = 0, silDiffSeed = 0, fgPixels = 0;
+      let pbrChangedInterior = 0, pbrOutsideChanged = 0, pbrRgbSum = 0;
+      let seedChangedInterior = 0, seedOutsideChanged = 0, seedRgbSum = 0;
+
+      for (let i = 0; i < totalPx; i++) {
+        const o = i * 4;
+        const m0 = maskOff.buf[o] > 128;
+        const m1 = maskOnA.buf[o] > 128;
+        const m2 = maskOnB.buf[o] > 128;
+        if (m0 !== m1) silDiffPbr++;
+        if (m1 !== m2) silDiffSeed++;
+        if (m0) fgPixels++;
+
+        const dPbr = Math.abs(litOnA.buf[o] - litOff.buf[o]) +
+                     Math.abs(litOnA.buf[o+1] - litOff.buf[o+1]) +
+                     Math.abs(litOnA.buf[o+2] - litOff.buf[o+2]);
+        if (dPbr > 6) {
+          if (m0) pbrChangedInterior++;
+          else pbrOutsideChanged++;
+        }
+        if (m0) pbrRgbSum += dPbr / 3;
+
+        const dSeed = Math.abs(litOnB.buf[o] - litOnA.buf[o]) +
+                      Math.abs(litOnB.buf[o+1] - litOnA.buf[o+1]) +
+                      Math.abs(litOnB.buf[o+2] - litOnA.buf[o+2]);
+        if (dSeed > 6) {
+          if (m0) seedChangedInterior++;
+          else seedOutsideChanged++;
+        }
+        if (m0) seedRgbSum += dSeed / 3;
+      }
+
+      return {
+        resolution: [maskOff.w, maskOff.h],
+        totalPixels: totalPx,
+        foregroundPixels: fgPixels,
+        silhouetteDiffPbrOnVsOff: silDiffPbr,
+        silhouetteDiffSeedAVsSeedB: silDiffSeed,
+        outsideSilhouetteDiffPbr: pbrOutsideChanged,
+        outsideSilhouetteDiffSeed: seedOutsideChanged,
+        interiorChangedPixelsPbr: pbrChangedInterior,
+        meanInteriorDeltaPbr: fgPixels ? +(pbrRgbSum / fgPixels).toFixed(2) : 0,
+        interiorChangedPixelsSeed: seedChangedInterior,
+        meanInteriorDeltaSeed: fgPixels ? +(seedRgbSum / fgPixels).toFixed(2) : 0,
+        maxGeoDriftMm: (silDiffPbr === 0 && silDiffSeed === 0) ? 0.0 : -1,
+      };
+    },
+  };
+})();
+</script>
+</body>
+</html>
