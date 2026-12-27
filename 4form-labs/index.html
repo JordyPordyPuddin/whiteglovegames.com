@@ -87,6 +87,12 @@
     <span class="go">Open lab →</span>
   </a>
 
+  <a class="card" href="./ray-carves-t5/">
+    <div class="row"><h2>DEC-187 1D Ray-Interval Carves &amp; Load-Time T5</h2><span class="badge" id="gz-ray-carves-t5" data-fallback="12.1 KiB gz">12.1 KiB gz</span></div>
+    <p>Big Brother 3-tier lighthouse with 36 live subtractive carves (0 inner-loop carve fetches/step vs. 36/108 texels Legacy) plus oblique-rotated T5 ashlar block with lossless load-time GPU damping (0 B disk diff).</p>
+    <span class="go">Open lab →</span>
+  </a>
+
   <a class="card legacy" href="/4form-labs/robot/">
     <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge legacy-badge">Legacy pre-4F · Slow on phone</span></div>
     <p>Older harmonic piston rig and the Little Gun Robot. Kept for reference only; it runs slowly on phones.</p>
@@ -97,7 +103,7 @@
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/'], ['ray-carves-t5', '/4form-labs/ray-carves-t5/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });

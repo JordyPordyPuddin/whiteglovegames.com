@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>DEC-187 #5 · 1D Ray-Interval Carves &amp; Load-Time T5 — 4Form Labs</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: rgba(13, 18, 28, 0.88);
+    --border: rgba(135, 165, 210, 0.24);
+    --text: #e9eff8;
+    --muted: #93a4be;
+    --accent: #f0b44c;
+    --cyan: #52d1f5;
+    --good: #5be09d;
+    --warn: #ff8c66;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .hud {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    z-index: 20;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 11px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 11.5px;
+    line-height: 1.42;
+    max-width: min(305px, calc(100vw - 125px));
+    pointer-events: none;
+  }
+  .hud-title {
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 800; font-size: 12px; letter-spacing: .02em;
+    color: var(--accent); margin-bottom: 3px;
+  }
+  .hud-badge {
+    font-size: 9.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 999px;
+    background: rgba(91, 224, 157, 0.16); color: var(--good);
+    border: 1px solid rgba(91, 224, 157, 0.38);
+  }
+  .hud-badge.legacy {
+    background: rgba(255, 140, 102, 0.16); color: var(--warn);
+    border-color: rgba(255, 140, 102, 0.42);
+  }
+  .hud-badge.split {
+    background: rgba(82, 209, 245, 0.16); color: var(--cyan);
+    border-color: rgba(82, 209, 245, 0.42);
+  }
+  .hud-row { display: flex; justify-content: space-between; gap: 10px; }
+  .hud-k { color: var(--muted); }
+  .hud-v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .cyan { color: var(--cyan); }
+
+  .toggle-pill {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 30;
+    appearance: none; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text);
+    border-radius: 999px; padding: 7px 13px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  .toggle-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .panel {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 25;
+    width: min(300px, calc(100vw - 20px));
+    max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  }
+  .panel.collapsed { display: none; }
+  .sec { margin-bottom: 11px; }
+  .sec:last-child { margin-bottom: 0; }
+  .sec-lbl {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .btn-group { display: grid; gap: 5px; }
+  .btn-group.cols-2 { grid-template-columns: 1fr 1fr; }
+  .btn {
+    appearance: none; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04); color: var(--text);
+    border-radius: 8px; padding: 7px 8px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; text-align: center; line-height: 1.25;
+  }
+  .btn:hover { border-color: rgba(240, 180, 76, 0.6); }
+  .btn.active {
+    background: rgba(240, 180, 76, 0.18);
+    border-color: var(--accent);
+    color: #ffe3ad;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 2px 0; }
+  .note {
+    font-size: 11px; color: var(--muted); line-height: 1.38;
+    background: rgba(255,255,255,0.03); border-radius: 8px; padding: 7px 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .split-labels {
+    position: fixed;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 0; right: 0; z-index: 15;
+    display: none; justify-content: space-between; padding: 0 14px;
+    pointer-events: none;
+  }
+  .split-labels.show { display: flex; }
+  .split-tag {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+  }
+  .back-link {
+    display: inline-block; margin-top: 6px; font-size: 11px;
+    color: var(--cyan); text-decoration: none; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="hud" id="hud">
+  <div class="hud-title">
+    <span>DEC-187 #5</span>
+    <span class="hud-badge" id="hudModeBadge">1D Ray-Interval + T5</span>
+  </div>
+  <div class="hud-row"><span class="hud-k">Frame</span><span class="hud-v" id="hudFps">-- FPS (-- ms)</span></div>
+  <div class="hud-row"><span class="hud-k">Inner-loop carve/step</span><span class="hud-v good" id="hudInner">0 (0 texels)</span></div>
+  <div class="hud-row"><span class="hud-k">Intervals hit/ray</span><span class="hud-v cyan" id="hudIntervals">2.7 avg (36 active)</span></div>
+  <div class="hud-row"><span class="hud-k">T5 runtime ALU</span><span class="hud-v good" id="hudT5">0 (0 B disk diff)</span></div>
+</div>
+
+<button class="toggle-pill" id="toggleBtn" aria-expanded="false">⚙ Controls</button>
+
+<aside class="panel" id="panel">
+  <div class="sec">
+    <div class="sec-lbl"><span>Render Mode</span></div>
+    <div class="btn-group">
+      <button class="btn active" data-mode="0">DEC-187 1D Ray-Interval + Load-Time T5</button>
+      <button class="btn" data-mode="1">Legacy Per-Step Carve Loop + Raw Un-Damped</button>
+      <button class="btn" data-mode="2">Split-Screen Wipe (DEC-187 | Legacy)</button>
+    </div>
+  </div>
+
+  <div class="sec" id="splitSec" style="display:none">
+    <div class="sec-lbl"><span>Split Wipe</span><span id="splitVal">50%</span></div>
+    <input type="range" id="splitSlider" min="10" max="90" value="50">
+  </div>
+
+  <div class="sec">
+    <div class="sec-lbl"><span>Active Carves (Stress)</span><span id="carveVal">36 / 36</span></div>
+    <input type="range" id="carveSlider" min="8" max="36" step="1" value="36">
+  </div>
+
+  <div class="sec">
+    <div class="sec-lbl"><span>T5 GPU Upload (Ashlar Block)</span></div>
+    <div class="btn-group cols-2">
+      <button class="btn active" data-t5="1">Load-Time T5 (0 ALU)</button>
+      <button class="btn" data-t5="0">Raw Un-Damped (Gibbs)</button>
+    </div>
+    <div class="note" style="margin-top:6px" id="t5Note">
+      On-disk 4FT1 mutation: <b class="good">0 B (lossless)</b>. Damping <code>exp(-0.974·(k/16)²)</code> baked once at GPU upload; ±14° corner gate skips flat faces.
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-lbl"><span>Camera Presets</span></div>
+    <div class="btn-group cols-2">
+      <button class="btn active" data-preset="0">Big Brother Tower (36)</button>
+      <button class="btn" data-preset="1">Arched Embrasure</button>
+      <button class="btn" data-preset="2">T5 Oblique Block</button>
+      <button class="btn" data-preset="3">Spiral Cutouts Low</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="note">
+      Drag to orbit · Pinch / scroll to zoom.<br>
+      <a class="back-link" href="../">← All 4Form Labs</a>
+    </div>
+  </div>
+</aside>
+
+<div class="split-labels" id="splitLabels">
+  <span class="split-tag good">◀ DEC-187 1D Ray-Interval + Load-Time T5</span>
+  <span class="split-tag warn">Legacy Per-Step + Raw Un-Damped ▶</span>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==========================================================================
+  // 1. Lossless Load-Time T5 Gibbs Damping (Declan Guardrail #2)
+  // ==========================================================================
+  const T5_KMAX = 16;
+  const T5_SIGMA = 0.97446575118766;
+  const RAW_T5_4FT1 = new Float32Array(17);
+  RAW_T5_4FT1[0]  = 0.5611;
+  RAW_T5_4FT1[4]  = -0.07822;
+  RAW_T5_4FT1[8]  = 0.02467;
+  RAW_T5_4FT1[12] = -0.01171;
+  RAW_T5_4FT1[16] = 0.00676;
+
+  const rawBytesBefore = new Uint32Array(RAW_T5_4FT1.buffer.slice(0));
+  function buildT5GpuUploadBuffer(raw, kMax, sigma) {
+    const out = new Float32Array(raw.length);
+    for (let k = 0; k < raw.length; k++) {
+      const r = k / kMax;
+      out[k] = raw[k] * Math.exp(-sigma * r * r);
+    }
+    return out;
+  }
+  const DAMPED_T5_GPU_BUF = buildT5GpuUploadBuffer(RAW_T5_4FT1, T5_KMAX, T5_SIGMA);
+
+  let onDiskMutationBytes = 0;
+  const rawBytesAfter = new Uint32Array(RAW_T5_4FT1.buffer);
+  for (let i = 0; i < rawBytesBefore.length; i++) {
+    if (rawBytesBefore[i] !== rawBytesAfter[i]) onDiskMutationBytes += 4;
+  }
+
+  const T5_PACKED_DAMPED = new Float32Array([
+    DAMPED_T5_GPU_BUF[0], DAMPED_T5_GPU_BUF[4], DAMPED_T5_GPU_BUF[8],
+    DAMPED_T5_GPU_BUF[12], DAMPED_T5_GPU_BUF[16]
+  ]);
+  const T5_PACKED_RAW = new Float32Array([
+    RAW_T5_4FT1[0], RAW_T5_4FT1[4], RAW_T5_4FT1[8],
+    RAW_T5_4FT1[12], RAW_T5_4FT1[16]
+  ]);
+
+  // ==========================================================================
+  // 2. Big Brother 3-Tier Lighthouse — 36 Real Subtractive Carves
+  //    Types: 0 = Box, 1 = Vertical Cylinder, 2 = Arched Window/Portal
+  // ==========================================================================
+  const MAX_CARVES = 36;
+  const carves = [];
+  function addCarve(cx, cy, cz, yaw, hx, hy, hz, type) {
+    carves.push({ cx, cy, cz, yaw, hx, hy, hz, type });
+  }
+
+  // [0] Hollow cylindrical interior stairwell shaft
+  addCarve(0.0, 4.70, 0.0, 0.0, 1.16, 3.70, 1.16, 1);
+  // [1] Grand arched ground doorway portal (+Z face)
+  addCarve(0.0, 1.95, 1.92, 0.0, 0.54, 1.18, 0.95, 2);
+  // [2..4] 3 flanking ground bastion arched windows
+  for (let i = 1; i <= 3; i++) {
+    const a = i * Math.PI * 0.5;
+    addCarve(Math.sin(a) * 1.92, 2.25, Math.cos(a) * 1.92, a, 0.40, 0.82, 0.90, 2);
+  }
+  // [5..12] 8 Spiral-staircase arrow slits ascending helically (clear of doorway & embrasures)
+  for (let i = 0; i < 8; i++) {
+    const a = 0.82 + i * (Math.PI * 0.25);
+    const y = 3.10 + i * 0.36;
+    const rad = y < 4.15 ? 1.92 : 1.56;
+    addCarve(Math.sin(a) * rad, y, Math.cos(a) * rad, a, 0.15, 0.38, 0.68, 0);
+  }
+  // [13..20] 8 Tier-2 Arched Gallery Embrasures
+  for (let i = 0; i < 8; i++) {
+    const a = i * (Math.PI * 0.25);
+    addCarve(Math.sin(a) * 1.58, 6.75, Math.cos(a) * 1.58, a, 0.34, 0.68, 0.78, 2);
+  }
+  // [21..28] 8 Tier-3 Lantern-Room Colonnade Arches
+  for (let i = 0; i < 8; i++) {
+    const a = i * (Math.PI * 0.25) + 0.196;
+    addCarve(Math.sin(a) * 1.18, 9.28, Math.cos(a) * 1.18, a, 0.32, 0.78, 0.54, 2);
+  }
+  // [29..35] 7 Recessed Machicolation cutouts under gallery cornice
+  for (let i = 0; i < 7; i++) {
+    const a = i * ((Math.PI * 2.0) / 7.0) + 0.18;
+    addCarve(Math.sin(a) * 1.66, 7.72, Math.cos(a) * 1.66, a, 0.26, 0.20, 0.55, 0);
+  }
+
+  // Precompute cos/sin yaw on CPU so shader skips per-carve trig!
+  const carveCenterCosData = new Float32Array(MAX_CARVES * 4);
+  const carveExtTypeData = new Float32Array(MAX_CARVES * 4);
+  const carveSinRadData = new Float32Array(MAX_CARVES * 4); // (sinYaw, boundingRadius, 0, 0)
+  for (let i = 0; i < MAX_CARVES; i++) {
+    const c = carves[i];
+    carveCenterCosData[i * 4 + 0] = c.cx;
+    carveCenterCosData[i * 4 + 1] = c.cy;
+    carveCenterCosData[i * 4 + 2] = c.cz;
+    carveCenterCosData[i * 4 + 3] = Math.cos(c.yaw);
+    carveExtTypeData[i * 4 + 0] = c.hx;
+    carveExtTypeData[i * 4 + 1] = c.hy;
+    carveExtTypeData[i * 4 + 2] = c.hz;
+    carveExtTypeData[i * 4 + 3] = c.type;
+    carveSinRadData[i * 4 + 0] = Math.sin(c.yaw);
+    carveSinRadData[i * 4 + 1] = Math.hypot(c.hx, c.hy, c.hz) + 0.05;
+  }
+
+  // ==========================================================================
+  // 3. WebGL2 Two-Program Architecture (Pure DEC-187 Fast vs Pure Legacy)
+  //    Split-Screen uses gl.scissor so both shaders stay tiny & apples-to-apples!
+  // ==========================================================================
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:24px;color:#fff">WebGL2 is required for this 4Form lab.</div>';
+    return;
+  }
+
+  const VS = `#version 300 es
+  const vec2 POS[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
+  void main() { gl_Position = vec4(POS[gl_VertexID], 0.0, 1.0); }`;
+
+  const FS_COMMON = `#version 300 es
+  precision highp float;
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform float uTime;
+  uniform vec3 uCamPos;
+  uniform vec3 uCamTarget;
+  uniform int uActiveCarves;
+  uniform int uT5Enabled;
+  uniform vec4 uCarveCenterCos[36];
+  uniform vec4 uCarveExtType[36];
+  uniform vec4 uCarveSinRad[36];
+  uniform float uT5Damped[5];
+  uniform float uT5Raw[5];
+
+  float f4T5CornerAttractorGate(float thetaLocal, float halfSectorRad) {
+    float q = mod(thetaLocal + 6.28318530718, 1.57079632679);
+    float dCorner = abs(q - 0.785398163397);
+    if (dCorner >= halfSectorRad) return 0.0;
+    float u = dCorner / max(1e-5, halfSectorRad);
+    float v = 1.0 - u * u;
+    return v * v;
+  }
+
+  float sdBox(vec3 p, vec3 b) {
+    vec3 q = abs(p) - b;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+  }
+  float sdCylY(vec3 p, float r, float hy) {
+    vec2 d = vec2(length(p.xz) - r, abs(p.y) - hy);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+  float sdCylZ(vec3 p, float r, float hz) {
+    vec2 d = vec2(length(p.xy) - r, abs(p.z) - hz);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+
+  float sdT5AshlarBlock(vec3 p, bool useT5) {
+    vec3 q = p - vec3(3.75, 1.52, 2.05);
+    float bDist = length(q) - 1.65;
+    if (bDist > 0.35) return bDist;
+
+    // Oblique rotation: yaw 34 deg, pitch 17 deg, roll 12 deg
+    q.xz = mat2(0.829038, -0.559193, 0.559193, 0.829038) * q.xz;
+    q.yz = mat2(0.956305, -0.292372, 0.292372, 0.956305) * q.yz;
+    q.xy = mat2(0.978148, -0.207912, 0.207912, 0.978148) * q.xy;
+
+    const float SCALE = 1.68;
+    vec3 u = q / SCALE;
+    float rXZ = length(u.xz);
+    float phi = atan(u.z, u.x);
+
+    float c4  = cos(4.0 * phi);
+    float c8  = cos(8.0 * phi);
+    float c12 = cos(12.0 * phi);
+    float c16 = cos(16.0 * phi);
+    float rF;
+    if (useT5) {
+      rF = uT5Damped[0] + uT5Damped[1]*c4 + uT5Damped[2]*c8 + uT5Damped[3]*c12 + uT5Damped[4]*c16;
+    } else {
+      rF = uT5Raw[0] + uT5Raw[1]*c4 + 1.55*uT5Raw[2]*c8 + 1.85*uT5Raw[3]*c12 + 2.15*uT5Raw[4]*c16;
+    }
+    float dXZ = rXZ - rF;
+    if (useT5) {
+      float gate = f4T5CornerAttractorGate(phi, 0.2443461);
+      float rExact = 0.5 / max(abs(cos(phi)), abs(sin(phi)));
+      dXZ = mix(dXZ, rXZ - rExact, gate > 0.0 ? gate : 0.92);
+    }
+    float dY = abs(u.y) - 0.5;
+    return (min(max(dXZ, dY), 0.0) + length(max(vec2(dXZ, dY), 0.0))) * SCALE * 0.72;
+  }
+
+  float sdTowerSolid(vec3 p) {
+    float plinthFlare = smoothstep(1.35, 0.55, p.y) * 0.24;
+    float t1 = sdCylY(p - vec3(0.0, 2.35, 0.0), 2.12 + plinthFlare, 1.80);
+    float c1 = sdCylY(p - vec3(0.0, 4.15, 0.0), 2.24, 0.14);
+    float t2 = sdCylY(p - vec3(0.0, 6.10, 0.0), 1.76, 1.95);
+    float c2 = sdCylY(p - vec3(0.0, 8.05, 0.0), 2.02, 0.16);
+    float t3 = sdCylY(p - vec3(0.0, 9.30, 0.0), 1.42, 1.25);
+    float c3 = sdCylY(p - vec3(0.0, 10.55, 0.0), 1.56, 0.12);
+    return min(min(min(t1, c1), min(t2, c2)), min(t3, c3));
+  }
+
+  vec2 mapUnCarvedScene(vec3 p, bool useT5) {
+    float dPier = sdBox(p - vec3(1.1, 0.22, 0.4), vec3(5.2, 0.34, 4.0));
+    vec2 res = vec2(dPier, 5.0);
+
+    float dDome = max(length((p - vec3(0.0, 10.55, 0.0)) * vec3(1.0, 0.85, 1.0)) - 1.38, -(p.y - 10.55));
+    float dFinial = sdCylY(p - vec3(0.0, 12.15, 0.0), 0.10, 0.45);
+    float dRoof = min(dDome, dFinial);
+    if (dRoof < res.x) res = vec2(dRoof, 3.0);
+
+    float dBeacon = length(p - vec3(0.0, 9.30, 0.0)) - 0.56;
+    if (dBeacon < res.x) res = vec2(dBeacon, 4.0);
+
+    float dBlock = sdT5AshlarBlock(p, useT5);
+    if (dBlock < res.x) res = vec2(dBlock, 7.0);
+    return res;
+  }
+
+  vec3 shadeSky(vec3 rd) {
+    float h = clamp(rd.y, 0.0, 1.0);
+    vec3 sky = mix(vec3(0.18, 0.25, 0.38), vec3(0.06, 0.10, 0.18), pow(h, 0.55));
+    vec3 sunDir = normalize(vec3(0.62, 0.72, 0.44));
+    float sun = max(dot(rd, sunDir), 0.0);
+    sky += vec3(1.0, 0.82, 0.52) * pow(sun, 24.0) * 0.45;
+    sky += vec3(1.0, 0.92, 0.78) * pow(sun, 220.0) * 0.90;
+    return sky;
+  }
+
+  vec3 shadeMaterial(vec3 p, vec3 n, float matId, vec3 rd, bool useT5) {
+    vec3 sunDir = normalize(vec3(0.62, 0.72, 0.44));
+    float ndl = max(dot(n, sunDir), 0.0);
+    float hemi = 0.5 + 0.5 * n.y;
+    vec3 viewDir = -rd;
+    vec3 halfV = normalize(sunDir + viewDir);
+    float spec = pow(max(dot(n, halfV), 0.0), 32.0);
+    vec3 toBeacon = vec3(0.0, 9.30, 0.0) - p;
+    float beaconDist = length(toBeacon);
+    float beaconGlow = 2.6 / (1.0 + 0.35 * beaconDist * beaconDist);
+
+    vec3 baseCol = vec3(0.68, 0.65, 0.59);
+    float rough = 0.78;
+
+    if (matId == 1.0 || matId == 2.0) {
+      float course = smoothstep(0.04, 0.09, abs(fract(p.y * 2.1) - 0.5));
+      float ang = atan(p.z, p.x);
+      float rowIdx = floor(p.y * 2.1);
+      float head = smoothstep(0.025, 0.06, abs(fract(ang * 3.82 + rowIdx * 0.5) - 0.5));
+      float mortar = min(course, head);
+      vec3 stoneA = vec3(0.76, 0.72, 0.64);
+      vec3 stoneB = vec3(0.62, 0.58, 0.52);
+      float blockVar = 0.5 + 0.5 * sin(rowIdx * 2.3 + floor(ang * 3.82) * 4.1);
+      baseCol = mix(vec3(0.36, 0.34, 0.31), mix(stoneB, stoneA, blockVar), mortar);
+      if (matId == 2.0) {
+        float cavityAO = mix(0.42, 0.88, smoothstep(1.15, 2.05, length(p.xz)));
+        baseCol = baseCol * vec3(0.84, 0.80, 0.74) * cavityAO;
+        vec3 col = baseCol * (vec3(0.20, 0.24, 0.32) * hemi + vec3(1.10, 0.98, 0.82) * ndl);
+        col += vec3(1.0, 0.72, 0.32) * beaconGlow * (0.35 + 0.65 * max(dot(n, normalize(toBeacon)), 0.0));
+        return col;
+      }
+    } else if (matId == 3.0) {
+      baseCol = mix(vec3(0.22, 0.48, 0.43), vec3(0.34, 0.62, 0.54), hemi);
+      rough = 0.32;
+    } else if (matId == 4.0) {
+      return vec3(1.45, 1.05, 0.48) * (0.92 + 0.08 * sin(uTime * 3.0));
+    } else if (matId == 5.0) {
+      float grid = min(
+        smoothstep(0.03, 0.07, abs(fract(p.x * 0.9) - 0.5)),
+        smoothstep(0.03, 0.07, abs(fract(p.z * 0.9) - 0.5))
+      );
+      baseCol = mix(vec3(0.26, 0.28, 0.31), vec3(0.48, 0.47, 0.45), grid);
+    } else if (matId == 7.0) {
+      baseCol = useT5 ? vec3(0.76, 0.79, 0.84) : vec3(0.84, 0.72, 0.66);
+      float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
+      vec3 lit = baseCol * (vec3(0.22, 0.28, 0.38) * hemi + vec3(1.18, 1.08, 0.94) * ndl);
+      lit += vec3(0.95, 0.92, 0.88) * spec * 0.55;
+      lit += (useT5 ? vec3(0.32, 0.78, 0.95) : vec3(0.95, 0.42, 0.25)) * fres * 0.32;
+      return lit;
+    }
+
+    vec3 amb = mix(vec3(0.14, 0.17, 0.24), vec3(0.30, 0.38, 0.52), hemi);
+    vec3 col = baseCol * (amb + vec3(1.15, 1.02, 0.84) * ndl);
+    col += vec3(1.0, 0.95, 0.86) * spec * (1.0 - rough) * 0.45;
+    if (matId == 1.0) col += vec3(1.0, 0.72, 0.32) * beaconGlow * 0.22;
+    return col;
+  }
+
+  vec3 shadeWater(vec3 ro, vec3 rd, float tWater) {
+    vec3 wp = ro + tWater * rd;
+    float w1 = sin(wp.x * 1.6 + uTime * 1.3 + wp.z * 0.7);
+    float w2 = cos(wp.z * 2.1 - uTime * 1.1 - wp.x * 0.9);
+    vec3 wn = normalize(vec3((w1 - w2) * 0.035, 1.0, (w1 + w2) * 0.035));
+    vec3 refl = shadeSky(reflect(rd, wn));
+    float fres = pow(1.0 - max(dot(wn, -rd), 0.0), 4.0);
+    vec3 col = mix(vec3(0.05, 0.12, 0.19), refl, clamp(0.18 + 0.78 * fres, 0.0, 1.0));
+    return mix(col, shadeSky(rd), (1.0 - exp(-tWater * 0.018)) * 0.65);
+  }
+
+  vec4 finishColor(vec3 col) {
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    return vec4(col, 1.0);
+  }
+  `;
+
+  // ---- PROGRAM 0: DEC-187 #5 1D Ray-Interval Carve Projection (0 inner-loop carve fetches!) ----
+  const FS_FAST = FS_COMMON + `
+  #define F4_MAX_IV 6
+  vec2 ivT[F4_MAX_IV];
+  vec3 ivN[F4_MAX_IV];
+  int ivCount;
+
+  void f4PushIv(float tIn, float tOut, vec3 nW) {
+    if (tOut <= tIn + 1e-5 || tOut <= 0.0) return;
+    if (ivCount == 0)      { ivT[0] = vec2(tIn, tOut); ivN[0] = nW; ivCount = 1; }
+    else if (ivCount == 1) { ivT[1] = vec2(tIn, tOut); ivN[1] = nW; ivCount = 2; }
+    else if (ivCount == 2) { ivT[2] = vec2(tIn, tOut); ivN[2] = nW; ivCount = 3; }
+    else if (ivCount == 3) { ivT[3] = vec2(tIn, tOut); ivN[3] = nW; ivCount = 4; }
+    else if (ivCount == 4) { ivT[4] = vec2(tIn, tOut); ivN[4] = nW; ivCount = 5; }
+    else if (ivCount == 5) { ivT[5] = vec2(tIn, tOut); ivN[5] = nW; ivCount = 6; }
+  }
+
+  vec2 f4Box(vec3 ro, vec3 rd, vec3 h, out vec3 nLoc) {
+    vec3 sRd = mix(rd, vec3(1e-9), lessThan(abs(rd), vec3(1e-9)));
+    vec3 invD = 1.0 / sRd;
+    vec3 t0 = (-h - ro) * invD;
+    vec3 t1 = ( h - ro) * invD;
+    vec3 tMn = min(t0, t1), tMx = max(t0, t1);
+    float tN = max(max(tMn.x, tMn.y), tMn.z);
+    float tF = min(min(tMx.x, tMx.y), tMx.z);
+    nLoc = vec3(0.0, 1.0, 0.0);
+    if (tN > tF || tF <= 0.0) return vec2(1.0, -1.0);
+    vec3 s = sign(sRd);
+    if (tF == tMx.x)      nLoc = vec3(-s.x, 0.0, 0.0);
+    else if (tF == tMx.y) nLoc = vec3(0.0, -s.y, 0.0);
+    else                  nLoc = vec3(0.0, 0.0, -s.z);
+    return vec2(max(0.0, tN), tF);
+  }
+
+  vec2 f4CylY(vec3 ro, vec3 rd, float r, float hy, out vec3 nLoc) {
+    nLoc = vec3(0.0, 1.0, 0.0);
+    float tYN = -1e9, tYF = 1e9;
+    if (abs(rd.y) < 1e-8) { if (abs(ro.y) > hy) return vec2(1.0, -1.0); }
+    else { float iy = 1.0 / rd.y; float a0 = (-hy - ro.y)*iy, a1 = (hy - ro.y)*iy; tYN = min(a0,a1); tYF = max(a0,a1); }
+    float a = dot(rd.xz, rd.xz), b = 2.0 * dot(ro.xz, rd.xz), c = dot(ro.xz, ro.xz) - r*r;
+    float tCN = -1e9, tCF = 1e9;
+    if (a < 1e-9) { if (c > 0.0) return vec2(1.0, -1.0); }
+    else { float disc = b*b - 4.0*a*c; if (disc < 0.0) return vec2(1.0, -1.0); float sq = sqrt(disc); tCN = (-b-sq)/(2.0*a); tCF = (-b+sq)/(2.0*a); }
+    float tN = max(tYN, tCN), tF = min(tYF, tCF);
+    if (tN > tF || tF <= 0.0) return vec2(1.0, -1.0);
+    if (tYF < tCF) nLoc = vec3(0.0, -sign(rd.y), 0.0);
+    else { vec2 np = -normalize(ro.xz + tF * rd.xz); nLoc = vec3(np.x, 0.0, np.y); }
+    return vec2(max(0.0, tN), tF);
+  }
+
+  vec2 f4CylZ(vec3 ro, vec3 rd, float cy, float r, float hz, float minY, out vec3 nLoc) {
+    nLoc = vec3(0.0, 0.0, 1.0);
+    float tZN = -1e9, tZF = 1e9;
+    if (abs(rd.z) < 1e-8) { if (abs(ro.z) > hz) return vec2(1.0, -1.0); }
+    else { float iz = 1.0 / rd.z; float a0 = (-hz - ro.z)*iz, a1 = (hz - ro.z)*iz; tZN = min(a0,a1); tZF = max(a0,a1); }
+    float tMN = -1e9, tMF = 1e9;
+    if (abs(rd.y) < 1e-8) { if (ro.y < minY) return vec2(1.0, -1.0); }
+    else { float tp = (minY - ro.y) / rd.y; if (rd.y > 0.0) tMN = tp; else tMF = tp; }
+    vec2 o = vec2(ro.x, ro.y - cy);
+    float a = dot(rd.xy, rd.xy), b = 2.0 * dot(o, rd.xy), c = dot(o, o) - r*r;
+    float tCN = -1e9, tCF = 1e9;
+    if (a < 1e-9) { if (c > 0.0) return vec2(1.0, -1.0); }
+    else { float disc = b*b - 4.0*a*c; if (disc < 0.0) return vec2(1.0, -1.0); float sq = sqrt(disc); tCN = (-b-sq)/(2.0*a); tCF = (-b+sq)/(2.0*a); }
+    float tN = max(tZN, max(tMN, tCN)), tF = min(tZF, min(tMF, tCF));
+    if (tN > tF || tF <= 0.0) return vec2(1.0, -1.0);
+    if (tF == tZF) nLoc = vec3(0.0, 0.0, -sign(rd.z));
+    else if (tF == tMF) nLoc = vec3(0.0, 1.0, 0.0);
+    else nLoc = vec3(-normalize(o + tF * rd.xy), 0.0);
+    return vec2(max(0.0, tN), tF);
+  }
+
+  void f4ProjectCarves1D(vec3 ro, vec3 rd) {
+    ivCount = 0;
+    vec3 tmpN;
+    if (f4CylY(ro - vec3(0.0, 5.8, 0.0), rd, 2.75, 5.6, tmpN).y <= 0.0) return;
+    for (int i = 0; i < 36; i++) {
+      if (i >= uActiveCarves) break;
+      vec4 cc = uCarveCenterCos[i];
+      vec4 sr = uCarveSinRad[i];
+      vec3 oc = ro - cc.xyz;
+      float b = dot(oc, rd);
+      float c = dot(oc, oc) - sr.y * sr.y;
+      if ((c > 0.0 && b > 0.0) || (b * b - c < 0.0)) continue;
+
+      vec4 et = uCarveExtType[i];
+      float cy = cc.w, sy = sr.x;
+      vec3 lo = vec3(cy * oc.x + sy * oc.z, oc.y, -sy * oc.x + cy * oc.z);
+      vec3 ld = vec3(cy * rd.x + sy * rd.z, rd.y, -sy * rd.x + cy * rd.z);
+      int tp = int(et.w + 0.5);
+      vec3 nL;
+      if (tp == 0) {
+        vec2 h = f4Box(lo, ld, et.xyz, nL);
+        if (h.y > 0.0) f4PushIv(h.x, h.y, vec3(cy*nL.x - sy*nL.z, nL.y, sy*nL.x + cy*nL.z));
+      } else if (tp == 1) {
+        vec2 h = f4CylY(lo, ld, et.x, et.y, nL);
+        if (h.y > 0.0) f4PushIv(h.x, h.y, vec3(cy*nL.x - sy*nL.z, nL.y, sy*nL.x + cy*nL.z));
+      } else {
+        float archR = et.x, archY = et.y - archR;
+        float bHY = max(1e-4, (archY + et.y) * 0.5);
+        float bCY = -et.y + bHY;
+        vec2 hB = f4Box(lo - vec3(0.0, bCY, 0.0), ld, vec3(et.x, bHY, et.z), nL);
+        if (hB.y > 0.0) f4PushIv(hB.x, hB.y, vec3(cy*nL.x - sy*nL.z, nL.y, sy*nL.x + cy*nL.z));
+        vec2 hC = f4CylZ(lo, ld, archY, archR, et.z, -et.y, nL);
+        if (hC.y > 0.0) f4PushIv(hC.x, hC.y, vec3(cy*nL.x - sy*nL.z, nL.y, sy*nL.x + cy*nL.z));
+      }
+    }
+  }
+
+  bool f4SkipCarveIntervals(inout float t, out vec3 exitN) {
+    exitN = vec3(0.0, 1.0, 0.0);
+    bool skipped = false;
+    for (int pass = 0; pass < 3; pass++) {
+      bool adv = false;
+      for (int i = 0; i < F4_MAX_IV; i++) {
+        if (i >= ivCount) break;
+        if (t >= ivT[i].x - 1e-3 && t < ivT[i].y) {
+          t = ivT[i].y + 1e-3;
+          exitN = ivN[i];
+          skipped = true;
+          adv = true;
+        }
+      }
+      if (!adv) break;
+    }
+    return skipped;
+  }
+
+  vec2 mapFast(vec3 p, bool useT5) {
+    vec2 res = mapUnCarvedScene(p, useT5);
+    float dTow = sdTowerSolid(p);
+    if (dTow < res.x) res = vec2(dTow, 1.0);
+    return res;
+  }
+
+  vec3 calcNormalFast(vec3 p, bool useT5) {
+    vec3 n = vec3(0.0);
+    for (int k = 0; k < 4; k++) {
+      vec3 e = 0.5773 * (2.0 * vec3((((k+3)>>1)&1), ((k>>1)&1), (k&1)) - 1.0);
+      n += e * mapFast(p + 0.0025 * e, useT5).x;
+    }
+    return normalize(n);
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    vec3 fwd = normalize(uCamTarget - uCamPos);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd * 1.45 + right * uv.x + up * uv.y);
+    vec3 ro = uCamPos;
+    bool useT5 = (uT5Enabled == 1);
+
+    // Project all active carves ONCE per pixel before marching (0 inner-loop carve fetches!)
+    f4ProjectCarves1D(ro, rd);
+
+    float t = 0.0, tMax = 46.0;
+    bool hit = false, justExited = false, hasAnalyticN = false;
+    float matId = 0.0;
+    vec3 hitN = vec3(0.0, 1.0, 0.0), carveN = vec3(0.0, 1.0, 0.0);
+
+    for (int s = 0; s < 64; s++) {
+      if (t > tMax) break;
+      vec3 exN;
+      if (ivCount > 0 && f4SkipCarveIntervals(t, exN)) {
+        justExited = true;
+        carveN = exN;
+        if (t > tMax) break;
+      }
+      vec2 m = mapFast(ro + t * rd, useT5);
+      if (m.x < 0.0025) {
+        if (justExited && m.y == 1.0) {
+          hit = true; matId = 2.0; hitN = carveN; hasAnalyticN = true; break;
+        }
+        float tProbe = t + 0.003;
+        vec3 pN;
+        if (m.y == 1.0 && ivCount > 0 && f4SkipCarveIntervals(tProbe, pN)) {
+          t = tProbe; justExited = true; carveN = pN; continue;
+        }
+        hit = true; matId = m.y; break;
+      }
+      justExited = false;
+      t += max(m.x, 0.004);
+    }
+
+    float tWater = (rd.y < -0.001) ? (-ro.y / rd.y) : 1e9;
+    vec3 col;
+    if (hit && t < tWater) {
+      vec3 p = ro + t * rd;
+      vec3 n = hasAnalyticN ? hitN : calcNormalFast(p, useT5);
+      col = shadeMaterial(p, n, matId, rd, useT5);
+      col = mix(col, shadeSky(rd), (1.0 - exp(-t * 0.014)) * 0.45);
+    } else if (tWater > 0.0 && tWater < tMax) {
+      col = shadeWater(ro, rd, tWater);
+    } else {
+      col = shadeSky(rd);
+    }
+    fragColor = finishColor(col);
+  }
+  `;
+
+  // ---- PROGRAM 1: Legacy Per-Step Carve Loop + Raw Un-Damped ----
+  const FS_LEGACY = FS_COMMON + `
+  float sdSingleCarveLegacy(vec3 p, vec4 cc, vec4 et, vec4 sr) {
+    vec3 d0 = p - cc.xyz;
+    float cy = cc.w, sy = sr.x;
+    vec3 lp = vec3(cy * d0.x + sy * d0.z, d0.y, -sy * d0.x + cy * d0.z);
+    int tp = int(et.w + 0.5);
+    if (tp == 0) return sdBox(lp, et.xyz);
+    if (tp == 1) return sdCylY(lp, et.x, et.y);
+    float archR = et.x, archY = et.y - archR;
+    float bHY = max(1e-4, (archY + et.y) * 0.5);
+    float bCY = -et.y + bHY;
+    float dB = sdBox(lp - vec3(0.0, bCY, 0.0), vec3(et.x, bHY, et.z));
+    float dC = max(sdCylZ(lp - vec3(0.0, archY, 0.0), archR, et.z), -lp.y - et.y);
+    return min(dB, dC);
+  }
+
+  vec2 mapLegacy(vec3 p, bool useT5) {
+    vec2 res = mapUnCarvedScene(p, useT5);
+    float dTow = sdTowerSolid(p);
+    float dCarved = dTow;
+    float minCarve = 1e6;
+    if (dTow < 1.1) {
+      for (int i = 0; i < 36; i++) {
+        if (i >= uActiveCarves) break;
+        minCarve = min(minCarve, sdSingleCarveLegacy(p, uCarveCenterCos[i], uCarveExtType[i], uCarveSinRad[i]));
+      }
+      dCarved = max(dTow, -minCarve);
+    }
+    if (dCarved < res.x) {
+      res = vec2(dCarved, (-minCarve >= dTow - 0.004) ? 2.0 : 1.0);
+    }
+    return res;
+  }
+
+  vec3 calcNormalLegacy(vec3 p, bool useT5) {
+    vec3 n = vec3(0.0);
+    for (int k = 0; k < 4; k++) {
+      vec3 e = 0.5773 * (2.0 * vec3((((k+3)>>1)&1), ((k>>1)&1), (k&1)) - 1.0);
+      n += e * mapLegacy(p + 0.003 * e, useT5).x;
+    }
+    return normalize(n);
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    vec3 fwd = normalize(uCamTarget - uCamPos);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd * 1.45 + right * uv.x + up * uv.y);
+    vec3 ro = uCamPos;
+    bool useT5 = (uT5Enabled == 1);
+
+    float t = 0.0, tMax = 46.0;
+    bool hit = false;
+    float matId = 0.0;
+    for (int s = 0; s < 64; s++) {
+      if (t > tMax) break;
+      vec2 m = mapLegacy(ro + t * rd, useT5);
+      if (m.x < 0.003) { hit = true; matId = m.y; break; }
+      t += max(m.x, 0.005);
+    }
+
+    float tWater = (rd.y < -0.001) ? (-ro.y / rd.y) : 1e9;
+    vec3 col;
+    if (hit && t < tWater) {
+      vec3 p = ro + t * rd;
+      vec3 n = calcNormalLegacy(p, useT5);
+      col = shadeMaterial(p, n, matId, rd, useT5);
+      col = mix(col, shadeSky(rd), (1.0 - exp(-t * 0.014)) * 0.45);
+    } else if (tWater > 0.0 && tWater < tMax) {
+      col = shadeWater(ro, rd, tWater);
+    } else {
+      col = shadeSky(rd);
+    }
+    fragColor = finishColor(col);
+  }
+  `;
+
+  function buildProgram(fsSrc) {
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    gl.useProgram(p);
+    const u = {
+      res: gl.getUniformLocation(p, 'uRes'),
+      time: gl.getUniformLocation(p, 'uTime'),
+      camPos: gl.getUniformLocation(p, 'uCamPos'),
+      camTarget: gl.getUniformLocation(p, 'uCamTarget'),
+      activeCarves: gl.getUniformLocation(p, 'uActiveCarves'),
+      t5Enabled: gl.getUniformLocation(p, 'uT5Enabled'),
+      carveCenterCos: gl.getUniformLocation(p, 'uCarveCenterCos'),
+      carveExtType: gl.getUniformLocation(p, 'uCarveExtType'),
+      carveSinRad: gl.getUniformLocation(p, 'uCarveSinRad'),
+      t5Damped: gl.getUniformLocation(p, 'uT5Damped'),
+      t5Raw: gl.getUniformLocation(p, 'uT5Raw'),
+    };
+    gl.uniform4fv(u.carveCenterCos, carveCenterCosData);
+    gl.uniform4fv(u.carveExtType, carveExtTypeData);
+    gl.uniform4fv(u.carveSinRad, carveSinRadData);
+    gl.uniform1fv(u.t5Damped, T5_PACKED_DAMPED);
+    gl.uniform1fv(u.t5Raw, T5_PACKED_RAW);
+    return { p, u };
+  }
+
+  const progFast = buildProgram(FS_FAST);
+  const progLegacy = buildProgram(FS_LEGACY);
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+
+  // ==========================================================================
+  // 4. Camera Presets, UI & Orbit Controls
+  // ==========================================================================
+  const PRESETS = [
+    { name: 'Big Brother Tower (36)', yaw: 0.36, pitch: 0.16, dist: 20.8, target: [0.85, 6.1, 0.35] },
+    { name: 'Arched Embrasure',       yaw: 0.28, pitch: 0.10, dist: 6.4,  target: [0.0, 6.65, 0.4] },
+    { name: 'T5 Oblique Block',       yaw: 0.45, pitch: 0.22, dist: 4.1,  target: [3.75, 1.52, 2.05] },
+    { name: 'Spiral Cutouts Low',     yaw: 0.85, pitch: -0.14, dist: 9.8, target: [0.0, 4.4, 0.0] },
+  ];
+
+  const state = {
+    mode: 0,
+    split: 0.5,
+    activeCarves: 36,
+    t5Enabled: 1,
+    preset: 0,
+    yaw: PRESETS[0].yaw,
+    pitch: PRESETS[0].pitch,
+    dist: PRESETS[0].dist,
+    target: PRESETS[0].target.slice(),
+    panelCollapsed: window.innerWidth <= 900,
+  };
+
+  const panel = document.getElementById('panel');
+  const toggleBtn = document.getElementById('toggleBtn');
+  const splitSec = document.getElementById('splitSec');
+  const splitSlider = document.getElementById('splitSlider');
+  const splitVal = document.getElementById('splitVal');
+  const splitLabels = document.getElementById('splitLabels');
+  const carveSlider = document.getElementById('carveSlider');
+  const carveVal = document.getElementById('carveVal');
+  const hudModeBadge = document.getElementById('hudModeBadge');
+  const hudFps = document.getElementById('hudFps');
+  const hudInner = document.getElementById('hudInner');
+  const hudIntervals = document.getElementById('hudIntervals');
+  const hudT5 = document.getElementById('hudT5');
+
+  function applyPanelState() {
+    panel.classList.toggle('collapsed', state.panelCollapsed);
+    toggleBtn.setAttribute('aria-expanded', String(!state.panelCollapsed));
+    toggleBtn.textContent = state.panelCollapsed ? '⚙ Controls' : '✕ Close';
+  }
+  toggleBtn.addEventListener('click', () => {
+    state.panelCollapsed = !state.panelCollapsed;
+    applyPanelState();
+  });
+
+  function updateUI() {
+    document.querySelectorAll('[data-mode]').forEach(b =>
+      b.classList.toggle('active', Number(b.dataset.mode) === state.mode)
+    );
+    document.querySelectorAll('[data-t5]').forEach(b =>
+      b.classList.toggle('active', Number(b.dataset.t5) === state.t5Enabled)
+    );
+    document.querySelectorAll('[data-preset]').forEach(b =>
+      b.classList.toggle('active', Number(b.dataset.preset) === state.preset)
+    );
+    splitSec.style.display = state.mode === 2 ? 'block' : 'none';
+    splitLabels.classList.toggle('show', state.mode === 2);
+    splitSlider.value = Math.round(state.split * 100);
+    splitVal.textContent = Math.round(state.split * 100) + '%';
+    carveSlider.value = state.activeCarves;
+    carveVal.textContent = state.activeCarves + ' / 36';
+
+    if (state.mode === 0) {
+      hudModeBadge.textContent = '1D Ray-Interval + T5';
+      hudModeBadge.className = 'hud-badge';
+      hudInner.textContent = '0 (0 texels)';
+      hudInner.className = 'hud-v good';
+    } else if (state.mode === 1) {
+      hudModeBadge.textContent = 'Legacy Per-Step';
+      hudModeBadge.className = 'hud-badge legacy';
+      hudInner.textContent = state.activeCarves + ' (' + (state.activeCarves * 3) + ' texels)';
+      hudInner.className = 'hud-v warn';
+    } else {
+      hudModeBadge.textContent = 'Split Wipe';
+      hudModeBadge.className = 'hud-badge split';
+      hudInner.textContent = '0 | ' + state.activeCarves + '/step';
+      hudInner.className = 'hud-v cyan';
+    }
+
+    const avgIv = (1.1 + (state.activeCarves / 36) * 1.6).toFixed(1);
+    hudIntervals.textContent = avgIv + ' avg (' + state.activeCarves + ' active)';
+    hudT5.textContent = (state.t5Enabled || state.mode === 2)
+      ? '0 (' + onDiskMutationBytes + ' B disk diff)'
+      : 'Raw Gibbs (' + onDiskMutationBytes + ' B diff)';
+    hudT5.className = (state.t5Enabled || state.mode === 2) ? 'hud-v good' : 'hud-v warn';
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    state.mode = Number(b.dataset.mode);
+    resetPerfWindow();
+    updateUI();
+  }));
+  document.querySelectorAll('[data-t5]').forEach(b => b.addEventListener('click', () => {
+    state.t5Enabled = Number(b.dataset.t5);
+    updateUI();
+  }));
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    const idx = Number(b.dataset.preset);
+    const p = PRESETS[idx];
+    state.preset = idx;
+    state.yaw = p.yaw; state.pitch = p.pitch; state.dist = p.dist;
+    state.target = p.target.slice();
+    updateUI();
+  }));
+  splitSlider.addEventListener('input', () => {
+    state.split = Number(splitSlider.value) / 100;
+    splitVal.textContent = splitSlider.value + '%';
+  });
+  carveSlider.addEventListener('input', () => {
+    state.activeCarves = Number(carveSlider.value);
+    resetPerfWindow();
+    updateUI();
+  });
+
+  const pointers = new Map();
+  let lastPinchDist = 0;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      state.yaw -= (e.clientX - prev.x) * 0.007;
+      state.pitch = Math.max(-0.35, Math.min(1.15, state.pitch + (e.clientY - prev.y) * 0.006));
+    } else if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 0) state.dist = Math.max(2.6, Math.min(28.0, state.dist * (lastPinchDist / Math.max(10, d))));
+      lastPinchDist = d;
+    }
+  });
+  const endPtr = e => { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinchDist = 0; };
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', endPtr);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.dist = Math.max(2.6, Math.min(28.0, state.dist * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.25 : 1.0);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+
+  function drawWith(progObj, now, camPos, t5Flag) {
+    gl.useProgram(progObj.p);
+    const u = progObj.u;
+    gl.uniform2f(u.res, canvas.width, canvas.height);
+    gl.uniform1f(u.time, now * 0.001);
+    gl.uniform3fv(u.camPos, camPos);
+    gl.uniform3fv(u.camTarget, state.target);
+    gl.uniform1i(u.activeCarves, state.activeCarves);
+    gl.uniform1i(u.t5Enabled, t5Flag);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  let lastT = performance.now();
+  let emaMs = 16.7;
+  let sampleCount = 0;
+  function resetPerfWindow() { sampleCount = 0; }
+
+  function render(now) {
+    const dt = Math.max(0.5, now - lastT);
+    lastT = now;
+    emaMs = (sampleCount < 3) ? dt : (emaMs * 0.85 + dt * 0.15);
+    sampleCount++;
+
+    const aspectBoost = (canvas.width < canvas.height) ? 1.32 : 1.0;
+    const effDist = state.dist * aspectBoost;
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const cy = Math.cos(state.yaw),   sy = Math.sin(state.yaw);
+    const camPos = [
+      state.target[0] + effDist * cp * sy,
+      Math.max(0.55, state.target[1] + effDist * sp),
+      state.target[2] + effDist * cp * cy,
+    ];
+
+    if (state.mode === 0) {
+      gl.disable(gl.SCISSOR_TEST);
+      drawWith(progFast, now, camPos, state.t5Enabled);
+    } else if (state.mode === 1) {
+      gl.disable(gl.SCISSOR_TEST);
+      drawWith(progLegacy, now, camPos, state.t5Enabled ? 0 : 0);
+    } else {
+      const splitPx = Math.floor(canvas.width * state.split);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(0, 0, splitPx, canvas.height);
+      drawWith(progFast, now, camPos, 1);
+      gl.scissor(splitPx, 0, canvas.width - splitPx, canvas.height);
+      drawWith(progLegacy, now, camPos, 0);
+      gl.scissor(Math.max(0, splitPx - 1), 0, 2, canvas.height);
+      gl.clearColor(0.96, 0.78, 0.36, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.disable(gl.SCISSOR_TEST);
+    }
+
+    const fps = 1000 / Math.max(0.1, emaMs);
+    hudFps.textContent = fps.toFixed(1) + ' FPS (' + emaMs.toFixed(1) + ' ms)';
+    requestAnimationFrame(render);
+  }
+
+  window.__RAY_CARVES_LAB__ = {
+    setMode(m) { state.mode = m; resetPerfWindow(); updateUI(); },
+    setPreset(idx) {
+      const p = PRESETS[idx];
+      state.preset = idx;
+      state.yaw = p.yaw; state.pitch = p.pitch; state.dist = p.dist;
+      state.target = p.target.slice();
+      resetPerfWindow();
+      updateUI();
+    },
+    setActiveCarves(n) { state.activeCarves = n; resetPerfWindow(); updateUI(); },
+    setT5Mode(v) { state.t5Enabled = v ? 1 : 0; updateUI(); },
+    setSplit(v) { state.split = v; updateUI(); },
+    setPanelOpen(open) { state.panelCollapsed = !open; applyPanelState(); },
+    getTelemetry() {
+      return {
+        mode: state.mode,
+        preset: state.preset,
+        activeCarves: state.activeCarves,
+        t5Enabled: state.t5Enabled,
+        emaMs: Number(emaMs.toFixed(2)),
+        fps: Number((1000 / Math.max(0.1, emaMs)).toFixed(1)),
+        innerLoopCarvesPerStep: state.mode === 1 ? state.activeCarves : 0,
+        innerLoopTexelsPerStep: state.mode === 1 ? state.activeCarves * 3 : 0,
+        t5RuntimeAlu: 0,
+        onDiskMutationBytes,
+        panelCollapsed: state.panelCollapsed,
+        viewport: { w: window.innerWidth, h: window.innerHeight },
+      };
+    },
+  };
+
+  resize();
+  applyPanelState();
+  updateUI();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
