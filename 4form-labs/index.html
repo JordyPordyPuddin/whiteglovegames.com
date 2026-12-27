@@ -24,6 +24,8 @@
   .badge { flex: none; font-size: 11px; font-weight: 700; color: #cfe9ff; background: rgba(76,201,240,.12);
     border: 1px solid rgba(76,201,240,.35); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
   .go { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 13px; font-weight: 700; }
+  .card.legacy { opacity: .78; border-style: dashed; }
+  .badge.legacy-badge { color: #f3c9a6; background: rgba(229,142,82,.12); border-color: rgba(229,142,82,.45); white-space: normal; text-align: right; }
   .foot { margin-top: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .foot a { color: #cfe9ff; }
 </style>
@@ -32,17 +34,11 @@
 <main>
   <div class="eyebrow">White Glove Game Studio · Staged</div>
   <h1>4Form Labs</h1>
-  <p class="lead">Six interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
+  <p class="lead">Interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
 
   <a class="card" href="/4form-labs/modal/">
     <div class="row"><h2>Modal Vibration Lab</h2><span class="badge" id="gz-modal" data-fallback="12.8 KiB gz">12.8 KiB gz</span></div>
     <p>Generalized eigenmode superposition for the bell, bellows and cape, with large-motion stress and a Smooth | Voxel split.</p>
-    <span class="go">Open lab →</span>
-  </a>
-
-  <a class="card" href="/4form-labs/robot/">
-    <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge" id="gz-robot" data-fallback="17.8 KiB gz">17.8 KiB gz</span></div>
-    <p>Harmonic piston rig and the Little Gun Robot, with 4-state harmonic blending across Idle, Walk, Aim and Salvo.</p>
     <span class="go">Open lab →</span>
   </a>
 
@@ -72,11 +68,17 @@
     <span class="go">Open lab →</span>
   </a>
 
+  <a class="card legacy" href="/4form-labs/robot/">
+    <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge legacy-badge">Legacy pre-4F · Slow on phone</span></div>
+    <p>Older harmonic piston rig and the Little Gun Robot. Kept for reference only; it runs slowly on phones.</p>
+    <span class="go">Open legacy lab →</span>
+  </a>
+
   <div class="foot">Also on Staged: <a href="/4form-room/">4Form walkable room demo</a>.<br>Tip: double-tap the Modal lab canvas to reset its camera.</div>
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });

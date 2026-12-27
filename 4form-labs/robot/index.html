@@ -1202,5 +1202,317 @@ window.__4form = {
 })();
 </script>
 
+<!-- kal44 mobile HUD start -->
+<style id="kal44-mobile-hud-css">
+  /* Unified 4Form labs HUD: controls collapsed by default on narrow viewports (<= 900px),
+     one small corner "Controls" pill, scrollable overlay drawer with a clear Close button.
+     Desktop (> 900px) keeps its layout and can collapse controls too. */
+  #kal44Toggle {
+    position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px));
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 38px; min-width: 38px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+    font: 700 12.5px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: .01em;
+    background: rgba(14,18,28,.90); color: #f6e7c8; border: 1px solid rgba(240,180,76,.55);
+    box-shadow: 0 4px 14px rgba(0,0,0,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  #kal44Toggle[aria-expanded="true"] { background: rgba(120,52,30,.94); border-color: rgba(255,170,120,.7); color: #fff3ea; }
+  body.shot #kal44Toggle, body.stream #kal44Toggle { display: none !important; }
+  .kal44-close {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    width: 100%; min-height: 38px; margin: 0 0 8px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+    font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: rgba(120,52,30,.55); color: #fff3ea; border: 1px solid rgba(255,170,120,.55);
+    pointer-events: auto; touch-action: manipulation;
+  }
+  .labs-hud-toggle { display: none !important; }
+
+  @media (max-width: 900px) {
+    /* ---------- Modal Vibration ---------- */
+    body[data-kal44="modal"] #app { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; }
+    body[data-kal44="modal"] header {
+      position: fixed !important; top: calc(8px + env(safe-area-inset-top, 0px)) !important; left: 84px !important; right: auto !important;
+      height: 38px !important; padding: 0 !important; background: none !important; border: 0 !important; pointer-events: none !important; z-index: 50;
+    }
+    body[data-kal44="modal"] header .brand > span:not(.tag) { display: none !important; }
+    body[data-kal44="modal"] header .brand .tag { display: inline-flex; align-items: center; height: 30px; border-radius: 999px; background: rgba(14,18,28,.82); }
+    body[data-kal44="modal"] header .controls {
+      display: none !important; position: fixed !important; z-index: 70 !important;
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important; left: 8px !important; right: 8px !important;
+      flex-wrap: wrap !important; gap: 7px !important; padding: 10px !important; border-radius: 12px !important;
+      background: rgba(16,21,32,.96) !important; border: 1px solid var(--border) !important; box-shadow: 0 10px 30px rgba(0,0,0,.5) !important;
+      max-height: 46dvh; overflow-y: auto; pointer-events: auto !important;
+    }
+    body[data-kal44="modal"] header .controls button { min-height: 36px; font-size: 12px; }
+    body[data-kal44="modal"] header .controls .slider-wrap { width: 100%; }
+    body[data-kal44="modal"] header .controls input[type=range] { flex: 1; width: auto; height: 28px; }
+    body[data-kal44="modal"] footer {
+      display: none !important; position: fixed !important; z-index: 69 !important; left: 8px !important; right: 8px !important;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; height: auto !important; max-height: 44dvh; overflow-y: auto;
+      grid-template-columns: 1fr !important; gap: 8px !important; padding: 8px !important; border-radius: 12px !important; border: 1px solid var(--border) !important;
+    }
+    body[data-kal44="modal"].kal44-open header .controls { display: flex !important; }
+    body[data-kal44="modal"].kal44-open footer { display: grid !important; }
+    body[data-kal44="modal"] .col-box { padding: 54px 6px 8px !important; }
+    body[data-kal44="modal"] .col-head { padding: 4px 7px !important; }
+    body[data-kal44="modal"] .col-title { font-size: 10px !important; }
+    body[data-kal44="modal"] .col-sub { display: none !important; }
+    body[data-kal44="modal"] .pill { font-size: 9px !important; padding: 2px 5px !important; }
+
+    /* ---------- Leg Bend ---------- */
+    body[data-kal44="leg-bend"] .topbar {
+      top: calc(8px + env(safe-area-inset-top, 0px)) !important; left: 84px !important; right: 124px !important;
+      width: auto; padding: 0 10px !important; height: 38px; align-items: center !important; justify-content: flex-start !important;
+      flex-direction: row !important; border-radius: 999px !important; overflow: hidden;
+    }
+    body[data-kal44="leg-bend"] .title-block h1 { font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body[data-kal44="leg-bend"] .title-block p, body[data-kal44="leg-bend"] .topbar .live-stats { display: none !important; }
+    body[data-kal44="leg-bend"] .col-headers { display: none !important; }
+    body[data-kal44="leg-bend"] .hud {
+      display: none !important; position: fixed !important; z-index: 70 !important;
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important; left: 8px !important; right: 8px !important; bottom: auto !important;
+      max-height: calc(100dvh - 70px - env(safe-area-inset-top, 0px)); overflow-y: auto;
+      flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important;
+      gap: 10px !important; padding: 10px !important; border-radius: 12px !important;
+    }
+    body[data-kal44="leg-bend"].kal44-open .hud { display: flex !important; }
+    body[data-kal44="leg-bend"].kal44-open .col-headers { display: grid !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+    body[data-kal44="leg-bend"] .hud .ctrl-group { flex-wrap: wrap; }
+    body[data-kal44="leg-bend"] .hud button { min-height: 34px; }
+
+    /* ---------- Reactive Harbor ---------- */
+    body[data-kal44="reactive"] #tele { display: none !important; }
+    body[data-kal44="reactive"] #minimapWrap { display: none !important; }
+    body[data-kal44="reactive"] #drawer { display: none !important; }
+    body[data-kal44="reactive"].kal44-open #drawer {
+      display: block !important; position: fixed !important; z-index: 70 !important;
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important; left: 8px !important; right: 8px !important;
+      width: auto !important; max-height: calc(100dvh - 70px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important; padding: 10px !important;
+    }
+    body[data-kal44="reactive"].kal44-open #drawer .body { display: block !important; }
+    body[data-kal44="reactive"] #drawer .dhead { display: none !important; }
+    body[data-kal44="reactive"].kal44-open #tele.kal44-moved {
+      display: block !important; position: static !important; max-width: none !important; margin: 0 0 4px; font-size: 11px;
+    }
+    body[data-kal44="reactive"].kal44-open #minimapWrap.kal44-moved {
+      position: static !important; width: auto !important; margin-top: 8px;
+    }
+    body[data-kal44="reactive"] #drawer button { min-height: 34px; }
+
+    /* ---------- City Seed-PBR ---------- */
+    body[data-kal44="pbr-conjoined"] .hud-top, body[data-kal44="pbr-conjoined"] .hint-bar { display: none !important; }
+    body[data-kal44="pbr-conjoined"] .drawer { display: none !important; }
+    body[data-kal44="pbr-conjoined"] .drawer-toggle { display: none !important; }
+    body[data-kal44="pbr-conjoined"].kal44-open .drawer {
+      display: flex !important; position: fixed !important; z-index: 70 !important;
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important; left: 8px !important; right: 8px !important; bottom: auto !important;
+      width: auto !important; max-height: calc(100dvh - 70px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important;
+    }
+    body[data-kal44="pbr-conjoined"].kal44-open .drawer .drawer-body { display: block !important; }
+    body[data-kal44="pbr-conjoined"].kal44-open .hud-top.kal44-moved {
+      display: flex !important; position: static !important; max-width: none !important; margin: 0 0 10px;
+    }
+    body[data-kal44="pbr-conjoined"].kal44-open .hud-top.kal44-moved .title-card { box-shadow: none; }
+    body[data-kal44="pbr-conjoined"].kal44-open .hint-bar.kal44-moved { display: block !important; position: static !important; max-width: none !important; margin-top: 10px; }
+    body[data-kal44="pbr-conjoined"] .drawer button { min-height: 34px; }
+
+    /* ---------- Smooth Cherry Workbench ---------- */
+    body[data-kal44="cherry-bench"] #app { display: block !important; position: fixed !important; inset: 0 !important; }
+    body[data-kal44="cherry-bench"] #stage { position: absolute !important; inset: 0 !important; }
+    body[data-kal44="cherry-bench"] #top, body[data-kal44="cherry-bench"] #left, body[data-kal44="cherry-bench"] #right { display: none !important; }
+    body[data-kal44="cherry-bench"] #kal44Sheet {
+      display: none; position: fixed; z-index: 70; left: 8px; right: 8px;
+      top: calc(54px + env(safe-area-inset-top, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px; border-radius: 12px;
+      background: rgba(28,23,21,.97); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,.55);
+    }
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet { display: block; }
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #top {
+      display: flex !important; flex-wrap: wrap; height: auto !important; gap: 6px; padding: 4px 0 8px !important; background: none !important; border: 0 !important;
+    }
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #top .sep, body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #top .spacer { display: none !important; }
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #top .brand { width: 100%; }
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #left,
+    body[data-kal44="cherry-bench"].kal44-open #kal44Sheet #right {
+      display: block !important; overflow: visible !important; padding: 8px 0 !important; border: 0 !important; border-top: 1px solid var(--line) !important;
+    }
+    body[data-kal44="cherry-bench"] #kal44Sheet button { min-height: 34px; }
+    body[data-kal44="cherry-bench"] #badge { max-width: 70vw; }
+
+    /* ---------- Legacy Robot ---------- */
+    body[data-kal44="robot"] #title { display: none !important; }
+    body[data-kal44="robot"] #ui, body[data-kal44="robot"] #ro { display: none !important; }
+    body[data-kal44="robot"].kal44-open #ui {
+      display: block !important; top: calc(54px + env(safe-area-inset-top, 0px)) !important; left: 8px !important; right: 8px !important;
+      width: auto !important; max-height: 56dvh; overflow-y: auto; z-index: 70;
+    }
+    body[data-kal44="robot"].kal44-open #ui button { min-height: 34px; }
+    body[data-kal44="robot"].kal44-open #ro {
+      display: block !important; left: 8px !important; right: 8px !important; width: auto !important;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; font-size: 10px !important; overflow-x: auto; z-index: 70;
+    }
+  }
+
+  /* ---------- Desktop: optional collapse ---------- */
+  @media (min-width: 901px) {
+    .kal44-close { display: none !important; }
+    body[data-kal44="modal"].kal44-desk-closed header .controls { visibility: hidden; }
+    body[data-kal44="modal"].kal44-desk-closed footer { display: none !important; }
+    body[data-kal44="leg-bend"].kal44-desk-closed .hud { display: none !important; }
+    body[data-kal44="reactive"].kal44-desk-closed #drawer { display: none !important; }
+    body[data-kal44="pbr-conjoined"].kal44-desk-closed .drawer { display: none !important; }
+    body[data-kal44="cherry-bench"].kal44-desk-closed #left, body[data-kal44="cherry-bench"].kal44-desk-closed #right { display: none !important; }
+    body[data-kal44="cherry-bench"].kal44-desk-closed #app { grid-template-columns: 1fr !important; }
+    body[data-kal44="robot"].kal44-desk-closed #ui, body[data-kal44="robot"].kal44-desk-closed #ro { display: none !important; }
+    body[data-kal44="modal"] #kal44Toggle { top: 4px; height: 36px; }
+  }
+</style>
+<script id="kal44-mobile-hud-js">
+(() => {
+  const lab = (location.pathname.match(/4form-labs\/([a-z-]+)/) || [])[1] || '';
+  document.body.setAttribute('data-kal44', lab);
+  const mq = window.matchMedia('(max-width: 900px)');
+  const moved = []; // {el, ph}
+
+  const toggle = document.createElement('button');
+  toggle.id = 'kal44Toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'kal44-controls');
+  document.body.appendChild(toggle);
+
+  function makeClose() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'kal44-close';
+    b.textContent = '\u00d7 Close';
+    b.addEventListener('click', (e) => { e.stopPropagation(); setOpen(false); });
+    return b;
+  }
+
+  function moveInto(el, parent, before) {
+    if (!el || !parent || el._kal44ph) return;
+    const ph = document.createComment('kal44-home');
+    el.parentNode.insertBefore(ph, el);
+    el._kal44ph = ph;
+    el.classList.add('kal44-moved');
+    if (before) parent.insertBefore(el, before); else parent.appendChild(el);
+    moved.push(el);
+  }
+  function restoreAll() {
+    while (moved.length) {
+      const el = moved.pop();
+      if (el._kal44ph && el._kal44ph.parentNode) {
+        el._kal44ph.parentNode.insertBefore(el, el._kal44ph);
+        el._kal44ph.remove();
+      }
+      el._kal44ph = null;
+      el.classList.remove('kal44-moved');
+    }
+  }
+
+  // Where the Close button and tucked telemetry live, per lab.
+  function setupMobile() {
+    const $ = (s) => document.querySelector(s);
+    if (lab === 'modal') {
+      const c = $('header .controls');
+      if (c && !c.querySelector('.kal44-close')) c.insertBefore(makeClose(), c.firstChild);
+    } else if (lab === 'leg-bend') {
+      const hud = $('.hud');
+      if (hud && !hud.querySelector('.kal44-close')) hud.insertBefore(makeClose(), hud.firstChild);
+      moveInto($('.topbar .live-stats'), hud, hud.querySelector('.kal44-close').nextSibling);
+      const ls = $('.hud .live-stats'); if (ls) ls.style.display = 'flex';
+    } else if (lab === 'reactive') {
+      const d = $('#drawer');
+      if (d && !d.querySelector('.kal44-close')) d.insertBefore(makeClose(), d.firstChild);
+      const body = d && d.querySelector('.body');
+      moveInto($('#tele'), d, body);
+      if (body) moveInto($('#minimapWrap'), body);
+    } else if (lab === 'pbr-conjoined') {
+      const d = $('#drawer');
+      if (d && !d.querySelector('.kal44-close')) d.insertBefore(makeClose(), d.firstChild);
+      const body = d && d.querySelector('.drawer-body');
+      moveInto($('.hud-top'), d, body);
+      if (body) moveInto($('.hint-bar'), body);
+    } else if (lab === 'cherry-bench') {
+      let sheet = $('#kal44Sheet');
+      if (!sheet) {
+        sheet = document.createElement('div');
+        sheet.id = 'kal44Sheet';
+        document.body.appendChild(sheet);
+        sheet.appendChild(makeClose());
+      }
+      moveInto($('#top'), sheet);
+      moveInto($('#left'), sheet);
+      moveInto($('#right'), sheet);
+    } else if (lab === 'robot') {
+      const ui = $('#ui');
+      if (ui && !ui.querySelector('.kal44-close')) ui.insertBefore(makeClose(), ui.firstChild);
+    }
+  }
+
+  let mobileOpen = false;
+  let deskClosed = false;
+
+  function setReactiveDrawer(open) {
+    const api = window.__HARBOR__;
+    if (api && typeof api.toggleControls === 'function') { try { api.toggleControls(open); return; } catch (_) {} }
+    const d = document.getElementById('drawer');
+    if (d) d.classList.toggle('collapsed', !open);
+  }
+
+  function sync() {
+    const mobile = mq.matches;
+    document.body.classList.toggle('kal44-open', mobile && mobileOpen);
+    document.body.classList.toggle('labs-hud-open', mobile && mobileOpen);
+    document.body.classList.toggle('kal44-desk-closed', !mobile && deskClosed);
+    const open = mobile ? mobileOpen : !deskClosed;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '\u2715 Close' : '\u2699 Controls';
+    toggle.setAttribute('aria-label', open ? 'Close controls' : 'Open controls');
+  }
+
+  function setOpen(open) {
+    if (mq.matches) {
+      mobileOpen = open;
+      if (lab === 'reactive') setReactiveDrawer(open);
+      if (lab === 'pbr-conjoined') { const d = document.getElementById('drawer'); if (d) d.classList.toggle('collapsed', !open); }
+    } else {
+      deskClosed = !open;
+      if (lab === 'reactive') setReactiveDrawer(open);
+    }
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  toggle.addEventListener('click', () => {
+    const open = mq.matches ? mobileOpen : !deskClosed;
+    setOpen(!open);
+  });
+
+  function applyMode() {
+    if (mq.matches) {
+      setupMobile();
+      mobileOpen = false; // always start collapsed on narrow viewports
+      if (lab === 'reactive') setReactiveDrawer(false);
+      if (lab === 'pbr-conjoined') { const d = document.getElementById('drawer'); if (d) d.classList.add('collapsed'); }
+    } else {
+      restoreAll();
+      document.querySelectorAll('.kal44-close').forEach((b) => b.remove());
+      const sheet = document.getElementById('kal44Sheet');
+      if (sheet && !sheet.children.length) sheet.remove();
+    }
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  if (mq.addEventListener) mq.addEventListener('change', applyMode); else mq.addListener(applyMode);
+  applyMode();
+  window.__kal44 = { isMobile: () => mq.matches, open: () => setOpen(true), close: () => setOpen(false) };
+})();
+</script>
+<!-- kal44 mobile HUD end -->
 </body>
 </html>
