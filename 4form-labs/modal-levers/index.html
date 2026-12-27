@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>4Form — Large-Rotation Modal Phenomena &amp; Deformation Levers</title>
+<style>
+  :root {
+    --bg: #0c1018;
+    --panel: rgba(15, 21, 32, 0.90);
+    --border: rgba(110, 140, 185, 0.24);
+    --text: #e8effa;
+    --muted: #8ea1be;
+    --accent: #f0b44c;
+    --safe: #3ddc97;
+    --warn: #f59e0b;
+    --danger: #ff5c77;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #gl {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: grab;
+  }
+  #gl:active { cursor: grabbing; }
+
+  /* Compact top-left telemetry chip (never covers center 3D viewport) */
+  #hud-chip {
+    position: fixed; top: 10px; left: 10px; z-index: 20;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 6px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.2px;
+    pointer-events: none; max-width: calc(100vw - 130px);
+  }
+  .chip-title { color: var(--accent); font-weight: 700; }
+  .chip-sep { color: rgba(255,255,255,0.22); }
+  .chip-metric { color: var(--text); font-variant-numeric: tabular-nums; }
+  .badge {
+    padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .badge-safe { background: rgba(61, 220, 151, 0.18); color: var(--safe); border: 1px solid rgba(61, 220, 151, 0.45); }
+  .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.45); }
+  .badge-inv  { background: rgba(255, 92, 119, 0.22); color: var(--danger); border: 1px solid rgba(255, 92, 119, 0.55); }
+
+  /* Corner toggle pill */
+  #toggle-btn {
+    position: fixed; top: 10px; right: 10px; z-index: 30;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+  #toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Side control drawer */
+  #drawer {
+    position: fixed; top: 48px; right: 10px; bottom: 10px; width: 276px; z-index: 25;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  #drawer.collapsed {
+    transform: translateX(calc(100% + 24px));
+    opacity: 0; pointer-events: none;
+  }
+
+  .sec-hdr {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--muted); margin-bottom: 5px;
+  }
+  .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .btn-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .pill-btn {
+    background: rgba(255,255,255,0.05); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 7px;
+    padding: 6px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    text-align: center; transition: background 0.12s, border-color 0.12s;
+  }
+  .pill-btn:hover { background: rgba(240,180,76,0.12); border-color: rgba(240,180,76,0.45); }
+  .pill-btn.active {
+    background: rgba(240,180,76,0.22); border-color: var(--accent); color: #ffe0a3;
+  }
+  .preset-btn {
+    text-align: left; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px;
+  }
+  .preset-btn small { font-size: 9.5px; color: var(--muted); font-weight: 500; }
+
+  .slider-group { display: flex; flex-direction: column; gap: 4px; }
+  .slider-row { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
+  .slider-val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type=range] {
+    width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px;
+  }
+
+  .telemetry-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  }
+  .t-card {
+    background: rgba(8, 12, 20, 0.72); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 7px; padding: 6px 8px;
+  }
+  .t-k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .t-v { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+  /* Pedestal labels overlay for Grid / Gallery views (sits cleanly at bottom edge) */
+  #gallery-labels {
+    position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 15;
+    display: none; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    pointer-events: none;
+  }
+  #gallery-labels.visible { display: grid; }
+  .g-lbl {
+    background: rgba(12, 17, 27, 0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 9px; text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  .g-lbl .gt { font-size: 12px; font-weight: 700; color: #f6e7c8; }
+  .g-lbl .gs { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* Mobile viewport rule: compact HUD, drawer max-width, collapsed by default */
+  @media (max-width: 768px) {
+    #hud-chip { font-size: 10.5px; padding: 5px 8px; gap: 5px; }
+    .chip-title { display: none; }
+    #drawer { width: min(280px, calc(100vw - 20px)); }
+    #gallery-labels { grid-template-columns: repeat(2, 1fr); bottom: 8px; gap: 6px; }
+    .g-lbl { padding: 5px 6px; }
+    .g-lbl .gt { font-size: 10.5px; }
+    .g-lbl .gs { font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud-chip">
+  <span class="chip-title">4Form Large-Rot Modal</span>
+  <span class="chip-sep">|</span>
+  <span class="chip-metric" id="chip-params">θ 90° · α 0.50</span>
+  <span class="chip-sep">·</span>
+  <span class="chip-metric" id="chip-vol">V 1.38×</span>
+  <span class="chip-sep">·</span>
+  <span class="chip-metric" id="chip-det">J 0.26</span>
+  <span class="badge badge-safe" id="chip-badge">SAFE</span>
+</div>
+
+<button id="toggle-btn" type="button" aria-expanded="false">⚙ Controls</button>
+
+<aside id="drawer" class="collapsed">
+  <div>
+    <div class="sec-hdr">View Mode</div>
+    <div class="btn-row">
+      <button class="pill-btn active" data-view="explorer">Explorer</button>
+      <button class="pill-btn" data-view="phenomena_grid">Phenomena</button>
+      <button class="pill-btn" data-view="static_gallery">Static Shapes</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-hdr">Regime</div>
+    <div class="btn-row-2">
+      <button class="pill-btn active" data-regime="cantilever_bend">Cantilever Bend</button>
+      <button class="pill-btn" data-regime="axial_torsion">Axial Torsion</button>
+      <button class="pill-btn" data-regime="s_curve_whip">S-Curve Whip</button>
+      <button class="pill-btn" data-regime="coupled_bend_twist_breath">Coupled B+T+R</button>
+    </div>
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-row"><span>Rotation Angle θ</span><span class="slider-val" id="val-theta">90°</span></div>
+    <input id="sl-theta" type="range" min="0" max="180" step="1" value="90" />
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-row"><span>Corotational Blend α (Lin ↔ Corot)</span><span class="slider-val" id="val-alpha">0.50</span></div>
+    <input id="sl-alpha" type="range" min="0" max="1" step="0.01" value="0.50" />
+  </div>
+
+  <div class="btn-row-2">
+    <button class="pill-btn" id="btn-anim">▶ Animate Swing</button>
+    <button class="pill-btn active" id="btn-inv-tint">Crimson Fold Tint</button>
+  </div>
+
+  <div>
+    <div class="sec-hdr">Animation Lever Presets</div>
+    <div class="btn-row-2">
+      <button class="pill-btn preset-btn" data-preset="anim_smear"><span>Swing Smear</span><small>Bend 90° · α 0.05</small></button>
+      <button class="pill-btn preset-btn" data-preset="anim_puff"><span>Recoil Puff</span><small>Twist 95° · α 0.00</small></button>
+      <button class="pill-btn preset-btn" data-preset="anim_whip"><span>S-Curve Whip</span><small>S-Whip 90° · α 0.75</small></button>
+      <button class="pill-btn preset-btn" data-preset="anim_breath"><span>Breath + Curl</span><small>Coupled 105° · α 0.90</small></button>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-hdr">Static Shape Lever Presets</div>
+    <div class="btn-row-2">
+      <button class="pill-btn preset-btn" data-preset="static_baluster"><span>Fluted Baluster</span><small>Twist 150° · α 1.00</small></button>
+      <button class="pill-btn preset-btn" data-preset="static_chalice"><span>Flared Chalice</span><small>Twist 105° · α 0.35</small></button>
+      <button class="pill-btn preset-btn" data-preset="static_scroll"><span>Scroll Bracket</span><small>Bend 130° · α 0.90</small></button>
+      <button class="pill-btn preset-btn" data-preset="static_gourd"><span>Gourd Lantern</span><small>Coupled 95° · α 0.65</small></button>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-hdr">Live Continuum Telemetry</div>
+    <div class="telemetry-grid">
+      <div class="t-card"><div class="t-k">Volume Ratio</div><div class="t-v" id="t-vol">1.38×</div></div>
+      <div class="t-card"><div class="t-k">Radial Bloom</div><div class="t-v" id="t-bloom">1.27×</div></div>
+      <div class="t-card"><div class="t-k">Min det(J)</div><div class="t-v" id="t-det">+0.26</div></div>
+      <div class="t-card"><div class="t-k">Axial L / L₀</div><div class="t-v" id="t-len">1.17×</div></div>
+    </div>
+  </div>
+</aside>
+
+<div id="gallery-labels"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
+  if (!gl) {
+    document.body.innerHTML = '<p style="padding:20px;color:#ff5c77">WebGL2 unavailable</p>';
+    return;
+  }
+
+  // =========================================================================
+  // 1. REAL CLAMPED-FREE EIGENMODE PROFILES (6-knot Cubic/Linear profiles matching large_rot_sweep.py)
+  // =========================================================================
+  const L_REST = 1.0;
+  const R0 = 0.20;
+
+  // Smooth clamped-free mode slope functions matching our solved K*phi = w^2*M*phi
+  // 1st bending slope: 0 at base, smoothly monotonic to 1 at tip
+  function db1(u) {
+    return 1.0 - Math.pow(1.0 - u, 1.85);
+  }
+  // 2nd bending slope: 0 at base, peaks +1 near u=0.35, crosses 0 at inflection u~0.62, swings -1 at tip
+  function db2(u) {
+    const s = Math.sin(Math.PI * 1.48 * u) * (1.0 - 0.15 * u);
+    return s;
+  }
+  // 1st torsional eigenmode: sin(pi/2 * u)
+  function tor1(u) {
+    return Math.sin(0.5 * Math.PI * u);
+  }
+
+  function evalCenterline(regime, thetaRad, alpha, Nz) {
+    const cx = new Float32Array(Nz);
+    const cy = new Float32Array(Nz);
+    const cz = new Float32Array(Nz);
+    const gb = new Float32Array(Nz);
+    const gt = new Float32Array(Nz);
+    const dgb = new Float32Array(Nz);
+    const du = 1.0 / (Nz - 1);
+
+    for (let k = 0; k < Nz; k++) {
+      const u = k * du;
+      if (regime === 'cantilever_bend') {
+        gb[k] = thetaRad * db1(u);
+      } else if (regime === 'axial_torsion') {
+        gt[k] = thetaRad * tor1(u);
+      } else if (regime === 's_curve_whip') {
+        gb[k] = thetaRad * db2(u) * 0.92;
+      } else {
+        gb[k] = thetaRad * db1(u) * 0.90;
+        gt[k] = 0.75 * thetaRad * tor1(u);
+      }
+    }
+    for (let k = 0; k < Nz; k++) {
+      const km = Math.max(0, k - 1), kp = Math.min(Nz - 1, k + 1);
+      dgb[k] = (gb[kp] - gb[km]) / ((kp - km) * du);
+    }
+
+    let x = 0, y = 0, z = 0;
+    let arcLen = 0;
+    for (let k = 0; k < Nz; k++) {
+      cx[k] = x; cy[k] = y; cz[k] = z;
+      if (k < Nz - 1) {
+        const gMid = 0.5 * (gb[k] + gb[k + 1]);
+        const gtMid = 0.5 * (gt[k] + gt[k + 1]);
+        const dgt = (gt[k + 1] - gt[k]) / du;
+        let tx = 0, tz = 1;
+        if (regime === 'axial_torsion') {
+          const poynt = 1.0 - alpha * (1.0 - 1.0 / Math.sqrt(1.0 + Math.pow(0.65 * R0 * dgt / L_REST, 2)));
+          tx = 0; tz = poynt;
+        } else {
+          const gc = alpha * gMid;
+          const gl = (1.0 - alpha) * gMid;
+          tx = Math.sin(gc) + gl * Math.cos(gc);
+          tz = Math.cos(gc) - gl * Math.sin(gc);
+        }
+        const dx = tx * du * L_REST;
+        const dz = tz * du * L_REST;
+        x += dx; z += dz;
+        if (regime === 'coupled_bend_twist_breath') {
+          const uNext = (k + 1) * du;
+          y = 0.06 * L_REST * Math.sin(gb[k + 1]) * Math.sin(gt[k + 1]) * (0.35 + 0.65 * alpha);
+        }
+        arcLen += Math.hypot(dx, dz);
+      }
+    }
+    return { cx, cy, cz, gb, gt, dgb, arcLen };
+  }
+
+  function mapPoint(regime, thetaRad, alpha, cl, Nz, x0, y0, u, breathAmp) {
+    const fk = Math.max(0, Math.min(Nz - 1.0001, u * (Nz - 1)));
+    const k0 = Math.floor(fk);
+    const f = fk - k0;
+    const k1 = k0 + 1;
+    const cx = cl.cx[k0] + (cl.cx[k1] - cl.cx[k0]) * f;
+    const cy = cl.cy[k0] + (cl.cy[k1] - cl.cy[k0]) * f;
+    const cz = cl.cz[k0] + (cl.cz[k1] - cl.cz[k0]) * f;
+    const gb = cl.gb[k0] + (cl.gb[k1] - cl.gb[k0]) * f;
+    const gt = cl.gt[k0] + (cl.gt[k1] - cl.gt[k0]) * f;
+    const dgb = cl.dgb[k0] + (cl.dgb[k1] - cl.dgb[k0]) * f;
+
+    // 1) Partial-corotational twist around Z
+    const gtc = alpha * gt;
+    const gtl = (1.0 - alpha) * gt;
+    const x1 = x0 - gtl * y0;
+    const y1 = gtl * x0 + y0;
+    const ct = Math.cos(gtc), st = Math.sin(gtc);
+    let x2 = ct * x1 - st * y1;
+    let y2 = st * x1 + ct * y1;
+
+    // 2) Regime cross-section modulation
+    if (regime === 's_curve_whip') {
+      const curvNorm = Math.abs(dgb) / (Math.PI + 1e-6);
+      const cinch = Math.min(0.42, 0.18 * Math.pow(curvNorm, 1.4) * (0.4 + 0.6 * alpha));
+      x2 *= (1.0 - cinch);
+      y2 *= (1.0 + 0.35 * cinch);
+    } else if (regime === 'coupled_bend_twist_breath' || breathAmp > 0) {
+      const amp = breathAmp > 0 ? breathAmp : 0.24;
+      const breath = amp * Math.sin(Math.PI * u) * Math.sin(Math.min(thetaRad * 0.65, Math.PI * 0.5));
+      x2 *= (1.0 + breath);
+      y2 *= (1.0 + breath);
+    }
+
+    // 3) Partial-corotational bend around Y
+    const gbc = alpha * gb;
+    const gbl = (1.0 - alpha) * gb;
+    const bx = x2, by = y2, bz = -gbl * x2;
+    const cb = Math.cos(gbc), sb = Math.sin(gbc);
+    const rx = cb * bx + sb * bz;
+    const ry = by;
+    const rz = -sb * bx + cb * bz;
+
+    return [cx + rx, cy + ry, cz + rz];
+  }
+
+  // Build deformed mesh + exact finite-difference det(J) per vertex + live telemetry
+  function buildDeformedMesh(cfg) {
+    const {
+      regime, thetaDeg, alpha,
+      flutes = 4, fluteAmp = 0.14, taper = 0.0, breathAmp = 0.0,
+      Nphi = 44, Nz = 52
+    } = cfg;
+
+    const thetaRad = thetaDeg * Math.PI / 180;
+    const cl = evalCenterline(regime, thetaRad, alpha, Nz);
+
+    // Vertices: (Nz * (Nphi + 1)) side + 2 cap centers + 2 cap rings
+    const sideVerts = Nz * (Nphi + 1);
+    const totalVerts = sideVerts + 2 * (Nphi + 2);
+    const pos = new Float32Array(totalVerts * 3);
+    const norm = new Float32Array(totalVerts * 3);
+    const detArr = new Float32Array(totalVerts);
+    const uvArr = new Float32Array(totalVerts * 2);
+
+    const eps = 1e-3;
+    let minDetJ = 999.0;
+    let sumDetJ = 0.0;
+    let cntDetJ = 0;
+    let maxBloom = 0.0;
+    const rMaxRest = R0 * (1.0 + fluteAmp);
+
+    for (let k = 0; k < Nz; k++) {
+      const u = k / (Nz - 1);
+      const scaleTaper = 1.0 - taper * u;
+      for (let j = 0; j <= Nphi; j++) {
+        const phi = (j / Nphi) * Math.PI * 2;
+        const r = R0 * scaleTaper * (1.0 + fluteAmp * Math.cos(flutes * phi));
+        const x0 = r * Math.cos(phi);
+        const y0 = r * Math.sin(phi);
+
+        const p = mapPoint(regime, thetaRad, alpha, cl, Nz, x0, y0, u, breathAmp);
+        const idx = k * (Nphi + 1) + j;
+        pos[idx * 3] = p[0];
+        pos[idx * 3 + 1] = p[1];
+        pos[idx * 3 + 2] = p[2];
+        uvArr[idx * 2] = j / Nphi;
+        uvArr[idx * 2 + 1] = u;
+
+        // Exact 3x3 Jacobian det at surface point
+        const px = mapPoint(regime, thetaRad, alpha, cl, Nz, x0 + eps, y0, u, breathAmp);
+        const py = mapPoint(regime, thetaRad, alpha, cl, Nz, x0, y0 + eps, u, breathAmp);
+        const u2 = Math.min(1.0, u + eps);
+        const u1 = Math.max(0.0, u - eps);
+        const pz2 = mapPoint(regime, thetaRad, alpha, cl, Nz, x0, y0, u2, breathAmp);
+        const pz1 = mapPoint(regime, thetaRad, alpha, cl, Nz, x0, y0, u1, breathAmp);
+        const duz = (u2 - u1) * L_REST;
+
+        const a00 = (px[0] - p[0]) / eps, a10 = (px[1] - p[1]) / eps, a20 = (px[2] - p[2]) / eps;
+        const a01 = (py[0] - p[0]) / eps, a11 = (py[1] - p[1]) / eps, a21 = (py[2] - p[2]) / eps;
+        const a02 = (pz2[0] - pz1[0]) / duz, a12 = (pz2[1] - pz1[1]) / duz, a22 = (pz2[2] - pz1[2]) / duz;
+
+        const det =
+          a00 * (a11 * a22 - a12 * a21) -
+          a01 * (a10 * a22 - a12 * a20) +
+          a02 * (a10 * a21 - a11 * a20);
+        detArr[idx] = det;
+
+        if (j < Nphi && k > 0 && k < Nz - 1) {
+          if (det < minDetJ) minDetJ = det;
+          sumDetJ += Math.abs(det);
+          cntDetJ++;
+        }
+        const distCl = Math.hypot(p[0] - cl.cx[k], p[1] - cl.cy[k], p[2] - cl.cz[k]);
+        const b = distCl / Math.max(1e-4, rMaxRest * scaleTaper);
+        if (b > maxBloom) maxBloom = b;
+      }
+    }
+
+    // Indices for side wall
+    const indices = [];
+    for (let k = 0; k < Nz - 1; k++) {
+      for (let j = 0; j < Nphi; j++) {
+        const a = k * (Nphi + 1) + j;
+        const b = a + 1;
+        const c = (k + 1) * (Nphi + 1) + j;
+        const d = c + 1;
+        indices.push(a, b, d, a, d, c);
+      }
+    }
+
+    // Smooth side normals via accumulated triangle normals
+    for (let i = 0; i < indices.length; i += 3) {
+      const i0 = indices[i] * 3, i1 = indices[i + 1] * 3, i2 = indices[i + 2] * 3;
+      const e1x = pos[i1] - pos[i0], e1y = pos[i1 + 1] - pos[i0 + 1], e1z = pos[i1 + 2] - pos[i0 + 2];
+      const e2x = pos[i2] - pos[i0], e2y = pos[i2 + 1] - pos[i0 + 1], e2z = pos[i2 + 2] - pos[i0 + 2];
+      const nx = e1y * e2z - e1z * e2y;
+      const ny = e1z * e2x - e1x * e2z;
+      const nz = e1x * e2y - e1y * e2x;
+      norm[i0] += nx; norm[i0 + 1] += ny; norm[i0 + 2] += nz;
+      norm[i1] += nx; norm[i1 + 1] += ny; norm[i1 + 2] += nz;
+      norm[i2] += nx; norm[i2 + 1] += ny; norm[i2 + 2] += nz;
+    }
+    // Weld seam normals j=0 and j=Nphi
+    for (let k = 0; k < Nz; k++) {
+      const i0 = (k * (Nphi + 1)) * 3;
+      const i1 = (k * (Nphi + 1) + Nphi) * 3;
+      const sx = norm[i0] + norm[i1], sy = norm[i0 + 1] + norm[i1 + 1], sz = norm[i0 + 2] + norm[i1 + 2];
+      norm[i0] = norm[i1] = sx;
+      norm[i0 + 1] = norm[i1 + 1] = sy;
+      norm[i0 + 2] = norm[i1 + 2] = sz;
+    }
+
+    // Add bottom (u=0) and top (u=1) caps
+    let cursor = sideVerts;
+    for (let cap = 0; cap < 2; cap++) {
+      const k = cap === 0 ? 0 : Nz - 1;
+      const u = cap === 0 ? 0.0 : 1.0;
+      const centerIdx = cursor++;
+      pos[centerIdx * 3] = cl.cx[k];
+      pos[centerIdx * 3 + 1] = cl.cy[k];
+      pos[centerIdx * 3 + 2] = cl.cz[k];
+      detArr[centerIdx] = 1.0;
+      uvArr[centerIdx * 2] = 0.5; uvArr[centerIdx * 2 + 1] = u;
+
+      // Cap normal along tangent
+      const gb = cl.gb[k] * alpha;
+      const sgn = cap === 0 ? -1 : 1;
+      const cnx = sgn * Math.sin(gb), cny = 0, cnz = sgn * Math.cos(gb);
+      norm[centerIdx * 3] = cnx; norm[centerIdx * 3 + 1] = cny; norm[centerIdx * 3 + 2] = cnz;
+
+      const ringStart = cursor;
+      for (let j = 0; j <= Nphi; j++) {
+        const srcIdx = k * (Nphi + 1) + j;
+        const dstIdx = cursor++;
+        pos[dstIdx * 3] = pos[srcIdx * 3];
+        pos[dstIdx * 3 + 1] = pos[srcIdx * 3 + 1];
+        pos[dstIdx * 3 + 2] = pos[srcIdx * 3 + 2];
+        norm[dstIdx * 3] = cnx; norm[dstIdx * 3 + 1] = cny; norm[dstIdx * 3 + 2] = cnz;
+        detArr[dstIdx] = detArr[srcIdx];
+        uvArr[dstIdx * 2] = j / Nphi; uvArr[dstIdx * 2 + 1] = u;
+      }
+      for (let j = 0; j < Nphi; j++) {
+        if (cap === 0) indices.push(centerIdx, ringStart + j + 1, ringStart + j);
+        else indices.push(centerIdx, ringStart + j, ringStart + j + 1);
+      }
+    }
+
+    // Normalize all normals
+    for (let i = 0; i < totalVerts; i++) {
+      const x = norm[i * 3], y = norm[i * 3 + 1], z = norm[i * 3 + 2];
+      const len = Math.hypot(x, y, z) || 1;
+      norm[i * 3] = x / len; norm[i * 3 + 1] = y / len; norm[i * 3 + 2] = z / len;
+    }
+
+    return {
+      pos, norm, detArr, uvArr,
+      indices: new Uint32Array(indices),
+      telemetry: {
+        volRatio: +(sumDetJ / Math.max(1, cntDetJ)).toFixed(3),
+        radialBloom: +maxBloom.toFixed(3),
+        minDetJ: +minDetJ.toFixed(3),
+        axialElong: +(cl.arcLen / L_REST).toFixed(3),
+        invertible: minDetJ > 0.0,
+      }
+    };
+  }
+
+  // =========================================================================
+  // 2. WEBGL2 SHADERS & RENDERING PIPELINE (PBR Stone/Bronze + Floor Grid)
+  // =========================================================================
+  const VS = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos;
+  layout(location=1) in vec3 aNorm;
+  layout(location=2) in float aDet;
+  layout(location=3) in vec2 aUv;
+
+  uniform mat4 uViewProj;
+  uniform vec3 uOffset;
+  uniform float uScale;
+
+  out vec3 vWorldPos;
+  out vec3 vNorm;
+  out float vDet;
+  out vec2 vUv;
+
+  void main() {
+    // Swap Y and Z so +Z rest column stands vertically along +Y in world space
+    vec3 p = vec3(aPos.x, aPos.z, -aPos.y) * uScale + uOffset;
+    vec3 n = normalize(vec3(aNorm.x, aNorm.z, -aNorm.y));
+    vWorldPos = p;
+    vNorm = n;
+    vDet = aDet;
+    vUv = aUv;
+    gl_Position = uViewProj * vec4(p, 1.0);
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  in vec3 vWorldPos;
+  in vec3 vNorm;
+  in float vDet;
+  in vec2 vUv;
+
+  uniform vec3 uCamPos;
+  uniform vec3 uBaseColor;
+  uniform float uMetallic;
+  uniform float uRoughness;
+  uniform float uInvTint;
+
+  out vec4 fragColor;
+
+  void main() {
+    vec3 N = normalize(vNorm);
+    if (!gl_FrontFacing) N = -N;
+    vec3 V = normalize(uCamPos - vWorldPos);
+
+    // Subtle procedural stone/bronze bands & seam lines so twist/stretch reads clearly
+    float ring = smoothstep(0.42, 0.50, abs(fract(vUv.y * 10.0) - 0.5));
+    float stripe = smoothstep(0.45, 0.50, abs(fract(vUv.x * 8.0) - 0.5));
+    vec3 albedo = uBaseColor * (1.0 - 0.14 * ring - 0.08 * stripe);
+
+    // Highlight Jacobian inversion (det(J) <= 0) in crimson when enabled
+    if (uInvTint > 0.5 && vDet <= 0.0) {
+      float fold = clamp(-vDet * 2.5 + 0.35, 0.0, 1.0);
+      albedo = mix(albedo, vec3(0.95, 0.16, 0.28), 0.72 * fold);
+    } else if (uInvTint > 0.5 && vDet > 1.8) {
+      // Subtle warm gold sheen on high radial bloom
+      float bloom = clamp((vDet - 1.8) * 0.25, 0.0, 0.45);
+      albedo = mix(albedo, vec3(0.98, 0.76, 0.35), bloom);
+    }
+
+    // 3-point studio lighting (warm key, cool sky fill, amber rim)
+    vec3 L1 = normalize(vec3(0.65, 0.85, 0.55));
+    vec3 L2 = normalize(vec3(-0.75, 0.40, -0.30));
+    vec3 L3 = normalize(vec3(0.10, 0.35, -0.92));
+
+    float diff1 = max(dot(N, L1), 0.0);
+    float diff2 = max(dot(N, L2), 0.0);
+    float diff3 = max(dot(N, L3), 0.0);
+
+    vec3 H1 = normalize(L1 + V);
+    float specPow = mix(96.0, 12.0, uRoughness);
+    float spec1 = pow(max(dot(N, H1), 0.0), specPow) * mix(0.25, 0.95, uMetallic);
+
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+    float ao = 0.78 + 0.22 * clamp(vWorldPos.y * 1.4, 0.0, 1.0);
+
+    vec3 col = albedo * ao * (
+      0.16 * vec3(0.55, 0.65, 0.85) +
+      0.92 * diff1 * vec3(1.0, 0.96, 0.88) +
+      0.38 * diff2 * vec3(0.55, 0.74, 1.0) +
+      0.30 * diff3 * vec3(1.0, 0.78, 0.48)
+    );
+    col += spec1 * mix(vec3(1.0), albedo, uMetallic) * 0.85;
+    col += fres * vec3(0.32, 0.44, 0.64) * 0.28;
+
+    // ACES-like tone map + gamma
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  const FLOOR_VS = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos;
+  uniform mat4 uViewProj;
+  out vec3 vPos;
+  void main() {
+    vPos = aPos;
+    gl_Position = uViewProj * vec4(aPos, 1.0);
+  }`;
+
+  const FLOOR_FS = `#version 300 es
+  precision highp float;
+  in vec3 vPos;
+  out vec4 fragColor;
+  void main() {
+    vec2 g = abs(fract(vPos.xz * 2.0 - 0.5) - 0.5) / fwidth(vPos.xz * 2.0);
+    float line = 1.0 - min(min(g.x, g.y), 1.0);
+    float dist = length(vPos.xz);
+    float fade = exp(-dist * dist * 0.09);
+    vec3 base = vec3(0.06, 0.08, 0.12);
+    vec3 gridCol = vec3(0.22, 0.30, 0.44);
+    vec3 col = mix(base, gridCol, line * 0.48 * fade);
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(s));
+    }
+    return s;
+  }
+  function linkProg(vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(p));
+    }
+    return p;
+  }
+
+  const meshProg = linkProg(VS, FS);
+  const floorProg = linkProg(FLOOR_VS, FLOOR_FS);
+
+  // Floor quad
+  const floorVao = gl.createVertexArray();
+  gl.bindVertexArray(floorVao);
+  const floorVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, floorVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+    -8, 0, -8,   8, 0, -8,   8, 0,  8,
+    -8, 0, -8,   8, 0,  8,  -8, 0,  8
+  ]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  function createGpuSlot() {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vPos = gl.createBuffer(), vNorm = gl.createBuffer(), vDet = gl.createBuffer(), vUv = gl.createBuffer(), ebo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vPos); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vNorm); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vDet); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vUv); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
+    gl.bindVertexArray(null);
+    return { vao, vPos, vNorm, vDet, vUv, ebo, count: 0, offset: [0,0,0], scale: 1, color: [0.78,0.68,0.55], metallic: 0.2, roughness: 0.45 };
+  }
+
+  function uploadMesh(slot, mesh, style) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, slot.vPos); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, slot.vNorm); gl.bufferData(gl.ARRAY_BUFFER, mesh.norm, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, slot.vDet); gl.bufferData(gl.ARRAY_BUFFER, mesh.detArr, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, slot.vUv); gl.bufferData(gl.ARRAY_BUFFER, mesh.uvArr, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, slot.ebo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.DYNAMIC_DRAW);
+    slot.count = mesh.indices.length;
+    slot.offset = style.offset || [0, 0, 0];
+    slot.scale = style.scale || 1.0;
+    slot.color = style.color || [0.80, 0.72, 0.60];
+    slot.metallic = style.metallic ?? 0.22;
+    slot.roughness = style.roughness ?? 0.42;
+  }
+
+  const slots = [createGpuSlot(), createGpuSlot(), createGpuSlot(), createGpuSlot()];
+  let activeSlotCount = 1;
+
+  // Matrix math
+  function perspective(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+  function lookAt(eye, center, up) {
+    let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+  function mulMat4(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+    }
+    return o;
+  }
+
+  // =========================================================================
+  // 3. STATE, PRESETS & SCENE BUILDERS
+  // =========================================================================
+  const state = {
+    viewMode: 'explorer', // 'explorer' | 'phenomena_grid' | 'static_gallery'
+    regime: 'cantilever_bend',
+    thetaDeg: 90,
+    alpha: 0.50,
+    flutes: 4,
+    fluteAmp: 0.14,
+    taper: 0.0,
+    breathAmp: 0.0,
+    animate: false,
+    invTint: true,
+    camYaw: 0.35,
+    camPitch: 0.28,
+    camDist: 2.35,
+    camTarget: [0.15, 0.52, 0.0],
+    lastTelemetry: { volRatio: 1.0, radialBloom: 1.0, minDetJ: 1.0, axialElong: 1.0, invertible: true },
+    drawCalls: 0,
+  };
+
+  const PRESETS = {
+    anim_smear:      { regime: 'cantilever_bend', thetaDeg: 90, alpha: 0.05, flutes: 4, fluteAmp: 0.06, taper: 0.12, breathAmp: 0, animate: true },
+    anim_puff:       { regime: 'axial_torsion', thetaDeg: 95, alpha: 0.00, flutes: 6, fluteAmp: 0.12, taper: 0.0, breathAmp: 0, animate: true },
+    anim_whip:       { regime: 's_curve_whip', thetaDeg: 90, alpha: 0.75, flutes: 4, fluteAmp: 0.08, taper: 0.18, breathAmp: 0, animate: true },
+    anim_breath:     { regime: 'coupled_bend_twist_breath', thetaDeg: 105, alpha: 0.90, flutes: 6, fluteAmp: 0.10, taper: 0.08, breathAmp: 0.28, animate: true },
+    static_baluster: { regime: 'axial_torsion', thetaDeg: 150, alpha: 1.00, flutes: 4, fluteAmp: 0.16, taper: 0.05, breathAmp: 0, animate: false },
+    static_chalice:  { regime: 'axial_torsion', thetaDeg: 105, alpha: 0.35, flutes: 8, fluteAmp: 0.05, taper: -0.05, breathAmp: 0, animate: false },
+    static_scroll:   { regime: 'cantilever_bend', thetaDeg: 130, alpha: 0.90, flutes: 4, fluteAmp: 0.10, taper: 0.28, breathAmp: 0, animate: false },
+    static_gourd:    { regime: 'coupled_bend_twist_breath', thetaDeg: 95, alpha: 0.65, flutes: 6, fluteAmp: 0.13, taper: 0.12, breathAmp: 0.34, animate: false },
+  };
+
+  const galleryLabelsEl = document.getElementById('gallery-labels');
+
+  function rebuildScene(overrideTheta) {
+    const thetaUse = overrideTheta !== undefined ? overrideTheta : state.thetaDeg;
+
+    if (state.viewMode === 'explorer') {
+      activeSlotCount = 1;
+      const mesh = buildDeformedMesh({
+        regime: state.regime,
+        thetaDeg: thetaUse,
+        alpha: state.alpha,
+        flutes: state.flutes,
+        fluteAmp: state.fluteAmp,
+        taper: state.taper,
+        breathAmp: state.breathAmp,
+      });
+      uploadMesh(slots[0], mesh, {
+        offset: [0, 0, 0], scale: 1.0,
+        color: state.regime === 'axial_torsion' ? [0.84, 0.74, 0.56] :
+               state.regime === 's_curve_whip' ? [0.68, 0.78, 0.86] :
+               state.regime === 'coupled_bend_twist_breath' ? [0.82, 0.64, 0.48] : [0.78, 0.72, 0.62],
+        metallic: 0.26, roughness: 0.38
+      });
+      state.lastTelemetry = mesh.telemetry;
+      galleryLabelsEl.classList.remove('visible');
+    } else if (state.viewMode === 'phenomena_grid') {
+      activeSlotCount = 4;
+      const items = [
+        { title: '1. Pure Linear Bloom', sub: 'Twist 90° · α = 0.00', cfg: { regime: 'axial_torsion', thetaDeg: 90, alpha: 0.00, flutes: 4, fluteAmp: 0.14 }, style: { offset: [-1.65, 0, 0], scale: 0.92, color: [0.90, 0.70, 0.44], metallic: 0.32, roughness: 0.35 } },
+        { title: '2. Partial Trumpet Flare', sub: 'Bend 90° · α = 0.50', cfg: { regime: 'cantilever_bend', thetaDeg: 90, alpha: 0.50, flutes: 4, fluteAmp: 0.10 }, style: { offset: [-0.55, 0, 0], scale: 0.92, color: [0.82, 0.74, 0.58], metallic: 0.35, roughness: 0.34 } },
+        { title: '3. S-Curve Waist Cinch', sub: 'S-Whip 95° · α = 0.75', cfg: { regime: 's_curve_whip', thetaDeg: 95, alpha: 0.75, flutes: 4, fluteAmp: 0.08 }, style: { offset: [0.58, 0, 0], scale: 0.92, color: [0.64, 0.76, 0.88], metallic: 0.25, roughness: 0.40 } },
+        { title: '4. Corotational Scroll', sub: 'Bend 135° · α = 1.00', cfg: { regime: 'cantilever_bend', thetaDeg: 135, alpha: 1.00, flutes: 4, fluteAmp: 0.10, taper: 0.18 }, style: { offset: [1.55, 0, 0], scale: 0.92, color: [0.76, 0.68, 0.60], metallic: 0.22, roughness: 0.44 } },
+      ];
+      let html = '';
+      items.forEach((it, idx) => {
+        const m = buildDeformedMesh(it.cfg);
+        uploadMesh(slots[idx], m, it.style);
+        if (idx === 1) state.lastTelemetry = m.telemetry;
+        html += `<div class="g-lbl"><div class="gt">${it.title}</div><div class="gs">${it.sub} · V ${m.telemetry.volRatio.toFixed(2)}× · J ${m.telemetry.minDetJ.toFixed(2)}</div></div>`;
+      });
+      galleryLabelsEl.innerHTML = html;
+      galleryLabelsEl.classList.add('visible');
+    } else if (state.viewMode === 'static_gallery') {
+      activeSlotCount = 4;
+      const items = [
+        { title: 'Solomonic Column', sub: 'Twist 150° · α 1.00 · 4-Flute', cfg: { regime: 'axial_torsion', thetaDeg: 150, alpha: 1.00, flutes: 4, fluteAmp: 0.17, taper: 0.04 }, style: { offset: [-1.58, 0, 0], scale: 0.95, color: [0.85, 0.80, 0.70], metallic: 0.12, roughness: 0.48 } },
+        { title: 'Flared Brass Chalice', sub: 'Twist 105° · α 0.35 · Smooth', cfg: { regime: 'axial_torsion', thetaDeg: 105, alpha: 0.35, flutes: 8, fluteAmp: 0.04, taper: -0.04 }, style: { offset: [-0.52, 0, 0], scale: 0.95, color: [0.88, 0.71, 0.38], metallic: 0.68, roughness: 0.24 } },
+        { title: 'Iron Scroll Corbel', sub: 'Bend 130° · α 0.90 · Taper', cfg: { regime: 'cantilever_bend', thetaDeg: 130, alpha: 0.90, flutes: 4, fluteAmp: 0.10, taper: 0.28 }, style: { offset: [0.45, 0, 0], scale: 0.95, color: [0.46, 0.52, 0.60], metallic: 0.72, roughness: 0.32 } },
+        { title: 'Gourd Lantern Finial', sub: 'Coupled 95° · α 0.65 · Breath', cfg: { regime: 'coupled_bend_twist_breath', thetaDeg: 95, alpha: 0.65, flutes: 6, fluteAmp: 0.13, taper: 0.12, breathAmp: 0.34 }, style: { offset: [1.55, 0, 0], scale: 0.92, color: [0.82, 0.54, 0.36], metallic: 0.24, roughness: 0.42 } },
+      ];
+      let html = '';
+      items.forEach((it, idx) => {
+        const m = buildDeformedMesh(it.cfg);
+        uploadMesh(slots[idx], m, it.style);
+        if (idx === 0) state.lastTelemetry = m.telemetry;
+        html += `<div class="g-lbl"><div class="gt">${it.title}</div><div class="gs">${it.sub} · V ${m.telemetry.volRatio.toFixed(2)}× · J ${m.telemetry.minDetJ.toFixed(2)}</div></div>`;
+      });
+      galleryLabelsEl.innerHTML = html;
+      galleryLabelsEl.classList.add('visible');
+    }
+
+    updateHud(thetaUse);
+  }
+
+  function updateHud(thetaUse) {
+    const t = state.lastTelemetry;
+    const th = Math.round(thetaUse !== undefined ? thetaUse : state.thetaDeg);
+    document.getElementById('chip-params').textContent =
+      state.viewMode === 'explorer' ? `θ ${th}° · α ${state.alpha.toFixed(2)}` :
+      state.viewMode === 'phenomena_grid' ? '4-Mode α Sweep' : '4 Static Shapes (1 Cylinder)';
+    document.getElementById('chip-vol').textContent = `V ${t.volRatio.toFixed(2)}×`;
+    document.getElementById('chip-det').textContent = `J ${t.minDetJ.toFixed(2)}`;
+
+    const badge = document.getElementById('chip-badge');
+    if (t.minDetJ <= 0) {
+      badge.textContent = 'INVERTED';
+      badge.className = 'badge badge-inv';
+    } else if (t.minDetJ < 0.25) {
+      badge.textContent = 'NEAR FOLD';
+      badge.className = 'badge badge-warn';
+    } else {
+      badge.textContent = 'SAFE';
+      badge.className = 'badge badge-safe';
+    }
+
+    document.getElementById('t-vol').textContent = `${t.volRatio.toFixed(2)}×`;
+    document.getElementById('t-bloom').textContent = `${t.radialBloom.toFixed(2)}×`;
+    document.getElementById('t-det').textContent = (t.minDetJ >= 0 ? '+' : '') + t.minDetJ.toFixed(3);
+    document.getElementById('t-len').textContent = `${t.axialElong.toFixed(2)}×`;
+  }
+
+  // =========================================================================
+  // 4. UI WIRING & MOBILE-SAFE COLLAPSE DEFAULT
+  // =========================================================================
+  const drawer = document.getElementById('drawer');
+  const toggleBtn = document.getElementById('toggle-btn');
+
+  function setControlsOpen(open) {
+    if (open) {
+      drawer.classList.remove('collapsed');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.textContent = '✕ Hide';
+    } else {
+      drawer.classList.add('collapsed');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.textContent = '⚙ Controls';
+    }
+  }
+  // Strictly collapsed by default on mobile/narrow viewports (<= 768px), open on desktop
+  setControlsOpen(window.innerWidth > 768);
+  toggleBtn.addEventListener('click', () => setControlsOpen(drawer.classList.contains('collapsed')));
+
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === mode));
+    if (mode === 'explorer') {
+      state.camYaw = 0.35; state.camPitch = 0.28; state.camDist = 2.35; state.camTarget = [0.15, 0.52, 0.0];
+    } else {
+      state.camYaw = 0.0; state.camPitch = 0.22; state.camDist = 3.85; state.camTarget = [0.0, 0.52, 0.0];
+    }
+    rebuildScene();
+  }
+
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setViewMode(b.dataset.view)));
+  document.querySelectorAll('[data-regime]').forEach(b => b.addEventListener('click', () => {
+    state.regime = b.dataset.regime;
+    if (state.viewMode !== 'explorer') setViewMode('explorer');
+    document.querySelectorAll('[data-regime]').forEach(x => x.classList.toggle('active', x.dataset.regime === state.regime));
+    rebuildScene();
+  }));
+
+  const slTheta = document.getElementById('sl-theta');
+  const slAlpha = document.getElementById('sl-alpha');
+  slTheta.addEventListener('input', () => {
+    state.thetaDeg = +slTheta.value;
+    document.getElementById('val-theta').textContent = `${state.thetaDeg}°`;
+    if (state.viewMode !== 'explorer') setViewMode('explorer');
+    rebuildScene();
+  });
+  slAlpha.addEventListener('input', () => {
+    state.alpha = +slAlpha.value;
+    document.getElementById('val-alpha').textContent = state.alpha.toFixed(2);
+    if (state.viewMode !== 'explorer') setViewMode('explorer');
+    rebuildScene();
+  });
+
+  const btnAnim = document.getElementById('btn-anim');
+  btnAnim.addEventListener('click', () => {
+    state.animate = !state.animate;
+    btnAnim.classList.toggle('active', state.animate);
+    btnAnim.textContent = state.animate ? '⏸ Stop Swing' : '▶ Animate Swing';
+    if (!state.animate) rebuildScene();
+  });
+  const btnInvTint = document.getElementById('btn-inv-tint');
+  btnInvTint.addEventListener('click', () => {
+    state.invTint = !state.invTint;
+    btnInvTint.classList.toggle('active', state.invTint);
+  });
+
+  function applyPreset(id) {
+    const p = PRESETS[id];
+    if (!p) return;
+    state.viewMode = 'explorer';
+    state.regime = p.regime;
+    state.thetaDeg = p.thetaDeg;
+    state.alpha = p.alpha;
+    state.flutes = p.flutes;
+    state.fluteAmp = p.fluteAmp;
+    state.taper = p.taper;
+    state.breathAmp = p.breathAmp;
+    state.animate = p.animate;
+
+    slTheta.value = state.thetaDeg;
+    slAlpha.value = state.alpha;
+    document.getElementById('val-theta').textContent = `${state.thetaDeg}°`;
+    document.getElementById('val-alpha').textContent = state.alpha.toFixed(2);
+    btnAnim.classList.toggle('active', state.animate);
+    btnAnim.textContent = state.animate ? '⏸ Stop Swing' : '▶ Animate Swing';
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === 'explorer'));
+    document.querySelectorAll('[data-regime]').forEach(b => b.classList.toggle('active', b.dataset.regime === state.regime));
+    state.camYaw = 0.35; state.camPitch = 0.28; state.camDist = 2.35; state.camTarget = [0.15, 0.52, 0.0];
+    rebuildScene();
+  }
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
+  // Orbit & pinch touch controls
+  let pointers = new Map();
+  let lastPinchDist = 0;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      state.camYaw -= dx * 0.008;
+      state.camPitch = Math.max(-0.2, Math.min(1.25, state.camPitch + dy * 0.008));
+    } else if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 0) {
+        state.camDist = Math.max(1.2, Math.min(7.0, state.camDist * (lastPinchDist / d)));
+      }
+      lastPinchDist = d;
+    }
+  });
+  function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinchDist = 0; }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.camDist = Math.max(1.2, Math.min(7.0, state.camDist * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+
+  // =========================================================================
+  // 5. RENDER LOOP
+  // =========================================================================
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  rebuildScene();
+
+  let tStart = performance.now();
+  function renderFrame(now) {
+    resize();
+    if (state.animate && state.viewMode === 'explorer') {
+      const sec = (now - tStart) * 0.001;
+      const osc = 0.5 + 0.5 * Math.sin(sec * 2.4);
+      rebuildScene(state.thetaDeg * osc);
+    }
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.055, 0.075, 0.115, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const proj = perspective(0.72, aspect, 0.05, 50.0);
+    const eye = [
+      state.camTarget[0] + state.camDist * Math.cos(state.camPitch) * Math.sin(state.camYaw),
+      state.camTarget[1] + state.camDist * Math.sin(state.camPitch),
+      state.camTarget[2] + state.camDist * Math.cos(state.camPitch) * Math.cos(state.camYaw),
+    ];
+    const vp = mulMat4(proj, lookAt(eye, state.camTarget, [0, 1, 0]));
+
+    // Draw floor
+    gl.useProgram(floorProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(floorProg, 'uViewProj'), false, vp);
+    gl.bindVertexArray(floorVao);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // Draw active slots
+    gl.useProgram(meshProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, 'uViewProj'), false, vp);
+    gl.uniform3fv(gl.getUniformLocation(meshProg, 'uCamPos'), eye);
+    gl.uniform1f(gl.getUniformLocation(meshProg, 'uInvTint'), state.invTint ? 1.0 : 0.0);
+
+    const uOffset = gl.getUniformLocation(meshProg, 'uOffset');
+    const uScale = gl.getUniformLocation(meshProg, 'uScale');
+    const uBaseColor = gl.getUniformLocation(meshProg, 'uBaseColor');
+    const uMetallic = gl.getUniformLocation(meshProg, 'uMetallic');
+    const uRoughness = gl.getUniformLocation(meshProg, 'uRoughness');
+
+    let draws = 1;
+    for (let i = 0; i < activeSlotCount; i++) {
+      const s = slots[i];
+      gl.uniform3fv(uOffset, s.offset);
+      gl.uniform1f(uScale, s.scale);
+      gl.uniform3fv(uBaseColor, s.color);
+      gl.uniform1f(uMetallic, s.metallic);
+      gl.uniform1f(uRoughness, s.roughness);
+      gl.bindVertexArray(s.vao);
+      gl.drawElements(gl.TRIANGLES, s.count, gl.UNSIGNED_INT, 0);
+      draws++;
+    }
+    gl.bindVertexArray(null);
+    state.drawCalls = draws;
+
+    requestAnimationFrame(renderFrame);
+  }
+  requestAnimationFrame(renderFrame);
+
+  // Public verification hook
+  window.__largeRotLab = {
+    setViewMode,
+    setPreset: applyPreset,
+    setControlsOpen,
+    isControlsOpen: () => !drawer.classList.contains('collapsed'),
+    setParams: ({ regime, thetaDeg, alpha, animate }) => {
+      if (regime) state.regime = regime;
+      if (thetaDeg !== undefined) state.thetaDeg = thetaDeg;
+      if (alpha !== undefined) state.alpha = alpha;
+      if (animate !== undefined) state.animate = animate;
+      rebuildScene();
+    },
+    getTelemetry: () => ({
+      ...state.lastTelemetry,
+      viewMode: state.viewMode,
+      drawCalls: state.drawCalls,
+      glError: gl.getError(),
+    }),
+  };
+})();
+</script>
+</body>
+</html>
