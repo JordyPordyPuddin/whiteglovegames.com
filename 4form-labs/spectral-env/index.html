@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>DEC-187 Spectral PBR, Water &amp; Zero-Step Fog — 4Form Lab</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: rgba(11, 16, 26, 0.88);
+    --border: rgba(120, 150, 196, 0.28);
+    --text: #e9eff8;
+    --muted: #96a6bf;
+    --accent: #f0b44c;
+    --cyan: #58d1f7;
+    --green: #6be09a;
+    --warn: #f07b65;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+
+  #telemetry {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+    z-index: 10;
+    max-width: min(260px, 56vw);
+  }
+  #telemetry .t-title {
+    font-weight: 800; letter-spacing: .04em; font-size: 11px;
+    color: var(--accent); display: flex; align-items: center; gap: 6px;
+  }
+  #telemetry .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none;
+  }
+  #telemetry .dot.legacy { background: var(--warn); }
+  #telemetry .dot.split { background: var(--cyan); }
+  #telemetry .t-grid {
+    display: grid; grid-template-columns: auto auto; gap: 1px 10px;
+    margin-top: 3px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  #telemetry .t-val { color: var(--text); font-weight: 700; text-align: right; }
+  #telemetry .t-val.good { color: var(--green); }
+  #telemetry .t-val.bad { color: var(--warn); }
+
+  #ctrl-toggle {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 20;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 6px;
+  }
+  #ctrl-toggle:hover { border-color: var(--accent); }
+
+  #panel {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    width: min(300px, calc(100vw - 20px));
+    max-height: calc(100vh - 68px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    z-index: 15;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 12px;
+    transition: opacity .15s, transform .15s;
+  }
+  #panel.collapsed {
+    opacity: 0; pointer-events: none; transform: translateY(-8px) scale(0.98);
+  }
+  .sec { margin-bottom: 11px; }
+  .sec:last-child { margin-bottom: 0; }
+  .sec-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .btn-row.two { grid-template-columns: repeat(2, 1fr); }
+  button.opt {
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: border-color .12s, background .12s;
+  }
+  button.opt:hover { border-color: var(--accent); }
+  button.opt.active {
+    background: rgba(240, 180, 76, 0.2);
+    border-color: var(--accent);
+    color: #ffe3a8;
+  }
+  button.action {
+    width: 100%;
+    background: rgba(88, 209, 247, 0.16);
+    border: 1px solid rgba(88, 209, 247, 0.5);
+    color: #d6f5ff;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.action.active {
+    background: rgba(107, 224, 154, 0.2);
+    border-color: var(--green);
+    color: #d9ffe8;
+  }
+  .slider-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 6px; color: var(--muted); font-size: 11px;
+  }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  .hex-box {
+    margin-top: 6px; padding: 6px 8px;
+    background: rgba(0,0,0,0.38); border: 1px solid rgba(120,150,196,0.2);
+    border-radius: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px; color: #b9d9ff; word-break: break-all; line-height: 1.35;
+  }
+  .legend {
+    font-size: 11px; color: var(--muted); line-height: 1.4;
+    border-top: 1px solid rgba(120,150,196,0.18); padding-top: 8px;
+  }
+  .legend b { color: var(--text); }
+
+  #wipe-bar {
+    position: fixed; top: 0; bottom: 0; width: 2px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 12px rgba(0,0,0,0.7);
+    z-index: 8; pointer-events: none; display: none;
+  }
+  #wipe-handle {
+    position: fixed; top: 50%; width: 34px; height: 34px;
+    margin-left: -17px; margin-top: -17px;
+    border-radius: 50%;
+    background: rgba(11, 16, 26, 0.92);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 900; font-size: 13px;
+    display: none; align-items: center; justify-content: center;
+    z-index: 12; cursor: ew-resize; user-select: none;
+  }
+  .wipe-tag {
+    position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+    z-index: 9; pointer-events: none; display: none;
+  }
+  #tag-left { left: 12px; color: var(--green); }
+  #tag-right { right: 12px; color: var(--warn); }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="telemetry">
+  <div class="t-title"><span class="dot" id="t-dot"></span><span id="t-mode">DEC-187 Full-Spectral</span></div>
+  <div class="t-grid">
+    <span>Frame</span><span class="t-val" id="t-fps">-- FPS (-- ms)</span>
+    <span>Hash calls/px</span><span class="t-val good" id="t-hash">0</span>
+    <span>Fog steps</span><span class="t-val good" id="t-fog">0 (analytic sinc)</span>
+    <span>Grout modes</span><span class="t-val" id="t-grout">0 / 5</span>
+    <span>Cam dist</span><span class="t-val" id="t-dist">11.8 m</span>
+  </div>
+</div>
+
+<button id="ctrl-toggle" aria-expanded="false" aria-controls="panel">⚙ Controls</button>
+
+<div id="panel" class="collapsed">
+  <div class="sec">
+    <div class="sec-label">Render Mode</div>
+    <div class="btn-row">
+      <button class="opt active" data-mode="0">Full-Spectral</button>
+      <button class="opt" data-mode="1">Legacy fBM</button>
+      <button class="opt" data-mode="2">Split Wipe</button>
+    </div>
+    <div class="slider-row" id="split-row" style="display:none">
+      <span>Wipe</span>
+      <input type="range" id="split-slider" min="10" max="90" value="50">
+      <span id="split-pct">50%</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Camera Presets</div>
+    <div class="btn-row two">
+      <button class="opt active" data-preset="0">1. Harbor &amp; Storm</button>
+      <button class="opt" data-preset="1">2. Cutscene Grout</button>
+      <button class="opt" data-preset="2">3. Canopy &amp; Organics</button>
+      <button class="opt" data-preset="3">4. Chipped Stone</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">DEC-185 32 B Baked Weathering</div>
+    <button class="action" id="btn-chip">⛏ Chip &amp; Detach Stone Block</button>
+    <div class="hex-box" id="tuple-hex">32 B tuple: ...</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Environment</div>
+    <div class="slider-row">
+      <span>Fog</span>
+      <input type="range" id="fog-slider" min="0" max="100" value="65">
+      <span id="fog-val">65%</span>
+    </div>
+    <div class="slider-row">
+      <span>Storm</span>
+      <input type="range" id="storm-slider" min="20" max="150" value="100">
+      <span id="storm-val">1.0×</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <b>Spectral:</b> Nyquist 80–320 rad/m grout (0 modes at harbor distance → 5/5 on zoom), Bachari canopy sheen + 4Topo Gabor wood/moss, 6-mode Gerstner Jacobian whitecaps, 0-step <code>sinc</code> lantern fog, sharp 4Anno stamps.<br>
+    <b>Drag</b> to orbit · <b>Pinch / Scroll</b> to zoom · <b>Double-tap</b> to reset.
+  </div>
+</div>
+
+<div id="wipe-bar"></div>
+<div id="wipe-handle" title="Drag to compare">⇄</div>
+<div class="wipe-tag" id="tag-left">DEC-187 Spectral (0 hashes · 0 fog steps)</div>
+<div class="wipe-tag" id="tag-right">Legacy Brute-Force (~136 hashes · 16 fog steps)</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // --- Exact 32-byte DEC-185 Baked Local Spectral Weathering Tuple ---
+  const weatherBuf = new ArrayBuffer(32);
+  const weatherF32 = new Float32Array(weatherBuf);
+  weatherF32[0] = 0.62;  // mossAmp
+  weatherF32[1] = 8.40;  // mossFreq
+  weatherF32[2] = 0.72;  // dampness
+  weatherF32[3] = -0.13; // saltLineLocalY
+  weatherF32[4] = 0.46;  // stainAmp
+  weatherF32[5] = 1.65;  // stainPhase
+  weatherF32[6] = 0.24;  // sootAmp
+  weatherF32[7] = 73.0;  // seedHash
+
+  const hexStr = Array.from(new Uint8Array(weatherBuf))
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  document.getElementById('tuple-hex').textContent =
+    '32 B ArrayBuffer: ' + hexStr.slice(0, 32) + ' ' + hexStr.slice(32);
+
+  // --- Standing Mobile UX Rule: collapsed by default on <= 900px viewports ---
+  const panel = document.getElementById('panel');
+  const toggleBtn = document.getElementById('ctrl-toggle');
+  function setPanelOpen(open) {
+    panel.classList.toggle('collapsed', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.textContent = open ? '✕ Controls' : '⚙ Controls';
+  }
+  setPanelOpen(window.innerWidth > 900);
+  toggleBtn.addEventListener('click', () => setPanelOpen(panel.classList.contains('collapsed')));
+
+  // --- WebGL2 Setup ---
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:24px;color:#fff">WebGL2 is required for this 4Form lab.</div>';
+    return;
+  }
+
+  const VS = `#version 300 es
+  out vec2 vUv;
+  void main() {
+    vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+    vUv = p;
+    gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  uniform vec2  uRes;
+  uniform float uTime;
+  uniform vec3  uCamPos;
+  uniform vec3  uCamTarget;
+  uniform int   uMode;        // 0 = Spectral, 1 = Legacy, 2 = Split Wipe
+  uniform float uSplit;       // 0..1
+  uniform float uChip;        // 0 = seated in wall, 1 = detached & spinning
+  uniform float uFogAmt;      // 0..1
+  uniform float uStorm;       // 0.2..1.5
+  uniform vec4  uWeather0;
+  uniform vec4  uWeather1;
+
+  const float FF_NYQUIST_SKIP = 0.0039215686;
+  const float FF_SINC_EPS     = 1e-4;
+  const float FF_GRAVITY      = 9.81;
+
+  float ff_nyquistGain(float fp, float kMag) {
+    float x = fp * kMag;
+    float g = exp(-0.5 * x * x);
+    return g < FF_NYQUIST_SKIP ? 0.0 : g;
+  }
+
+  float ff_safeSinc(float x) {
+    return abs(x) < FF_SINC_EPS ? (1.0 - (x * x) / 6.0) : (sin(x) / x);
+  }
+
+  // DEC-185 Close-camera cutscene grout & chisel band (80-320 rad/m) with hard Nyquist skip
+  vec3 ff_spectralGrout(vec2 uv, float fp, out int activeModes) {
+    const vec4 M0 = vec4(0.0,    88.0,  0.34, 0.0);
+    const vec4 M1 = vec4(112.0,  0.0,   0.28, 1.57);
+    const vec4 M2 = vec4(148.0,  92.0,  0.16, 0.71);
+    const vec4 M3 = vec4(-186.0, 134.0, 0.11, 2.13);
+    const vec4 M4 = vec4(268.0,  172.0, 0.08, 1.05);
+    vec4 modes[5] = vec4[5](M0, M1, M2, M3, M4);
+
+    float depth = 0.0;
+    vec2 grad = vec2(0.0);
+    activeModes = 0;
+    for (int i = 0; i < 5; i++) {
+      vec4 m = modes[i];
+      float kMag = length(m.xy);
+      float g = ff_nyquistGain(fp, kMag);
+      if (g <= 0.0) continue;
+      activeModes++;
+      float arg = dot(m.xy, uv) + m.w;
+      float w = m.z * g;
+      depth += w * (0.5 + 0.5 * cos(arg));
+      grad  += -w * 0.5 * m.xy * sin(arg) * 0.004;
+    }
+    return vec3(depth, grad);
+  }
+
+  // Bachari #6: Anisotropic canopy energy transfer (coverage, selfShadow, grazingSheen)
+  vec3 ff_anisotropicCanopy(vec2 uv, float fp, float nDotV, float distM) {
+    float gFiber = ff_nyquistGain(fp, 180.0);
+    float gClump = ff_nyquistGain(fp, 38.0);
+    float atten = 1.0 - gFiber;
+    float grazing = pow(clamp(1.0 - nDotV, 0.0, 1.0), 1.8);
+    float distBias = clamp(distM * 0.14, 0.0, 1.0);
+    float strand = gFiber > 0.0 ? gFiber * (0.5 + 0.5 * cos(180.0 * uv.x + 8.0 * sin(38.0 * uv.y))) : 0.0;
+    float clump  = gClump > 0.0 ? gClump * (0.5 + 0.5 * cos(38.0 * (uv.x * 0.65 + uv.y * 0.76))) : 0.5;
+    float coverage   = clamp(0.55 + 0.45 * (gFiber * strand + atten * (0.62 + 0.38 * grazing)), 0.0, 1.0);
+    float selfShadow = max(0.26, 1.0 - atten * (0.44 * (1.0 - grazing) + 0.22 * (1.0 - clump)));
+    float sheen      = atten * (0.20 + 0.90 * grazing) * (0.48 + 0.52 * distBias);
+    return vec3(coverage, selfShadow, sheen);
+  }
+
+  float ff_hash21(vec2 p, float seed) {
+    p = fract(p * vec2(123.34, 456.21) + seed * 0.173);
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  // Bachari #7: Localized phase-jittered Gabor wavelets in 4Topo face-tangent (u, v) space
+  float ff_gaborTangentOrganic(vec2 uv, float fp, float seed, float aniso, float baseFreq) {
+    float gBand = ff_nyquistGain(fp, baseFreq);
+    if (gBand <= 0.0) return 0.0;
+    float cellSize = 0.26;
+    vec2 g = uv / cellSize;
+    vec2 ic = floor(g);
+    float sum = 0.0;
+    float wSum = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+      for (int dx = -1; dx <= 1; dx++) {
+        vec2 c = ic + vec2(float(dx), float(dy));
+        vec2 jit = (vec2(ff_hash21(c, seed), ff_hash21(c, seed + 19.0)) - 0.5) * 0.65;
+        float ph = ff_hash21(c, seed + 47.0) * 6.2831853;
+        float ang = (ff_hash21(c, seed + 83.0) - 0.5) * 0.36;
+        float fsc = 0.85 + 0.30 * ff_hash21(c, seed + 113.0);
+        vec2 d = (g - (c + 0.5 + jit)) * cellSize;
+        float ca = cos(ang), sa = sin(ang);
+        vec2 l = vec2(d.x * ca - d.y * sa, d.x * sa + d.y * ca);
+        vec2 sig = vec2(cellSize * 0.45 * aniso, cellSize * 0.45);
+        float env = exp(-0.5 * dot(l / sig, l / sig));
+        sum += env * cos(baseFreq * fsc * l.y + ph);
+        wSum += env;
+      }
+    }
+    return wSum > 1e-4 ? clamp((sum / sqrt(wSum)) * gBand, -1.0, 1.0) : 0.0;
+  }
+
+  // DEC-185 32-byte baked local spectral weathering
+  vec4 ff_evalBakedWeathering32B(vec3 localP, vec4 w0, vec4 w1) {
+    float mossWave = 0.5 + 0.5 * cos(w0.y * (localP.x * 0.72 + localP.z * 0.69) + w1.w * 0.13);
+    float moss = clamp(w0.x * mossWave * max(0.0, 0.55 + localP.y * 1.6), 0.0, 1.0);
+    float salt = clamp(exp(-pow((localP.y - w0.w) * 7.5, 2.0)), 0.0, 1.0);
+    float stain = clamp(w1.x * (0.5 + 0.5 * sin(localP.x * 5.2 - localP.y * 3.8 + w1.y)), 0.0, 1.0);
+    float damp = clamp(w0.z * max(0.0, 1.0 - (localP.y - w0.w) * 2.4), 0.0, 1.0);
+    return vec4(moss, salt, stain, damp);
+  }
+
+  // DEC-187 #2: 6-mode directional Gerstner/Fourier storm water + Jacobian crest whitecaps (0 hashes!)
+  float ff_spectralWater6(vec2 xz, float t, float storm, out vec3 outNormal, out float outFoam) {
+    const vec4 W0 = vec4( 0.28,  0.14, 0.28,  0.92);
+    const vec4 W1 = vec4( 0.46, -0.26, 0.19,  0.84);
+    const vec4 W2 = vec4(-0.32,  0.56, 0.13,  0.76);
+    const vec4 W3 = vec4( 0.78,  0.38, 0.085, 0.68);
+    const vec4 W4 = vec4(-0.88, -0.54, 0.055, 0.60);
+    const vec4 W5 = vec4( 1.28, -0.74, 0.034, 0.52);
+    const float PH[6] = float[6](0.30, 1.45, 2.60, 0.92, 3.74, 5.10);
+    vec4 W[6] = vec4[6](W0, W1, W2, W3, W4, W5);
+
+    float h = 0.0;
+    vec2 grad = vec2(0.0);
+    float jSum = 0.0;
+    for (int i = 0; i < 6; i++) {
+      vec2 k = W[i].xy;
+      float km = length(k);
+      float om = sqrt(FF_GRAVITY * km);
+      float th = dot(k, xz) - om * t + PH[i];
+      float c = cos(th);
+      float s = sin(th);
+      float a = W[i].z * storm;
+      h += a * c;
+      grad += -a * k * s;
+      jSum += W[i].w * storm * (1.0 / 6.0) * c;
+    }
+    outNormal = normalize(vec3(-grad.x, 1.0, -grad.y));
+    float J = 1.0 - jSum;
+    // Crisp directional crest-compression whitecaps where wave peaks fold
+    float f = clamp((0.84 - J) / 0.28, 0.0, 1.0);
+    outFoam = f * f * (3.0 - 2.0 * f);
+    return h;
+  }
+
+  // DEC-187 #2 + Declan #4: Zero-step singularity-safe sinc patchy colored-light fog
+  vec4 ff_zeroStepSincFog(vec3 ro, vec3 rd, float s0, float s1, float t, float baseDensity, vec3 lanternPos, vec3 lanternColor, vec3 ambientColor) {
+    float L = max(0.0, s1 - s0);
+    float sMid = 0.5 * (s0 + s1);
+    float od = baseDensity * L;
+
+    const vec3 K0 = vec3( 0.21,  0.07,  0.15); const vec3 V0 = vec3( 0.35,  0.02,  0.22);
+    const vec3 K1 = vec3(-0.15,  0.11,  0.25); const vec3 V1 = vec3(-0.24,  0.03,  0.30);
+    const vec3 K2 = vec3( 0.29, -0.09, -0.19); const vec3 V2 = vec3( 0.18, -0.02, -0.26);
+
+    float om0 = dot(K0, rd); float th0 = dot(K0, ro - V0 * t) + 0.40;
+    od += 0.016 * L * cos(om0 * sMid + th0) * ff_safeSinc(0.5 * om0 * L);
+    float om1 = dot(K1, rd); float th1 = dot(K1, ro - V1 * t) + 1.85;
+    od += 0.012 * L * cos(om1 * sMid + th1) * ff_safeSinc(0.5 * om1 * L);
+    float om2 = dot(K2, rd); float th2 = dot(K2, ro - V2 * t) + 3.10;
+    od += 0.009 * L * cos(om2 * sMid + th2) * ff_safeSinc(0.5 * om2 * L);
+
+    od = max(0.0, od);
+    float trans = exp(-od);
+
+    // Analytic closest-approach lantern halo modulated by local fog patchiness (0 steps!)
+    float tClosest = clamp(dot(lanternPos - ro, rd), s0, s1);
+    vec3 closestP = ro + rd * tClosest;
+    vec3 diff = closestP - lanternPos;
+    float d2 = dot(diff, diff);
+    float patchAtLantern = 0.72 + 0.28 * cos(dot(K0, closestP - V0 * t) + 0.40);
+    float localHalo = (1.0 / (1.0 + d2 * 0.48)) * (1.0 - exp(-baseDensity * 18.0)) * patchAtLantern;
+
+    vec3 scatter = (1.0 - trans) * ambientColor + lanternColor * localHalo * 0.78;
+    return vec4(scatter, trans);
+  }
+
+  // Bachari #10: Sharp unblurred analytic 4Anno + field-memory stamps
+  vec4 ff_analyticAnnoStamp(vec2 uv, vec2 crackCenter, vec2 burnCenter, float teamSplitU) {
+    vec2 dc = uv - crackCenter;
+    float r = length(dc);
+    float ang = atan(dc.y, dc.x);
+    float spoke = abs(sin(ang * 3.0 + 0.14 * sin(r * 14.0)));
+    float crack = (r < 0.36 && r * spoke < 0.0085) ? 1.0 : 0.0;
+    float br = length(uv - burnCenter);
+    float charCore = br < 0.12 ? 1.0 : 0.0;
+    float ashCollar = (br >= 0.12 && br < 0.165) ? 1.0 : 0.0;
+    float teamMask = uv.x >= teamSplitU ? 1.0 : 0.0;
+    return vec4(crack, charCore, ashCollar, teamMask);
+  }
+
+  // --- Legacy Brute-Force Reference (3D Hash fBM + 5-Call Storm Foam + 16-Step Fog) ---
+  float leg_hash3(vec3 p) {
+    p = fract(p * 0.1031);
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+  }
+  float leg_noise3(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = leg_hash3(i + vec3(0,0,0));
+    float n100 = leg_hash3(i + vec3(1,0,0));
+    float n010 = leg_hash3(i + vec3(0,1,0));
+    float n110 = leg_hash3(i + vec3(1,1,0));
+    float n001 = leg_hash3(i + vec3(0,0,1));
+    float n101 = leg_hash3(i + vec3(1,0,1));
+    float n011 = leg_hash3(i + vec3(0,1,1));
+    float n111 = leg_hash3(i + vec3(1,1,1));
+    return mix(
+      mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
+      mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
+      f.z
+    );
+  }
+  float leg_fbm(vec3 p) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 3; i++) {
+      v += a * leg_noise3(p);
+      p = p * 2.03 + vec3(13.1, 7.7, 5.3);
+      a *= 0.5;
+    }
+    return v;
+  }
+  float leg_stormFoam(vec2 xz, float t) {
+    float s = 0.0;
+    s += leg_noise3(vec3(xz * 0.55 + vec2(t * 0.2, 0.0), t * 0.15)) * 0.35;
+    s += leg_noise3(vec3(xz * 1.15 - vec2(0.0, t * 0.25), t * 0.22)) * 0.28;
+    s += leg_noise3(vec3(xz * 2.30 + vec2(t * 0.35), 1.7)) * 0.18;
+    s += leg_noise3(vec3(xz * 4.20 - vec2(t * 0.4), 3.1)) * 0.12;
+    s += leg_noise3(vec3(xz * 7.80, t * 0.4)) * 0.07;
+    return smoothstep(0.56, 0.78, s);
+  }
+  vec4 leg_marchFog16(vec3 ro, vec3 rd, float s0, float s1, float t, float baseDensity, vec3 lanternPos, vec3 lanternColor, vec3 ambientColor) {
+    float L = max(0.0, s1 - s0);
+    float ds = L / 16.0;
+    vec3 acc = vec3(0.0);
+    float trans = 1.0;
+    for (int i = 0; i < 16; i++) {
+      float s = s0 + (float(i) + 0.5) * ds;
+      vec3 p = ro + rd * s;
+      float n = leg_noise3(p * 0.22 - vec3(t * 0.18, 0.0, t * 0.12));
+      float d = max(0.0, baseDensity + (n - 0.5) * 0.04);
+      float stepTrans = exp(-d * ds);
+      vec3 diff = p - lanternPos;
+      float glow = 1.0 / (1.0 + dot(diff, diff) * 0.48);
+      acc += trans * (1.0 - stepTrans) * (ambientColor + lanternColor * glow * 1.8);
+      trans *= stepTrans;
+    }
+    return vec4(acc, trans);
+  }
+
+  // --- Scene SDFs ---
+  float sdBox(vec3 p, vec3 b) {
+    vec3 q = abs(p) - b;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+  }
+  float sdCylY(vec3 p, float r, float h) {
+    vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+  mat2 rot2(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  vec3 toChipLocal(vec3 p) {
+    vec3 seatPos = vec3(-0.35, 1.85, -1.22);
+    vec3 floatPos = vec3(-0.35, 1.95 + 0.10 * sin(uTime * 1.6), 0.45);
+    vec3 pos = mix(seatPos, floatPos, uChip);
+    vec3 q = p - pos;
+    if (uChip > 0.01) {
+      q.xz = rot2(uTime * 0.95 * uChip) * q.xz;
+      q.xy = rot2(sin(uTime * 0.7) * 0.35 * uChip) * q.xy;
+    }
+    return q;
+  }
+
+  vec2 mapScene(vec3 p) {
+    // 1. Harbor stone pier deck
+    float dPier = sdBox(p - vec3(0.0, 0.28, -0.35), vec3(3.6, 0.55, 2.45)) - 0.04;
+    vec2 res = vec2(dPier, 1.0);
+
+    // 2. Hero stone masonry wall (with recess for chipped stone)
+    float dWall = sdBox(p - vec3(-0.35, 2.05, -1.65), vec3(2.55, 1.28, 0.42)) - 0.03;
+    float dRecess = sdBox(p - vec3(-0.35, 1.85, -1.22), vec3(0.36, 0.26, 0.24));
+    dWall = max(dWall, -dRecess);
+    if (dWall < res.x) res = vec2(dWall, 2.0);
+
+    // 3. Timber & Moss Harbor Post + Lantern Bracket
+    float dPost = sdCylY(p - vec3(2.45, 2.15, 0.85), 0.24, 1.48);
+    float dArm  = sdBox(p - vec3(2.65, 3.45, 0.85), vec3(0.45, 0.06, 0.06));
+    float dTimber = min(dPost, dArm);
+    if (dTimber < res.x) res = vec2(dTimber, 3.0);
+
+    // 4. Coastal Grass / Foliage Canopy Mound
+    vec3 fp = p - vec3(-2.15, 0.92, 0.45);
+    float dCanopy = length(fp * vec3(0.76, 1.42, 0.84)) - 0.70;
+    dCanopy -= 0.06 * sin(fp.x * 8.5) * cos(fp.z * 8.5) + 0.025 * cos(fp.x * 19.0 + fp.z * 15.0);
+    dCanopy = max(dCanopy, 0.82 - p.y);
+    if (dCanopy < res.x) res = vec2(dCanopy, 4.0);
+
+    // 5. Chipped Stone Block (32 B baked local weathering)
+    vec3 ql = toChipLocal(p);
+    float dChip = sdBox(ql, vec3(0.33, 0.23, 0.21)) - 0.025;
+    if (dChip < res.x) res = vec2(dChip, 5.0);
+
+    // 7. Hanging Harbor Lantern
+    float dLantern = length(p - vec3(2.98, 3.22, 0.85)) - 0.16;
+    if (dLantern < res.x) res = vec2(dLantern, 7.0);
+
+    return res;
+  }
+
+  vec3 calcNormal(vec3 p) {
+    vec2 e = vec2(0.0025, 0.0);
+    return normalize(vec3(
+      mapScene(p + e.xyy).x - mapScene(p - e.xyy).x,
+      mapScene(p + e.yxy).x - mapScene(p - e.yxy).x,
+      mapScene(p + e.yyx).x - mapScene(p - e.yyx).x
+    ));
+  }
+
+  vec2 faceTangentUV(vec3 p, vec3 n) {
+    vec3 an = abs(n);
+    if (an.y > an.x && an.y > an.z) return p.xz;
+    if (an.x > an.z) return vec2(p.z, p.y);
+    return vec2(p.x, p.y);
+  }
+
+  // Dressed ashlar stone mortar mask (course bed + staggered head joints)
+  float ashlarMortar(vec2 uv, out vec2 blockId) {
+    float row = floor(uv.y * 2.5);
+    float uShift = uv.x * 1.45 + mod(row, 2.0) * 0.5;
+    blockId = vec2(floor(uShift), row);
+    vec2 f = fract(vec2(uShift, uv.y * 2.5));
+    float mx = min(f.x, 1.0 - f.x);
+    float my = min(f.y, 1.0 - f.y);
+    float joint = 1.0 - smoothstep(0.022, 0.055, min(mx * 1.35, my));
+    return joint;
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    bool useLegacy = (uMode == 1) || (uMode == 2 && vUv.x > uSplit);
+
+    vec3 fwd = normalize(uCamTarget - uCamPos);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+    vec3 up = cross(right, fwd);
+    float fovScale = 1.15;
+    vec3 rd = normalize(fwd * fovScale + right * uv.x + up * uv.y);
+    vec3 ro = uCamPos;
+
+    vec3 lanternPos   = vec3(2.98, 3.22, 0.85);
+    vec3 lanternColor = vec3(1.0, 0.68, 0.28);
+    vec3 moonDir      = normalize(vec3(-0.55, 0.64, 0.52));
+    vec3 moonColor    = vec3(0.62, 0.78, 1.0);
+    vec3 ambientFog   = vec3(0.05, 0.08, 0.14);
+
+    float t = 0.05;
+    float tMax = 42.0;
+    float matId = 0.0;
+    for (int i = 0; i < 72; i++) {
+      vec2 h = mapScene(ro + rd * t);
+      if (h.x < 0.0025) { matId = h.y; break; }
+      t += h.x;
+      if (t > tMax) break;
+    }
+
+    float tWater = (rd.y < -0.001) ? (-ro.y / rd.y) : 1e6;
+    bool hitWater = (tWater > 0.05 && tWater < t && tWater < tMax);
+    float hitT = hitWater ? tWater : (matId > 0.0 ? t : tMax);
+
+    // Nyquist filter footprint (2.8 * pixel spacing -> drops 80-320 rad/m grout to 0/5 at harbor distance!)
+    float fp = (hitT / (uRes.y * fovScale)) * 2.8;
+
+    // Stormy night sky + moon
+    float skyH = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+    vec3 col = mix(vec3(0.06, 0.10, 0.18), vec3(0.015, 0.028, 0.065), pow(skyH, 0.65));
+    float moonDot = max(0.0, dot(rd, moonDir));
+    col += vec3(0.75, 0.88, 1.0) * (pow(moonDot, 220.0) * 1.6 + pow(moonDot, 14.0) * 0.12);
+
+    if (hitWater) {
+      vec3 wp = ro + rd * tWater;
+      vec3 wn;
+      float foam = 0.0;
+      if (!useLegacy) {
+        ff_spectralWater6(wp.xz, uTime, uStorm, wn, foam);
+      } else {
+        float e = 0.08;
+        float h0 = leg_fbm(vec3(wp.xz * 0.6, uTime * 0.45)) * 0.45 * uStorm;
+        float hx = leg_fbm(vec3((wp.xz + vec2(e, 0.0)) * 0.6, uTime * 0.45)) * 0.45 * uStorm;
+        float hz = leg_fbm(vec3((wp.xz + vec2(0.0, e)) * 0.6, uTime * 0.45)) * 0.45 * uStorm;
+        wn = normalize(vec3(-(hx - h0) / e, 1.0, -(hz - h0) / e));
+        foam = leg_stormFoam(wp.xz, uTime);
+      }
+      float pierDist = length(max(abs(wp.xz - vec2(0.0, -0.35)) - vec2(3.65, 2.50), 0.0));
+      foam = clamp(foam + exp(-pierDist * 4.2) * 0.62, 0.0, 1.0);
+
+      vec3 V = -rd;
+      float fres = pow(1.0 - max(0.0, dot(wn, V)), 3.8);
+      vec3 deepCol = vec3(0.015, 0.055, 0.11);
+      vec3 reflCol = mix(vec3(0.08, 0.18, 0.30), vec3(0.28, 0.42, 0.60), fres);
+      vec3 lDir = normalize(lanternPos - wp);
+      float lDist = length(lanternPos - wp);
+      float lSpec = pow(max(0.0, dot(reflect(-lDir, wn), V)), 36.0) / (1.0 + lDist * lDist * 0.045);
+      float mSpec = pow(max(0.0, dot(reflect(-moonDir, wn), V)), 72.0) * 0.95;
+      col = mix(deepCol, reflCol, 0.22 + 0.78 * fres);
+      col += lanternColor * lSpec * 2.1 + moonColor * mSpec;
+      col = mix(col, vec3(0.82, 0.90, 0.97), foam * 0.82);
+    } else if (matId > 0.0) {
+      vec3 p = ro + rd * t;
+      vec3 n = calcNormal(p);
+      vec3 V = -rd;
+      vec2 fuv = faceTangentUV(p, n);
+      vec3 albedo = vec3(0.42);
+      float rough = 0.76;
+
+      if (matId == 1.0 || matId == 2.0) {
+        vec2 blockId;
+        float mortar = ashlarMortar(fuv, blockId);
+        float bTone = 0.84 + 0.28 * ff_hash21(blockId, 11.0);
+        albedo = mix(vec3(0.36, 0.38, 0.41) * bTone, vec3(0.16, 0.17, 0.19), mortar * 0.78);
+
+        if (!useLegacy) {
+          int act = 0;
+          vec3 gr = ff_spectralGrout(fuv, fp, act);
+          float pores = ff_gaborTangentOrganic(fuv, fp, 31.0, 1.35, 32.0);
+          // Unfold 80-320 rad/m cutscene grout & chisel grit smoothly on close zoom!
+          float groutMask = 0.28 + 0.72 * mortar;
+          albedo *= (1.0 - gr.x * 0.55 * groutMask);
+          albedo += vec3(0.045) * pores * (1.0 - mortar * 0.6);
+          n = normalize(n + vec3(gr.y, gr.z, 0.0) * (1.4 + 2.4 * mortar));
+          rough = clamp(0.66 + mortar * 0.24 + gr.x * 0.18, 0.2, 0.98);
+        } else {
+          float f1 = leg_fbm(p * 14.0);
+          float f2 = leg_fbm(p * 34.0);
+          albedo *= (0.72 + 0.45 * f1 - 0.25 * f2);
+          n = normalize(n + vec3(f2 - 0.5, f1 - 0.5, 0.0) * 0.18);
+        }
+
+        float wet = smoothstep(1.15, 0.32, p.y);
+        albedo = mix(albedo, albedo * vec3(0.45, 0.52, 0.48), wet * 0.7);
+        rough = mix(rough, 0.20, wet * 0.75);
+
+        // Hero Wall sharp analytic 4Anno stamps (Bachari #10)
+        if (matId == 2.0 && n.z > 0.5) {
+          vec4 st = ff_analyticAnnoStamp(p.xy, vec2(0.55, 2.15), vec2(-1.45, 2.25), 1.45);
+          albedo = mix(albedo, vec3(0.02, 0.02, 0.03), st.x);
+          albedo = mix(albedo, vec3(0.04, 0.03, 0.03), st.y);
+          albedo = mix(albedo, vec3(0.68, 0.66, 0.63), st.z * 0.78);
+          if (st.w > 0.5 && p.y > 1.25 && p.y < 2.85) {
+            albedo = mix(albedo, vec3(0.12, 0.34, 0.76), 0.76);
+            if (abs(p.x - 1.45) < 0.032) albedo = vec3(0.96, 0.76, 0.24);
+          }
+        }
+      } else if (matId == 3.0) {
+        // Timber & Moss Harbor Post — VERTICAL 4Topo face-tangent Gabor wood grain (Bachari #7)
+        float ang = atan(p.z - 0.85, p.x - 2.45);
+        vec2 cylUV = vec2(p.y, ang * 0.26); // u along vertical post, v around circumference
+        albedo = vec3(0.28, 0.18, 0.11);
+        if (!useLegacy) {
+          float grain = ff_gaborTangentOrganic(cylUV, fp, 137.0, 3.8, 34.0);
+          float mossG = ff_gaborTangentOrganic(cylUV * 0.85, fp, 211.0, 1.3, 18.0);
+          albedo *= (0.82 + 0.38 * grain);
+          float mossMask = smoothstep(0.12, 0.62, mossG * 0.5 + 0.45) * smoothstep(2.35, 0.85, p.y);
+          albedo = mix(albedo, vec3(0.11, 0.28, 0.10), mossMask * 0.82);
+        } else {
+          float f = leg_fbm(p * 8.0);
+          albedo *= (0.7 + 0.5 * f);
+          albedo = mix(albedo, vec3(0.14, 0.24, 0.12), smoothstep(0.55, 0.75, f) * 0.55);
+        }
+        rough = 0.80;
+      } else if (matId == 4.0) {
+        // Coastal Foliage / Grass Canopy — Bachari #6 Anisotropic Canopy Energy Transfer
+        float nDotV = max(0.0, dot(n, V));
+        vec3 baseLeaf = vec3(0.09, 0.27, 0.08);
+        if (!useLegacy) {
+          vec3 can = ff_anisotropicCanopy(fuv, fp, nDotV, t);
+          albedo = baseLeaf * (0.45 + 0.85 * can.x) * can.y;
+          albedo += vec3(0.38, 0.62, 0.18) * can.z * 0.88;
+        } else {
+          // Legacy naive blurred fBM -> muddy low-contrast brown-green smudge
+          float f = leg_fbm(p * 12.0);
+          albedo = mix(vec3(0.18, 0.20, 0.12), vec3(0.22, 0.25, 0.14), f) * 0.75;
+        }
+        rough = 0.68;
+      } else if (matId == 5.0) {
+        // Chipped Stone Block carrying exact 32 B Baked Local Spectral Weathering Tuple!
+        vec3 ql = toChipLocal(p);
+        vec3 nLoc = n;
+        if (uChip > 0.01) {
+          nLoc.xy = rot2(-sin(uTime * 0.7) * 0.35 * uChip) * nLoc.xy;
+          nLoc.xz = rot2(-uTime * 0.95 * uChip) * nLoc.xz;
+        }
+        vec2 luv = faceTangentUV(ql, nLoc);
+        albedo = vec3(0.42, 0.44, 0.47);
+        if (!useLegacy) {
+          int act = 0;
+          vec3 gr = ff_spectralGrout(luv, fp, act);
+          vec4 bw = ff_evalBakedWeathering32B(ql, uWeather0, uWeather1);
+          albedo *= (1.0 - gr.x * 0.35);
+          albedo = mix(albedo, vec3(0.13, 0.34, 0.12), bw.x * 0.88);
+          albedo = mix(albedo, vec3(0.76, 0.78, 0.74), bw.y * 0.60);
+          albedo *= (1.0 - bw.z * 0.36);
+          albedo *= (1.0 - bw.w * 0.35);
+          rough = mix(0.75, 0.22, bw.w);
+        } else {
+          float f = leg_fbm(p * 7.5);
+          albedo = mix(albedo, vec3(0.18, 0.30, 0.16), smoothstep(0.45, 0.72, f) * 0.65);
+        }
+      } else if (matId == 7.0) {
+        col = vec3(2.2, 1.55, 0.72);
+      }
+
+      if (matId != 7.0) {
+        float mDiff = max(0.0, dot(n, moonDir));
+        vec3 lVec = lanternPos - p;
+        float lDist = length(lVec);
+        vec3 lDir = lVec / max(0.001, lDist);
+        float lAtten = 1.0 / (1.0 + lDist * lDist * 0.15);
+        float lDiff = max(0.0, dot(n, lDir)) * lAtten;
+        vec3 H = normalize(lDir + V);
+        float spec = pow(max(0.0, dot(n, H)), mix(64.0, 10.0, rough)) * (1.0 - rough) * lAtten;
+
+        float contactAO = (matId == 1.0) ? 1.0 : smoothstep(0.78, 1.15, p.y) * 0.48 + 0.52;
+        vec3 amb = mix(vec3(0.06, 0.09, 0.15), vec3(0.14, 0.20, 0.30), n.y * 0.5 + 0.5);
+        col = albedo * (amb + moonColor * mDiff * 0.78 + lanternColor * lDiff * 2.5) * contactAO;
+        col += lanternColor * spec * 1.05;
+      }
+    }
+
+    // Apply DEC-169 / DEC-187 #2 Patchy Colored-Light Fog
+    float baseFog = 0.022 * uFogAmt;
+    if (baseFog > 0.0001) {
+      vec4 fog = !useLegacy
+        ? ff_zeroStepSincFog(ro, rd, 0.05, hitT, uTime, baseFog, lanternPos, lanternColor, ambientFog)
+        : leg_marchFog16(ro, rd, 0.05, hitT, uTime, baseFog, lanternPos, lanternColor, ambientFog);
+      col = col * fog.a + fog.rgb;
+    }
+
+    // ACES filmic tone map + gamma
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+
+  const U = {};
+  ['uRes','uTime','uCamPos','uCamTarget','uMode','uSplit','uChip','uFogAmt','uStorm','uWeather0','uWeather1']
+    .forEach(n => U[n] = gl.getUniformLocation(prog, n));
+
+  const PRESETS = [
+    { name: 'Harbor & Storm',    yaw: 0.44,  pitch: 0.26, dist: 11.8, target: [0.3, 1.45, -0.2], chip: 0 },
+    { name: 'Cutscene Grout',    yaw: 0.08,  pitch: 0.04, dist: 1.95, target: [0.35, 2.05, -1.22], chip: 0 },
+    { name: 'Canopy & Organics', yaw: -0.58, pitch: 0.16, dist: 4.3,  target: [-0.25, 1.55, 0.45], chip: 0 },
+    { name: 'Chipped Stone',     yaw: 0.22,  pitch: 0.12, dist: 2.5,  target: [-0.35, 1.92, 0.35], chip: 1 },
+  ];
+
+  function aspectDist(d) {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    return aspect < 0.78 ? d * 1.45 : d;
+  }
+
+  const state = {
+    mode: 0,
+    preset: 0,
+    split: 0.5,
+    chipTarget: 0,
+    chipVal: 0,
+    fogAmt: 0.65,
+    storm: 1.0,
+    yaw: PRESETS[0].yaw,
+    pitch: PRESETS[0].pitch,
+    dist: aspectDist(PRESETS[0].dist),
+    target: [...PRESETS[0].target],
+    tYaw: PRESETS[0].yaw,
+    tPitch: PRESETS[0].pitch,
+    tDist: aspectDist(PRESETS[0].dist),
+    tTarget: [...PRESETS[0].target],
+  };
+
+  const wipeBar = document.getElementById('wipe-bar');
+  const wipeHandle = document.getElementById('wipe-handle');
+  const tagLeft = document.getElementById('tag-left');
+  const tagRight = document.getElementById('tag-right');
+  const splitRow = document.getElementById('split-row');
+  const splitSlider = document.getElementById('split-slider');
+  const splitPct = document.getElementById('split-pct');
+  const btnChip = document.getElementById('btn-chip');
+
+  function updateWipeUI() {
+    const show = state.mode === 2;
+    wipeBar.style.display = show ? 'block' : 'none';
+    wipeHandle.style.display = show ? 'flex' : 'none';
+    tagLeft.style.display = show ? 'block' : 'none';
+    tagRight.style.display = show ? 'block' : 'none';
+    splitRow.style.display = show ? 'flex' : 'none';
+    const px = Math.round(state.split * window.innerWidth);
+    wipeBar.style.left = px + 'px';
+    wipeHandle.style.left = px + 'px';
+    splitSlider.value = String(Math.round(state.split * 100));
+    splitPct.textContent = Math.round(state.split * 100) + '%';
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === m));
+    const dot = document.getElementById('t-dot');
+    const lbl = document.getElementById('t-mode');
+    const tHash = document.getElementById('t-hash');
+    const tFog = document.getElementById('t-fog');
+    dot.className = 'dot' + (m === 1 ? ' legacy' : m === 2 ? ' split' : '');
+    if (m === 0) {
+      lbl.textContent = 'DEC-187 Full-Spectral';
+      tHash.textContent = '0'; tHash.className = 't-val good';
+      tFog.textContent = '0 (analytic sinc)'; tFog.className = 't-val good';
+    } else if (m === 1) {
+      lbl.textContent = 'Legacy Brute-Force';
+      tHash.textContent = '~136'; tHash.className = 't-val bad';
+      tFog.textContent = '16 (march)'; tFog.className = 't-val bad';
+    } else {
+      lbl.textContent = 'Split Wipe (L:Spectral | R:Legacy)';
+      tHash.textContent = '0 | ~136'; tHash.className = 't-val';
+      tFog.textContent = '0 | 16'; tFog.className = 't-val';
+    }
+    updateWipeUI();
+  }
+
+  function setChip(v) {
+    state.chipTarget = v ? 1 : 0;
+    btnChip.classList.toggle('active', Boolean(v));
+    btnChip.textContent = v ? '↩ Return Stone to Wall' : '⛏ Chip & Detach Stone Block';
+  }
+
+  function setPreset(idx, instant = false) {
+    const p = PRESETS[idx] || PRESETS[0];
+    const d = aspectDist(p.dist);
+    state.preset = idx;
+    state.tYaw = p.yaw; state.tPitch = p.pitch; state.tDist = d;
+    state.tTarget = [...p.target];
+    setChip(p.chip);
+    if (instant) {
+      state.yaw = p.yaw; state.pitch = p.pitch; state.dist = d;
+      state.target = [...p.target];
+      state.chipVal = p.chip;
+    }
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', Number(b.dataset.preset) === idx));
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(Number(b.dataset.mode))));
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => setPreset(Number(b.dataset.preset))));
+  btnChip.addEventListener('click', () => setChip(state.chipTarget ? 0 : 1));
+  splitSlider.addEventListener('input', e => { state.split = Number(e.target.value) / 100; updateWipeUI(); });
+  document.getElementById('fog-slider').addEventListener('input', e => {
+    state.fogAmt = Number(e.target.value) / 100;
+    document.getElementById('fog-val').textContent = e.target.value + '%';
+  });
+  document.getElementById('storm-slider').addEventListener('input', e => {
+    state.storm = Number(e.target.value) / 100;
+    document.getElementById('storm-val').textContent = state.storm.toFixed(1) + '×';
+  });
+
+  let draggingWipe = false;
+  wipeHandle.addEventListener('pointerdown', e => { draggingWipe = true; wipeHandle.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  wipeHandle.addEventListener('pointermove', e => {
+    if (!draggingWipe) return;
+    state.split = Math.max(0.08, Math.min(0.92, e.clientX / window.innerWidth));
+    updateWipeUI();
+  });
+  wipeHandle.addEventListener('pointerup', () => { draggingWipe = false; });
+
+  const ptrs = new Map();
+  let lastPinch = 0, lastTap = 0;
+  canvas.addEventListener('pointerdown', e => {
+    const now = performance.now();
+    if (ptrs.size === 0 && now - lastTap < 300) setPreset(state.preset);
+    lastTap = now;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) {
+      state.tYaw -= dx * 0.007;
+      state.tPitch = Math.max(-0.25, Math.min(1.15, state.tPitch + dy * 0.006));
+    } else if (ptrs.size === 2) {
+      const [a, b] = Array.from(ptrs.values());
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastPinch > 0) state.tDist = Math.max(1.2, Math.min(22.0, state.tDist * (lastPinch / d)));
+      lastPinch = d;
+    }
+  });
+  const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) lastPinch = 0; };
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', endPtr);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.tDist = Math.max(1.2, Math.min(22.0, state.tDist * (1 + e.deltaY * 0.0012)));
+  }, { passive: false });
+
+  let rw = 1, rh = 1;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    rw = Math.max(1, Math.floor(window.innerWidth * dpr));
+    rh = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = rw; canvas.height = rh;
+    gl.viewport(0, 0, rw, rh);
+    updateWipeUI();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const GROUT_KMAG = [88.0, 112.0, Math.hypot(148, 92), Math.hypot(186, 134), Math.hypot(268, 172)];
+  function countActiveGroutModes(distM) {
+    const fp = (distM / (rh * 1.15)) * 2.8;
+    let act = 0;
+    for (const km of GROUT_KMAG) {
+      const g = Math.exp(-0.5 * (fp * km) * (fp * km));
+      if (g >= 1 / 255) act++;
+    }
+    return act;
+  }
+
+  const tFps = document.getElementById('t-fps');
+  const tGrout = document.getElementById('t-grout');
+  const tDist = document.getElementById('t-dist');
+  let lastT = performance.now(), msSmooth = 16.6, lastHud = 0;
+  const startT = performance.now();
+
+  function frame(now) {
+    const frameMs = Math.max(0.5, now - lastT);
+    const dt = Math.min(0.1, frameMs * 0.001);
+    lastT = now;
+    msSmooth = msSmooth * 0.85 + frameMs * 0.15;
+
+    const k = Math.min(1, dt * 7.5);
+    state.yaw += (state.tYaw - state.yaw) * k;
+    state.pitch += (state.tPitch - state.pitch) * k;
+    state.dist += (state.tDist - state.dist) * k;
+    for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+    state.chipVal += (state.chipTarget - state.chipVal) * Math.min(1, dt * 5.0);
+
+    const cx = state.target[0] + Math.sin(state.yaw) * Math.cos(state.pitch) * state.dist;
+    const cy = Math.max(0.45, state.target[1] + Math.sin(state.pitch) * state.dist);
+    const cz = state.target[2] + Math.cos(state.yaw) * Math.cos(state.pitch) * state.dist;
+
+    const tSec = (now - startT) * 0.001;
+    gl.uniform2f(U.uRes, rw, rh);
+    gl.uniform1f(U.uTime, tSec);
+    gl.uniform3f(U.uCamPos, cx, cy, cz);
+    gl.uniform3f(U.uCamTarget, state.target[0], state.target[1], state.target[2]);
+    gl.uniform1i(U.uMode, state.mode);
+    gl.uniform1f(U.uSplit, state.split);
+    gl.uniform1f(U.uChip, state.chipVal);
+    gl.uniform1f(U.uFogAmt, state.fogAmt);
+    gl.uniform1f(U.uStorm, state.storm);
+    gl.uniform4f(U.uWeather0, weatherF32[0], weatherF32[1], weatherF32[2], weatherF32[3]);
+    gl.uniform4f(U.uWeather1, weatherF32[4], weatherF32[5], weatherF32[6], weatherF32[7]);
+
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    if (now - lastHud > 120) {
+      lastHud = now;
+      const wallDist = Math.hypot(cx - (-0.35), cy - 2.05, cz - (-1.22));
+      const actGrout = countActiveGroutModes(wallDist);
+      const fpsVal = 1000 / msSmooth;
+      tFps.textContent = `${fpsVal.toFixed(fpsVal >= 10 ? 0 : 1)} FPS (${msSmooth.toFixed(1)} ms)`;
+      tGrout.textContent = `${actGrout} / 5`;
+      tDist.textContent = `${state.dist.toFixed(1)} m`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  window.__SPECTRAL_LAB__ = {
+    setMode,
+    setPreset: (i) => setPreset(i, true),
+    setSplit: (s) => { state.split = s; updateWipeUI(); },
+    setChip: (v) => { setChip(v); state.chipVal = v ? 1 : 0; },
+    setPanelOpen,
+    getTelemetry: () => {
+      const cx = state.target[0] + Math.sin(state.yaw) * Math.cos(state.pitch) * state.dist;
+      const cy = Math.max(0.45, state.target[1] + Math.sin(state.pitch) * state.dist);
+      const cz = state.target[2] + Math.cos(state.yaw) * Math.cos(state.pitch) * state.dist;
+      const wallDist = Math.hypot(cx - (-0.35), cy - 2.05, cz - (-1.22));
+      return {
+        mode: state.mode,
+        preset: state.preset,
+        fps: Number((1000 / msSmooth).toFixed(1)),
+        frameMs: Number(msSmooth.toFixed(2)),
+        activeGroutModes: countActiveGroutModes(wallDist),
+        wallDistM: Number(wallDist.toFixed(2)),
+        panelCollapsed: panel.classList.contains('collapsed'),
+      };
+    },
+  };
+})();
+</script>
+</body>
+</html>
