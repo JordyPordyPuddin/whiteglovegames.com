@@ -32,7 +32,7 @@
 <main>
   <div class="eyebrow">White Glove Game Studio · Staged</div>
   <h1>4Form Labs</h1>
-  <p class="lead">Five interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
+  <p class="lead">Six interactive WebGL2 labs. Drag with one finger to orbit, pinch to zoom, and tap <b>☰ Controls</b> for each lab’s settings.</p>
 
   <a class="card" href="/4form-labs/modal/">
     <div class="row"><h2>Modal Vibration Lab</h2><span class="badge" id="gz-modal" data-fallback="12.8 KiB gz">12.8 KiB gz</span></div>
@@ -65,11 +65,18 @@
     <span class="go">Open lab →</span>
   </a>
 
+
+  <a class="card" href="./cherry-bench/">
+    <div class="row"><h2>Smooth Cherry Stream Workbench</h2><span class="badge" id="gz-cherry" data-fallback="21.9 KiB gz">21.9 KiB gz</span></div>
+    <p>Hand-build Smooth Cherry furniture from a reference photo, with DEC-178 close-zoom PBR, 11.6 mm voxels, starter blanks, and the 20-minute stream exercise timer.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
   <div class="foot">Also on Staged: <a href="/4form-room/">4Form walkable room demo</a>.<br>Tip: double-tap the Modal lab canvas to reset its camera.</div>
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['robot', '/4form-labs/robot/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });

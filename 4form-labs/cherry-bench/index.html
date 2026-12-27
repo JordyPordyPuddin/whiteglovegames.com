@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4Form Smooth Cherry Workbench · Dev Stream v1</title>
+<style>
+:root{--bg:#161312;--panel:#221d1b;--panel2:#2b2421;--line:#3d322d;--ink:#f3e6d8;--muted:#b9a494;--cherry:#b5503a;--amber:#e0a36a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer;transition:background .12s,border-color .12s}
+button:hover{background:#3a2f2a;border-color:#5a463c}
+button.on{background:linear-gradient(#b5503a,#8e3b28);border-color:#d9744f;color:#fff6ec}
+button:disabled{opacity:.4;cursor:default}
+#app{display:grid;grid-template-rows:46px 1fr;grid-template-columns:236px 1fr 262px;height:100%}
+#top{grid-column:1/4;display:flex;align-items:center;gap:8px;padding:0 12px;background:linear-gradient(#2a2320,#1d1917);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.2px;margin-right:6px;white-space:nowrap}
+.brand .dot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e08a5a,#8e3b28 60%,#4a1c14);box-shadow:0 0 10px #b5503a88}
+.brand small{font-weight:500;color:var(--muted)}
+.sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+.spacer{flex:1}
+.grp{display:flex;gap:4px;align-items:center}
+#left,#right{background:var(--panel);overflow-y:auto;padding:10px}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line)}
+h3{margin:12px 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber);font-weight:700}
+h3:first-child{margin-top:0}
+#stage{position:relative;overflow:hidden;background:#161312}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#refGhost{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none}
+#refSide{position:absolute;left:0;top:0;bottom:0;width:42%;display:none;background:#0f0d0c;border-right:2px solid #5a463c;align-items:center;justify-content:center}
+#refSide img{max-width:100%;max-height:100%;object-fit:contain}
+#refSide .lbl{position:absolute;top:8px;left:8px;background:#0009;padding:2px 8px;border-radius:10px;font-size:11px;color:#f3e6d8}
+#dropHint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#8e3b2844;border:3px dashed var(--amber);font-size:20px;font-weight:700;pointer-events:none;z-index:5}
+#badge{position:absolute;left:12px;bottom:10px;background:#0007;padding:3px 10px;border-radius:12px;font-size:11px;color:#e8d3bf;pointer-events:none;letter-spacing:.3px}
+#streamExit{position:absolute;right:10px;top:10px;display:none;opacity:.35;font-size:11px;padding:3px 8px;border-radius:12px;background:#0008;z-index:6}
+#streamExit:hover{opacity:1}
+body.stream #top,body.stream #left,body.stream #right{display:none}
+body.stream #app{grid-template-rows:1fr;grid-template-columns:1fr}
+body.stream #stage{grid-column:1;grid-row:1}
+body.stream #streamExit{display:block}
+body.stream #badge{display:none}
+.cards{display:grid;gap:6px}
+.card{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px}
+.card .sw{width:26px;height:26px;border-radius:6px;flex:none;background:linear-gradient(135deg,#c98256,#8e3b28 55%,#4a1c14)}
+.card b{display:block;font-size:12.5px}
+.card span span{font-size:11px;color:var(--muted)}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.addgrid button{padding:6px 4px;font-size:12px}
+.addgrid button.carve{border-style:dashed;color:#f0b9a6}
+#plist{display:flex;flex-direction:column;gap:3px;max-height:200px;overflow-y:auto}
+.prow{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+.prow:hover{background:#2e2623}
+.prow.sel{background:#3d2a23;border-color:#b5503a}
+.prow i{width:10px;height:10px;border-radius:3px;flex:none}
+.prow small{margin-left:auto;color:var(--muted);font-size:10.5px}
+.row{display:grid;grid-template-columns:78px 1fr 56px;align-items:center;gap:6px;margin:4px 0}
+.row label{color:var(--muted);font-size:12px}
+.row output{font-variant-numeric:tabular-nums;text-align:right;font-size:12px;color:#f6dcc4}
+input[type=range]{width:100%;accent-color:#c9603f;margin:0}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;padding:4px 0}
+.seg.mats button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px}
+.seg.mats i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.btns{display:flex;gap:5px;flex-wrap:wrap}
+.btns button{flex:1}
+.hint{color:var(--muted);font-size:11px;margin-top:6px}
+#selName{font-weight:700;font-size:14px;margin-bottom:2px}
+#refDrop{border:1.5px dashed #5a463c;border-radius:9px;padding:9px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}
+#refDrop:hover{border-color:var(--amber);color:var(--ink)}
+#refThumb{display:none;width:100%;max-height:90px;object-fit:contain;border-radius:6px;margin-top:6px;background:#000}
+#timerBadge{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;padding:3px 8px;border-radius:12px;background:#15110f;border:1px solid var(--line);color:var(--muted)}
+#timerBadge.live{color:#ffe2b8;border-color:#b5503a;box-shadow:0 0 8px #b5503a55}
+#timerBadge.warn{color:#ffd0c0;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 14px #e0603f}}
+#exOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#0006,#000a);z-index:20}
+#exOverlay.show{display:flex;opacity:1}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#exCard{width:660px;max-width:92vw;border-radius:22px;padding:22px 26px 20px;background:linear-gradient(160deg,#3a2620,#241a17 70%);border:2px solid #c9825677;box-shadow:0 24px 70px #000c, inset 0 1px 0 #ffffff22;display:grid;grid-template-columns:250px 1fr;gap:18px;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:translateY(40px) scale(.85)}to{transform:none}}
+#exStage{position:relative;border-radius:16px;background:radial-gradient(circle at 50% 40%,#f4dcc0,#d9a877 70%,#b9844f);overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff33}
+#exStage canvas{display:block;width:100%;height:auto}
+#exKicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-top:14px}
+#exTitle{font-size:34px;font-weight:800;margin:4px 0 2px;color:#fff1e2;line-height:1.05}
+#exTarget{display:inline-block;font-size:18px;font-weight:700;color:#2a1712;background:linear-gradient(#f0b46a,#d98c45);padding:4px 14px;border-radius:20px;margin:8px 0}
+#exCue{color:#ecd3bf;font-size:14px;min-height:38px}
+#exDots{display:flex;gap:6px;margin:10px 0 16px}
+#exDots i{width:10px;height:10px;border-radius:50%;background:#5a463c}
+#exDots i.cur{background:#f0b46a;box-shadow:0 0 8px #f0b46a}
+#exDots i.done{background:#8e5a3c}
+#exDone{font-size:20px;font-weight:800;padding:10px 34px;border-radius:14px;background:linear-gradient(#d9704c,#a4442c);border:2px solid #f0a27c;color:#fff8f0;box-shadow:0 6px 0 #6e2c1c;cursor:pointer}
+#exDone:active{transform:translateY(3px);box-shadow:0 3px 0 #6e2c1c}
+#exNext{font-size:12px;color:var(--muted);margin-top:12px}
+#exCount{position:absolute;right:12px;top:8px;font-weight:800;font-size:22px;color:#5a2a1a;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div class="brand"><span class="dot"></span>4Form <small>Smooth Cherry Workbench</small></div>
+    <div class="sep"></div>
+    <div class="grp">
+      <button id="btnUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button id="btnRedo" title="Redo (Ctrl+Y)">↷ Redo</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <button id="btnVoxel" title="Smooth ↔ 4Form Voxels (V)">Smooth</button>
+      <button id="btnSpin" title="Hero Turntable (T)">⟳ Turntable</button>
+      <button id="btnStream" title="OBS Stream Mode (S)">◉ Stream Mode</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <button id="btnExport" title="Export .4fa.json">⤓ .4fa.json</button>
+      <button id="btnImport" title="Import .4fa.json">⤒ Import</button>
+      <button id="btnPng" title="High-res PNG snapshot (1920×1080)">▣ PNG</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="spacer"></div>
+    <div class="grp">
+      <button id="btnTimer" title="Every-20-minute stream exercise timer">Exercise Timer: Off</button>
+      <span id="timerBadge">20:00</span>
+      <button id="btnTest" title="Preview the exercise cue now">Test Now</button>
+    </div>
+  </div>
+
+  <div id="left">
+    <h3>Starter Blanks</h3>
+    <div class="cards">
+      <button class="card" data-blank="table"><span class="sw"></span><span><b>Cherry Side Table</b><span>turned legs · brass knob</span></span></button>
+      <button class="card" data-blank="finial"><span class="sw"></span><span><b>Heirloom Finial / Goblet</b><span>multi-stage lathe · brass collar</span></span></button>
+      <button class="card" data-blank="box"><span class="sw"></span><span><b>Keepsake Jewelry Box</b><span>carved cavity · walnut inlay</span></span></button>
+    </div>
+    <h3>Add Piece</h3>
+    <div class="addgrid">
+      <button data-add="plank">Plank / Top</button>
+      <button data-add="turned">Turned Leg</button>
+      <button data-add="beam">Beam / Rail</button>
+      <button data-add="arch">Arch / Back</button>
+      <button data-add="knob">Knob / Pull</button>
+      <button data-add="carve" class="carve">Cutout (Carve)</button>
+    </div>
+    <h3>Pieces</h3>
+    <div id="plist"></div>
+    <h3>Reference Photo</h3>
+    <div id="refDrop">Drop a photo here, paste (Ctrl+V), or click to pick</div>
+    <input id="refFile" type="file" accept="image/*" hidden>
+    <img id="refThumb" alt="">
+    <div class="seg" style="margin-top:6px">
+      <button id="refSideBtn">Side-by-Side</button>
+      <button id="refGhostBtn" class="on">Ghost Overlay</button>
+    </div>
+    <div class="row" style="grid-template-columns:56px 1fr 40px"><label>Opacity</label><input id="refOpacity" type="range" min="0" max="100" value="45"><output id="refOpacityOut">45%</output></div>
+    <button id="refClear" style="width:100%">Clear Reference</button>
+    <div class="hint">Drag to orbit · scroll to zoom · click a piece to select · right-drag or Shift-drag to pan</div>
+  </div>
+
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <img id="refGhost" alt="">
+    <div id="refSide"><span class="lbl">Reference</span><img alt=""></div>
+    <div id="dropHint">Drop reference photo</div>
+    <div id="badge"></div>
+    <button id="streamExit" title="Exit Stream Mode (S)">✕ exit stream</button>
+  </div>
+
+  <div id="right">
+    <h3>Selected Piece</h3>
+    <div id="selName">—</div>
+    <div id="selType" class="hint" style="margin-top:0"></div>
+    <div class="row"><label>Position X</label><input type="range" data-k="px" min="-0.6" max="0.6" step="0.002"><output></output></div>
+    <div class="row"><label>Position Y</label><input type="range" data-k="py" min="0" max="1.0" step="0.002"><output></output></div>
+    <div class="row"><label>Position Z</label><input type="range" data-k="pz" min="-0.6" max="0.6" step="0.002"><output></output></div>
+    <div class="row"><label>Width</label><input type="range" data-k="sx" min="0.008" max="1.0" step="0.002"><output></output></div>
+    <div class="row"><label>Height</label><input type="range" data-k="sy" min="0.002" max="1.0" step="0.002"><output></output></div>
+    <div class="row"><label>Depth</label><input type="range" data-k="sz" min="0.002" max="1.0" step="0.002"><output></output></div>
+    <div class="row lathe"><label>Lathe Bulge</label><input type="range" data-k="bulge" min="0" max="1" step="0.01"><output></output></div>
+    <div class="row lathe"><label>Lathe Taper</label><input type="range" data-k="taper" min="-0.6" max="0.8" step="0.01"><output></output></div>
+    <div class="row"><label>Bevel</label><input type="range" data-k="bevel" min="0" max="0.03" step="0.0005"><output></output></div>
+    <h3>Grain Axis</h3>
+    <div class="seg" id="grainSeg"><button data-g="0">X</button><button data-g="1">Y</button><button data-g="2">Z</button></div>
+    <h3>Symmetry Mirror</h3>
+    <div class="seg"><button id="mirX">Mirror X</button><button id="mirZ">Mirror Z</button></div>
+    <div class="hint">Mirrored copies follow the selected piece live — nudge one leg, all four move.</div>
+    <h3>Material</h3>
+    <div class="seg mats" id="matSeg">
+      <button data-m="0"><i style="background:#8e3b28"></i>Cherry</button>
+      <button data-m="1"><i style="background:#d9a441"></i>Brass</button>
+      <button data-m="2"><i style="background:#4a2c20"></i>Walnut</button>
+    </div>
+    <h3>Edit</h3>
+    <div class="btns"><button id="btnDup">Duplicate</button><button id="btnDel">Delete</button></div>
+    <div class="hint">Shortcuts: S stream · V voxels · T turntable · Ctrl+Z / Ctrl+Y undo / redo · Del delete</div>
+  </div>
+</div>
+
+<div id="exOverlay">
+  <div id="exCard">
+    <div id="exStage"><canvas id="exCanvas" width="500" height="560"></canvas><div id="exCount"></div></div>
+    <div>
+      <div id="exKicker">Stream Stretch Break · <span id="exIdx"></span></div>
+      <div id="exTitle"></div>
+      <div id="exTarget"></div>
+      <div id="exCue"></div>
+      <div id="exDots"></div>
+      <button id="exDone">✓ Done</button>
+      <div id="exNext"></div>
+    </div>
+  </div>
+</div>
+
+<script type="x-shader/x-fragment" id="fs">
+#version 300 es
+precision highp float;
+precision highp int;
+out vec4 fragColor;
+uniform vec2 uRes;
+uniform vec3 uRo; uniform vec3 uFwd; uniform vec3 uRight; uniform vec3 uUp;
+uniform float uFocal;
+uniform int uCount; uniform int uSel; uniform int uVoxel; uniform int uHighlight;
+uniform vec4 uView; // x: left edge fraction of viewport, y: width fraction
+uniform vec4 uP0[MAXP]; // cx cy cz type
+uniform vec4 uP1[MAXP]; // hx hy hz bevel
+uniform vec4 uP2[MAXP]; // bulge taper grain mat
+uniform vec4 uP3[MAXP]; // source index, mirrorXsign, mirrorZsign, 0
+const float VOX = 0.0116;
+
+float sdBox(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0); }
+float sdRoundBox(vec3 p, vec3 b, float r){
+  r = min(r, min(b.x, min(b.y, b.z)) * 0.95);
+  vec3 q = abs(p) - b + r;
+  return length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0) - r;
+}
+float sdCylY(vec3 p, float r, float hy){ vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, hy); return min(max(d.x,d.y),0.0) + length(max(d,0.0)); }
+
+// ---------- turned profile: harmonic waist / bulge / beads ----------
+float latheProfile(float t, float bulge, float taper){
+  t = clamp(t, 0.0, 1.0);
+  float r = 1.0 - taper * t;
+  float env = 0.55 + 0.45 * sin(3.14159265 * t);
+  r += bulge * 0.26 * sin(6.2831853 * t + 0.8) * env;
+  r += bulge * 0.13 * sin(12.5663706 * t + 2.1);
+  r += bulge * 0.05 * sin(25.1327412 * t);
+  r += 0.20 * smoothstep(0.09, 0.0, t);
+  r += 0.08 * smoothstep(0.93, 1.0, t);
+  return clamp(r, 0.25, 1.30);
+}
+float sdLathe(vec3 p, vec3 h, float bulge, float taper){
+  float R = min(h.x, h.z) / 1.30;
+  float t = (p.y + h.y) / (2.0 * h.y);
+  float tc = clamp(t, 0.0, 1.0);
+  float rp = R * latheProfile(tc, bulge, taper);
+  float e = 0.01;
+  float rp2 = R * latheProfile(min(tc + e, 1.0), bulge, taper);
+  float rp1 = R * latheProfile(max(tc - e, 0.0), bulge, taper);
+  float slope = (rp2 - rp1) / max((min(tc + e, 1.0) - max(tc - e, 0.0)) * 2.0 * h.y, 1e-5);
+  float rr = length(p.xz);
+  float dr = rr - rp;
+  float d = dr / sqrt(1.0 + slope * slope);
+  float dy = abs(p.y) - h.y;
+  float rEnd = R * latheProfile(p.y > 0.0 ? 1.0 : 0.0, bulge, taper);
+  if (dy > 0.0){
+    float ex = max(rr - rEnd, 0.0);
+    return length(vec2(ex, dy));
+  }
+  return max(d, dy);
+}
+// arch / curved back: semicircular band in XY with straight legs, extruded along Z
+float sdArch(vec3 p, vec3 h){
+  float band = min(h.x * 0.22, h.y * 0.30);
+  float R = h.x - band;              // centreline radius
+  float spring = h.y - h.x;          // springing line (top of legs) relative to centre; arch top = spring + h.x
+  float d;
+  if (p.y > spring){
+    d = abs(length(vec2(p.x, p.y - spring)) - R) - band;
+  } else {
+    d = abs(abs(p.x) - R) - band;
+    d = max(d, -h.y - p.y);
+  }
+  d = max(d, abs(p.z) - h.z);
+  return d;
+}
+float sdKnob(vec3 p, vec3 h){
+  if (h.x > h.y * 1.8){
+    // pull handle: bar + two posts
+    float r = min(h.y, h.z) * 0.5;
+    float bx = max(h.x - r * 1.5, 0.001);
+    vec3 q = vec3(clamp(p.x, -bx, bx), 0.0, h.z - r);
+    float bar = length(p - q) - r * 0.8;
+    vec3 s = vec3(abs(p.x) - bx, p.y, p.z);
+    float post = sdBox(s, vec3(r * 0.55, r * 0.55, h.z - r));
+    return min(bar, post);
+  }
+  float R = min(h.x, h.y) * 0.5;
+  vec3 c = vec3(0.0, 0.0, h.z - R * 0.95);
+  vec3 e = (p - c) / vec3(1.0, 1.0, 0.85);
+  float sph = (length(e) - R) * 0.85;
+  float stemLen = max(h.z - R * 0.95, 0.002);
+  float stem = sdCylY(vec3(p.x, p.z - stemLen * 0.5, p.y), R * 0.40, stemLen * 0.5);
+  float k = R * 0.3;
+  float hh = clamp(0.5 + 0.5 * (stem - sph) / k, 0.0, 1.0);
+  return mix(stem, sph, hh) - k * hh * (1.0 - hh);
+}
+float primSDF(int i, vec3 pw){
+  vec3 c = uP0[i].xyz; int ty = int(uP0[i].w + 0.5);
+  vec3 h = uP1[i].xyz; float bev = uP1[i].w;
+  vec3 p = pw - c;
+  if (ty == 1) return sdLathe(p, h, uP2[i].x, uP2[i].y);
+  if (ty == 3) return sdArch(p, h);
+  if (ty == 4){
+    // Drawer knobs protrude along +Z. An upright finial tip protrudes along +Y, centred on the lathe axis.
+    if (mod(uP3[i].w, 2.0) > 0.5) return sdKnob(vec3(p.x, p.z, p.y), vec3(h.x, h.z, h.y));
+    return sdKnob(p, h);
+  }
+  if (ty == 2) return sdRoundBox(p, h, max(bev, 0.0012));
+  return sdRoundBox(p, h, max(bev, 0.0006));
+}
+float mapS(vec3 pw, out int id){
+  float d = 1e3; id = -1;
+  for (int i = 0; i < MAXP; i++){
+    if (i >= uCount) break;
+    if (int(uP0[i].w + 0.5) == 5) continue;
+    float di = primSDF(i, pw);
+    if (di < d){ d = di; id = i; }
+  }
+  for (int i = 0; i < MAXP; i++){
+    if (i >= uCount) break;
+    if (int(uP0[i].w + 0.5) != 5) continue;
+    float dc = primSDF(i, pw);
+    if (-dc > d){ d = -dc; id = i; }
+  }
+  return d;
+}
+float map(vec3 pw){ int id; return mapS(pw, id); }
+vec3 calcNormal(vec3 p){
+  vec2 e = vec2(0.0007, -0.0007);
+  return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
+}
+float calcAO(vec3 p, vec3 n){
+  float occ = 0.0, sca = 1.0;
+  for (int i = 1; i <= 4; i++){
+    float h = 0.004 + 0.022 * float(i);
+    float d = map(p + n * h);
+    occ += (h - d) * sca;
+    sca *= 0.72;
+  }
+  return clamp(1.0 - 2.4 * occ, 0.0, 1.0);
+}
+float softShadow(vec3 ro, vec3 rd){
+  float res = 1.0, t = 0.01;
+  for (int i = 0; i < 36; i++){
+    float h = map(ro + rd * t);
+    res = min(res, 12.0 * h / t);
+    t += clamp(h, 0.004, 0.07);
+    if (res < 0.01 || t > 2.0) break;
+  }
+  return clamp(res, 0.0, 1.0);
+}
+
+// ---------- procedural wood ----------
+float hash13(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float vnoise(vec3 x){
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash13(i), hash13(i + vec3(1,0,0)), f.x), mix(hash13(i + vec3(0,1,0)), hash13(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash13(i + vec3(0,0,1)), hash13(i + vec3(1,0,1)), f.x), mix(hash13(i + vec3(0,1,1)), hash13(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+vec3 toGrain(vec3 p, int g){ if (g == 0) return vec3(p.y, p.z, p.x); if (g == 2) return vec3(p.x, p.y, p.z); return vec3(p.x, p.z, p.y); }
+vec3 srgb(vec3 c){ return pow(c, vec3(2.2)); }
+
+vec3 woodAlbedo(vec3 lp, int g, int mat, vec3 nWorld, vec3 c, float pieceSeed, out float pore){
+  vec3 q = toGrain(lp, g);           // q.z along grain, q.xy cross-section
+  // Piece-local seed: stable identity, not world position, so nudging a piece never reshuffles its grain.
+  float seed = pieceSeed;
+  vec2 pith = vec2(0.24 + 0.04 * sin(seed), -0.36);
+  vec2 cr = (q.xy - pith) * vec2(1.0, 0.80);
+  float warp = 0.35 * (vnoise(vec3(q.xy * 5.0, q.z * 1.7 + seed)) - 0.5) * 2.0
+             + 0.35 * 0.6 * sin(q.z * 2.6 + q.x * 3.0 + seed);
+  float rad = length(cr);
+  float rings = (rad + warp * 0.075) * 18.0 * 3.2;
+  float ph = rings + 0.10 * vnoise(vec3(q * 26.0));
+  float f = fract(ph);
+  float late = smoothstep(0.60, 0.90, f) * (1.0 - smoothstep(0.90, 1.0, f));
+  float fine = 0.5 + 0.5 * sin(ph * 18.8495559 + vnoise(q * 60.0) * 2.0);
+  vec3 heart = srgb(vec3(0.557, 0.231, 0.157));   // #8E3B28
+  vec3 sap   = srgb(vec3(0.788, 0.510, 0.337));   // #C98256
+  vec3 fleck = srgb(vec3(0.290, 0.110, 0.078));   // #4A1C14
+  if (mat == 2){
+    heart = srgb(vec3(0.235, 0.145, 0.098));
+    sap   = srgb(vec3(0.400, 0.270, 0.180));
+    fleck = srgb(vec3(0.110, 0.062, 0.040));
+  }
+  float broad = 0.5 + 0.5 * sin(rad * 8.0 + warp * 1.6 + seed);
+  vec3 col = mix(heart, sap, 0.16 + 0.46 * broad * (1.0 - late));
+  col = mix(col, heart * 0.60, late * 0.78);
+  col *= 0.95 + 0.08 * fine;
+  float fl = vnoise(vec3(q.xy * 64.0, q.z * 8.0 + seed));
+  float fm = smoothstep(0.80, 0.87, fl) * smoothstep(0.35, 0.7, vnoise(vec3(q.z * 3.0, seed, 2.0)));
+  col = mix(col, fleck, fm * 0.8);
+  pore = vnoise(vec3(q.xy * 380.0, q.z * 26.0));
+  col *= 1.0 - 0.12 * smoothstep(0.62, 0.86, pore);
+  vec3 ga = g == 0 ? vec3(1,0,0) : (g == 2 ? vec3(0,0,1) : vec3(0,1,0));
+  float endG = smoothstep(0.7, 0.95, abs(dot(nWorld, ga)));
+  if (endG > 0.001){
+    float el = 0.5 + 0.5 * sin(rad * 18.0 * 3.6 * 6.2831853);
+    col = mix(col, mix(col, heart * 0.85, el * 0.5), endG);
+    col *= mix(1.0, 0.78, endG);
+  }
+  return col;
+}
+
+vec3 tonemap(vec3 x){
+  x *= 1.0;
+  vec3 y = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
+  return pow(clamp(y, 0.0, 1.0), vec3(1.0 / 2.2));
+}
+vec3 backdrop(vec2 uv){
+  vec3 top = srgb(vec3(0.1373, 0.1216, 0.1137));   // #231F1D
+  vec3 bot = srgb(vec3(0.0863, 0.0745, 0.0706));   // #161312
+  vec3 c = mix(bot, top, smoothstep(0.0, 1.0, uv.y));
+  float r = length((uv - vec2(0.5, 0.56)) * vec2(1.15, 1.0));
+  c += srgb(vec3(0.22, 0.14, 0.095)) * 0.75 * (1.0 - smoothstep(0.0, 0.62, r));
+  float vig = smoothstep(1.0, 0.32, length(uv - 0.5) * 1.25);
+  c *= mix(0.60, 1.0, vig);
+  c *= 0.985 + 0.015 * sin(uv.x * uRes.x * 1.7) * sin(uv.y * uRes.y * 1.9);
+  return c;
+}
+float ggx(float ndh, float a){ float a2 = a * a; float d = ndh * ndh * (a2 - 1.0) + 1.0; return a2 / (3.14159265 * d * d); }
+float gsmith(float ndv, float ndl, float a){ float k = a * 0.5; return (ndv / (ndv * (1.0 - k) + k)) * (ndl / (ndl * (1.0 - k) + k)); }
+
+void main(){
+  vec2 uvFull = gl_FragCoord.xy / uRes;
+  float aspectFull = uRes.x / uRes.y;
+  vec2 uv = vec2((uvFull.x - uView.x) / uView.y, uvFull.y);
+  float aspect = aspectFull * uView.y;
+  vec3 rd = normalize(uFwd * uFocal + uRight * ((uv.x - 0.5) * 2.0 * aspect) + uUp * ((uv.y - 0.5) * 2.0));
+  vec3 ro = uRo;
+  vec3 bg = backdrop(uvFull);
+
+  vec3 keyDir = normalize(vec3(0.62, 0.72, 0.55));
+  vec3 keyCol = vec3(1.18, 1.04, 0.88);
+  vec3 fillCol = vec3(0.42, 0.52, 0.66) * 0.35;
+  vec3 rimDir = normalize(vec3(-0.55, 0.40, -0.75));
+  vec3 rimCol = vec3(1.0, 0.78, 0.52) * 0.28;
+
+  float tHit = -1.0; int id = -1; vec3 n = vec3(0,1,0); vec3 hp = vec3(0.0);
+
+  if (uVoxel == 0){
+    float t = 0.02;
+    for (int i = 0; i < 170; i++){
+      vec3 p = ro + rd * t;
+      int cid; float d = mapS(p, cid);
+      if (d < 0.0002 * t + 0.00006){ tHit = t; id = cid; break; }
+      t += d * 0.8;
+      if (t > 8.0) break;
+    }
+    if (id >= 0){ hp = ro + rd * tHit; n = calcNormal(hp); }
+  } else {
+    // skip empty space with sphere tracing up to ~1.5 voxels before the smooth surface, then DDA
+    float tSkip = 0.0;
+    {
+      float t = 0.02;
+      for (int i = 0; i < 120; i++){
+        float d = map(ro + rd * t);
+        if (d < VOX * 1.5) break;
+        t += d * 0.8;
+        if (t > 8.0) break;
+      }
+      tSkip = max(t - VOX * 0.5, 0.0);
+    }
+    vec3 o = (ro + rd * tSkip) / VOX, dd = rd / VOX;
+    vec3 cell = floor(o);
+    vec3 stp = sign(dd);
+    vec3 tDelta = abs(vec3(1.0) / dd);
+    vec3 tMax = (stp * (cell - o) + (stp * 0.5 + 0.5)) * tDelta;
+    vec3 nrm = vec3(0.0);
+    float tv = 0.0;
+    bool found = false;
+    int cid;
+    if (mapS((cell + 0.5) * VOX, cid) < 0.0){ found = true; nrm = -stp * vec3(0,1,0); }
+    if (!found){
+      for (int i = 0; i < 160; i++){
+        if (tMax.x < tMax.y && tMax.x < tMax.z){ tv = tMax.x; cell.x += stp.x; tMax.x += tDelta.x; nrm = vec3(-stp.x, 0.0, 0.0); }
+        else if (tMax.y < tMax.z){ tv = tMax.y; cell.y += stp.y; tMax.y += tDelta.y; nrm = vec3(0.0, -stp.y, 0.0); }
+        else { tv = tMax.z; cell.z += stp.z; tMax.z += tDelta.z; nrm = vec3(0.0, 0.0, -stp.z); }
+        if (tv * VOX > 3.0) break;
+        if (mapS((cell + 0.5) * VOX, cid) < 0.0){ found = true; break; }
+      }
+    }
+    if (found){ id = cid; n = nrm; tHit = tSkip + tv * VOX; hp = ro + rd * tHit; }
+  }
+
+  vec3 col;
+  if (id >= 0){
+    int src = int(uP3[id].x + 0.5);
+    int mat = int(uP2[id].w + 0.5);
+    int g = int(uP2[id].z + 0.5);
+    vec3 c = uP0[id].xyz;
+    vec3 lp = hp - c;
+    lp.x *= uP3[id].y;
+    lp.z *= uP3[id].z;
+    float pore;
+    float pieceSeed = hash13(vec3(floor(uP3[id].w / 2.0) + 1.7, uP3[id].y * 3.1, uP3[id].z * 5.3)) * 10.0;
+    vec3 alb = woodAlbedo(lp, g, mat, n, c, pieceSeed, pore);
+    bool brass = mat == 1;
+    if (brass) alb = srgb(vec3(0.86, 0.65, 0.30));
+    vec3 v = -rd;
+    vec3 ns = n;
+    // DEC-178 T+1 close-up: mapped PBR subdivision (pores + grain micro-normal), shading only, zero silhouette drift.
+    float footprint = length(fwidth(hp));
+    float closeZoom = 1.0 - smoothstep(0.0012, 0.0075, footprint);
+    if (!brass && uVoxel == 0){
+      vec3 gq = toGrain(lp, g);
+      vec3 pn = vec3(vnoise(gq * vec3(340.0, 340.0, 28.0) + 3.1 + pieceSeed), vnoise(gq * vec3(340.0, 340.0, 28.0) + 9.7), vnoise(gq * vec3(90.0, 90.0, 220.0) - 5.3)) - 0.5;
+      float poreN = (pore - 0.5);
+      ns = normalize(n + (0.045 + 0.055 * closeZoom) * pn * 2.0 + vec3(0.0, 0.0, 0.0) + n * 0.0);
+      ns = normalize(ns + (0.025 + 0.045 * closeZoom) * poreN * vec3(pn.x, pn.y, pn.z));
+    }
+    float ao = uVoxel == 0 ? calcAO(hp, n) : 1.0;
+    if (!brass && uVoxel == 0) ao *= 1.0 - (0.06 + 0.16 * closeZoom) * smoothstep(0.58, 0.88, pore);
+    if (uVoxel == 1){
+      // voxel ambient occlusion: darken faces that sit in crevices by probing neighbour cells
+      float occ = 0.0;
+      vec3 cc = (floor(hp / VOX + n * 0.5) + 0.5) * VOX;
+      for (int k = 0; k < 4; k++){
+        vec3 t1 = abs(n.y) > 0.5 ? vec3(1,0,0) : vec3(0,1,0);
+        vec3 t2 = cross(n, t1);
+        vec3 off = (k == 0 ? t1 : k == 1 ? -t1 : k == 2 ? t2 : -t2) * VOX;
+        int tmp; if (mapS(cc + off, tmp) < 0.0) occ += 0.25;
+      }
+      ao = 1.0 - 0.35 * occ;
+    }
+    float sh = softShadow(hp + n * (uVoxel == 1 ? VOX * 0.55 : 0.0015), keyDir);
+    sh = mix(0.22, 1.0, sh);
+    float ndv = max(dot(ns, v), 0.001);
+    float ndlKey = max(dot(ns, keyDir), 0.0);
+    vec3 acc = vec3(0.0);
+    for (int L = 0; L < 2; L++){
+      vec3 ld = L == 0 ? keyDir : rimDir;
+      vec3 lc = L == 0 ? keyCol : rimCol;
+      float ndl = max(dot(ns, ld), 0.0);
+      vec3 hv = normalize(ld + v);
+      float ndh = max(dot(ns, hv), 0.0), vdh = max(dot(v, hv), 0.0);
+      float shadow = L == 0 ? sh : 1.0;
+      if (!brass){
+        vec3 ga = g == 0 ? vec3(1,0,0) : (g == 2 ? vec3(0,0,1) : vec3(0,1,0));
+        vec3 hpj = hv - ns * dot(hv, ns);
+        float alongness = length(hpj) > 1e-4 ? abs(dot(normalize(hpj), ga)) : 0.5;
+        float rough = mix(0.34, 0.26, alongness);
+        float a = rough * rough;
+        vec3 F = vec3(0.042) + (1.0 - 0.042) * pow(1.0 - vdh, 5.0);
+        float spec = ggx(ndh, a) * gsmith(ndv, ndl, a) / max(4.0 * ndv * ndl, 0.001);
+        float coat = ggx(ndh, 0.11) * gsmith(ndv, ndl, 0.11) / max(4.0 * ndv * ndl, 0.001);
+        // Keep grazing voxel ledges from blowing out to pale flecks.
+        spec = min(spec, 3.5);
+        coat = min(coat, 2.2);
+        float wrap = max((dot(ns, ld) + 0.3) / 1.3, 0.0);
+        acc += lc * shadow * (alb * wrap * 0.95 + (F * spec * 1.3 + F * coat * 0.35) * ndl);
+      } else {
+        float a = 0.22 * 0.22;
+        vec3 F = alb + (1.0 - alb) * pow(1.0 - vdh, 5.0);
+        float spec = ggx(ndh, a) * gsmith(ndv, ndl, a) / max(4.0 * ndv * ndl, 0.001);
+        acc += lc * shadow * F * spec * ndl * 1.1;
+        acc += lc * shadow * alb * ndl * 0.10;
+      }
+    }
+    float hemi = 0.5 + 0.5 * ns.y;
+    vec3 amb = mix(fillCol * 0.55, fillCol + vec3(0.12, 0.085, 0.06), hemi) + vec3(0.05, 0.035, 0.028);
+    acc += alb * amb * ao * 1.15;
+    if (brass){
+      vec3 r = reflect(rd, ns);
+      acc += alb * mix(vec3(0.08, 0.05, 0.03), vec3(0.60, 0.46, 0.27), smoothstep(-0.3, 0.9, r.y)) * 0.75 * ao;
+    } else {
+      float fres = pow(1.0 - ndv, 4.0);
+      acc += vec3(1.0, 0.84, 0.68) * 0.18 * fres * (alb * 1.6 + 0.05) * ao;
+      if (uVoxel == 0){
+        float curv = length(vec3(fwidth(n.x), fwidth(n.y), fwidth(n.z)));
+        acc += alb * 0.07 * smoothstep(0.04, 0.25, curv) * (0.5 + 0.5 * ndlKey);
+      } else {
+        // voxel edges: subtle burnish on top faces
+        acc += alb * 0.05 * step(0.5, n.y);
+      }
+    }
+    acc *= mix(0.5, 1.0, ao);
+    if (src == uSel && uHighlight == 1){
+      float fres = pow(1.0 - ndv, 2.5);
+      acc += vec3(1.0, 0.62, 0.28) * fres * 0.16;
+    }
+    col = acc;
+  } else {
+    col = bg;
+  }
+
+  // studio floor + soft contact shadow (the floor shares the backdrop gradient, shadow grounds the piece)
+  if (rd.y < -0.0001){
+    float tf = -ro.y / rd.y;
+    if (tf > 0.0 && (id < 0 || tf < tHit)){
+      vec3 fp = ro + rd * tf;
+      float s = softShadow(fp + vec3(0.0, 0.0015, 0.0), keyDir);
+      float ao = 1.0;
+      for (int i = 1; i <= 4; i++){
+        float hh = 0.012 * float(i) * float(i) * 0.6;
+        ao -= max(hh - max(map(fp + vec3(0.0, hh, 0.0)), 0.0), 0.0) * 0.25 / hh;
+      }
+      ao = clamp(ao, 0.0, 1.0);
+      float dist = length(fp.xz);
+      float fade = 1.0 - smoothstep(0.7, 1.8, dist);
+      vec3 floorCol = bg * 1.12;
+      float dark = mix(1.0, 0.22, (1.0 - s) * fade);
+      dark *= mix(1.0, mix(0.35, 1.0, ao), fade);
+      col = floorCol * dark;
+    }
+  }
+  fragColor = vec4(tonemap(col), 1.0);
+}
+</script>
+<script>
+
+'use strict';
+// =====================================================================
+// 4Form Smooth Cherry Dev-Stream Furniture Workbench v1
+// (Kallie build + Bachari Smooth Cherry lookdev, Dec 26, 2026). Single-file WebGL2, zero deps.
+// Units: metres. 4Form voxel pitch 11.6 mm.
+// =====================================================================
+const VOXEL = 0.0116;
+// Headless capture (SwiftShader) renders at 0.75x to keep screenshots quick; real browsers render at full DPR.
+const RENDER_SCALE = (navigator.webdriver && !/[?&]fullres/.test(location.search)) ? 0.75 : 1.0;
+const MAXP = 48;
+const TYPE_NAMES = ['Plank / Tabletop','Turned Leg / Finial','Beam / Rail','Arch / Curved Back','Knob / Pull','Subtractive Cutout'];
+const TYPE_KEYS = ['plank','turned','beam','arch','knob','carve'];
+const MAT_NAMES = ['Smooth Cherry','Gilded Brass','Dark Walnut'];
+const MAT_COLORS = ['#8e3b28','#d9a441','#4a2c20'];
+const LOOKDEV = {
+  heartwood:'#8E3B28', sapwood:'#C98256', fleck:'#4A1C14', endGrainDarken:0.78,
+  grainFreq:18.0, cathedralWarp:0.35, crack:0.0, rot:0.0, moss:0.0, poreAmp:0.06, softnessGouge:0.04,
+  roughnessAlong:0.26, roughnessCross:0.34, F0:0.042, honeyRim:[1.0,0.84,0.68], honeyBoost:0.18, edgeBurnish:0.07,
+  keyDir:[0.62,0.72,0.55], keyCol:[1.18,1.04,0.88], fillCol:[0.42,0.52,0.66], fillAmt:0.35,
+  rimCol:[1.0,0.78,0.52], rimAmt:0.28, backdrop:['#231F1D','#161312'], voxelPitchM:VOXEL
+};
+
+function P(type, name, px, py, pz, sx, sy, sz, o){
+  return Object.assign({ type, name, px, py, pz, sx, sy, sz, bulge:0.5, taper:0.3, bevel:0.004, grain:1, mirrorX:false, mirrorZ:false, mat:0 }, o || {});
+}
+const BLANKS = {
+  table: { name:'Cherry Side Table', pieces:[
+    P('plank','Tabletop', 0, 0.585, 0, 0.64, 0.030, 0.46, { bevel:0.009, grain:0 }),
+    P('turned','Turned Leg', 0.255, 0.285, 0.165, 0.058, 0.570, 0.058, { bulge:0.62, taper:0.42, mirrorX:true, mirrorZ:true, grain:1 }),
+    P('beam','Front Apron', 0, 0.535, 0.168, 0.50, 0.070, 0.020, { bevel:0.003, grain:0 }),
+    P('beam','Back Apron', 0, 0.535, -0.168, 0.50, 0.070, 0.020, { bevel:0.003, grain:0 }),
+    P('beam','Side Apron', 0.258, 0.535, 0, 0.020, 0.070, 0.31, { bevel:0.003, grain:2, mirrorX:true }),
+    P('plank','Drawer Front', 0, 0.535, 0.183, 0.27, 0.056, 0.012, { bevel:0.003, grain:0 }),
+    P('knob','Brass Knob', 0, 0.535, 0.189, 0.040, 0.040, 0.046, { mat:1, bevel:0.002 }),
+  ]},
+  finial: { name:'Turned Heirloom Finial / Goblet', pieces:[
+    P('turned','Foot', 0, 0.017, 0, 0.20, 0.034, 0.20, { bulge:0.25, taper:0.45, grain:1 }),
+    P('turned','Stem', 0, 0.105, 0, 0.070, 0.15, 0.070, { bulge:0.7, taper:0.1, grain:1 }),
+    P('turned','Goblet Cup', 0, 0.30, 0, 0.19, 0.25, 0.19, { bulge:0.55, taper:-0.45, grain:1 }),
+    P('turned','Brass Collar', 0, 0.19, 0, 0.092, 0.020, 0.092, { bulge:0.1, taper:0.0, mat:1, grain:1 }),
+    P('knob','Finial Tip', 0, 0.418, 0, 0.046, 0.050, 0.046, { bevel:0.002, upright:true }),
+  ]},
+  box: { name:'Keepsake Jewelry Box', pieces:[
+    P('plank','Box Body', 0, 0.072, 0, 0.34, 0.12, 0.24, { bevel:0.006, grain:0 }),
+    P('carve','Interior Cavity', 0, 0.092, 0, 0.29, 0.10, 0.19, { bevel:0.004 }),
+    P('plank','Lid', 0, 0.145, 0, 0.356, 0.026, 0.256, { bevel:0.008, grain:0 }),
+    P('beam','Walnut Inlay Band', 0, 0.118, 0, 0.344, 0.012, 0.244, { mat:2, bevel:0.001, grain:0 }),
+    P('plank','Walnut Lid Inlay', 0, 0.1585, 0, 0.25, 0.002, 0.16, { mat:2, bevel:0.0005, grain:0 }),
+    P('knob','Brass Clasp', 0, 0.124, 0.120, 0.024, 0.036, 0.012, { mat:1, bevel:0.001 }),
+    P('plank','Foot', 0.14, 0.006, 0.095, 0.035, 0.012, 0.035, { mirrorX:true, mirrorZ:true, bevel:0.002 }),
+  ]},
+};
+
+// ---------------- state ----------------
+let pieces = [], selected = 0, blankName = '';
+let voxelMode = false, spinning = false, streamMode = false;
+let undoStack = [], redoStack = [];
+const cam = { yaw:0.66, pitch:0.30, dist:1.35, tx:0, ty:0.30, tz:0 };
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+const snap = () => JSON.stringify({ pieces, selected, blankName });
+function restore(s){ const o = JSON.parse(s); pieces = o.pieces; selected = Math.max(0, Math.min(o.selected, pieces.length - 1)); blankName = o.blankName; syncAll(); }
+function pushUndo(){ undoStack.push(snap()); if (undoStack.length > 100) undoStack.shift(); redoStack.length = 0; updateUndoBtns(); }
+function undo(){ if (!undoStack.length) return; redoStack.push(snap()); restore(undoStack.pop()); updateUndoBtns(); }
+function redo(){ if (!redoStack.length) return; undoStack.push(snap()); restore(redoStack.pop()); updateUndoBtns(); }
+function updateUndoBtns(){ $('btnUndo').disabled = !undoStack.length; $('btnRedo').disabled = !redoStack.length; }
+
+function frameScene(){
+  const bb = bounds();
+  cam.ty = (bb.min[1] + bb.max[1]) * 0.5; cam.tx = 0; cam.tz = 0;
+  const ext = Math.max(bb.max[0] - bb.min[0], (bb.max[1] - bb.min[1]) * 1.25, bb.max[2] - bb.min[2]);
+  cam.dist = ext * 1.42 + 0.16;
+}
+let seedSerial = 1;
+function ensureSeeds(list){
+  list.forEach(p => { if (!p.seed) p.seed = seedSerial++; else seedSerial = Math.max(seedSerial, p.seed + 1); });
+}
+function loadBlank(key, record = true){
+  if (record) pushUndo();
+  const b = BLANKS[key];
+  pieces = clone(b.pieces); ensureSeeds(pieces); blankName = b.name; selected = 0;
+  frameScene(); syncAll();
+}
+
+// ---------------- symmetry expansion ----------------
+function expand(){
+  const out = [];
+  pieces.forEach((p, i) => {
+    const xs = p.mirrorX && Math.abs(p.px) > 1e-4 ? [1, -1] : [1];
+    const zs = p.mirrorZ && Math.abs(p.pz) > 1e-4 ? [1, -1] : [1];
+    for (const sx of xs) for (const sz of zs) out.push({ p, i, x: p.px * sx, z: p.pz * sz, sx, sz });
+  });
+  return out.slice(0, MAXP);
+}
+function bounds(){
+  const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for (const e of expand()){
+    if (e.p.type === 'carve') continue;
+    const p = e.p, hx = p.sx / 2, hy = p.sy / 2, hz = p.sz / 2;
+    mn[0] = Math.min(mn[0], e.x - hx); mx[0] = Math.max(mx[0], e.x + hx);
+    mn[1] = Math.min(mn[1], p.py - hy); mx[1] = Math.max(mx[1], p.py + hy);
+    mn[2] = Math.min(mn[2], e.z - hz); mx[2] = Math.max(mx[2], e.z + hz);
+  }
+  if (mn[0] > mx[0]) return { min:[-0.3, 0, -0.3], max:[0.3, 0.6, 0.3] };
+  return { min: mn, max: mx };
+}
+
+// ---------------- WebGL ----------------
+const canvas = $('gl');
+const gl = canvas.getContext('webgl2', { antialias:false, preserveDrawingBuffer:true, alpha:false });
+let compileMs = 0, program = null, U = {};
+const VS = '#version 300 es\nlayout(location=0) in vec2 aPos;void main(){gl_Position=vec4(aPos,0.,1.);}';
+const FS = document.getElementById('fs').textContent.trim().replace(/MAXP/g, String(MAXP));
+function compile(type, src){
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(s));
+  return s;
+}
+function initGL(){
+  if (!gl) throw new Error('WebGL2 unavailable');
+  const t0 = performance.now();
+  program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); // force link completion before timing
+  compileMs = performance.now() - t0;
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['uRes','uRo','uFwd','uRight','uUp','uFocal','uCount','uSel','uVoxel','uHighlight','uView','uP0','uP1','uP2','uP3'])
+    U[n] = gl.getUniformLocation(program, n);
+}
+const sceneData = { p0:new Float32Array(MAXP*4), p1:new Float32Array(MAXP*4), p2:new Float32Array(MAXP*4), p3:new Float32Array(MAXP*4), count:0, expanded:[] };
+function uploadScene(){
+  const ex = expand();
+  sceneData.expanded = ex; sceneData.count = ex.length;
+  ex.forEach((e, k) => {
+    const p = e.p;
+    sceneData.p0.set([e.x, p.py, e.z, TYPE_KEYS.indexOf(p.type)], k*4);
+    sceneData.p1.set([p.sx/2, p.sy/2, p.sz/2, p.bevel], k*4);
+    sceneData.p2.set([p.bulge, p.taper, p.grain, p.mat], k*4);
+    // p3.w packs a stable piece seed (survives nudges, add/delete) + upright-knob flag
+    sceneData.p3.set([e.i, e.sx, e.sz, (p.seed || (e.i + 1)) * 2 + (p.upright ? 1 : 0)], k*4);
+  });
+  updateBadge();
+}
+let highlight = true;
+function resize(){
+  const r = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * RENDER_SCALE;
+  const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+}
+function cameraBasis(){
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const ro = [cam.tx + cam.dist * cp * Math.sin(cam.yaw), cam.ty + cam.dist * sp, cam.tz + cam.dist * cp * Math.cos(cam.yaw)];
+  let f = [cam.tx - ro[0], cam.ty - ro[1], cam.tz - ro[2]];
+  const fl = Math.hypot(...f); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(...r) || 1; r = r.map(v => v / rl);
+  const u = [r[1]*f[2] - r[2]*f[1], r[2]*f[0] - r[0]*f[2], r[0]*f[1] - r[1]*f[0]];
+  return { ro, f, r, u };
+}
+let refMode = 'ghost', refLoaded = false;
+function viewRect(){
+  if (refLoaded && refMode === 'side' && !streamMode) return [0.42, 0.58];
+  return [0, 1];
+}
+function render(){
+  resize();
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(program);
+  const { ro, f, r, u } = cameraBasis();
+  gl.uniform2f(U.uRes, canvas.width, canvas.height);
+  gl.uniform3fv(U.uRo, ro); gl.uniform3fv(U.uFwd, f); gl.uniform3fv(U.uRight, r); gl.uniform3fv(U.uUp, u);
+  gl.uniform1f(U.uFocal, 1.9);
+  gl.uniform1i(U.uCount, sceneData.count);
+  gl.uniform1i(U.uSel, selected);
+  gl.uniform1i(U.uVoxel, voxelMode ? 1 : 0);
+  gl.uniform1i(U.uHighlight, highlight && !streamMode && !spinning ? 1 : 0);
+  const vr = viewRect();
+  gl.uniform4f(U.uView, vr[0], vr[1], 0, 0);
+  gl.uniform4fv(U.uP0, sceneData.p0); gl.uniform4fv(U.uP1, sceneData.p1);
+  gl.uniform4fv(U.uP2, sceneData.p2); gl.uniform4fv(U.uP3, sceneData.p3);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+let lastT = performance.now();
+let dirty = true;
+const requestRender = () => { dirty = true; };
+function loop(now){
+  const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  if (spinning){ cam.yaw += dt * 0.35; dirty = true; }
+  if (dirty){ dirty = false; render(); }
+  requestAnimationFrame(loop);
+}
+// any interaction re-renders
+['pointerdown','pointermove','pointerup','wheel','input','click','keydown','resize'].forEach(ev => window.addEventListener(ev, requestRender, true));
+
+// picking: march on CPU using GPU readback? Simpler: render id into... we do a JS SDF replica.
+function jsPrim(p, ex, x, y, z){
+  // approximate pick via bounding boxes is too coarse; use a coarse SDF replica
+  const px = x - ex.x, py = y - p.py, pz = z - ex.z;
+  const hx = p.sx/2, hy = p.sy/2, hz = p.sz/2;
+  const t = p.type;
+  if (t === 'turned'){
+    const rr = Math.hypot(px, pz) - Math.min(hx, hz) * 0.8;
+    return Math.max(rr, Math.abs(py) - hy);
+  }
+  if (t === 'knob'){
+    return Math.max(Math.hypot(px, py) - Math.max(hx, hy), Math.abs(pz) - hz) ;
+  }
+  const qx = Math.abs(px) - hx, qy = Math.abs(py) - hy, qz = Math.abs(pz) - hz;
+  return Math.hypot(Math.max(qx,0), Math.max(qy,0), Math.max(qz,0)) + Math.min(Math.max(qx, qy, qz), 0);
+}
+function pick(clientX, clientY){
+  const rect = canvas.getBoundingClientRect();
+  const vr = viewRect();
+  const ux = ((clientX - rect.left) / rect.width - vr[0]) / vr[1];
+  const uy = 1 - (clientY - rect.top) / rect.height;
+  if (ux < 0 || ux > 1) return;
+  const aspect = (rect.width / rect.height) * vr[1];
+  const { ro, f, r, u } = cameraBasis();
+  const sx = (ux - 0.5) * 2 * aspect, sy = (uy - 0.5) * 2;
+  let d = [f[0]*1.9 + r[0]*sx + u[0]*sy, f[1]*1.9 + r[1]*sx + u[1]*sy, f[2]*1.9 + r[2]*sx + u[2]*sy];
+  const dl = Math.hypot(...d); d = d.map(v => v / dl);
+  let t = 0.02, best = -1;
+  const ex = sceneData.expanded;
+  for (let i = 0; i < 220; i++){
+    const x = ro[0] + d[0]*t, y = ro[1] + d[1]*t, z = ro[2] + d[2]*t;
+    let md = 1e3, mi = -1, carve = false;
+    ex.forEach(e => { if (e.p.type === 'carve') return; const dd = jsPrim(e.p, e, x, y, z); if (dd < md){ md = dd; mi = e.i; } });
+    ex.forEach(e => { if (e.p.type !== 'carve') return; const dd = jsPrim(e.p, e, x, y, z); if (-dd > md){ md = -dd; carve = true; } });
+    if (md < 0.0015){ if (!carve) best = mi; break; }
+    t += Math.max(md * 0.8, 0.001);
+    if (t > 6 || y < -0.01 && d[1] < 0) break;
+  }
+  if (best >= 0){ selected = best; syncAll(); }
+}
+
+// ---------------- UI sync ----------------
+function updateBadge(){
+  const mode = voxelMode ? '4Form Voxels · 11.6 mm' : 'Smooth Cherry PBR';
+  $('badge').textContent = blankName + ' · ' + mode + ' · ' + pieces.length + ' pieces (' + sceneData.count + ' with mirrors)';
+  $('btnVoxel').textContent = voxelMode ? 'Voxels 11.6 mm' : 'Smooth';
+  $('btnVoxel').classList.toggle('on', voxelMode);
+  $('btnSpin').classList.toggle('on', spinning);
+}
+function syncList(){
+  const el = $('plist'); el.innerHTML = '';
+  pieces.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'prow' + (i === selected ? ' sel' : '');
+    const m = p.mirrorX || p.mirrorZ ? ' · ' + ((p.mirrorX && p.mirrorZ) ? '×4' : '×2') : '';
+    row.innerHTML = '<i style="background:' + (p.type === 'carve' ? 'transparent;border:1px dashed #f0b9a6' : MAT_COLORS[p.mat]) + '"></i><span>' + p.name + '</span><small>' + TYPE_KEYS[TYPE_KEYS.indexOf(p.type)] + m + '</small>';
+    row.onclick = () => { selected = i; syncAll(); };
+    el.appendChild(row);
+  });
+}
+const SLIDERS = ['px','py','pz','sx','sy','sz','bulge','taper','bevel'];
+function syncInspector(){
+  const p = pieces[selected];
+  const dis = !p;
+  $('selName').textContent = p ? p.name : 'Nothing selected';
+  $('selType').textContent = p ? TYPE_NAMES[TYPE_KEYS.indexOf(p.type)] : '';
+  document.querySelectorAll('#right input[type=range]').forEach(inp => {
+    inp.disabled = dis;
+    if (!p) return;
+    inp.value = p[inp.dataset.k];
+    const v = p[inp.dataset.k];
+    inp.nextElementSibling.value = ['bulge','taper'].includes(inp.dataset.k) ? v.toFixed(2) : (v * 100).toFixed(1) + ' cm';
+  });
+  document.querySelectorAll('#right .lathe').forEach(r => r.style.display = p && p.type === 'turned' ? '' : 'none');
+  document.querySelectorAll('#grainSeg button').forEach(b => b.classList.toggle('on', !!p && p.grain === +b.dataset.g));
+  document.querySelectorAll('#matSeg button').forEach(b => b.classList.toggle('on', !!p && p.mat === +b.dataset.m));
+  $('mirX').classList.toggle('on', !!p && p.mirrorX);
+  $('mirZ').classList.toggle('on', !!p && p.mirrorZ);
+  $('btnDup').disabled = dis; $('btnDel').disabled = dis;
+}
+function syncAll(){ uploadScene(); syncList(); syncInspector(); dirty = true; }
+
+// slider edits: one undo entry per drag
+let sliderUndoPushed = false;
+document.querySelectorAll('#right input[type=range]').forEach(inp => {
+  inp.addEventListener('pointerdown', () => { sliderUndoPushed = false; });
+  inp.addEventListener('input', () => {
+    const p = pieces[selected]; if (!p) return;
+    if (!sliderUndoPushed){ pushUndo(); sliderUndoPushed = true; }
+    p[inp.dataset.k] = parseFloat(inp.value);
+    syncAll();
+  });
+});
+document.querySelectorAll('#grainSeg button').forEach(b => b.onclick = () => { if (!pieces[selected]) return; pushUndo(); pieces[selected].grain = +b.dataset.g; syncAll(); });
+document.querySelectorAll('#matSeg button').forEach(b => b.onclick = () => { if (!pieces[selected]) return; pushUndo(); pieces[selected].mat = +b.dataset.m; syncAll(); });
+$('mirX').onclick = () => { if (!pieces[selected]) return; pushUndo(); pieces[selected].mirrorX = !pieces[selected].mirrorX; syncAll(); };
+$('mirZ').onclick = () => { if (!pieces[selected]) return; pushUndo(); pieces[selected].mirrorZ = !pieces[selected].mirrorZ; syncAll(); };
+
+const ADD_DEFAULTS = {
+  plank: ['Plank', 0.30, 0.02, 0.18, { grain:0, bevel:0.005 }],
+  turned: ['Turned Leg', 0.22, 0.03, 0.03, { bulge:0.6, taper:0.35 }],
+  beam: ['Beam', 0.30, 0.04, 0.03, { grain:0 }],
+  arch: ['Arch', 0.26, 0.24, 0.02, { grain:0 }],
+  knob: ['Knob', 0.03, 0.03, 0.035, { mat:1 }],
+  carve: ['Cutout', 0.10, 0.06, 0.10, {}],
+};
+function addPiece(type){
+  pushUndo();
+  const bb = bounds();
+  const d = ADD_DEFAULTS[type];
+  const y = type === 'turned' ? d[2] / 2 : bb.max[1] + d[2] / 2;
+  const p = P(type, d[0], 0, y, 0, d[1], d[2], d[3], d[4]);
+  if (type === 'turned'){ p.sy = 0.44; p.py = 0.22; }
+  if (type === 'arch'){ p.py = bb.max[1] + p.sy / 2; }
+  p.seed = seedSerial++;
+  pieces.push(p); selected = pieces.length - 1; syncAll();
+}
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addPiece(b.dataset.add));
+function duplicateSel(){
+  const p = pieces[selected]; if (!p) return;
+  pushUndo();
+  const c = clone(p); c.name = p.name + ' Copy'; c.py = p.py + Math.max(p.sy, 0.02); c.seed = seedSerial++;
+  pieces.push(c); selected = pieces.length - 1; syncAll();
+}
+function deleteSel(){
+  if (!pieces[selected]) return;
+  pushUndo();
+  pieces.splice(selected, 1); selected = Math.max(0, Math.min(selected, pieces.length - 1)); syncAll();
+}
+$('btnDup').onclick = duplicateSel;
+$('btnDel').onclick = deleteSel;
+$('btnUndo').onclick = undo;
+$('btnRedo').onclick = redo;
+document.querySelectorAll('[data-blank]').forEach(b => b.onclick = () => loadBlank(b.dataset.blank));
+
+function setVoxel(v){ voxelMode = !!v; updateBadge(); dirty = true; }
+function setSpin(v){ spinning = !!v; updateBadge(); dirty = true; }
+function setStream(v){
+  streamMode = !!v;
+  document.body.classList.toggle('stream', streamMode);
+  applyRef();
+  setTimeout(() => { resize(); dirty = true; }, 0);
+}
+$('btnVoxel').onclick = () => setVoxel(!voxelMode);
+$('btnSpin').onclick = () => setSpin(!spinning);
+$('btnStream').onclick = () => setStream(!streamMode);
+$('streamExit').onclick = () => setStream(false);
+
+// ---------------- camera input ----------------
+let drag = null;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  drag = { x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, btn:e.button, moved:false };
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 4) drag.moved = true;
+  if (!drag.moved) return;
+  if (drag.btn === 2 || e.shiftKey){
+    const { r } = cameraBasis();
+    const k = cam.dist * 0.0015;
+    cam.tx -= r[0] * dx * k; cam.tz -= r[2] * dx * k; cam.ty += dy * k;
+  } else {
+    cam.yaw -= dx * 0.008;
+    cam.pitch = Math.max(-0.25, Math.min(1.35, cam.pitch + dy * 0.006));
+  }
+});
+canvas.addEventListener('pointerup', e => {
+  if (drag && !drag.moved && drag.btn === 0 && !streamMode) pick(e.clientX, e.clientY);
+  drag = null;
+});
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.max(0.15, Math.min(6, cam.dist * Math.exp(e.deltaY * 0.001))); dirty = true; }, { passive:false });
+
+// ---------------- reference photo ----------------
+const refGhost = $('refGhost'), refSideImg = $('refSide').querySelector('img');
+function applyRef(){
+  dirty = true;
+  const op = $('refOpacity').value / 100;
+  const side = refLoaded && refMode === 'side' && !streamMode;
+  const ghost = refLoaded && refMode === 'ghost';
+  $('refSide').style.display = side ? 'flex' : 'none';
+  refGhost.style.display = ghost ? 'block' : 'none';
+  refGhost.style.opacity = op;
+  refSideImg.style.opacity = Math.max(op, 0.15);
+  $('refSideBtn').classList.toggle('on', refMode === 'side');
+  $('refGhostBtn').classList.toggle('on', refMode === 'ghost');
+  $('refOpacityOut').value = $('refOpacity').value + '%';
+}
+function setRefImage(src){
+  refLoaded = true;
+  refGhost.src = src; refSideImg.src = src; $('refThumb').src = src; $('refThumb').style.display = 'block';
+  applyRef();
+}
+function loadRefFile(file){
+  if (!file || !file.type.startsWith('image/')) return;
+  const rd = new FileReader(); rd.onload = () => setRefImage(rd.result); rd.readAsDataURL(file);
+}
+$('refDrop').onclick = () => $('refFile').click();
+$('refFile').onchange = e => loadRefFile(e.target.files[0]);
+$('refSideBtn').onclick = () => { refMode = 'side'; applyRef(); };
+$('refGhostBtn').onclick = () => { refMode = 'ghost'; applyRef(); };
+$('refOpacity').oninput = applyRef;
+$('refClear').onclick = () => { refLoaded = false; $('refThumb').style.display = 'none'; applyRef(); };
+window.addEventListener('dragover', e => { e.preventDefault(); $('dropHint').style.display = 'flex'; });
+window.addEventListener('dragleave', e => { if (!e.relatedTarget) $('dropHint').style.display = 'none'; });
+window.addEventListener('drop', e => { e.preventDefault(); $('dropHint').style.display = 'none'; const f = e.dataTransfer.files && e.dataTransfer.files[0]; loadRefFile(f); });
+window.addEventListener('paste', e => {
+  const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+  for (const it of items) if (it.type.startsWith('image/')){ loadRefFile(it.getAsFile()); e.preventDefault(); break; }
+});
+
+// ---------------- export / import ----------------
+const PROXY = { plank:4, turned:6, beam:0, arch:10, knob:9, carve:0 };
+function exportJSON(){
+  const instances = [], carves = [];
+  expand().forEach((e, k) => {
+    const p = e.p;
+    const base = {
+      id: (p.name || p.type).toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + k,
+      proxyType: PROXY[p.type], materialId: ['smooth_cherry','gilded_brass','dark_walnut'][p.mat],
+      axis: p.grain, a: [+e.x.toFixed(5), +p.py.toFixed(5), +e.z.toFixed(5), 0],
+      b: [+(p.sx/2).toFixed(5), +(p.sy/2).toFixed(5), +(p.sz/2).toFixed(5)],
+    };
+    if (p.type === 'carve') carves.push(Object.assign({ op:'subtract', shape:'round_box', center: base.a.slice(0,3), halfExtents: base.b, smoothK: 0 }, base));
+    else instances.push(base);
+  });
+  return {
+    format: '4FA1', version: 1, chunkId: 'cherry_furniture_' + (blankName || 'piece').toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+    name: blankName || 'Cherry Furniture Piece',
+    description: '4Form Smooth Cherry stream workbench export. Furniture pieces as generic 4FA1 instances (proxyType 0 box, 4 round_box, 6 oct_taper/turned, 9 dome, 10 arch) plus subtractive carves. The furniture block is the editable source of truth for re-import.',
+    worldFrame: { voxelPitchM: VOXEL, voxelTier: 'T+1', upAxis: '+Y', units: 'm' },
+    materials: {
+      smooth_cherry: { slot:0, name:'Smooth Cherry', lookdev: LOOKDEV },
+      gilded_brass: { slot:1, name:'Gilded Brass' },
+      dark_walnut: { slot:2, name:'Dark Walnut' },
+    },
+    instances, carves, portals: [],
+    furniture: { generator: '4form_cherry_bench v1', blank: blankName, pieces: clone(pieces) },
+  };
+}
+function download(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+let lastExport = null;
+$('btnExport').onclick = () => { lastExport = exportJSON(); download(new Blob([JSON.stringify(lastExport, null, 1)], { type:'application/json' }), (lastExport.chunkId) + '.4fa.json'); };
+function importJSON(obj){
+  if (!obj || obj.format !== '4FA1') throw new Error('Not a 4FA1 file');
+  pushUndo();
+  if (obj.furniture && Array.isArray(obj.furniture.pieces)){
+    pieces = clone(obj.furniture.pieces); ensureSeeds(pieces); blankName = obj.furniture.blank || obj.name || 'Imported';
+  } else {
+    const all = [...(obj.instances || []).map(i => ({ i, carve:false })), ...(obj.carves || []).map(i => ({ i, carve:true }))];
+    pieces = all.map(({ i, carve }) => {
+      const c = i.center || i.a || [0,0,0]; const h = i.halfExtents || i.b || [0.05,0.05,0.05];
+      const type = carve ? 'carve' : (i.proxyType === 6 ? 'turned' : i.proxyType === 10 ? 'arch' : i.proxyType === 9 ? 'knob' : i.proxyType === 0 ? 'beam' : 'plank');
+      const mat = ['smooth_cherry','gilded_brass','dark_walnut'].indexOf(i.materialId);
+      return P(type, i.id || type, c[0], c[1], c[2], h[0]*2, h[1]*2, h[2]*2, { grain: i.axis == null ? 1 : i.axis, mat: Math.max(0, mat) });
+    });
+    ensureSeeds(pieces);
+    blankName = obj.name || 'Imported';
+  }
+  selected = 0; frameScene(); syncAll();
+}
+$('btnImport').onclick = () => $('importFile').click();
+$('importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { importJSON(JSON.parse(rd.result)); } catch (err) { console.error('Import failed: ' + err.message); } };
+  rd.readAsText(f);
+};
+function snapshotPNG(scale = 2){
+  const prevHL = highlight; highlight = false;
+  const w0 = canvas.width, h0 = canvas.height;
+  canvas.width = 1920; canvas.height = 1080;
+  render();
+  const url = canvas.toDataURL('image/png');
+  canvas.width = w0; canvas.height = h0; highlight = prevHL; render();
+  return url;
+}
+$('btnPng').onclick = () => { const a = document.createElement('a'); a.href = snapshotPNG(); a.download = (blankName || 'cherry').toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_4form.png'; a.click(); };
+
+// ---------------- keyboard ----------------
+window.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey){ e.preventDefault(); undo(); return; }
+  if (mod && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))){ e.preventDefault(); redo(); return; }
+  if (mod || e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 's') setStream(!streamMode);
+  else if (k === 'v') setVoxel(!voxelMode);
+  else if (k === 't') setSpin(!spinning);
+  else if (k === 'escape' && streamMode) setStream(false);
+  else if ((k === 'delete' || k === 'backspace') && !streamMode) deleteSel();
+});
+
+// =====================================================================
+// Every-20-Minute Stream Exercise Timer
+// =====================================================================
+// Edit this list freely: name, target label, cue text, animation key, tempo (seconds per rep/cycle).
+const EXERCISES = [
+  { name:'Air Squats', target:'10 reps', cue:'Feet shoulder-width, sit back and down, chest tall, stand tall.', anim:'squat', tempo:2.4, count:10 },
+  { name:'Pushups', target:'10 reps', cue:'Hands under shoulders, body straight, lower chest, press up.', anim:'pushup', tempo:2.2, count:10 },
+  { name:'Shoulder Rolls', target:'10 forward / back', cue:'Roll shoulders up, back and down in slow circles. Switch direction halfway.', anim:'shoulders', tempo:1.8, count:10 },
+  { name:'Standing Overhead Reach', target:'20 sec', cue:'Reach both arms overhead, stretch tall, breathe slowly.', anim:'reach', tempo:4.0, count:0, hold:20 },
+  { name:'Standing Torso Twist', target:'10 each side', cue:'Feet planted, rotate gently side to side, arms relaxed.', anim:'twist', tempo:2.6, count:10 },
+  { name:'Calf Raises', target:'15 reps', cue:'Rise onto the balls of your feet, pause, lower slowly.', anim:'calf', tempo:1.6, count:15 },
+];
+const TIMER_SECONDS = 20 * 60;
+const timer = { on:false, remaining:TIMER_SECONDS, last:null, idx:0, showing:false, shownAt:0 };
+function fmtTime(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function updateTimerUI(){
+  const b = $('timerBadge');
+  b.textContent = fmtTime(timer.remaining);
+  b.classList.toggle('live', timer.on);
+  b.classList.toggle('warn', timer.on && timer.remaining <= 60);
+  $('btnTimer').textContent = 'Exercise Timer: ' + (timer.on ? 'On' : 'Off');
+  $('btnTimer').classList.toggle('on', timer.on);
+}
+function setTimerOn(v){ timer.on = !!v; timer.last = performance.now(); updateTimerUI(); }
+$('btnTimer').onclick = () => setTimerOn(!timer.on);
+$('btnTest').onclick = () => showExercise();
+setInterval(() => {
+  const now = performance.now();
+  if (timer.last == null) timer.last = now;
+  const dt = (now - timer.last) / 1000; timer.last = now;
+  if (timer.on && !timer.showing){
+    timer.remaining -= dt;
+    if (timer.remaining <= 0){ timer.remaining = 0; showExercise(); }
+    updateTimerUI();
+  }
+}, 250);
+
+const exCanvas = $('exCanvas'), exCtx = exCanvas.getContext('2d');
+function showExercise(){
+  timer.showing = true; timer.shownAt = performance.now();
+  const ex = EXERCISES[timer.idx % EXERCISES.length];
+  $('exTitle').textContent = ex.name;
+  $('exTarget').textContent = ex.target;
+  $('exCue').textContent = ex.cue;
+  $('exIdx').textContent = ((timer.idx % EXERCISES.length) + 1) + ' of ' + EXERCISES.length;
+  $('exNext').textContent = 'Up next: ' + EXERCISES[(timer.idx + 1) % EXERCISES.length].name + ' · timer resets to 20:00';
+  const dots = $('exDots'); dots.innerHTML = '';
+  EXERCISES.forEach((_, i) => { const d = document.createElement('i'); const c = timer.idx % EXERCISES.length; if (i === c) d.className = 'cur'; else if (i < c) d.className = 'done'; dots.appendChild(d); });
+  $('exOverlay').classList.add('show');
+}
+function doneExercise(){
+  if (!timer.showing) return;
+  timer.showing = false;
+  $('exOverlay').classList.remove('show');
+  timer.idx = (timer.idx + 1) % EXERCISES.length;
+  timer.remaining = TIMER_SECONDS;
+  timer.last = performance.now();
+  updateTimerUI();
+}
+$('exDone').onclick = doneExercise;
+
+// ---- stick figure drawing ----
+function limb(ctx, a, b, w){ ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+function joint(ctx, p, r){ ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2); ctx.fill(); }
+function polar(p, ang, len){ return [p[0] + Math.sin(ang) * len, p[1] + Math.cos(ang) * len]; }
+function drawFigure(tSec){
+  const ctx = exCtx, W = exCanvas.width, H = exCanvas.height;
+  const ex = EXERCISES[timer.idx % EXERCISES.length];
+  ctx.clearRect(0, 0, W, H);
+  // floor
+  const floorY = 470;
+  ctx.strokeStyle = '#8a5a34aa'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(60, floorY); ctx.lineTo(W - 60, floorY); ctx.stroke();
+  const ph = (tSec / ex.tempo) * Math.PI * 2;
+  const s = (1 - Math.cos(ph)) / 2; // 0..1..0 eased
+  const ink = '#5a2a1a', accent = '#b5503a';
+  ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const cx = W / 2;
+  const L = { torso:120, thigh:78, shin:76, upper:62, fore:58, head:30 };
+  let rep = Math.floor(tSec / ex.tempo);
+
+  if (ex.anim === 'pushup'){
+    // side view, horizontal
+    const drop = s * 46;
+    const toe = [cx - 150, floorY - 8];
+    const shoulder = [cx + 95, floorY - 118 + drop];
+    const hip = [cx - 30, floorY - 78 + drop * 0.62];
+    const hand = [cx + 105, floorY - 6];
+    const elbow = [(shoulder[0] + hand[0]) / 2 + 26 * (1 - s) + 40 * s, (shoulder[1] + hand[1]) / 2];
+    limb(ctx, toe, hip, 20); limb(ctx, hip, shoulder, 22);
+    limb(ctx, shoulder, elbow, 16); limb(ctx, elbow, hand, 15);
+    const head = [shoulder[0] + 40, shoulder[1] - 16];
+    ctx.beginPath(); ctx.arc(head[0], head[1], L.head, 0, Math.PI * 2); ctx.fillStyle = accent; ctx.fill();
+    ctx.fillStyle = ink;
+  } else if (ex.anim === 'squat'){
+    const hipY = floorY - 170 + s * 62;
+    const hip = [cx - s * 26, hipY];
+    const shoulder = [hip[0] + 18 + s * 22, hipY - L.torso + s * 10];
+    const knee = [cx + 30 + s * 22, floorY - 80 + s * 8];
+    const foot = [cx + 8, floorY - 6];
+    const foot2 = [cx - 26, floorY - 6];
+    const knee2 = [cx - 2 + s * 16, floorY - 82 + s * 8];
+    ctx.globalAlpha = 0.55;
+    limb(ctx, hip, knee2, 20); limb(ctx, knee2, foot2, 18);
+    ctx.globalAlpha = 1;
+    limb(ctx, hip, knee, 22); limb(ctx, knee, foot, 19);
+    limb(ctx, hip, shoulder, 26);
+    // arms reach forward as we squat
+    const hand = [shoulder[0] + 60 + s * 30, shoulder[1] + 70 - s * 62];
+    const elbow = [(shoulder[0] + hand[0]) / 2, (shoulder[1] + hand[1]) / 2 + 14];
+    limb(ctx, shoulder, elbow, 16); limb(ctx, elbow, hand, 14);
+    const head = [shoulder[0] + 8 + s * 6, shoulder[1] - 40];
+    ctx.beginPath(); ctx.arc(head[0], head[1], L.head, 0, Math.PI * 2); ctx.fillStyle = accent; ctx.fill(); ctx.fillStyle = ink;
+  } else {
+    // standing front view base
+    let bob = 0, armMode = ex.anim;
+    if (ex.anim === 'calf') bob = -s * 30;
+    const hip = [cx, floorY - 160 + bob];
+    const shoulder = [cx, hip[1] - L.torso];
+    const heelUp = ex.anim === 'calf' ? s * 22 : 0;
+    // legs
+    for (const sd of [-1, 1]){
+      const ft = [cx + sd * 34, floorY - 6];
+      const knee = [cx + sd * 30, floorY - 84 + bob * 0.5];
+      limb(ctx, hip, knee, 21); limb(ctx, knee, [ft[0], ft[1] - heelUp], 18);
+      limb(ctx, [ft[0], ft[1] - heelUp], [ft[0] + sd * 20, ft[1] - heelUp * 0.25], 12);
+    }
+    // torso (twist rotates shoulder width)
+    let sw = 62;
+    if (ex.anim === 'twist') sw = 62 * Math.cos(Math.sin(ph) * 1.1);
+    limb(ctx, hip, shoulder, 28);
+    const shL = [shoulder[0] - sw, shoulder[1] + 6], shR = [shoulder[0] + sw, shoulder[1] + 6];
+    let roll = 0;
+    if (ex.anim === 'shoulders') roll = Math.sin(ph) * 12;
+    limb(ctx, [shL[0], shL[1] + roll], [shR[0], shR[1] - roll * 0.2], 18);
+    if (ex.anim === 'reach'){
+      const up = 0.5 - 0.5 * Math.cos(ph); // raise and lower
+      for (const sd of [-1, 1]){
+        const sh = sd < 0 ? shL : shR;
+        const ang = sd * (2.75 - up * 2.55); // from down to overhead
+        const el = polar(sh, ang, L.upper);
+        const hd = polar(el, ang * 0.98, L.fore);
+        limb(ctx, sh, el, 16); limb(ctx, el, hd, 14);
+        joint(ctx, hd, 9);
+      }
+    } else if (ex.anim === 'twist'){
+      const tw = Math.sin(ph);
+      for (const sd of [-1, 1]){
+        const sh = sd < 0 ? shL : shR;
+        const el = [sh[0] + sd * 10 - tw * 26, sh[1] + 56];
+        const hd = [cx - tw * 50 + sd * 6, sh[1] + 70];
+        limb(ctx, sh, el, 16); limb(ctx, el, hd, 14);
+      }
+    } else {
+      for (const sd of [-1, 1]){
+        const sh = sd < 0 ? [shL[0], shL[1] + roll] : [shR[0], shR[1] - roll * 0.2];
+        const swing = ex.anim === 'shoulders' ? Math.cos(ph) * 6 * sd : 0;
+        const el = [sh[0] + sd * 12 + swing, sh[1] + L.upper];
+        const hd = [el[0] + sd * 4, el[1] + L.fore];
+        limb(ctx, sh, el, 16); limb(ctx, el, hd, 14);
+        joint(ctx, hd, 9);
+      }
+      if (ex.anim === 'shoulders'){
+        // circular arrows
+        ctx.strokeStyle = '#b5503a'; ctx.lineWidth = 5;
+        const dir = Math.floor(tSec / (ex.tempo * 5)) % 2 === 0 ? 1 : -1;
+        for (const sd of [-1, 1]){
+          const cxx = cx + sd * 100, cyy = shoulder[1] + 4;
+          ctx.beginPath(); ctx.arc(cxx, cyy, 22, 0.4, 5.2); ctx.stroke();
+          const a = dir > 0 ? 5.2 : 0.4;
+          const tip = [cxx + Math.cos(a) * 22, cyy + Math.sin(a) * 22];
+          ctx.beginPath(); ctx.moveTo(tip[0] - 8, tip[1] - 6 * dir); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(tip[0] + 8, tip[1] - 4 * dir); ctx.stroke();
+        }
+        ctx.strokeStyle = ink;
+      }
+    }
+    const headX = cx + (ex.anim === 'twist' ? Math.sin(ph) * 14 : 0);
+    ctx.beginPath(); ctx.arc(headX, shoulder[1] - 46, L.head + 2, 0, Math.PI * 2); ctx.fillStyle = accent; ctx.fill(); ctx.fillStyle = ink;
+    // smile
+    ctx.strokeStyle = '#ffe8d2'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(headX, shoulder[1] - 44, 14, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#ffe8d2';
+    joint(ctx, [headX - 11, shoulder[1] - 52], 3.5); joint(ctx, [headX + 11, shoulder[1] - 52], 3.5);
+    ctx.fillStyle = ink;
+  }
+  // counter
+  const el = $('exCount');
+  if (ex.hold){ const left = Math.max(0, ex.hold - Math.floor(tSec)); el.textContent = left + 's'; }
+  else el.textContent = Math.min(ex.count, rep + 1) + ' / ' + ex.count;
+}
+function exLoop(now){
+  if (timer.showing) drawFigure((now - timer.shownAt) / 1000);
+  requestAnimationFrame(exLoop);
+}
+
+// ---------------- boot ----------------
+let bootError = null;
+try {
+  initGL();
+  pieces = clone(BLANKS.table.pieces); ensureSeeds(pieces); blankName = BLANKS.table.name; selected = 0;
+  frameScene();
+  cam.yaw = 0.66; cam.pitch = 0.28;
+  syncAll(); updateUndoBtns(); updateTimerUI(); applyRef();
+  requestAnimationFrame(loop);
+  requestAnimationFrame(exLoop);
+} catch (e) { bootError = e.message; console.error(e); }
+
+window.__cherryBench = {
+  ready: () => !bootError && !!program,
+  bootError: () => bootError,
+  compileMs: () => compileMs,
+  glError: () => gl ? gl.getError() : -1,
+  loadBlank: k => loadBlank(k),
+  state: () => ({ pieces: clone(pieces), selected, blankName, voxelMode, spinning, streamMode, undo: undoStack.length, redo: redoStack.length, expanded: sceneData.count }),
+  select: i => { selected = i; syncAll(); },
+  setMirror: (axis, v) => { const p = pieces[selected]; if (!p) return; pushUndo(); if (axis === 'x') p.mirrorX = v; else p.mirrorZ = v; syncAll(); },
+  setParam: (k, v) => { const p = pieces[selected]; if (!p) return; pushUndo(); p[k] = v; syncAll(); },
+  undo, redo, addPiece, duplicateSel, deleteSel,
+  setVoxel, setSpin, setStream,
+  setCamera: (yaw, pitch, dist) => { if (yaw != null) cam.yaw = yaw; if (pitch != null) cam.pitch = pitch; if (dist != null) cam.dist = dist; dirty = true; },
+  exportJSON,
+  importJSON,
+  snapshotPNG,
+  setReference: (src, mode) => { if (mode) refMode = mode; setRefImage(src); },
+  timer: () => ({ on: timer.on, remaining: timer.remaining, label: $('timerBadge').textContent, idx: timer.idx, showing: timer.showing, exercise: EXERCISES[timer.idx % EXERCISES.length].name }),
+  setTimerOn,
+  showExercise, doneExercise,
+  exercises: EXERCISES,
+  lookdev: LOOKDEV,
+  renderOnce: () => render(),
+};
+
+</script>
+</body>
+</html>
