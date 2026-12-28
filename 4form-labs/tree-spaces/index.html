@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b111a">
-<title>4Form Parametric Tree &amp; Leaf-Spaces — White Glove Game Studio</title>
+<title>4Form Constructal Blob Tree &amp; 4Anno Cube Spaces — White Glove Game Studio</title>
 <style>
   :root {
     --bg: #0b111a;
@@ -15,7 +15,6 @@
     --accent: #f0b44c;
     --cyan: #58d1f7;
     --green: #6be09a;
-    --rose: #f69ab0;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -40,13 +39,10 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     pointer-events: none;
-    max-width: 265px;
+    max-width: 278px;
     z-index: 10;
   }
-  #telemetry .title {
-    font-weight: 800; font-size: 12px; color: var(--accent);
-    letter-spacing: .02em; margin-bottom: 3px;
-  }
+  #telemetry .title { font-weight: 800; font-size: 12px; color: var(--accent); margin-bottom: 3px; }
   #telemetry .row { display: flex; justify-content: space-between; gap: 10px; }
   #telemetry .k { color: var(--muted); }
   #telemetry .v { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -75,7 +71,7 @@
     position: fixed;
     top: calc(48px + env(safe-area-inset-top, 0px));
     right: calc(10px + env(safe-area-inset-right, 0px));
-    width: min(312px, calc(100vw - 20px));
+    width: min(318px, calc(100vw - 20px));
     max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     background: var(--panel);
@@ -87,13 +83,9 @@
     z-index: 20;
     transition: opacity .16s ease, transform .16s ease;
   }
-  #panel.collapsed {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-8px) scale(0.98);
-  }
+  #panel.collapsed { opacity: 0; pointer-events: none; transform: translateY(-8px) scale(0.98); }
 
-  .sec { margin-bottom: 11px; padding-bottom: 9px; border-bottom: 1px solid rgba(132,166,212,0.14); }
+  .sec { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(132,166,212,0.14); }
   .sec:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
   .sec-label {
     font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
@@ -110,19 +102,11 @@
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
-    line-height: 1.2;
+    line-height: 1.22;
   }
   button.chip:hover { border-color: var(--accent); }
-  button.chip.active {
-    background: rgba(240, 180, 76, 0.22);
-    border-color: var(--accent);
-    color: #fff5df;
-  }
-  button.chip.cyan.active {
-    background: rgba(88, 209, 247, 0.20);
-    border-color: var(--cyan);
-    color: #dff7ff;
-  }
+  button.chip.active { background: rgba(240, 180, 76, 0.22); border-color: var(--accent); color: #fff5df; }
+  button.chip.cyan.active { background: rgba(88, 209, 247, 0.22); border-color: var(--cyan); color: #dff7ff; }
 
   .seed-row { display: flex; gap: 5px; align-items: center; }
   .seed-row input {
@@ -133,19 +117,11 @@
   .seed-row button { flex: 1; }
 
   .slider-wrap { margin-top: 6px; }
-  .slider-head {
-    display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px;
-  }
+  .slider-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; }
   .slider-head .val { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-  input[type=range] {
-    width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer;
-  }
-  .scale-ticks {
-    display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 2px;
-  }
-  .note {
-    font-size: 10.5px; color: var(--muted); line-height: 1.35; margin-top: 4px;
-  }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .scale-ticks { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .note { font-size: 10.5px; color: var(--muted); line-height: 1.35; margin-top: 5px; }
 </style>
 </head>
 <body>
@@ -153,17 +129,29 @@
 
 <div id="telemetry">
   <div class="title" id="hudSpecies">Smooth Cherry (Prunus serotina)</div>
-  <div class="row"><span class="k">Recipe Payload</span><span class="v good">32 B (4FTR)</span></div>
+  <div class="row"><span class="k">Recipe / Law</span><span class="v good">32 B · r^2.35</span></div>
+  <div class="row"><span class="k">Stage</span><span class="v cyan" id="hudStage">Final Constructal Tree</span></div>
   <div class="row"><span class="k">Seed / Age</span><span class="v" id="hudSeedAge">#1042 · Mature (72%)</span></div>
-  <div class="row"><span class="k">Season Phase</span><span class="v cyan" id="hudSeason">Spring (14%)</span></div>
-  <div class="row"><span class="k">Branches / 4F Spaces</span><span class="v" id="hudGeom">0 / 0</span></div>
-  <div class="row"><span class="k">Stored Leaf Polys</span><span class="v good">0</span></div>
-  <div class="row"><span class="k">Frame Time</span><span class="v" id="hudFps">-- FPS (-- ms)</span></div>
+  <div class="row"><span class="k">Season</span><span class="v" id="hudSeason">Spring (14%)</span></div>
+  <div class="row"><span class="k">4Anno Cubes / Twigs</span><span class="v" id="hudGeom">8 cubes · 24 twigs</span></div>
+  <div class="row"><span class="k">Stored Leaf Polys</span><span class="v good">0 (Cling Only)</span></div>
+  <div class="row"><span class="k">Render Time</span><span class="v" id="hudFps">-- FPS (-- ms)</span></div>
 </div>
 
 <button id="ctrlToggle" aria-expanded="true">&#9881; Controls</button>
 
 <aside id="panel">
+  <div class="sec">
+    <div class="sec-label"><span>Pipeline Stage Inspector</span><span>4Anno &rarr; Blob &rarr; Twigs</span></div>
+    <div class="btn-row two" id="stageBtns">
+      <button class="chip cyan active" data-stage="0">Final Constructal Tree</button>
+      <button class="chip cyan" data-stage="1">Designer 4Anno Cubes</button>
+      <button class="chip cyan" data-stage="2">Pre-Texture Blob</button>
+      <button class="chip cyan" data-stage="3">Virtual Twigs &amp; Cling</button>
+    </div>
+    <div class="note">Designer places compact 4Anno cubes; render blobs one continuous Constructal tree, sprouts virtual terminal twigs, and clings leaves (with woody petiole dots) directly to twig ends.</div>
+  </div>
+
   <div class="sec">
     <div class="sec-label"><span>Species DNA</span><span>Matched Wood + Bark</span></div>
     <div class="btn-row" id="speciesBtns">
@@ -198,21 +186,15 @@
   </div>
 
   <div class="sec">
-    <div class="sec-label"><span>4Form Space &amp; Motion</span></div>
-    <div class="btn-row two">
-      <button class="chip cyan" id="toggleSpaces">Show 4Form Spaces</button>
-      <button class="chip active" id="toggleWind">Wind Sway: ON</button>
-    </div>
-    <div class="note">Leaves, blossoms &amp; fruit are generated live in render inside compact 4Form ellipsoid volumes (0 stored leaf triangles).</div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-label"><span>Camera Presets</span></div>
+    <div class="sec-label"><span>Camera Presets &amp; Motion</span></div>
     <div class="btn-row two" id="camBtns">
       <button class="chip active" data-cam="hero">Full Tree Hero</button>
-      <button class="chip" data-cam="canopy">Canopy Close-Up</button>
+      <button class="chip" data-cam="twig">Virtual Twig Close-Up</button>
       <button class="chip" data-cam="detail">Blossom / Fruit</button>
-      <button class="chip" data-cam="trunk">Trunk &amp; Fork</button>
+      <button class="chip" data-cam="trunk">Root &amp; Trunk Blob</button>
+    </div>
+    <div style="margin-top:6px;">
+      <button class="chip active" id="toggleWind" style="width:100%;">Wind Sway: ON</button>
     </div>
   </div>
 </aside>
@@ -220,27 +202,36 @@
 <script>
 (() => {
   // ==========================================================================
-  // 1. Embedded Deterministic 4Form Parametric Tree & Leaf-Space Engine
-  //    (Mirrors /workspace/joiner-games/tech/4form-systems/parametric_tree_spaces.mjs)
+  // 1. Total 4Anno Cube Areas + Constructal Law Continuous Blob + Virtual Twigs
   // ==========================================================================
+  const CONSTRUCTAL_P = 2.35;
+  const STAGE_NAMES = [
+    "Final Constructal Tree",
+    "Designer 4Anno Cubes",
+    "Pre-Texture Continuous Blob",
+    "Virtual Twigs & Cling Map",
+  ];
+
   const TREE_SPECIES = {
     smooth_cherry: {
       id: 0, name: "Smooth Cherry", scientific: "Prunus serotina",
-      branchAngleDeg: [34, 46], trunkHeightRange: [1.15, 4.45], basalRadiusRange: [0.055, 0.34],
+      trunkHeightRange: [1.20, 4.45], tipRadiusRange: [0.016, 0.032],
       rootFlareScale: 1.48, gnarlScale: 0.24, droopFactor: 0.12,
-      leafAspect: 0.48, leafScale: 0.125, marcescentWinter: 0.0,
+      leafAspect: 0.48, leafScale: 0.115, clingRadius: 0.36, marcescentWinter: 0.0,
       barkPrimary: [0.22, 0.13, 0.10], barkSecondary: [0.40, 0.24, 0.17], barkFissure: [0.09, 0.05, 0.04],
+      petioleWood: [0.24, 0.11, 0.08], // warm dark mahogany-brown petiole dot
       leafSpring: [0.34, 0.66, 0.22], leafSummer: [0.13, 0.41, 0.13],
       leafAutumnA: [0.78, 0.15, 0.09], leafAutumnB: [0.94, 0.64, 0.14],
-      flowerColor: [1.00, 0.78, 0.86], flowerCenter: [0.98, 0.72, 0.14],
+      flowerColor: [1.00, 0.80, 0.88], flowerCenter: [0.98, 0.74, 0.16],
       fruitColor: [0.72, 0.03, 0.07], fruitCapColor: [0.22, 0.46, 0.14],
     },
     white_oak: {
       id: 1, name: "White Oak", scientific: "Quercus alba",
-      branchAngleDeg: [48, 68], trunkHeightRange: [1.05, 4.20], basalRadiusRange: [0.065, 0.46],
-      rootFlareScale: 1.92, gnarlScale: 0.42, droopFactor: 0.08,
-      leafAspect: 0.66, leafScale: 0.142, marcescentWinter: 0.085,
+      trunkHeightRange: [1.10, 4.15], tipRadiusRange: [0.022, 0.046],
+      rootFlareScale: 1.88, gnarlScale: 0.42, droopFactor: 0.08,
+      leafAspect: 0.66, leafScale: 0.132, clingRadius: 0.42, marcescentWinter: 0.085,
       barkPrimary: [0.42, 0.40, 0.36], barkSecondary: [0.58, 0.55, 0.49], barkFissure: [0.14, 0.12, 0.10],
+      petioleWood: [0.32, 0.27, 0.21], // ash-brown petiole dot
       leafSpring: [0.38, 0.60, 0.20], leafSummer: [0.16, 0.37, 0.13],
       leafAutumnA: [0.60, 0.27, 0.10], leafAutumnB: [0.80, 0.50, 0.15],
       flowerColor: [0.76, 0.80, 0.28], flowerCenter: [0.56, 0.60, 0.16],
@@ -248,10 +239,11 @@
     },
     silver_birch: {
       id: 2, name: "Silver Birch", scientific: "Betula pendula",
-      branchAngleDeg: [22, 34], trunkHeightRange: [1.30, 5.10], basalRadiusRange: [0.045, 0.26],
-      rootFlareScale: 1.32, gnarlScale: 0.18, droopFactor: 0.34,
-      leafAspect: 0.74, leafScale: 0.112, marcescentWinter: 0.0,
+      trunkHeightRange: [1.35, 5.05], tipRadiusRange: [0.013, 0.025],
+      rootFlareScale: 1.30, gnarlScale: 0.18, droopFactor: 0.34,
+      leafAspect: 0.74, leafScale: 0.102, clingRadius: 0.34, marcescentWinter: 0.0,
       barkPrimary: [0.89, 0.87, 0.82], barkSecondary: [0.16, 0.14, 0.13], barkFissure: [0.13, 0.12, 0.11],
+      petioleWood: [0.19, 0.15, 0.12], // dark slender brown petiole dot
       leafSpring: [0.44, 0.76, 0.24], leafSummer: [0.22, 0.52, 0.17],
       leafAutumnA: [0.96, 0.80, 0.14], leafAutumnB: [0.88, 0.56, 0.09],
       flowerColor: [0.86, 0.76, 0.24], flowerCenter: [0.62, 0.50, 0.14],
@@ -262,15 +254,12 @@
   const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoothstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
-  const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-  const vScale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
-  const vNorm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-  const vCross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-  const basisFromDir = (d) => {
-    const up = Math.abs(d[1]) < 0.92 ? [0, 1, 0] : [1, 0, 0];
-    const u = vNorm(vCross(up, d));
-    return { u, v: vNorm(vCross(d, u)), w: d };
-  };
+  const vAdd = (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+  const vSub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const vScale = (a, s) => [a[0]*s, a[1]*s, a[2]*s];
+  const vNorm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+  const vLerp = (a, b, t) => [lerp(a[0],b[0],t), lerp(a[1],b[1],t), lerp(a[2],b[2],t)];
+
   function createRng(seed) {
     let a = (seed >>> 0) || 1;
     return () => {
@@ -287,9 +276,8 @@
     const maturity = smoothstep(0.10, 0.42, recipe.age);
     const springEm = smoothstep(0.01, 0.24, s);
     const autumnDrop = 1.0 - smoothstep(0.72, 0.90, s);
-    const rawLeaf = springEm * autumnDrop;
     const marcescent = sp.marcescentWinter * smoothstep(0.84, 0.94, s);
-    const leafDensity = clamp(Math.max(rawLeaf, marcescent) * recipe.crownDensity, 0, 1);
+    const leafDensity = clamp(Math.max(springEm * autumnDrop, marcescent) * recipe.crownDensity, 0, 1);
     const flowerWindow = smoothstep(0.01, 0.09, s) * (1.0 - smoothstep(0.17, 0.27, s));
     const flowerAmount = clamp(flowerWindow * recipe.flowerBias * (0.35 + 0.65 * maturity), 0, 1);
     const fruitWindow = smoothstep(0.45, 0.54, s) * (1.0 - smoothstep(0.64, 0.76, s));
@@ -306,183 +294,185 @@
     return { phaseLabel, leafDensity, flowerAmount, fruitAmount, springTenderness, autumnMix, frostAmount };
   }
 
-  function generateTree(recipe) {
+  function generateConstructalTree(recipe) {
     const sp = TREE_SPECIES[recipe.species];
     const rng = createRng((recipe.seed ^ Math.imul(sp.id + 1, 0x9e3779b1)) >>> 0);
     const age = recipe.age;
-    const ageCurve = Math.pow(age, 0.78);
-    const trunkHeight = lerp(sp.trunkHeightRange[0], sp.trunkHeightRange[1], ageCurve);
-    const basalRadius = lerp(sp.basalRadiusRange[0], sp.basalRadiusRange[1], Math.pow(age, 1.05));
-    const gnarl = sp.gnarlScale * (0.20 + 0.80 * age);
+    const trunkHeight = lerp(sp.trunkHeightRange[0], sp.trunkHeightRange[1], Math.pow(age, 0.78));
+    const gnarl = sp.gnarlScale * (0.22 + 0.78 * age);
+    const crownBaseY = trunkHeight * (sp.id === 1 ? 0.42 : sp.id === 2 ? 0.48 : 0.46);
 
-    const branches = [];
-    const leafSpaces = [];
+    // 1. Total 4Anno Designer Cube Areas (6..9 compact boxes)
+    const cubes = [];
+    const rootW = lerp(0.18, sp.id === 1 ? 0.92 : 0.64, age);
+    cubes.push({ id: 0, role: 0, center: [0, rootW * 0.36, 0], halfExtents: [rootW, rootW * 0.42, rootW], yaw: rng() * 0.4 });
+    const trunkW = lerp(0.12, sp.id === 1 ? 0.44 : 0.30, age);
+    cubes.push({ id: 1, role: 1, center: [0, crownBaseY * 0.56, 0], halfExtents: [trunkW, crownBaseY * 0.58, trunkW], yaw: rng() * 0.5 });
 
-    const rootCount = age < 0.22 ? 0 : (sp.id === 1 ? 5 : 4);
+    const lobeCount = age < 0.25 ? 4 : age < 0.55 ? 5 : (sp.id === 1 ? 7 : 6);
+    const baseAz = rng() * Math.PI * 2;
+    const spreadScale = sp.id === 1 ? 0.64 : sp.id === 2 ? 0.34 : 0.50;
+    const lobeHeightScale = sp.id === 1 ? 0.23 : sp.id === 2 ? 0.34 : 0.28;
+
+    const apexHalf = trunkHeight * lerp(0.24, 0.30, rng()) * lerp(0.76, 1.05, recipe.crownDensity);
+    cubes.push({
+      id: 2, role: 2,
+      center: [(rng()-0.5)*0.24, trunkHeight * lerp(0.92, 1.04, rng()), (rng()-0.5)*0.24],
+      halfExtents: [apexHalf*(sp.id===1?1.25:0.98), apexHalf*(sp.id===2?1.15:0.80), apexHalf*(sp.id===1?1.25:0.98)],
+      yaw: baseAz,
+    });
+
+    for (let i = 0; i < lobeCount - 1; i++) {
+      const az = baseAz + (i + 1) * 2.3999632 + (rng() - 0.5) * 0.35;
+      const radial = trunkHeight * spreadScale * lerp(0.68, 1.08, rng()) * lerp(0.70, 1.05, age);
+      const yC = trunkHeight * lerp(0.62, 0.92, (i % 3) / 2.2) + (rng() - 0.5) * 0.24;
+      const hR = trunkHeight * lerp(0.20, 0.28, rng()) * lerp(0.78, 1.05, recipe.crownDensity);
+      cubes.push({
+        id: cubes.length, role: 2,
+        center: [Math.cos(az) * radial, yC, Math.sin(az) * radial],
+        halfExtents: [hR*(sp.id===1?1.28:1.05), trunkHeight*lobeHeightScale*(0.82+rng()*0.30), hR*(sp.id===1?1.28:1.05)],
+        yaw: az,
+      });
+    }
+    const crownCubes = cubes.filter((c) => c.role === 2);
+
+    // 2. Constructal Vascular Topology inside the 4Anno Cubes
+    const nodes = [];
+    function addNode(parentIdx, p0, p1, order, cubeId, isTerminal = false) {
+      const id = nodes.length;
+      nodes.push({ id, parentIdx, children: [], p0: [...p0], p1: [...p1], r0: 0, r1: 0, order, cubeId, isTerminal });
+      if (parentIdx >= 0) nodes[parentIdx].children.push(id);
+      return id;
+    }
+
+    let curPos = [0, -0.05, 0];
+    let curDir = vNorm([(rng()-0.5)*gnarl*0.35, 1.0, (rng()-0.5)*gnarl*0.35]);
+    let lastTrunkId = -1;
+    for (let s = 0; s < 3; s++) {
+      const segLen = (crownBaseY / 3) * (0.94 + rng() * 0.12);
+      const nextPos = vAdd(curPos, vScale(curDir, segLen));
+      lastTrunkId = addNode(lastTrunkId, curPos, nextPos, 0, 1, false);
+      curPos = nextPos;
+      curDir = vNorm([curDir[0]+(rng()-0.5)*gnarl*0.48, Math.max(0.76, curDir[1]), curDir[2]+(rng()-0.5)*gnarl*0.48]);
+    }
+    const forkPoint = [...curPos];
+
+    const subPerLobe = age < 0.25 ? 1 : age < 0.58 ? 2 : 3;
+    for (let cIdx = 0; cIdx < crownCubes.length; cIdx++) {
+      const cube = crownCubes[cIdx];
+      const p0 = [curPos[0], curPos[1] - (cIdx === 0 ? 0 : crownBaseY * 0.10 * ((cIdx % 3) / 2)), curPos[2]];
+      const midTarget = [
+        lerp(p0[0], cube.center[0], 0.68) + (rng()-0.5)*gnarl*0.35,
+        lerp(p0[1], cube.center[1] - cube.halfExtents[1]*0.22, 0.72),
+        lerp(p0[2], cube.center[2], 0.68) + (rng()-0.5)*gnarl*0.35,
+      ];
+      const b1Id = addNode(lastTrunkId, p0, midTarget, 1, cube.id, subPerLobe === 1);
+      if (subPerLobe > 1) {
+        for (let j = 0; j < subPerLobe; j++) {
+          const az = cube.yaw + (j - (subPerLobe - 1) * 0.5) * 1.95 + (rng() - 0.5) * 0.45;
+          const b2End = [
+            cube.center[0] + Math.cos(az) * cube.halfExtents[0] * lerp(0.55, 0.85, rng()),
+            Math.max(crownBaseY * 0.75, cube.center[1] + lerp(-0.15, 0.62, j / Math.max(1, subPerLobe - 1)) * cube.halfExtents[1] - sp.droopFactor * 0.22),
+            cube.center[2] + Math.sin(az) * cube.halfExtents[2] * lerp(0.55, 0.85, rng()),
+          ];
+          addNode(b1Id, midTarget, b2End, 2, cube.id, true);
+        }
+      }
+    }
+
+    // Bottom-up Constructal Law radius pass (r_parent^2.35 = sum(r_child^2.35))
+    const baseTipR = lerp(sp.tipRadiusRange[0], sp.tipRadiusRange[1], age);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (n.children.length === 0) {
+        n.r1 = baseTipR * (0.88 + 0.24 * ((i * 7) % 5) / 4);
+        n.r0 = n.r1 * 1.32;
+      } else {
+        let sumPow = 0;
+        for (const cid of n.children) sumPow += Math.pow(nodes[cid].r0, CONSTRUCTAL_P);
+        n.r1 = Math.pow(sumPow, 1.0 / CONSTRUCTAL_P);
+        n.r0 = n.r1 * (n.order === 0 ? 1.14 : 1.10);
+      }
+    }
+
+    // Buttressed root flares blended into the continuous trunk blob inside root_collar cube
+    const basalRadius = nodes[0].r0;
+    const branches = nodes.map((n) => ({ p0: n.p0, p1: n.p1, r0: n.r0, r1: n.r1 }));
+    const rootCount = age < 0.20 ? 0 : (sp.id === 1 ? 5 : 4);
     for (let i = 0; i < rootCount; i++) {
-      const az = (i / rootCount) * Math.PI * 2 + (rng() - 0.5) * 0.45;
-      const spread = basalRadius * lerp(1.5, sp.rootFlareScale * 1.45, age);
-      const rootTopY = basalRadius * lerp(0.9, 1.85, age);
+      const az = (i / rootCount) * Math.PI * 2 + (rng() - 0.5) * 0.42;
+      const spread = basalRadius * lerp(1.55, sp.rootFlareScale * 1.35, age);
+      const topY = basalRadius * lerp(1.0, 1.9, age);
       branches.push({
-        p0: [Math.cos(az) * basalRadius * 0.42, rootTopY, Math.sin(az) * basalRadius * 0.42],
-        p1: [Math.cos(az) * spread, -0.08, Math.sin(az) * spread],
-        r0: basalRadius * lerp(0.40, 0.52, age),
+        p0: [Math.cos(az)*basalRadius*0.38, topY, Math.sin(az)*basalRadius*0.38],
+        p1: [Math.cos(az)*spread, -0.08, Math.sin(az)*spread],
+        r0: basalRadius * lerp(0.42, 0.54, age),
         r1: basalRadius * lerp(0.18, 0.26, age),
       });
     }
 
-    const trunkSegs = 3;
-    const crownBaseFrac = sp.id === 1 ? 0.42 : sp.id === 2 ? 0.48 : 0.46;
-    const trunkClearHeight = trunkHeight * crownBaseFrac;
-    let curPos = [0, -0.05, 0];
-    let curDir = vNorm([(rng() - 0.5) * gnarl * 0.4, 1.0, (rng() - 0.5) * gnarl * 0.4]);
-    let curRad = basalRadius * lerp(1.05, sp.rootFlareScale * 0.85, age);
-
-    for (let s = 0; s < trunkSegs; s++) {
-      const frac0 = s / trunkSegs;
-      const frac1 = (s + 1) / trunkSegs;
-      const segLen = (trunkClearHeight / trunkSegs) * (0.92 + rng() * 0.16);
-      const nextPos = vAdd(curPos, vScale(curDir, segLen));
-      const nextRad = basalRadius * lerp(1.0, 0.54, frac1);
-      branches.push({
-        p0: [...curPos], p1: [...nextPos],
-        r0: s === 0 ? curRad : basalRadius * lerp(1.0, 0.54, frac0),
-        r1: nextRad,
-      });
-      curPos = nextPos;
-      curDir = vNorm([
-        curDir[0] + (rng() - 0.5) * gnarl * 0.55,
-        Math.max(0.75, curDir[1]),
-        curDir[2] + (rng() - 0.5) * gnarl * 0.55,
-      ]);
-      curRad = nextRad;
-    }
-
-    const primaryCount = Math.round(lerp(3, sp.id === 1 ? 6 : 5, age));
-    const maxOrder = age < 0.25 ? 1 : age < 0.55 ? 2 : 3;
-    const angleLo = (sp.branchAngleDeg[0] * Math.PI) / 180;
-    const angleHi = (sp.branchAngleDeg[1] * Math.PI) / 180;
-    const baseAzOffset = rng() * Math.PI * 2;
-    const hasLeader = sp.id !== 1;
-    const totalPrimary = primaryCount + (hasLeader ? 1 : 0);
-
-    for (let i = 0; i < totalPrimary; i++) {
-      const isLeader = hasLeader && i === 0;
-      const az = baseAzOffset + (i * 2.3999632) + (rng() - 0.5) * 0.35;
-      const tilt = isLeader ? lerp(0.08, 0.20, rng()) : lerp(angleLo, angleHi, rng()) * lerp(0.82, 1.08, age);
-      const b1Dir = vNorm([
-        Math.sin(tilt) * Math.cos(az) + (rng() - 0.5) * gnarl * 0.25,
-        Math.cos(tilt),
-        Math.sin(tilt) * Math.sin(az) + (rng() - 0.5) * gnarl * 0.25,
-      ]);
-      const b1Len = trunkHeight * (isLeader ? 0.42 : lerp(0.34, 0.48, rng())) * lerp(0.75, 1.05, age);
-      const b1Start = isLeader ? curPos : vAdd(curPos, [0, -trunkClearHeight * 0.14 * (i / totalPrimary), 0]);
-      const b1End = vAdd(b1Start, vScale(b1Dir, b1Len));
-      const b1R0 = curRad * (isLeader ? 0.72 : lerp(0.52, 0.66, rng()));
-      const b1R1 = b1R0 * 0.56;
-      branches.push({ p0: [...b1Start], p1: [...b1End], r0: b1R0, r1: b1R1 });
-
-      if (maxOrder === 1) {
-        const rBase = lerp(0.38, 0.65, age) * (0.85 + rng() * 0.3);
-        leafSpaces.push({
-          center: vAdd(b1End, [0, rBase * 0.22, 0]),
-          radii: [rBase * 1.15, rBase * 0.85, rBase * 1.15],
-          rotY: az, seedOffset: Math.floor(rng() * 65535),
-        });
-        continue;
-      }
-
-      const secCount = isLeader ? 3 : (age > 0.72 ? 3 : 2);
-      const basis1 = basisFromDir(b1Dir);
-      for (let j = 0; j < secCount; j++) {
-        const attachT = lerp(0.52, 1.0, (j + 0.5) / secCount);
-        const b2Start = vAdd(b1Start, vScale(b1Dir, b1Len * attachT));
-        const localAz = az + (j - (secCount - 1) * 0.5) * 1.55 + (rng() - 0.5) * 0.45;
-        const forkAngle = lerp(angleLo * 0.78, angleHi * 0.92, rng());
-        let b2Dir = vNorm([
-          b1Dir[0] * Math.cos(forkAngle) + (basis1.u[0]*Math.cos(localAz) + basis1.v[0]*Math.sin(localAz))*Math.sin(forkAngle),
-          b1Dir[1] * Math.cos(forkAngle) + (basis1.u[1]*Math.cos(localAz) + basis1.v[1]*Math.sin(localAz))*Math.sin(forkAngle) - sp.droopFactor * 0.35,
-          b1Dir[2] * Math.cos(forkAngle) + (basis1.u[2]*Math.cos(localAz) + basis1.v[2]*Math.sin(localAz))*Math.sin(forkAngle),
+    // 3. Virtual Terminal Twigs sprouting round-robin across ALL terminal ends (zero bare limbs!)
+    const virtualTwigs = [];
+    const terminalNodes = nodes.filter((n) => n.isTerminal);
+    const maxTwigs = 36;
+    const passes = Math.max(2, Math.min(3, Math.floor(maxTwigs / Math.max(1, terminalNodes.length))));
+    for (let k = 0; k < passes; k++) {
+      for (const tn of terminalNodes) {
+        if (virtualTwigs.length >= maxTwigs) break;
+        const flowDir = vNorm(vSub(tn.p1, tn.p0));
+        const spreadAz = (k / passes) * Math.PI * 2 + (rng() - 0.5) * 0.75;
+        const dir = vNorm([
+          flowDir[0] * 0.58 + Math.cos(spreadAz) * 0.62,
+          flowDir[1] * 0.45 + lerp(-0.16, 0.55, rng()) - sp.droopFactor * 0.42,
+          flowDir[2] * 0.58 + Math.sin(spreadAz) * 0.62,
         ]);
-        if (b2Dir[1] < -0.18) b2Dir = vNorm([b2Dir[0], -0.18, b2Dir[2]]);
-        const b2Len = b1Len * lerp(0.52, 0.72, rng());
-        const b2End = vAdd(b2Start, vScale(b2Dir, b2Len));
-        const b2R0 = lerp(b1R0, b1R1, attachT) * 0.68;
-        const b2R1 = Math.max(0.014, b2R0 * 0.46);
-        if (branches.length < 44) branches.push({ p0: [...b2Start], p1: [...b2End], r0: b2R0, r1: b2R1 });
-
-        if (maxOrder >= 3 && branches.length < 48 && j < 2) {
-          const b3Start = vAdd(b2Start, vScale(b2Dir, b2Len * 0.78));
-          const twigAngle = lerp(0.35, 0.68, rng()) * (j % 2 === 0 ? 1 : -1);
-          const b3Dir = vNorm([
-            b2Dir[0]*Math.cos(twigAngle) - b2Dir[2]*Math.sin(twigAngle),
-            Math.max(-0.28, b2Dir[1] - sp.droopFactor * 0.55 + (rng() - 0.35) * 0.3),
-            b2Dir[0]*Math.sin(twigAngle) + b2Dir[2]*Math.cos(twigAngle),
-          ]);
-          const b3Len = b2Len * lerp(0.45, 0.62, rng());
-          const b3End = vAdd(b3Start, vScale(b3Dir, b3Len));
-          branches.push({ p0: [...b3Start], p1: [...b3End], r0: b2R1 * 0.92, r1: Math.max(0.009, b2R1 * 0.40) });
-        }
-
-        if (leafSpaces.length < 18) {
-          const crownR = trunkHeight * lerp(0.21, 0.29, rng()) * lerp(0.78, 1.06, recipe.crownDensity);
-          const horizStretch = sp.id === 1 ? 1.32 : sp.id === 2 ? 0.94 : 1.15;
-          const vertStretch = sp.id === 1 ? 0.74 : sp.id === 2 ? 1.16 : 0.88;
-          leafSpaces.push({
-            center: vAdd(b2End, [0, crownR * (sp.id === 2 ? -0.08 : 0.14), 0]),
-            radii: [
-              crownR * horizStretch * (0.90 + rng() * 0.22),
-              crownR * vertStretch * (0.88 + rng() * 0.24),
-              crownR * horizStretch * (0.90 + rng() * 0.22),
-            ],
-            rotY: localAz, seedOffset: Math.floor(rng() * 65535),
-          });
-        }
+        const twigLen = lerp(0.30, 0.58, age) * (0.85 + rng() * 0.32);
+        const tStart = vLerp(tn.p0, tn.p1, 0.80);
+        const tEnd = vAdd(tStart, vScale(dir, twigLen));
+        virtualTwigs.push({
+          p0: tStart, p1: tEnd,
+          r0: Math.max(0.014, tn.r1 * 0.72),
+          clingRadius: sp.clingRadius * lerp(0.82, 1.24, age) * lerp(0.86, 1.12, recipe.crownDensity),
+          seedOffset: Math.floor(rng() * 65535),
+        });
       }
     }
 
-    while (leafSpaces.length < 6) {
-      const idx = leafSpaces.length;
-      const az = baseAzOffset + idx * 1.18;
-      const rad = trunkHeight * lerp(0.23, 0.31, age);
-      const out = trunkHeight * lerp(0.18, 0.32, age);
-      leafSpaces.push({
-        center: [Math.cos(az) * out, trunkHeight * lerp(0.68, 0.96, idx / 6), Math.sin(az) * out],
-        radii: [rad * 1.1, rad * 0.82, rad * 1.1],
-        rotY: az, seedOffset: Math.floor(rng() * 65535),
-      });
-    }
-
+    // Tight world AABB
     let minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
-    for (const b of branches) {
-      for (const p of [b.p0, b.p1]) {
-        minX = Math.min(minX, p[0] - b.r0); minY = Math.min(minY, p[1] - b.r0); minZ = Math.min(minZ, p[2] - b.r0);
-        maxX = Math.max(maxX, p[0] + b.r0); maxY = Math.max(maxY, p[1] + b.r0); maxZ = Math.max(maxZ, p[2] + b.r0);
-      }
+    const expand = (p, pad) => {
+      minX = Math.min(minX, p[0]-pad); minY = Math.min(minY, p[1]-pad); minZ = Math.min(minZ, p[2]-pad);
+      maxX = Math.max(maxX, p[0]+pad); maxY = Math.max(maxY, p[1]+pad); maxZ = Math.max(maxZ, p[2]+pad);
+    };
+    for (const b of branches) { expand(b.p0, b.r0+0.08); expand(b.p1, b.r1+0.08); }
+    for (const tw of virtualTwigs) { expand(tw.p0, tw.clingRadius+0.05); expand(tw.p1, tw.clingRadius+0.05); }
+    for (const c of cubes) {
+      const m = Math.max(c.halfExtents[0], c.halfExtents[1], c.halfExtents[2]) * 1.42;
+      expand(c.center, m);
     }
-    for (const s of leafSpaces) {
-      minX = Math.min(minX, s.center[0] - s.radii[0]); minY = Math.min(minY, s.center[1] - s.radii[1]); minZ = Math.min(minZ, s.center[2] - s.radii[2]);
-      maxX = Math.max(maxX, s.center[0] + s.radii[0]); maxY = Math.max(maxY, s.center[1] + s.radii[1]); maxZ = Math.max(maxZ, s.center[2] + s.radii[2]);
-    }
-    const center = [(minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5];
-    const radius = Math.hypot(maxX - minX, maxY - minY, maxZ - minZ) * 0.5 + 0.15;
+    const center = [(minX+maxX)*0.5, (minY+maxY)*0.5, (minZ+maxZ)*0.5];
+    const radius = Math.hypot(maxX-minX, maxY-minY, maxZ-minZ) * 0.5;
 
     return {
-      sp, pheno: evalPhenology(recipe), branches, leafSpaces, trunkHeight, basalRadius,
+      sp, pheno: evalPhenology(recipe), cubes, branches, virtualTwigs, trunkHeight, basalRadius, forkPoint,
       bounds: { min: [minX, minY, minZ], max: [maxX, maxY, maxZ], center, radius },
-      forkPoint: curPos,
     };
   }
 
   // ==========================================================================
-  // 2. WebGL2 Full-Screen 4Form Ray-Bounded Parametric Tree Renderer
+  // 2. Ultra-Fast Single-Pass WebGL2 Constructal Blob & Clinging-Foliage Shader
   // ==========================================================================
   const canvas = document.getElementById("gl");
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
-  if (!gl) {
-    document.body.innerHTML = "<p style='padding:24px;color:#fff'>WebGL2 required.</p>";
-    return;
-  }
+  if (!gl) { document.body.innerHTML = "<p style='padding:24px;color:#fff'>WebGL2 required.</p>"; return; }
+
+  // Detect software GL (SwiftShader/llvmpipe) to keep software FPS > 8 while native iPhone/desktop stays crisp
+  let isSoftwareGL = false;
+  try {
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    const ren = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : String(gl.getParameter(gl.RENDERER) || "");
+    isSoftwareGL = /swiftshader|llvmpipe|software|mesa|google inc/i.test(ren);
+  } catch (_) {}
 
   const VS = `#version 300 es
   const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
@@ -499,6 +489,7 @@
   uniform vec3 uCamTarget;
   uniform float uFov;
 
+  uniform int uStage; // 0=Final, 1=Designer 4Anno Cubes, 2=Pre-Texture Blob, 3=Virtual Twigs & Cling
   uniform int uSpeciesId;
   uniform float uSeed;
   uniform float uLeafScale;
@@ -510,11 +501,11 @@
   uniform float uAutumnMix;
   uniform float uFrostAmount;
   uniform float uWindStrength;
-  uniform float uShowSpaces;
 
   uniform vec3 uBarkPrimary;
   uniform vec3 uBarkSecondary;
   uniform vec3 uBarkFissure;
+  uniform vec3 uPetioleWood;
   uniform vec3 uLeafSpring;
   uniform vec3 uLeafSummer;
   uniform vec3 uLeafAutumnA;
@@ -524,28 +515,44 @@
   uniform vec3 uFruitColor;
   uniform vec3 uFruitCap;
 
-  uniform vec4 uTreeBounds; // xyz center, w radius
-  uniform int uBranchCount;
-  uniform vec4 uBranchA[48]; // xyz p0, w r0
-  uniform vec4 uBranchB[48]; // xyz p1, w r1
-  uniform int uSpaceCount;
-  uniform vec4 uSpacePos[18]; // xyz center, w rotY
-  uniform vec4 uSpaceRad[18]; // xyz radii, w seedOff
+  uniform vec3 uBoxMin;
+  uniform vec3 uBoxMax;
+  uniform int uCubeCount;
+  uniform vec4 uCubePos[9];  // xyz center, w yaw
+  uniform vec4 uCubeHalf[9]; // xyz halfExtents, w role (0=root,1=trunk,2=crown)
 
-  // ---- Fast Deterministic Hashes ----
+  uniform int uBranchCount;
+  uniform vec4 uBranchA[36]; // xyz p0, w r0
+  uniform vec4 uBranchB[36]; // xyz p1, w r1
+
+  uniform int uTwigCount;
+  uniform vec4 uTwigA[36];   // xyz p0, w r0
+  uniform vec4 uTwigB[36];   // xyz p1, w clingRadius
+
+  // ---- Fast Hashes & Smooth Min ----
   vec3 hash33(vec3 p3, float seedOff) {
     p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973) + seedOff * 0.00137);
     p3 += dot(p3, p3.yxz + 33.33);
     return fract((p3.xxy + p3.yxx) * p3.zyx);
   }
 
-  float hash12(vec2 p) {
-    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
+  float smin(float a, float b, float k) {
+    float h = max(k - abs(a - b), 0.0) / k;
+    return min(a, b) - h * h * k * 0.25;
   }
 
-  // ---- Analytic Ray-Sphere & Ray-Ellipsoid ----
+  vec2 iAABB(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax) {
+    vec3 invD = 1.0 / (rd + vec3(1e-7));
+    vec3 t0 = (bmin - ro) * invD;
+    vec3 t1 = (bmax - ro) * invD;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    float tn = max(max(tmin.x, tmin.y), tmin.z);
+    float tf = min(min(tmax.x, tmax.y), tmax.z);
+    if (tf < max(tn, 0.0)) return vec2(1e9, -1e9);
+    return vec2(max(tn, 0.05), tf);
+  }
+
   vec2 iSphere(vec3 ro, vec3 rd, vec3 c, float r) {
     vec3 oc = ro - c;
     float b = dot(oc, rd);
@@ -555,22 +562,34 @@
     return vec2(-b - h, -b + h);
   }
 
-  vec2 iEllipsoid(vec3 ro, vec3 rd, vec3 c, vec3 rad, float rotY) {
+  // Analytic Ray-OBB for Designer 4Anno Cubes (returns vec3(tNear, tFar, edgeWire))
+  vec3 iCube4Anno(vec3 ro, vec3 rd, vec3 c, vec3 he, float yaw) {
     vec3 oc = ro - c;
-    float cr = cos(-rotY), sr = sin(-rotY);
-    vec3 oL = vec3(oc.x * cr - oc.z * sr, oc.y, oc.x * sr + oc.z * cr) / rad;
-    vec3 dL = vec3(rd.x * cr - rd.z * sr, rd.y, rd.x * sr + rd.z * cr) / rad;
-    float a = dot(dL, dL);
-    float b = dot(oL, dL);
-    float k = dot(oL, oL) - 1.0;
-    float disc = b * b - a * k;
-    if (disc < 0.0) return vec2(1e9, -1e9);
-    float s = sqrt(disc);
-    return vec2((-b - s) / a, (-b + s) / a);
+    float cs = cos(-yaw), sn = sin(-yaw);
+    vec3 oL = vec3(oc.x * cs - oc.z * sn, oc.y, oc.x * sn + oc.z * cs);
+    vec3 dL = vec3(rd.x * cs - rd.z * sn, rd.y, rd.x * sn + rd.z * cs);
+    vec3 invD = 1.0 / (dL + vec3(1e-7));
+    vec3 t0 = (-he - oL) * invD;
+    vec3 t1 = ( he - oL) * invD;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    float tn = max(max(tmin.x, tmin.y), tmin.z);
+    float tf = min(min(tmax.x, tmax.y), tmax.z);
+    if (tf < max(tn, 0.0)) return vec3(1e9, -1e9, 0.0);
+    // Crisp wireframe edge mask on front face of cube
+    vec3 hp = abs(oL + dL * max(tn, 0.0)) / max(he, vec3(0.01));
+    float ex = smoothstep(0.90, 0.985, max(hp.y, hp.z));
+    float ey = smoothstep(0.90, 0.985, max(hp.x, hp.z));
+    float ez = smoothstep(0.90, 0.985, max(hp.x, hp.y));
+    float wire = max(max(ex * step(0.90, hp.x), ey * step(0.90, hp.y)), ez * step(0.90, hp.z));
+    // Simpler 12-edge detector: at least 2 coords near 1.0
+    vec3 e = smoothstep(0.91, 0.985, hp);
+    float edges = clamp(e.x * e.y + e.y * e.z + e.z * e.x, 0.0, 1.0);
+    return vec3(tn, tf, max(edges, wire));
   }
 
-  // ---- DEC-182 Analytic Tapered Capsule SDF ----
-  vec2 sdTaperedCapsule(vec3 p, vec3 a, vec3 b, float r1, float r2) {
+  // Tapered capsule SDF (Constructal vascular segment)
+  float sdTaperedCapsule(vec3 p, vec3 a, vec3 b, float r1, float r2) {
     vec3 ba = b - a;
     float l2 = dot(ba, ba);
     float rr = r1 - r2;
@@ -584,264 +603,273 @@
     float y2 = y * y * l2;
     float z2 = z * z * l2;
     float k = sign(rr) * rr * rr * x2;
-    float h = clamp(y * il2, 0.0, 1.0);
-    if (sign(z) * a2 * z2 > k) return vec2(sqrt(x2 + z2) * il2 - r2, h);
-    if (sign(y) * a2 * y2 < k) return vec2(sqrt(x2 + y2) * il2 - r1, h);
-    return vec2((sqrt(x2 * a2 * il2) + y * rr) * il2 - r1, h);
+    if (sign(z) * a2 * z2 > k) return sqrt(x2 + z2) * il2 - r2;
+    if (sign(y) * a2 * y2 < k) return sqrt(x2 + y2) * il2 - r1;
+    return (sqrt(x2 * a2 * il2) + y * rr) * il2 - r1;
   }
 
-  // ---- Smooth-min for organic branch forks & root flares ----
-  float smin(float a, float b, float k) {
-    float h = max(k - abs(a - b), 0.0) / k;
-    return min(a, b) - h * h * k * 0.25;
+  // Fast segment distance + axial parameter h in [0,1]
+  vec2 sdSegH(vec3 p, vec3 a, vec3 b) {
+    vec3 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return vec2(length(pa - ba * h), h);
   }
 
-  // ---- Seamless Rolling Meadow Mound Ground ----
-  float moundHeight(vec2 xz) {
-    float r2 = dot(xz, xz);
-    float mound = 0.22 * exp(-r2 * 0.09);
-    float roll = 0.06 * sin(xz.x * 0.35) * cos(xz.y * 0.32) + 0.02 * sin(xz.x * 1.3) * cos(xz.y * 1.2);
-    return mound + roll - 0.08;
-  }
+  // Continuous Pre-Texture Bark Shading (ONE unified form from root collar to outer boughs)
+  vec3 shadeUnifiedBark(vec3 p, vec3 n, vec3 vDir, vec3 sunDir) {
+    if (uStage == 2) {
+      // Stage 2: Sculptural Pre-Texture Continuous Clay Blob (proving 1 seamless smin form!)
+      float ndl = max(dot(n, sunDir), 0.0);
+      float rim = pow(1.0 - max(dot(n, vDir), 0.0), 2.5);
+      vec3 clay = vec3(0.76, 0.71, 0.65);
+      float ao = smoothstep(-0.1, 0.7, p.y) * 0.35 + 0.65;
+      return clay * (vec3(0.32, 0.40, 0.52) * (0.45 + 0.30 * n.y) + vec3(1.15, 1.05, 0.92) * ndl * 0.85) * ao
+           + vec3(0.95, 0.85, 0.70) * rim * 0.22;
+    }
 
-  // ---- Procedural 4-Layer Bark Shading (Smooth Cherry / White Oak / Silver Birch) ----
-  vec3 shadeBark(vec3 p, vec3 n, vec3 vDir, vec3 sunDir) {
     float ang = atan(p.z, p.x);
     float h = p.y;
     vec3 col = uBarkPrimary;
-    float rough = 0.72;
+    float rough = 0.70;
 
     if (uSpeciesId == 0) {
-      // Smooth Cherry: dark mahogany satiny bark + crisp horizontal copper lenticels
       float lent = sin(h * 34.0 + sin(ang * 4.0) * 1.6);
-      float dash = smoothstep(0.62, 0.92, sin(ang * 7.0 + floor(h * 11.0) * 2.1)) * smoothstep(0.76, 0.96, lent);
+      float dash = smoothstep(0.60, 0.92, sin(ang * 7.0 + floor(h * 11.0) * 2.1)) * smoothstep(0.76, 0.96, lent);
       float grain = 0.5 + 0.5 * sin(h * 14.0 + ang * 2.0);
       col = mix(uBarkPrimary, uBarkFissure, 0.22 * grain);
       col = mix(col, uBarkSecondary, dash * 0.85);
       rough = 0.42;
     } else if (uSpeciesId == 1) {
-      // White Oak: deeply furrowed ash-grey cork ridges
       float ridge = sin(ang * 14.0 + sin(h * 3.8 + ang * 2.0) * 1.8) * 0.5 + 0.5;
-      float crack = smoothstep(0.22, 0.55, ridge);
-      float plate = 0.5 + 0.5 * sin(h * 16.0 + ang * 3.0);
-      col = mix(uBarkFissure, uBarkPrimary, crack);
-      col = mix(col, uBarkSecondary, smoothstep(0.65, 0.95, ridge) * (0.5 + 0.5 * plate));
-      // Subtle spring/summer moss on lower shady bark
+      col = mix(uBarkFissure, uBarkPrimary, smoothstep(0.22, 0.55, ridge));
+      col = mix(col, uBarkSecondary, smoothstep(0.65, 0.95, ridge) * 0.75);
       float moss = smoothstep(0.55, 0.95, -n.x * 0.6 + 0.4) * smoothstep(1.8, 0.2, h) * (1.0 - uFrostAmount);
       col = mix(col, vec3(0.20, 0.34, 0.14), moss * 0.32);
-      rough = 0.86;
+      rough = 0.85;
     } else {
-      // Silver Birch: chalk-white peeling papery bark + dark horizontal lenticels + dark base
       float baseDark = smoothstep(0.78, 0.15, h);
       float band = sin(h * 26.0 + sin(ang * 3.0) * 1.2);
       float lent = smoothstep(0.70, 0.94, band) * smoothstep(0.25, 0.85, sin(ang * 5.0 + floor(h * 9.0) * 3.7));
-      float peel = 0.5 + 0.5 * sin(h * 9.0 + ang * 1.5);
-      col = mix(uBarkPrimary, vec3(0.95, 0.92, 0.86), peel * 0.25);
-      col = mix(col, uBarkSecondary, lent * 0.92);
+      col = mix(uBarkPrimary, uBarkSecondary, lent * 0.92);
       col = mix(col, uBarkFissure, baseDark * 0.88);
-      rough = 0.58;
+      rough = 0.56;
     }
 
-    // Winter rime frost on upward-facing limbs
     if (uFrostAmount > 0.01) {
-      float rime = smoothstep(0.32, 0.86, n.y) * uFrostAmount;
-      col = mix(col, vec3(0.86, 0.91, 0.97), rime * 0.68);
+      col = mix(col, vec3(0.86, 0.91, 0.97), smoothstep(0.32, 0.86, n.y) * uFrostAmount * 0.68);
     }
 
     float ndl = max(dot(n, sunDir), 0.0);
     float wrap = max((dot(n, sunDir) + 0.35) / 1.35, 0.0);
     vec3 skyCol = mix(vec3(0.45, 0.60, 0.82), vec3(0.68, 0.78, 0.92), uFrostAmount);
     vec3 sunCol = mix(vec3(1.18, 1.04, 0.86), vec3(1.10, 0.92, 0.74), uAutumnMix);
-    vec3 halfV = normalize(sunDir + vDir);
-    float spec = pow(max(dot(n, halfV), 0.0), mix(36.0, 10.0, rough)) * (1.0 - rough) * 0.35;
-    float ao = smoothstep(-0.08, 0.55, p.y) * 0.45 + 0.55;
-    return col * (skyCol * (0.28 + 0.22 * n.y) + sunCol * (ndl * 0.85 + wrap * 0.20)) * ao + sunCol * spec;
+    float spec = pow(max(dot(n, normalize(sunDir + vDir)), 0.0), mix(34.0, 10.0, rough)) * (1.0 - rough) * 0.32;
+    float ao = smoothstep(-0.08, 0.55, p.y) * 0.42 + 0.58;
+    return col * (skyCol * (0.28 + 0.22 * n.y) + sunCol * (ndl * 0.86 + wrap * 0.20)) * ao + sunCol * spec;
   }
 
-  // ---- Single Staggered Lattice Evaluation inside a 4Form Leaf-Space ----
-  vec4 evalLatticeOne(
-    vec3 p, vec3 q, float rEllip, float ellipSdf, float spSeed, vec3 shift
-  ) {
-    float cellSize = uLeafScale * 1.42;
-    vec3 g = p / cellSize + shift;
+  // ---- Virtual Terminal Twig + Clinging Foliage Evaluator ----
+  // Returns vec4(sdf, kindId, cellHash, extraSignal)
+  //   kindId: 0=empty, 1=leaf (extraSignal=petioleWoodDot!), 2=flower, 3=fruit, 4=virtualTwigWood
+  vec4 evalTwigAndClingingFoliage(vec3 pWorld, int twIdx) {
+    vec4 tA = uTwigA[twIdx];
+    vec4 tB = uTwigB[twIdx];
+    vec3 p = pWorld;
+    if (uWindStrength > 0.001) {
+      float ph = uTime * 1.95 + dot(pWorld, vec3(1.2, 0.7, 0.95));
+      float hm = smoothstep(0.6, 3.0, pWorld.y);
+      p.x += sin(ph) * 0.036 * uWindStrength * hm;
+      p.z += cos(ph * 0.83 + 1.1) * 0.028 * uWindStrength * hm;
+    }
+
+    // 1. Virtual Terminal Twig wood shoot (tapered slender shoot + 2 micro-fork shoots)
+    vec2 sh = sdSegH(p, tA.xyz, tB.xyz);
+    float twigR = mix(tA.w, max(0.005, tA.w * 0.34), sh.y);
+    float dTwigWood = sh.x - twigR;
+
+    // Micro secondary virtual shoot branching from mid-twig toward outer terminal end
+    vec3 midTw = mix(tA.xyz, tB.xyz, 0.52);
+    vec3 twDir = normalize(tB.xyz - tA.xyz + vec3(1e-5));
+    vec3 side = normalize(cross(twDir, vec3(0.15, 0.98, 0.10)));
+    vec3 forkEnd = midTw + normalize(twDir * 0.7 + side * 0.55) * (length(tB.xyz - tA.xyz) * 0.58);
+    vec2 sh2 = sdSegH(p, midTw, forkEnd);
+    dTwigWood = min(dTwigWood, sh2.x - mix(tA.w * 0.58, 0.004, sh2.y));
+
+    float distToTwig = min(sh.x, sh2.x);
+    float hAxis = max(sh.y, sh2.y);
+
+    // Stage 2 (Pre-Texture Blob): render ONLY continuous wood/twigs, NO foliage!
+    if (uStage == 2) {
+      return vec4(dTwigWood, 4.0, hAxis, 0.0);
+    }
+
+    // Strict clinging envelope around virtual terminal twig (densest at terminal end hAxis -> 1!)
+    float localClingR = tB.w * mix(0.56, 1.06, hAxis);
+    float envSdf = distToTwig - localClingR;
+
+    // If bare winter or outside strict cling radius, only twig wood can be hit (0 floating leaves!)
+    bool hasFoliage = (uLeafDensity > 0.01 || uFlowerAmount > 0.01 || uFruitAmount > 0.01);
+    if (!hasFoliage || envSdf > 0.08) {
+      return vec4(dTwigWood, 4.0, hAxis, 0.0);
+    }
+
+    // Compact 3D cell lattice anchored strictly inside the twig's cling envelope
+    float cellSize = uLeafScale * 1.24;
+    vec3 g = p / cellSize;
     vec3 id = floor(g);
     vec3 f = fract(g) - 0.5;
-    vec3 h = hash33(id, spSeed + shift.x * 91.0);
-    vec3 o = f - (h - 0.5) * 0.46;
+    vec3 h = hash33(id, float(twIdx) * 19.3 + uSeed);
+    vec3 o = f - (h - 0.5) * 0.44;
 
-    float shellW = smoothstep(0.15, 0.92, rEllip);
-    float lowerOuterW = smoothstep(-0.55, 0.38, -q.y) * shellW;
+    float clingNorm = clamp(distToTwig / max(0.05, localClingR), 0.0, 1.0);
+    float tipDensity = 0.58 + 0.42 * hAxis;
 
-    // 1. Fruiting bodies (cherries / acorns / strobiles)
-    if (uFruitAmount > 0.02 && h.x < uFruitAmount * 0.30 * (0.42 + 0.58 * lowerOuterW)) {
+    vec4 best = vec4(dTwigWood, 4.0, hAxis, 0.0);
+
+    // 2. Clinging Fruiting Bodies (cherries / acorns / strobiles)
+    if (uFruitAmount > 0.02 && h.x < uFruitAmount * 0.34 * tipDensity) {
       float dF = 1.0;
       float sig = 0.0;
       if (uSpeciesId == 0) {
-        // Twin glossy ruby cherries
-        float d1 = length(o - vec3(-0.09, -0.05, 0.02)) - 0.19;
-        float d2 = length(o - vec3( 0.09, -0.09,-0.03)) - 0.18;
-        dF = min(d1, d2);
-        sig = clamp(0.5 - o.y * 2.2, 0.0, 1.0);
+        dF = min(length(o - vec3(-0.08, -0.05, 0.02)) - 0.20, length(o - vec3(0.09, -0.09, -0.03)) - 0.19);
+        sig = clamp(0.5 - o.y * 2.0, 0.0, 1.0);
       } else if (uSpeciesId == 1) {
-        // Cupped acorn (nut + scaly cap)
         vec3 ao = o - vec3(0.0, -0.04, 0.0);
         dF = length(vec3(ao.x * 1.25, ao.y * 0.88, ao.z * 1.25)) - 0.22;
         sig = smoothstep(0.03, 0.11, ao.y);
       } else {
-        // Birch strobile
         vec3 bo = o - vec3(0.0, -0.05, 0.0);
         dF = length(vec3(bo.x * 1.80, bo.y * 0.68, bo.z * 1.80)) - 0.20;
         sig = 0.5 + 0.5 * sin(bo.y * 40.0);
       }
-      return vec4(max(ellipSdf, dF * cellSize), 3.0, h.z, sig);
+      float dWorld = max(envSdf, dF * cellSize);
+      if (dWorld < best.x) best = vec4(dWorld, 3.0, h.z, sig);
+      return best;
     }
 
-    // 2. Spring flowers (5-petal cherry blossoms / pendulous catkins)
-    if (uFlowerAmount > 0.02 && h.y < uFlowerAmount * 0.48 * (0.36 + 0.64 * shellW)) {
+    // 3. Clinging Spring Flowers (5-petal cherry blossoms / pendulous catkins)
+    if (uFlowerAmount > 0.02 && h.y < uFlowerAmount * 0.52 * tipDensity) {
       float dFl = 1.0;
       float sig = 0.0;
       if (uSpeciesId == 0) {
         float ang = atan(o.z, o.x) + h.z * 6.28318;
         float rad = length(o.xz);
-        float petal = 0.25 + 0.10 * cos(5.0 * ang);
-        float cup = rad * rad * 0.40;
-        dFl = (length(vec2(rad / max(petal, 0.05), (o.y - cup) / 0.14)) - 1.0) * 0.18;
+        float petal = 0.26 + 0.10 * cos(5.0 * ang);
+        dFl = (length(vec2(rad / max(petal, 0.05), (o.y - rad * rad * 0.38) / 0.15)) - 1.0) * 0.18;
         sig = smoothstep(0.11, 0.03, rad);
       } else {
-        float sway = sin(o.y * 12.0 + h.x * 6.28) * 0.04;
-        vec3 co = vec3(o.x - sway, o.y * 0.50, o.z);
+        vec3 co = vec3(o.x - sin(o.y * 12.0 + h.x * 6.28) * 0.04, o.y * 0.50, o.z);
         dFl = length(vec3(co.x * 2.1, co.y, co.z * 2.1)) - 0.22;
         sig = 0.5 + 0.5 * sin(o.y * 38.0);
       }
-      return vec4(max(ellipSdf, dFl * cellSize), 2.0, h.x, sig);
+      float dWorld = max(envSdf, dFl * cellSize);
+      if (dWorld < best.x) best = vec4(dWorld, 2.0, h.x, sig);
+      return best;
     }
 
-    // 3. Oriented 3D multilayer leaf blade
-    float keepThresh = uLeafDensity * (1.0 - 0.26 * rEllip * rEllip);
-    if (h.z > keepThresh) {
-      return vec4(max(ellipSdf, 0.055), 0.0, h.z, 0.0);
+    // 4. Clinging Oriented 3D Leaf Blade + Jordan's Tiny Woody Petiole-Attachment Dot at Leaf Base!
+    float keepThresh = uLeafDensity * tipDensity * (1.0 - 0.28 * clingNorm * clingNorm);
+    if (h.z <= keepThresh) {
+      float yaw = h.x * 6.28318;
+      float pitch = (h.y - 0.5) * 1.35;
+      float cy = cos(yaw), sy = sin(yaw);
+      float cp = cos(pitch), sp = sin(pitch);
+      vec3 ro;
+      ro.x = o.x * cy - o.z * sy;
+      float rz0 = o.x * sy + o.z * cy;
+      ro.y = o.y * cp - rz0 * sp;
+      ro.z = o.y * sp + rz0 * cp;
+
+      float zNorm = clamp(ro.z * 2.1, -1.0, 1.0);
+      float widthMod = (uSpeciesId == 1)
+        ? (0.85 + 0.28 * sin(zNorm * 9.5))
+        : (uSpeciesId == 2 ? clamp(1.15 - 0.55 * zNorm, 0.35, 1.25) : (0.92 + 0.08 * sin(zNorm * 18.0)));
+
+      vec3 b = vec3(
+        ro.x / max(0.10, 0.46 * uLeafAspect * widthMod),
+        (ro.y - abs(ro.x) * 0.22) / 0.115,
+        ro.z / 0.48
+      );
+      float dLeaf = (length(b) - 1.0) * 0.16 * cellSize;
+      float dWorld = max(envSdf, dLeaf);
+      if (dWorld < best.x) {
+        // Tiny woody/bark-colored petiole-attachment dot right at the bottom/base of the leaf (ro.z ~ -0.36)!
+        float petioleDot = smoothstep(0.17, 0.055, length(vec2(ro.x * 1.55, ro.z + 0.36)));
+        // Encode cling proximity slightly in cellHash decimal? No, pass petioleDot cleanly in .w!
+        best = vec4(dWorld, 1.0, h.x, petioleDot);
+      }
     }
 
-    float yaw = h.x * 6.28318;
-    float pitch = (h.y - 0.5) * 1.35;
-    float cy = cos(yaw), sy = sin(yaw);
-    float cp = cos(pitch), sp = sin(pitch);
-    vec3 ro;
-    ro.x = o.x * cy - o.z * sy;
-    float rz0 = o.x * sy + o.z * cy;
-    ro.y = o.y * cp - rz0 * sp;
-    ro.z = o.y * sp + rz0 * cp;
-
-    float zNorm = clamp(ro.z * 2.1, -1.0, 1.0);
-    float widthMod = 1.0;
-    if (uSpeciesId == 1) widthMod = 0.85 + 0.28 * sin(zNorm * 9.5);
-    else if (uSpeciesId == 2) widthMod = clamp(1.15 - 0.55 * zNorm, 0.35, 1.25);
-    else widthMod = 0.92 + 0.08 * sin(zNorm * 18.0);
-
-    float midribFold = abs(ro.x) * 0.24;
-    vec3 b = vec3(
-      ro.x / max(0.10, 0.45 * uLeafAspect * widthMod),
-      (ro.y - midribFold) / 0.105,
-      ro.z / 0.48
-    );
-    float dLeaf = (length(b) - 1.0) * 0.16 * cellSize;
-    float vein = smoothstep(0.12, 0.0, abs(ro.x)) + 0.32 * smoothstep(0.08, 0.0, abs(sin((ro.z - abs(ro.x) * 0.8) * 24.0)));
-    return vec4(max(ellipSdf, dLeaf), 1.0, h.x, clamp(vein, 0.0, 1.0));
+    return best;
   }
 
-  vec4 evalLeafSpaceAt(vec3 pWorld, int spIdx) {
-    vec4 spP = uSpacePos[spIdx];
-    vec4 spR = uSpaceRad[spIdx];
-    vec3 p = pWorld;
-    if (uWindStrength > 0.001) {
-      float ph = uTime * 1.9 + dot(pWorld, vec3(1.15, 0.7, 0.95));
-      float hMask = smoothstep(0.6, 3.0, pWorld.y);
-      p.x += sin(ph) * 0.042 * uWindStrength * hMask;
-      p.z += cos(ph * 0.82 + 1.2) * 0.032 * uWindStrength * hMask;
-    }
-    vec3 d = p - spP.xyz;
-    float cr = cos(-spP.w), sr = sin(-spP.w);
-    vec3 loc = vec3(d.x * cr - d.z * sr, d.y, d.x * sr + d.z * cr);
-    vec3 q = loc / spR.xyz;
-    float rEllip = length(q);
-    float minR = min(spR.x, min(spR.y, spR.z));
-    float ellipSdf = (rEllip - 1.0) * minR;
-    if (ellipSdf > 0.12) return vec4(ellipSdf, 0.0, 0.0, 0.0);
-
-    // 2 staggered lattices for lush overlapping botanical volume
-    vec4 a = evalLatticeOne(p, q, rEllip, ellipSdf, spR.w + uSeed, vec3(0.0));
-    vec4 b = evalLatticeOne(p, q, rEllip, ellipSdf, spR.w + uSeed + 37.0, vec3(0.5, 0.5, 0.5));
-    return (a.x < b.x) ? a : b;
-  }
-
-  vec3 shadeFoliageElement(vec3 p, vec3 n, vec3 vDir, vec3 sunDir, vec4 hitInfo, vec3 spCenter) {
+  vec3 shadeFoliageOrTwig(vec3 p, vec3 n, vec3 vDir, vec3 sunDir, vec4 hitInfo, vec3 twCenter) {
     float kind = hitInfo.y;
     float cellH = hitInfo.z;
     float sig = hitInfo.w;
 
-    // Soft radial canopy AO from space center
-    float canopyAO = clamp(0.26 + 0.78 * clamp((p.y - spCenter.y) * 1.25 + 0.52, 0.0, 1.0), 0.24, 1.06);
+    // Stage 3: Virtual Twigs & Cling Map highlights!
+    if (kind > 3.5) {
+      // Virtual terminal twig wood
+      if (uStage == 3) {
+        float ndl = max(dot(n, sunDir), 0.0);
+        return vec3(1.00, 0.78, 0.22) * (0.65 + 0.55 * ndl); // luminous gold virtual twigs!
+      }
+      return shadeUnifiedBark(p, n, vDir, sunDir);
+    }
+
+    float canopyAO = clamp(0.28 + 0.74 * clamp((p.y - twCenter.y) * 1.4 + 0.55, 0.0, 1.0), 0.26, 1.05);
     float ndl = max(dot(n, sunDir), 0.0);
     float wrap = max((dot(n, sunDir) + 0.45) / 1.45, 0.0);
-    float backLit = pow(clamp(dot(-vDir, sunDir), 0.0, 1.0), 3.0) * 0.55 + pow(max(dot(-n, sunDir), 0.0), 1.5) * 0.35;
-    // Bachari #6 grazing canopy sheen (1 - N·V)
+    float backLit = pow(clamp(dot(-vDir, sunDir), 0.0, 1.0), 3.0) * 0.52 + pow(max(dot(-n, sunDir), 0.0), 1.5) * 0.32;
     float grazing = pow(1.0 - max(dot(n, vDir), 0.0), 2.5);
     vec3 sunCol = mix(vec3(1.20, 1.06, 0.88), vec3(1.15, 0.92, 0.72), uAutumnMix);
     vec3 skyCol = vec3(0.48, 0.66, 0.88);
 
     if (kind > 2.5) {
-      // Fruit: ruby cherry / cupped acorn / birch strobile
       vec3 base = uFruitColor;
-      float specPow = 48.0;
-      float specAmt = 0.85;
-      if (uSpeciesId == 1) {
-        base = mix(uFruitColor, uFruitCap, sig);
-        specPow = mix(36.0, 8.0, sig);
-        specAmt = mix(0.55, 0.12, sig);
-      } else if (uSpeciesId == 2) {
-        base = mix(uFruitCap, uFruitColor, sig);
-        specPow = 12.0; specAmt = 0.18;
-      }
-      vec3 halfV = normalize(sunDir + vDir);
-      float spec = pow(max(dot(n, halfV), 0.0), specPow) * specAmt;
+      float specPow = 48.0, specAmt = 0.85;
+      if (uSpeciesId == 1) { base = mix(uFruitColor, uFruitCap, sig); specPow = mix(36.0, 8.0, sig); specAmt = mix(0.55, 0.12, sig); }
+      else if (uSpeciesId == 2) { base = mix(uFruitCap, uFruitColor, sig); specPow = 12.0; specAmt = 0.18; }
+      float spec = pow(max(dot(n, normalize(sunDir + vDir)), 0.0), specPow) * specAmt;
       return base * (skyCol * 0.30 + sunCol * (ndl * 0.95 + 0.15)) * canopyAO + sunCol * spec;
     }
 
     if (kind > 1.5) {
-      // Spring flower: 5-petal cherry blossom or pendulous catkin
       vec3 base = mix(uFlowerColor, uFlowerCenter, sig * 0.85);
-      // Warm rosy petal blush & translucent glow
-      vec3 sss = base * sunCol * backLit * 0.55;
-      return base * (skyCol * 0.38 + sunCol * (wrap * 0.92)) * canopyAO + sss;
+      if (uStage == 3) base = mix(base, vec3(0.45, 0.90, 1.00), 0.25);
+      return base * (skyCol * 0.38 + sunCol * (wrap * 0.92)) * canopyAO + base * sunCol * backLit * 0.52;
     }
 
-    // Multilayer leaf blade (Spring tenderness -> Summer chlorophyll -> Autumn senescence)
+    // Clinging Leaf Blade + Jordan's Tiny Woody Petiole-Attachment Dot at Leaf Base!
     vec3 greenBase = mix(uLeafSummer, uLeafSpring, uSpringTend * 0.85 + cellH * 0.25);
     vec3 autumnCol = mix(uLeafAutumnA, uLeafAutumnB, fract(cellH * 3.17));
     float autW = smoothstep(0.0, 1.0, uAutumnMix * 1.25 - cellH * 0.28);
     vec3 base = mix(greenBase, autumnCol, autW);
-    // Subtle lighter midrib/vein highlight
-    base = mix(base, base * 1.28 + vec3(0.04, 0.05, 0.01), sig * 0.26);
-    // Oak marcescent dry copper winter leaves
-    if (uFrostAmount > 0.1 && uSpeciesId == 1) {
-      base = mix(base, vec3(0.46, 0.30, 0.17), uFrostAmount * 0.85);
+    if (uFrostAmount > 0.1 && uSpeciesId == 1) base = mix(base, vec3(0.46, 0.30, 0.17), uFrostAmount * 0.85);
+
+    // Blend tiny woody petiole-attachment dot at leaf base (matches species twig wood color!)
+    vec3 dotCol = (uStage == 3) ? vec3(1.00, 0.68, 0.16) : uPetioleWood;
+    base = mix(base, dotCol, sig * 0.92);
+
+    if (uStage == 3) {
+      // Subtle cyan-emerald cling visualization tint on leaf blades while woody petiole dots glow amber-wood!
+      base = mix(base, vec3(0.22, 0.78, 0.82), (1.0 - sig) * 0.28);
     }
 
-    vec3 sssCol = mix(vec3(0.42, 0.72, 0.12), vec3(0.95, 0.48, 0.08), autW);
-    vec3 sss = sssCol * sunCol * backLit * 0.42;
-    vec3 sheen = mix(skyCol, sunCol, 0.45) * grazing * 0.22;
-    return base * (skyCol * 0.32 + sunCol * (ndl * 0.78 + wrap * 0.26)) * canopyAO + sss + sheen;
+    vec3 sssCol = mix(vec3(0.42, 0.72, 0.12), vec3(0.95, 0.48, 0.08), autW) * (1.0 - sig);
+    vec3 sheen = mix(skyCol, sunCol, 0.45) * grazing * 0.20 * (1.0 - sig);
+    return base * (skyCol * 0.32 + sunCol * (ndl * 0.78 + wrap * 0.26)) * canopyAO + sssCol * sunCol * backLit * 0.40 + sheen;
   }
 
-  // ---- Sky Background ----
   vec3 evalSky(vec3 rd, vec3 sunDir) {
     vec3 zen = mix(vec3(0.12, 0.34, 0.68), vec3(0.22, 0.34, 0.52), uFrostAmount);
-    vec3 hor = mix(vec3(0.64, 0.80, 0.94), vec3(0.86, 0.74, 0.58), uAutumnMix * 0.65);
+    vec3 hor = mix(vec3(0.66, 0.81, 0.95), vec3(0.86, 0.74, 0.58), uAutumnMix * 0.65);
     hor = mix(hor, vec3(0.72, 0.80, 0.89), uFrostAmount * 0.7);
     vec3 col = mix(hor, zen, pow(clamp(rd.y, 0.0, 1.0), 0.48));
     float sunAmt = max(dot(rd, sunDir), 0.0);
-    col += vec3(1.0, 0.86, 0.62) * pow(sunAmt, 12.0) * 0.38;
-    col += vec3(1.0, 0.96, 0.86) * smoothstep(0.996, 0.9992, sunAmt) * 1.5;
+    col += vec3(1.0, 0.86, 0.62) * pow(sunAmt, 12.0) * 0.36;
+    col += vec3(1.0, 0.96, 0.86) * smoothstep(0.996, 0.9992, sunAmt) * 1.45;
     return col;
   }
 
@@ -854,227 +882,176 @@
     vec3 ro = uCamPos;
 
     vec3 sunDir = normalize(vec3(0.62, 0.66, 0.42));
-    vec3 col = evalSky(rd, sunDir);
+    vec3 sky = evalSky(rd, sunDir);
+    vec3 hitCol = sky;
     float bestT = 1e9;
-    vec3 hitCol = col;
 
-    // 1. Intersect Sunlit Mossy Meadow Mound (fast analytic-guided march)
+    // 1. Analytic Seamless Sunlit Meadow Plane (0 march steps, 0 horizon gaps!)
     if (rd.y < -0.002) {
-      float tHi = (0.24 - ro.y) / rd.y;
-      float tLo = (-0.22 - ro.y) / rd.y;
-      if (tLo > 0.05 && tHi < 95.0) {
-        float t = max(0.05, tHi);
-        for (int i = 0; i < 24; i++) {
-          vec3 p = ro + rd * t;
-          float dh = p.y - moundHeight(p.xz);
-          if (dh < 0.004) {
-            bestT = t;
-            // Ground normal
-            float eps = 0.04;
-            float hx = moundHeight(p.xz + vec2(eps, 0.0)) - moundHeight(p.xz - vec2(eps, 0.0));
-            float hz = moundHeight(p.xz + vec2(0.0, eps)) - moundHeight(p.xz - vec2(0.0, eps));
-            vec3 gn = normalize(vec3(-hx, 2.0 * eps, -hz));
+      float tG = (-0.06 - ro.y) / rd.y;
+      if (tG > 0.05 && tG < 90.0) {
+        bestT = tG;
+        vec3 gp = ro + rd * tG;
+        float gTex = 0.5 + 0.5 * sin(gp.x * 4.2 + sin(gp.z * 3.1)) * cos(gp.z * 4.0);
+        vec3 grassA = mix(vec3(0.16, 0.36, 0.14), vec3(0.36, 0.30, 0.14), uAutumnMix);
+        vec3 grassB = mix(vec3(0.28, 0.48, 0.19), vec3(0.52, 0.38, 0.16), uAutumnMix);
+        vec3 gCol = mix(grassA, grassB, gTex);
+        if (uFrostAmount > 0.01) gCol = mix(gCol, vec3(0.84, 0.89, 0.95), uFrostAmount * (0.65 + 0.35 * gTex));
+        if (uStage == 2) gCol = vec3(0.46, 0.48, 0.50);
 
-            // Seasonal meadow palette (spring fresh moss -> autumn warm grass -> winter frost)
-            float gTex = 0.5 + 0.5 * sin(p.x * 5.2 + sin(p.z * 3.7)) * cos(p.z * 4.8);
-            vec3 grassA = mix(vec3(0.16, 0.36, 0.14), vec3(0.36, 0.30, 0.14), uAutumnMix);
-            vec3 grassB = mix(vec3(0.28, 0.48, 0.19), vec3(0.52, 0.38, 0.16), uAutumnMix);
-            vec3 gCol = mix(grassA, grassB, gTex);
-            if (uFrostAmount > 0.01) {
-              gCol = mix(gCol, vec3(0.84, 0.89, 0.95), uFrostAmount * (0.65 + 0.35 * gTex));
-            }
-
-            // Dappled canopy shadow from 4Form Leaf-Spaces + crisp local trunk contact shadow (Bachari #4)
-            float shadow = 1.0;
-            float canopyShadowDensity = clamp(uLeafDensity + uFlowerAmount * 0.5, 0.0, 1.0);
-            if (canopyShadowDensity > 0.05) {
-              for (int s = 0; s < 18; s++) {
-                if (s >= uSpaceCount) break;
-                vec2 sh = iEllipsoid(p + vec3(0.0, 0.03, 0.0), sunDir, uSpacePos[s].xyz, uSpaceRad[s].xyz, uSpacePos[s].w);
-                if (sh.y > 0.0 && sh.x < sh.y) {
-                  float thickness = clamp((sh.y - max(sh.x, 0.0)) * 0.65, 0.0, 1.0);
-                  float dapple = 0.65 + 0.35 * sin(p.x * 7.5 + p.z * 6.2);
-                  shadow *= (1.0 - thickness * canopyShadowDensity * 0.36 * dapple);
-                }
-              }
-            }
-            // Crisp trunk contact shadow
-            float distTrunk = length(p.xz);
-            float contactAO = smoothstep(0.12, 1.05, distTrunk) * 0.52 + 0.48;
-            float ndl = max(dot(gn, sunDir), 0.0);
-            vec3 sunCol = mix(vec3(1.18, 1.04, 0.86), vec3(1.12, 0.90, 0.72), uAutumnMix);
-            hitCol = gCol * (vec3(0.32, 0.46, 0.62) * 0.42 + sunCol * ndl * shadow * 0.88) * contactAO;
-            // Gentle distance fog blend
-            float fog = 1.0 - exp(-t * t * 0.0018);
-            hitCol = mix(hitCol, col, clamp(fog, 0.0, 1.0));
-            break;
-          }
-          t += dh * 0.65;
-          if (t > 95.0) break;
+        // Soft dappled shadow from crown cubes + crisp local trunk contact shadow
+        float sh = 1.0;
+        float cDens = (uStage == 2) ? 0.35 : clamp(uLeafDensity + uFlowerAmount * 0.5, 0.15, 1.0);
+        for (int c = 2; c < 9; c++) {
+          if (c >= uCubeCount) break;
+          vec2 si = iSphere(gp + vec3(0.0, 0.02, 0.0), sunDir, uCubePos[c].xyz, max(uCubeHalf[c].x, uCubeHalf[c].z) * 0.92);
+          if (si.y > 0.0) sh *= (1.0 - 0.24 * cDens);
         }
+        float contactAO = smoothstep(0.12, 1.15, length(gp.xz)) * 0.50 + 0.50;
+        vec3 sunCol = mix(vec3(1.18, 1.04, 0.86), vec3(1.12, 0.90, 0.72), uAutumnMix);
+        hitCol = gCol * (vec3(0.34, 0.48, 0.64) * 0.44 + sunCol * sunDir.y * sh * 0.86) * contactAO;
+        float fog = 1.0 - exp(-tG * tG * 0.0014);
+        hitCol = mix(hitCol, sky, clamp(fog, 0.0, 1.0));
       }
     }
 
-    // 2. Tree Bounding Sphere Check — skip all tree work for background sky pixels
-    vec2 tb = iSphere(ro, rd, uTreeBounds.xyz, uTreeBounds.w);
-    vec4 spaceGlassAcc = vec4(0.0);
+    // 2. Tight Outer Tree AABB Early-Out (sky/meadow pixels pay 0 tree steps!)
+    vec2 tb = iAABB(ro, rd, uBoxMin, uBoxMax);
+    vec4 cubeOverlay = vec4(0.0);
 
     if (tb.y > 0.0 && tb.x < bestT) {
-      // 2a. Ray-cull branches: collect up to 8 branches whose bounding sphere intersects this ray
-      int activeB[8];
-      int actBCount = 0;
-      float bTmin = 1e9;
-      float bTmax = -1e9;
-      for (int i = 0; i < 48; i++) {
-        if (i >= uBranchCount) break;
-        vec3 a = uBranchA[i].xyz;
-        vec3 b = uBranchB[i].xyz;
-        vec3 mid = 0.5 * (a + b);
-        float rad = 0.5 * length(b - a) + max(uBranchA[i].w, uBranchB[i].w) + 0.03;
-        vec2 bi = iSphere(ro, rd, mid, rad);
-        if (bi.y > 0.0 && bi.x < bestT) {
-          if (actBCount < 8) {
-            activeB[actBCount++] = i;
-            bTmin = min(bTmin, max(0.05, bi.x));
-            bTmax = max(bTmax, min(bestT, bi.y));
+      // Optional Stage 1: Designer 4Anno Cube Areas wireframe/glass overlay
+      if (uStage == 1) {
+        for (int c = 0; c < 9; c++) {
+          if (c >= uCubeCount) break;
+          vec3 ci = iCube4Anno(ro, rd, uCubePos[c].xyz, uCubeHalf[c].xyz, uCubePos[c].w);
+          if (ci.y > 0.0 && ci.x < bestT) {
+            float role = uCubeHalf[c].w;
+            vec3 baseC = (role < 0.5) ? vec3(0.98, 0.56, 0.22) : (role < 1.5 ? vec3(0.98, 0.82, 0.28) : vec3(0.24, 0.88, 1.00));
+            float a = clamp(ci.z * 0.82 + 0.08, 0.0, 0.85);
+            cubeOverlay.rgb += baseC * a * (1.0 - cubeOverlay.a);
+            cubeOverlay.a = clamp(cubeOverlay.a + a * 0.62, 0.0, 0.82);
           }
         }
       }
 
-      // March active branches (tapered capsules)
+      // 2a. Ray-cull unified Constructal vascular blob segments (nearest 12 — zero dropped forks!)
+      int actB[12];
+      int actBCount = 0;
+      float bTmin = 1e9, bTmax = -1e9;
+      for (int i = 0; i < 36; i++) {
+        if (i >= uBranchCount) break;
+        vec3 a = uBranchA[i].xyz, b = uBranchB[i].xyz;
+        vec3 mid = 0.5 * (a + b);
+        float rad = 0.5 * length(b - a) + max(uBranchA[i].w, uBranchB[i].w) + 0.11;
+        vec2 bi = iSphere(ro, rd, mid, rad);
+        if (bi.y > 0.0 && bi.x < bestT && actBCount < 12) {
+          actB[actBCount++] = i;
+          bTmin = min(bTmin, max(0.05, bi.x));
+          bTmax = max(bTmax, min(bestT, bi.y));
+        }
+      }
+
+      // March Continuous Pre-Texture Constructal Blob (smin smooth union, k=0.09)
       if (actBCount > 0 && bTmin < bTmax) {
         float t = bTmin;
-        for (int step = 0; step < 36; step++) {
+        for (int step = 0; step < 30; step++) {
           vec3 p = ro + rd * t;
           float dMin = 1e9;
-          for (int k = 0; k < 8; k++) {
+          for (int k = 0; k < 12; k++) {
             if (k >= actBCount) break;
-            int bi = activeB[k];
-            float d = sdTaperedCapsule(p, uBranchA[bi].xyz, uBranchB[bi].xyz, uBranchA[bi].w, uBranchB[bi].w).x;
-            dMin = (k == 0) ? d : smin(dMin, d, 0.048);
+            int bi = actB[k];
+            float d = sdTaperedCapsule(p, uBranchA[bi].xyz, uBranchB[bi].xyz, uBranchA[bi].w, uBranchB[bi].w);
+            dMin = (k == 0) ? d : smin(dMin, d, 0.09);
           }
-          if (dMin < 0.0025) {
+          if (dMin < 0.003) {
             bestT = t;
-            // Compute branch normal via tetrahedron gradient
-            vec2 e = vec2(0.003, -0.003);
+            vec2 e = vec2(0.004, -0.004);
             vec3 n = vec3(0.0);
             for (int g = 0; g < 4; g++) {
               vec3 off = (g == 0) ? e.xyy : (g == 1) ? e.yyx : (g == 2) ? e.yxy : e.xxx;
               float dg = 1e9;
-              for (int k = 0; k < 8; k++) {
+              for (int k = 0; k < 12; k++) {
                 if (k >= actBCount) break;
-                int bi = activeB[k];
-                float db = sdTaperedCapsule(p + off, uBranchA[bi].xyz, uBranchB[bi].xyz, uBranchA[bi].w, uBranchB[bi].w).x;
-                dg = (k == 0) ? db : smin(dg, db, 0.048);
+                int bi = actB[k];
+                float db = sdTaperedCapsule(p + off, uBranchA[bi].xyz, uBranchB[bi].xyz, uBranchA[bi].w, uBranchB[bi].w);
+                dg = (k == 0) ? db : smin(dg, db, 0.09);
               }
               n += off * dg;
             }
-            n = normalize(n);
-            hitCol = shadeBark(p, n, -rd, sunDir);
+            hitCol = shadeUnifiedBark(p, normalize(n), -rd, sunDir);
             break;
           }
-          t += max(dMin, 0.012);
+          t += max(dMin, 0.016);
           if (t > bTmax) break;
         }
       }
 
-      // 2b. Analytic Ray-Ellipsoid Culling for 4Form Canopy Leaf-Space Volumes
-      int activeS[3];
-      float sTin[3];
-      float sTout[3];
-      int actSCount = 0;
-      float sTmin = 1e9;
-      float sTmax = -1e9;
+      // 2b. Ray-cull Virtual Terminal Twigs & their strict Clinging-Foliage envelopes (nearest 3)
+      int actT[3];
+      float tTin[3], tTout[3];
+      int actTCount = 0;
+      float sTmin = 1e9, sTmax = -1e9;
 
-      bool hasAnyFoliage = (uLeafDensity > 0.01 || uFlowerAmount > 0.01 || uFruitAmount > 0.01);
-
-      for (int s = 0; s < 18; s++) {
-        if (s >= uSpaceCount) break;
-        vec2 si = iEllipsoid(ro, rd, uSpacePos[s].xyz, uSpaceRad[s].xyz, uSpacePos[s].w);
-        if (si.y > 0.0 && si.x < bestT) {
-          // Optional Debug Visualization of the compact 4Form Spaces!
-          if (uShowSpaces > 0.5 && si.x > 0.02 && si.x < bestT) {
-            vec3 hp = ro + rd * si.x;
-            vec3 d = hp - uSpacePos[s].xyz;
-            float cr = cos(-uSpacePos[s].w), sr = sin(-uSpacePos[s].w);
-            vec3 loc = vec3(d.x * cr - d.z * sr, d.y, d.x * sr + d.z * cr);
-            vec3 q = loc / uSpaceRad[s].xyz;
-            vec3 en = normalize(q / uSpaceRad[s].xyz);
-            en = normalize(vec3(en.x * cr + en.z * sr, en.y, -en.x * sr + en.z * cr));
-            float fres = pow(1.0 - abs(dot(en, -rd)), 1.9);
-            float lat = smoothstep(0.90, 0.985, abs(cos(q.y * 9.4247)));
-            float lon = smoothstep(0.91, 0.985, abs(cos(atan(q.z, q.x) * 6.0)));
-            float wire = max(lat, lon);
-            vec3 gCol = mix(vec3(0.12, 0.86, 1.00), vec3(1.00, 0.78, 0.22), wire);
-            float alpha = clamp(fres * 0.62 + wire * 0.55 + 0.06, 0.0, 0.82);
-            spaceGlassAcc.rgb += gCol * alpha * (1.0 - spaceGlassAcc.a);
-            spaceGlassAcc.a = clamp(spaceGlassAcc.a + alpha * 0.65, 0.0, 0.82);
+      for (int i = 0; i < 36; i++) {
+        if (i >= uTwigCount) break;
+        vec3 mid = 0.5 * (uTwigA[i].xyz + uTwigB[i].xyz);
+        float halfLen = 0.5 * length(uTwigB[i].xyz - uTwigA[i].xyz);
+        float pad = (uStage == 2) ? (uTwigA[i].w + 0.08) : (uTwigB[i].w * 1.10);
+        vec2 ti = iSphere(ro, rd, mid, halfLen + pad);
+        if (ti.y > 0.0 && ti.x < bestT) {
+          float tin = max(0.05, ti.x);
+          float tout = min(bestT, ti.y);
+          if (actTCount < 3) {
+            actT[actTCount] = i; tTin[actTCount] = tin; tTout[actTCount] = tout; actTCount++;
+          } else {
+            int farI = (tTin[1] > tTin[0]) ? 1 : 0;
+            if (tTin[2] > tTin[farI]) farI = 2;
+            if (tin < tTin[farI]) { actT[farI] = i; tTin[farI] = tin; tTout[farI] = tout; }
           }
-
-          if (hasAnyFoliage) {
-            float tin = max(0.05, si.x);
-            float tout = min(bestT, si.y);
-            if (actSCount < 3) {
-              activeS[actSCount] = s;
-              sTin[actSCount] = tin;
-              sTout[actSCount] = tout;
-              actSCount++;
-            } else {
-              int farIdx = 0;
-              if (sTin[1] > sTin[farIdx]) farIdx = 1;
-              if (sTin[2] > sTin[farIdx]) farIdx = 2;
-              if (tin < sTin[farIdx]) {
-                activeS[farIdx] = s;
-                sTin[farIdx] = tin;
-                sTout[farIdx] = tout;
-              }
-            }
-            sTmin = min(sTmin, tin);
-            sTmax = max(sTmax, tout);
-          }
+          sTmin = min(sTmin, tin);
+          sTmax = max(sTmax, tout);
         }
       }
 
-      // 2c. March inside ONLY the nearest 3 intersected 4Form Canopy Leaf-Space Volumes
-      if (actSCount > 0 && sTmin < sTmax) {
+      // 2c. Single-pass march for Virtual Terminal Twigs + Clinging Foliage (<= 26 steps)
+      if (actTCount > 0 && sTmin < sTmax) {
         float t = sTmin;
-        for (int step = 0; step < 36; step++) {
+        for (int step = 0; step < 26; step++) {
           vec3 p = ro + rd * t;
-          vec4 bestEval = vec4(1e9, 0.0, 0.0, 0.0);
-          int hitSp = activeS[0];
+          vec4 bestEv = vec4(1e9, 0.0, 0.0, 0.0);
+          int hitTw = actT[0];
           for (int k = 0; k < 3; k++) {
-            if (k >= actSCount) break;
-            if (t < sTin[k] - 0.03 || t > sTout[k] + 0.03) continue;
-            vec4 ev = evalLeafSpaceAt(p, activeS[k]);
-            if (ev.x < bestEval.x) {
-              bestEval = ev;
-              hitSp = activeS[k];
-            }
+            if (k >= actTCount) break;
+            if (t < tTin[k] - 0.03 || t > tTout[k] + 0.03) continue;
+            vec4 ev = evalTwigAndClingingFoliage(p, actT[k]);
+            if (ev.x < bestEv.x) { bestEv = ev; hitTw = actT[k]; }
           }
-          if (bestEval.x < 0.0055 && bestEval.y > 0.5) {
+          if (bestEv.x < 0.0055 && bestEv.y > 0.5) {
             bestT = t;
             vec2 e = vec2(0.005, -0.005);
             vec3 n = normalize(
-              e.xyy * evalLeafSpaceAt(p + e.xyy, hitSp).x +
-              e.yyx * evalLeafSpaceAt(p + e.yyx, hitSp).x +
-              e.yxy * evalLeafSpaceAt(p + e.yxy, hitSp).x +
-              e.xxx * evalLeafSpaceAt(p + e.xxx, hitSp).x
+              e.xyy * evalTwigAndClingingFoliage(p + e.xyy, hitTw).x +
+              e.yyx * evalTwigAndClingingFoliage(p + e.yyx, hitTw).x +
+              e.yxy * evalTwigAndClingingFoliage(p + e.yxy, hitTw).x +
+              e.xxx * evalTwigAndClingingFoliage(p + e.xxx, hitTw).x
             );
-            hitCol = shadeFoliageElement(p, n, -rd, sunDir, bestEval, uSpacePos[hitSp].xyz);
+            vec3 twCenter = 0.5 * (uTwigA[hitTw].xyz + uTwigB[hitTw].xyz);
+            hitCol = shadeFoliageOrTwig(p, n, -rd, sunDir, bestEv, twCenter);
             break;
           }
-          t += clamp(bestEval.x * 0.85, 0.024, 0.11);
+          t += clamp(bestEv.x * 0.88, 0.024, 0.12);
           if (t > sTmax || t > bestT) break;
         }
       }
     }
 
-    // Composite optional 4Form Space debug glass shell
-    if (spaceGlassAcc.a > 0.001) {
-      hitCol = mix(hitCol, spaceGlassAcc.rgb / max(spaceGlassAcc.a, 0.001), spaceGlassAcc.a * 0.72);
+    // Composite Designer 4Anno Cube wireframe overlay in Stage 1
+    if (cubeOverlay.a > 0.001) {
+      hitCol = mix(hitCol, cubeOverlay.rgb / max(cubeOverlay.a, 0.001), cubeOverlay.a * 0.78);
     }
 
-    // Filmic ACES-like tone map + sRGB gamma
+    // ACES Filmic tone mapping + sRGB gamma
     hitCol = (hitCol * (2.51 * hitCol + 0.03)) / (hitCol * (2.43 * hitCol + 0.59) + 0.14);
     hitCol = pow(clamp(hitCol, 0.0, 1.0), vec3(1.0 / 2.2));
     fragColor = vec4(hitCol, 1.0);
@@ -1085,37 +1062,30 @@
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      throw new Error(gl.getShaderInfoLog(sh));
-    }
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
     return sh;
   }
   const prog = gl.createProgram();
   gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
   gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(prog));
-  }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
 
   const U = {};
   for (const name of [
-    "uRes","uTime","uCamPos","uCamTarget","uFov",
+    "uRes","uTime","uCamPos","uCamTarget","uFov","uStage",
     "uSpeciesId","uSeed","uLeafScale","uLeafAspect",
-    "uLeafDensity","uFlowerAmount","uFruitAmount","uSpringTend","uAutumnMix","uFrostAmount",
-    "uWindStrength","uShowSpaces",
-    "uBarkPrimary","uBarkSecondary","uBarkFissure",
+    "uLeafDensity","uFlowerAmount","uFruitAmount","uSpringTend","uAutumnMix","uFrostAmount","uWindStrength",
+    "uBarkPrimary","uBarkSecondary","uBarkFissure","uPetioleWood",
     "uLeafSpring","uLeafSummer","uLeafAutumnA","uLeafAutumnB",
     "uFlowerColor","uFlowerCenter","uFruitColor","uFruitCap",
-    "uTreeBounds","uBranchCount","uBranchA","uBranchB",
-    "uSpaceCount","uSpacePos","uSpaceRad"
-  ]) {
-    U[name] = gl.getUniformLocation(prog, name);
-  }
+    "uBoxMin","uBoxMax","uCubeCount","uCubePos","uCubeHalf",
+    "uBranchCount","uBranchA","uBranchB","uTwigCount","uTwigA","uTwigB"
+  ]) U[name] = gl.getUniformLocation(prog, name);
 
   // ==========================================================================
-  // 3. State, Camera Orbit, Presets & Standing Mobile UX
+  // 3. State, Controls, Camera Presets & Standing Mobile UX
   // ==========================================================================
   const state = {
     recipe: {
@@ -1128,75 +1098,76 @@
       fruitBias: 0.90,
       windStrength: 0.35,
     },
-    showSpaces: false,
+    stage: 0,
     windOn: true,
     camPreset: "hero",
     yaw: 0.55,
-    pitch: 0.22,
+    pitch: 0.20,
     dist: 7.4,
     target: [0, 2.3, 0],
     tree: null,
   };
 
-  const branchAData = new Float32Array(48 * 4);
-  const branchBData = new Float32Array(48 * 4);
-  const spacePosData = new Float32Array(18 * 4);
-  const spaceRadData = new Float32Array(18 * 4);
+  const cubePosData = new Float32Array(9 * 4);
+  const cubeHalfData = new Float32Array(9 * 4);
+  const branchAData = new Float32Array(36 * 4);
+  const branchBData = new Float32Array(36 * 4);
+  const twigAData = new Float32Array(36 * 4);
+  const twigBData = new Float32Array(36 * 4);
 
-  function ageLabel(a) {
-    if (a < 0.25) return "Sapling";
-    if (a < 0.52) return "Young";
-    if (a < 0.82) return "Mature";
-    return "Ancient";
-  }
+  const ageLabel = (a) => (a < 0.25 ? "Sapling" : a < 0.52 ? "Young" : a < 0.82 ? "Mature" : "Ancient");
 
-  function applyCameraPreset(preset, snap = true) {
+  function applyCameraPreset(preset) {
     state.camPreset = preset;
     const t = state.tree;
     if (!t) return;
-    const c = t.bounds.center;
-    const r = t.bounds.radius;
+    const c = t.bounds.center, r = t.bounds.radius;
     if (preset === "hero") {
       state.target = [c[0], c[1] * 0.96, c[2]];
-      state.dist = Math.max(3.6, r * 2.45);
-      state.pitch = 0.20;
-    } else if (preset === "canopy") {
-      const sp0 = t.leafSpaces[0];
-      state.target = [...sp0.center];
-      state.dist = Math.max(1.4, sp0.radii[0] * 2.15);
-      state.pitch = 0.14;
+      state.dist = Math.max(3.8, r * 2.25);
+      state.pitch = 0.19;
+    } else if (preset === "twig") {
+      const tw = t.virtualTwigs[Math.min(3, t.virtualTwigs.length - 1)];
+      state.target = vLerp(tw.p0, tw.p1, 0.55);
+      state.dist = Math.max(1.15, tw.clingRadius * 3.1);
+      state.pitch = 0.10;
     } else if (preset === "detail") {
-      const sp0 = t.leafSpaces[Math.min(1, t.leafSpaces.length - 1)];
-      state.target = [sp0.center[0], sp0.center[1] - sp0.radii[1] * 0.12, sp0.center[2]];
-      state.dist = Math.max(1.55, sp0.radii[0] * 2.15);
-      state.pitch = 0.06;
+      const tw = t.virtualTwigs[Math.min(1, t.virtualTwigs.length - 1)];
+      state.target = [...tw.p1];
+      state.dist = Math.max(1.05, tw.clingRadius * 2.75);
+      state.pitch = 0.08;
     } else if (preset === "trunk") {
       state.target = [t.forkPoint[0], t.forkPoint[1] * 0.62, t.forkPoint[2]];
-      state.dist = Math.max(1.9, t.trunkHeight * 0.72);
+      state.dist = Math.max(2.0, t.trunkHeight * 0.72);
       state.pitch = 0.12;
     }
-    document.querySelectorAll("#camBtns button").forEach((b) => {
-      b.classList.toggle("active", b.dataset.cam === preset);
-    });
+    document.querySelectorAll("#camBtns button").forEach((b) => b.classList.toggle("active", b.dataset.cam === preset));
   }
 
   function rebuildTree(reframe = false) {
-    const t = generateTree(state.recipe);
+    const t = generateConstructalTree(state.recipe);
     state.tree = t;
 
-    branchAData.fill(0); branchBData.fill(0);
-    for (let i = 0; i < Math.min(48, t.branches.length); i++) {
-      const b = t.branches[i];
-      branchAData[i*4] = b.p0[0]; branchAData[i*4+1] = b.p0[1]; branchAData[i*4+2] = b.p0[2]; branchAData[i*4+3] = b.r0;
-      branchBData[i*4] = b.p1[0]; branchBData[i*4+1] = b.p1[1]; branchBData[i*4+2] = b.p1[2]; branchBData[i*4+3] = b.r1;
+    cubePosData.fill(0); cubeHalfData.fill(0);
+    for (let i = 0; i < Math.min(9, t.cubes.length); i++) {
+      const c = t.cubes[i];
+      cubePosData[i*4]=c.center[0]; cubePosData[i*4+1]=c.center[1]; cubePosData[i*4+2]=c.center[2]; cubePosData[i*4+3]=c.yaw;
+      cubeHalfData[i*4]=c.halfExtents[0]; cubeHalfData[i*4+1]=c.halfExtents[1]; cubeHalfData[i*4+2]=c.halfExtents[2]; cubeHalfData[i*4+3]=c.role;
     }
-    spacePosData.fill(0); spaceRadData.fill(0);
-    for (let i = 0; i < Math.min(18, t.leafSpaces.length); i++) {
-      const s = t.leafSpaces[i];
-      spacePosData[i*4] = s.center[0]; spacePosData[i*4+1] = s.center[1]; spacePosData[i*4+2] = s.center[2]; spacePosData[i*4+3] = s.rotY;
-      spaceRadData[i*4] = s.radii[0]; spaceRadData[i*4+1] = s.radii[1]; spaceRadData[i*4+2] = s.radii[2]; spaceRadData[i*4+3] = s.seedOffset;
+    branchAData.fill(0); branchBData.fill(0);
+    for (let i = 0; i < Math.min(36, t.branches.length); i++) {
+      const b = t.branches[i];
+      branchAData[i*4]=b.p0[0]; branchAData[i*4+1]=b.p0[1]; branchAData[i*4+2]=b.p0[2]; branchAData[i*4+3]=b.r0;
+      branchBData[i*4]=b.p1[0]; branchBData[i*4+1]=b.p1[1]; branchBData[i*4+2]=b.p1[2]; branchBData[i*4+3]=b.r1;
+    }
+    twigAData.fill(0); twigBData.fill(0);
+    for (let i = 0; i < Math.min(36, t.virtualTwigs.length); i++) {
+      const tw = t.virtualTwigs[i];
+      twigAData[i*4]=tw.p0[0]; twigAData[i*4+1]=tw.p0[1]; twigAData[i*4+2]=tw.p0[2]; twigAData[i*4+3]=tw.r0;
+      twigBData[i*4]=tw.p1[0]; twigBData[i*4+1]=tw.p1[1]; twigBData[i*4+2]=tw.p1[2]; twigBData[i*4+3]=tw.clingRadius;
     }
 
+    gl.uniform1i(U.uStage, state.stage);
     gl.uniform1i(U.uSpeciesId, t.sp.id);
     gl.uniform1f(U.uSeed, state.recipe.seed % 10000);
     gl.uniform1f(U.uLeafScale, t.sp.leafScale);
@@ -1208,11 +1179,11 @@
     gl.uniform1f(U.uAutumnMix, t.pheno.autumnMix);
     gl.uniform1f(U.uFrostAmount, t.pheno.frostAmount);
     gl.uniform1f(U.uWindStrength, state.windOn ? state.recipe.windStrength : 0.0);
-    gl.uniform1f(U.uShowSpaces, state.showSpaces ? 1.0 : 0.0);
 
     gl.uniform3fv(U.uBarkPrimary, t.sp.barkPrimary);
     gl.uniform3fv(U.uBarkSecondary, t.sp.barkSecondary);
     gl.uniform3fv(U.uBarkFissure, t.sp.barkFissure);
+    gl.uniform3fv(U.uPetioleWood, t.sp.petioleWood);
     gl.uniform3fv(U.uLeafSpring, t.sp.leafSpring);
     gl.uniform3fv(U.uLeafSummer, t.sp.leafSummer);
     gl.uniform3fv(U.uLeafAutumnA, t.sp.leafAutumnA);
@@ -1222,35 +1193,46 @@
     gl.uniform3fv(U.uFruitColor, t.sp.fruitColor);
     gl.uniform3fv(U.uFruitCap, t.sp.fruitCapColor);
 
-    gl.uniform4f(U.uTreeBounds, t.bounds.center[0], t.bounds.center[1], t.bounds.center[2], t.bounds.radius);
-    gl.uniform1i(U.uBranchCount, Math.min(48, t.branches.length));
+    gl.uniform3fv(U.uBoxMin, t.bounds.min);
+    gl.uniform3fv(U.uBoxMax, t.bounds.max);
+    gl.uniform1i(U.uCubeCount, Math.min(9, t.cubes.length));
+    gl.uniform4fv(U.uCubePos, cubePosData);
+    gl.uniform4fv(U.uCubeHalf, cubeHalfData);
+    gl.uniform1i(U.uBranchCount, Math.min(36, t.branches.length));
     gl.uniform4fv(U.uBranchA, branchAData);
     gl.uniform4fv(U.uBranchB, branchBData);
-    gl.uniform1i(U.uSpaceCount, Math.min(18, t.leafSpaces.length));
-    gl.uniform4fv(U.uSpacePos, spacePosData);
-    gl.uniform4fv(U.uSpaceRad, spaceRadData);
+    gl.uniform1i(U.uTwigCount, Math.min(36, t.virtualTwigs.length));
+    gl.uniform4fv(U.uTwigA, twigAData);
+    gl.uniform4fv(U.uTwigB, twigBData);
 
-    // Update Telemetry HUD
     document.getElementById("hudSpecies").textContent = `${t.sp.name} (${t.sp.scientific})`;
+    document.getElementById("hudStage").textContent = STAGE_NAMES[state.stage];
     document.getElementById("hudSeedAge").textContent = `#${state.recipe.seed} · ${ageLabel(state.recipe.age)} (${Math.round(state.recipe.age*100)}%)`;
     document.getElementById("hudSeason").textContent = `${t.pheno.phaseLabel} (${Math.round(state.recipe.season*100)}%)`;
-    document.getElementById("hudGeom").textContent = `${t.branches.length} / ${t.leafSpaces.length}`;
+    document.getElementById("hudGeom").textContent = `${t.cubes.length} cubes · ${t.virtualTwigs.length} twigs`;
     document.getElementById("ageVal").textContent = `${ageLabel(state.recipe.age)} (${state.recipe.age.toFixed(2)})`;
     document.getElementById("seasonVal").textContent = `${t.pheno.phaseLabel} (${state.recipe.season.toFixed(2)})`;
 
     if (reframe) applyCameraPreset(state.camPreset);
   }
 
-  // Controls wiring
+  // Controls
   const panel = document.getElementById("panel");
   const ctrlToggle = document.getElementById("ctrlToggle");
   function setPanelOpen(open) {
     panel.classList.toggle("collapsed", !open);
     ctrlToggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  // Standing mobile UX rule: collapsed by default on viewports <= 900px
   setPanelOpen(window.innerWidth > 900);
   ctrlToggle.addEventListener("click", () => setPanelOpen(panel.classList.contains("collapsed")));
+
+  document.querySelectorAll("#stageBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.stage = parseInt(btn.dataset.stage, 10) || 0;
+      document.querySelectorAll("#stageBtns button").forEach((b) => b.classList.toggle("active", b === btn));
+      rebuildTree(false);
+    });
+  });
 
   document.querySelectorAll("#speciesBtns button").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1272,23 +1254,9 @@
   document.getElementById("seedRand").addEventListener("click", () => setSeed(1 + Math.floor(Math.random() * 99999)));
 
   const ageSlider = document.getElementById("ageSlider");
-  ageSlider.addEventListener("input", () => {
-    state.recipe.age = parseFloat(ageSlider.value);
-    rebuildTree(true);
-  });
-
+  ageSlider.addEventListener("input", () => { state.recipe.age = parseFloat(ageSlider.value); rebuildTree(true); });
   const seasonSlider = document.getElementById("seasonSlider");
-  seasonSlider.addEventListener("input", () => {
-    state.recipe.season = parseFloat(seasonSlider.value);
-    rebuildTree(false);
-  });
-
-  const toggleSpaces = document.getElementById("toggleSpaces");
-  toggleSpaces.addEventListener("click", () => {
-    state.showSpaces = !state.showSpaces;
-    toggleSpaces.classList.toggle("active", state.showSpaces);
-    rebuildTree(false);
-  });
+  seasonSlider.addEventListener("input", () => { state.recipe.season = parseFloat(seasonSlider.value); rebuildTree(false); });
 
   const toggleWind = document.getElementById("toggleWind");
   toggleWind.addEventListener("click", () => {
@@ -1302,7 +1270,6 @@
     btn.addEventListener("click", () => applyCameraPreset(btn.dataset.cam));
   });
 
-  // Pointer orbit + wheel zoom
   let dragging = false, lastX = 0, lastY = 0;
   canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
@@ -1314,13 +1281,18 @@
   canvas.addEventListener("pointerup", () => { dragging = false; });
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    state.dist = clamp(state.dist * (1 + Math.sign(e.deltaY) * 0.08), 0.9, 18.0);
+    state.dist = clamp(state.dist * (1 + Math.sign(e.deltaY) * 0.08), 0.85, 18.0);
   }, { passive: false });
 
-  let renderScale = 1.0;
+  // Adaptive resolution scale: crisp native on iPhone/hardware GPU, fast ~0.48x on SwiftShader software GL
+  let renderScale = isSoftwareGL ? 0.48 : 1.0;
   let paused = false;
+  let smoothedDrawMs = 16.7;
+  let prevRafTime = 0;
+  const syncPx = new Uint8Array(4);
+
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * renderScale;
+    const dpr = Math.min(window.devicePixelRatio || 1, isSoftwareGL ? 1.0 : 1.5) * renderScale;
     const w = Math.max(1, Math.floor(window.innerWidth * dpr));
     const h = Math.max(1, Math.floor(window.innerHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -1331,64 +1303,11 @@
   window.addEventListener("resize", resize);
   resize();
 
-  // Expose deterministic hook for verification & presets
-  window.__TREE_LAB__ = {
-    setPaused(v) { paused = !!v; },
-    setConfig(cfg) {
-      if (cfg.species) {
-        state.recipe.species = cfg.species;
-        document.querySelectorAll("#speciesBtns button").forEach((b) => b.classList.toggle("active", b.dataset.sp === cfg.species));
-      }
-      if (cfg.seed != null) { state.recipe.seed = cfg.seed; seedInput.value = String(cfg.seed); }
-      if (cfg.age != null) { state.recipe.age = cfg.age; ageSlider.value = String(cfg.age); }
-      if (cfg.season != null) { state.recipe.season = cfg.season; seasonSlider.value = String(cfg.season); }
-      if (cfg.showSpaces != null) {
-        state.showSpaces = !!cfg.showSpaces;
-        toggleSpaces.classList.toggle("active", state.showSpaces);
-      }
-      if (cfg.yaw != null) state.yaw = cfg.yaw;
-      if (cfg.pitch != null) state.pitch = cfg.pitch;
-      rebuildTree(true);
-      if (cfg.cam) applyCameraPreset(cfg.cam);
-      renderFrame(performance.now());
-    },
-    getMetrics() {
-      return {
-        species: state.recipe.species,
-        seed: state.recipe.seed,
-        age: state.recipe.age,
-        season: state.recipe.season,
-        branches: state.tree.branches.length,
-        spaces: state.tree.leafSpaces.length,
-        storedLeafPolys: 0,
-        recipeBytes: 32,
-        panelCollapsed: panel.classList.contains("collapsed"),
-        lastMs: lastFrameMs,
-      };
-    }
-  };
-
-  rebuildTree(true);
-
-  let lastT = performance.now();
-  let lastFrameMs = 16.0;
-  let hudAcc = 0, hudFrames = 0;
-
   function renderFrame(now) {
-    const dt = now - lastT;
-    lastT = now;
-    if (dt > 0 && dt < 2000) lastFrameMs = lastFrameMs * 0.85 + dt * 0.15;
-    hudAcc += dt; hudFrames++;
-    if (hudAcc > 400) {
-      const avgMs = hudAcc / Math.max(1, hudFrames);
-      const fps = 1000 / Math.max(0.1, avgMs);
-      document.getElementById("hudFps").textContent = `${fps.toFixed(1)} FPS (${avgMs.toFixed(1)} ms)`;
-      hudAcc = 0; hudFrames = 0;
-    }
-
     resize();
+    const t0 = performance.now();
     const cx = state.target[0] + Math.cos(state.pitch) * Math.sin(state.yaw) * state.dist;
-    const cy = Math.max(0.28, state.target[1] + Math.sin(state.pitch) * state.dist);
+    const cy = Math.max(0.26, state.target[1] + Math.sin(state.pitch) * state.dist);
     const cz = state.target[2] + Math.cos(state.pitch) * Math.cos(state.yaw) * state.dist;
 
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
@@ -1397,17 +1316,67 @@
     gl.uniform3f(U.uCamTarget, state.target[0], state.target[1], state.target[2]);
     gl.uniform1f(U.uFov, 1.45);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  function loop(now) {
-    if (!paused) {
-      const t0 = performance.now();
-      renderFrame(now);
-      const drawMs = performance.now() - t0;
-      if (drawMs > 110 && renderScale > 0.65) {
-        renderScale = Math.max(0.65, renderScale * 0.88);
+    if (prevRafTime > 0 && !paused) {
+      const frameDt = now - prevRafTime;
+      if (frameDt > 1.0 && frameDt < 2000.0) {
+        smoothedDrawMs = smoothedDrawMs * 0.8 + frameDt * 0.2;
       }
     }
+    prevRafTime = now;
+    const fps = 1000 / Math.max(1.0, smoothedDrawMs);
+    document.getElementById("hudFps").textContent = `${fps.toFixed(1)} FPS (${smoothedDrawMs.toFixed(1)} ms)`;
+    return smoothedDrawMs;
+  }
+
+  window.__TREE_LAB__ = {
+    setPaused(v) { paused = !!v; },
+    setConfig(cfg) {
+      if (cfg.stage != null) {
+        state.stage = cfg.stage;
+        document.querySelectorAll("#stageBtns button").forEach((b) => b.classList.toggle("active", parseInt(b.dataset.stage, 10) === state.stage));
+      }
+      if (cfg.species) {
+        state.recipe.species = cfg.species;
+        document.querySelectorAll("#speciesBtns button").forEach((b) => b.classList.toggle("active", b.dataset.sp === cfg.species));
+      }
+      if (cfg.seed != null) { state.recipe.seed = cfg.seed; seedInput.value = String(cfg.seed); }
+      if (cfg.age != null) { state.recipe.age = cfg.age; ageSlider.value = String(cfg.age); }
+      if (cfg.season != null) { state.recipe.season = cfg.season; seasonSlider.value = String(cfg.season); }
+      if (cfg.yaw != null) state.yaw = cfg.yaw;
+      if (cfg.pitch != null) state.pitch = cfg.pitch;
+      rebuildTree(true);
+      if (cfg.cam) applyCameraPreset(cfg.cam);
+      // Flush any prior queued rAF frame before timing this single frame honestly
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, syncPx);
+      const tStart = performance.now();
+      renderFrame(tStart);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, syncPx);
+      const ms = Math.max(1.0, performance.now() - tStart);
+      smoothedDrawMs = ms;
+      document.getElementById("hudFps").textContent = `${(1000/ms).toFixed(1)} FPS (${ms.toFixed(1)} ms)`;
+    },
+    getMetrics() {
+      return {
+        species: state.recipe.species,
+        stage: STAGE_NAMES[state.stage],
+        seed: state.recipe.seed,
+        age: state.recipe.age,
+        season: state.recipe.season,
+        cubes: state.tree.cubes.length,
+        branches: state.tree.branches.length,
+        virtualTwigs: state.tree.virtualTwigs.length,
+        storedLeafPolys: 0,
+        recipeBytes: 32,
+        panelCollapsed: panel.classList.contains("collapsed"),
+        drawMs: Number(smoothedDrawMs.toFixed(1)),
+        fps: Number((1000 / Math.max(0.5, smoothedDrawMs)).toFixed(1)),
+      };
+    }
+  };
+
+  rebuildTree(true);
+  function loop(now) {
+    if (!paused) renderFrame(now);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
