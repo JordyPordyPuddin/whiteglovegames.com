@@ -111,6 +111,12 @@
     <span class="go">Open lab →</span>
   </a>
 
+  <a class="card" href="./tree-spaces/">
+    <div class="row"><h2>Parametric 4Form Tree &amp; Leaf-Spaces (Seed/Age/Season)</h2><span class="badge" id="gz-tree-spaces" data-fallback="17.1 KiB gz">17.1 KiB gz</span></div>
+    <p>32-byte parametric recipe (0 stored leaf polys): Smooth Cherry, White Oak &amp; Silver Birch trees with age-driven growth, compact 4Form canopy leaf-space volumes, live in-render leaves/blossoms/cherries/acorns, and a 4Form Space debug glass toggle.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
   <a class="card legacy" href="/4form-labs/robot/">
     <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge legacy-badge">Legacy pre-4F · Slow on phone</span></div>
     <p>Older harmonic piston rig and the Little Gun Robot. Kept for reference only; it runs slowly on phones.</p>
@@ -121,7 +127,7 @@
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/'], ['ray-carves-t5', '/4form-labs/ray-carves-t5/'], ['spectral-shadows', '/4form-labs/spectral-shadows/'], ['leaf-cellular', '/4form-labs/leaf-cellular/'], ['bark-cylinder', '/4form-labs/bark-cylinder/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/'], ['ray-carves-t5', '/4form-labs/ray-carves-t5/'], ['spectral-shadows', '/4form-labs/spectral-shadows/'], ['leaf-cellular', '/4form-labs/leaf-cellular/'], ['bark-cylinder', '/4form-labs/bark-cylinder/'], ['tree-spaces', '/4form-labs/tree-spaces/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });
