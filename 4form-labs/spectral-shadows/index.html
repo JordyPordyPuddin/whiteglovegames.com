@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0e14">
+<title>DEC-187 World Spectral Shadows &amp; Contact AO — 4Form Lab</title>
+<style>
+  :root {
+    --bg:#0b0e14; --panel:rgba(14,19,28,.88); --border:rgba(154,180,214,.22);
+    --text:#ecf1f8; --muted:#95a5bd; --accent:#f0b44c; --cyan:#5bd4ff; --good:#5ce09e; --warn:#ff7b6b;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:var(--bg);
+    color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    touch-action:none; user-select:none; -webkit-user-select:none; }
+  canvas { display:block; width:100%; height:100%; }
+
+  #hud {
+    position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); left:10px; z-index:10;
+    background:var(--panel); border:1px solid var(--border); border-radius:11px;
+    padding:8px 11px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    min-width:210px; max-width:min(300px, calc(100vw - 125px)); pointer-events:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);
+  }
+  #hud .title { font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--accent); display:flex; align-items:center; gap:6px; }
+  #hud .sub { font-size:10.5px; color:var(--muted); margin-top:2px; }
+  #hud .grid { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin-top:6px; font-size:11px; font-variant-numeric:tabular-nums; }
+  #hud .k { color:var(--muted); }
+  #hud .v { text-align:right; font-weight:700; color:var(--text); }
+  #hud .v.good { color:var(--good); }
+  #hud .v.warn { color:var(--warn); }
+  #hud .v.cyan { color:var(--cyan); }
+
+  #panelToggle {
+    position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); right:10px; z-index:20;
+    background:var(--panel); color:var(--text); border:1px solid var(--border);
+    border-radius:999px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  #panelToggle:active { transform:scale(.96); }
+
+  #panel {
+    position:fixed; top:calc(48px + env(safe-area-inset-top, 0px)); right:10px; z-index:15;
+    width:min(308px, calc(100vw - 20px)); max-height:calc(100vh - 64px); overflow-y:auto;
+    background:var(--panel); border:1px solid var(--border); border-radius:13px;
+    padding:11px 12px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 10px 28px rgba(0,0,0,.45); transition:opacity .15s, transform .15s;
+  }
+  #panel.collapsed { opacity:0; pointer-events:none; transform:translateY(-8px) scale(.98); }
+
+  .sec { margin-bottom:10px; }
+  .sec:last-child { margin-bottom:0; }
+  .lbl { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:5px; display:flex; justify-content:space-between; }
+  .lbl span.val { color:var(--accent); font-variant-numeric:tabular-nums; text-transform:none; letter-spacing:0; }
+
+  .seg { display:grid; gap:5px; }
+  .seg.c3 { grid-template-columns:repeat(3, 1fr); }
+  .seg.c2 { grid-template-columns:repeat(2, 1fr); }
+  .btn {
+    background:rgba(255,255,255,.05); color:var(--text); border:1px solid rgba(255,255,255,.12);
+    border-radius:8px; padding:6px 7px; font-size:11px; font-weight:700; cursor:pointer;
+    text-align:center; line-height:1.2; transition:background .12s, border-color .12s;
+  }
+  .btn:hover { border-color:rgba(240,180,76,.55); }
+  .btn.on { background:rgba(240,180,76,.22); border-color:var(--accent); color:#fff4dc; }
+  .btn.on.good { background:rgba(92,224,158,.18); border-color:var(--good); color:#d8ffec; }
+  .btn.on.warn { background:rgba(255,123,107,.20); border-color:var(--warn); color:#ffe0dc; }
+
+  input[type=range] { width:100%; accent-color:var(--accent); margin:2px 0 0; cursor:pointer; }
+
+  #splitLabels {
+    position:fixed; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); left:0; right:0; z-index:9;
+    display:none; justify-content:space-between; padding:0 16px; pointer-events:none;
+  }
+  #splitLabels.show { display:flex; }
+  .pill {
+    background:rgba(11,14,20,.82); border:1px solid var(--border); border-radius:999px;
+    padding:5px 11px; font-size:11px; font-weight:700; backdrop-filter:blur(8px);
+  }
+  .pill.left { color:var(--good); border-color:rgba(92,224,158,.45); }
+  .pill.right { color:var(--warn); border-color:rgba(255,123,107,.45); }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="title">DEC-187 #3 · World Spectral Shadows</div>
+  <div class="sub" id="hudSub">K≤3 1D-Ray Shadow · Clamped Laplacian AO · Contact</div>
+  <div class="grid">
+    <div class="k">Mode</div><div class="v cyan" id="hMode">DEC-187 Spectral</div>
+    <div class="k">Frame</div><div class="v good" id="hFps">-- FPS · -- ms</div>
+    <div class="k">Shadow ops/px</div><div class="v good" id="hOps">32 spectral (0 fetches)</div>
+    <div class="k">AO evals</div><div class="v" id="hAo">1 (Clamped K≤3)</div>
+    <div class="k">Contact (Bachari #9)</div><div class="v good" id="hContact">ON</div>
+  </div>
+</div>
+
+<button id="panelToggle" type="button">⚙ Controls</button>
+
+<div id="panel">
+  <div class="sec">
+    <div class="lbl">Render Mode</div>
+    <div class="seg c3">
+      <button class="btn on" id="mSpec">DEC-187</button>
+      <button class="btn" id="mLeg">Legacy 512</button>
+      <button class="btn" id="mSplit">Split Wipe</button>
+    </div>
+  </div>
+
+  <div class="sec" id="splitRow" style="display:none">
+    <div class="lbl">Split Divider <span class="val" id="vSplit">50%</span></div>
+    <input type="range" id="rSplit" min="0.08" max="0.92" step="0.01" value="0.50">
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Contact Shadows (Bachari #9)</div>
+    <div class="seg c2">
+      <button class="btn on good" id="cOn">ON (Grounded)</button>
+      <button class="btn" id="cOff">OFF (Floaty)</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">AO Mode (Declan #3)</div>
+    <div class="seg c3">
+      <button class="btn on" id="aoLap">Clamped K≤3</button>
+      <button class="btn" id="aoTap">WGS-052 2-Tap</button>
+      <button class="btn" id="aoHalo">Unclamped</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Sun Azimuth <span class="val" id="vAz">34°</span></div>
+    <input type="range" id="rAz" min="-180" max="180" step="1" value="34">
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Sun Elevation <span class="val" id="vEl">28°</span></div>
+    <input type="range" id="rEl" min="14" max="72" step="1" value="28">
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Camera Presets</div>
+    <div class="seg c2">
+      <button class="btn on" id="p0">Harbor Macro</button>
+      <button class="btn" id="p1">Grounded Props</button>
+      <button class="btn" id="p2">Corner Halo Check</button>
+      <button class="btn" id="p3">Overhead Map</button>
+    </div>
+  </div>
+</div>
+
+<div id="splitLabels">
+  <span class="pill left">← DEC-187 Spectral (32 ops/px · 0 fetches)</span>
+  <span class="pill right">Legacy 512-AABB (1,536 fetches/px) →</span>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  if (!gl) { document.body.innerHTML = '<p style="padding:20px;color:#fff">WebGL2 required.</p>'; return; }
+
+  // =========================================================================
+  // 1. Harbor Macro Buildings & Chunk K <= 3 Fourier Shadow Envelope Fit
+  //    (Exact mirror of @whiteglovegames/4form-systems spectral_shadows_ao.mjs)
+  // =========================================================================
+  const MACRO_BOXES = [
+    // Lighthouse tower (center-back)
+    { min: [-2.1, 0.0, -3.6], max: [2.1, 12.6, 0.6] },
+    // Watchtower with sharp convex buttresses (east)
+    { min: [6.4, 0.0, -6.2], max: [10.6, 9.2, -2.0] },
+    // Harbor Warehouse (west)
+    { min: [-11.2, 0.0, -8.2], max: [-4.4, 5.8, -3.0] },
+    // Stone Sea Wall (back)
+    { min: [-12.5, 0.0, -10.8], max: [12.5, 2.3, -9.0] },
+  ];
+
+  function smoothstep(e0, e1, x) {
+    const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-6, e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function boxSignedDist(px, py, pz, b) {
+    const cx = 0.5 * (b.min[0] + b.max[0]), cy = 0.5 * (b.min[1] + b.max[1]), cz = 0.5 * (b.min[2] + b.max[2]);
+    const hx = 0.5 * (b.max[0] - b.min[0]), hy = 0.5 * (b.max[1] - b.min[1]), hz = 0.5 * (b.max[2] - b.min[2]);
+    const dx = Math.abs(px - cx) - hx, dy = Math.abs(py - cy) - hy, dz = Math.abs(pz - cz) - hz;
+    return Math.hypot(Math.max(dx, 0), Math.max(dy, 0), Math.max(dz, 0)) + Math.min(Math.max(dx, dy, dz), 0);
+  }
+
+  function fitChunkEnvelope(boxes) {
+    const origin = [-15.0, -1.0, -13.0];
+    const size = [30.0, 16.0, 28.0];
+    const [Lx, Ly, Lz] = size;
+    const Nx = 16, Ny = 12, Nz = 16, N = Nx * Ny * Nz;
+    const field = new Float32Array(N);
+    let dc = 0, idx = 0;
+    for (let iz = 0; iz < Nz; iz++) {
+      const z = origin[2] + ((iz + 0.5) / Nz) * Lz;
+      for (let iy = 0; iy < Ny; iy++) {
+        const y = origin[1] + ((iy + 0.5) / Ny) * Ly;
+        for (let ix = 0; ix < Nx; ix++) {
+          const x = origin[0] + ((ix + 0.5) / Nx) * Lx;
+          let dMin = 1e9;
+          for (let bi = 0; bi < boxes.length; bi++) {
+            const d = boxSignedDist(x, y, z, boxes[bi]);
+            if (d < dMin) dMin = d;
+          }
+          const occ = 1.0 - smoothstep(-0.65, 0.65, dMin);
+          field[idx++] = occ;
+          dc += occ;
+        }
+      }
+    }
+    dc /= N;
+
+    const TWO_PI = Math.PI * 2;
+    const kMax = 3;
+    const cands = [];
+    for (let nx = 0; nx <= kMax; nx++) {
+      for (let ny = -kMax; ny <= kMax; ny++) {
+        if (nx === 0 && ny < 0) continue;
+        for (let nz = -kMax; nz <= kMax; nz++) {
+          if (nx === 0 && ny === 0 && nz <= 0) continue;
+          const nSq = nx * nx + ny * ny + nz * nz;
+          if (nSq === 0 || nSq > kMax * kMax) continue;
+          const kx = (TWO_PI * nx) / Lx, ky = (TWO_PI * ny) / Ly, kz = (TWO_PI * nz) / Lz;
+          let re = 0, im = 0, si = 0;
+          for (let iz = 0; iz < Nz; iz++) {
+            const tz = kz * ((iz + 0.5) / Nz) * Lz;
+            for (let iy = 0; iy < Ny; iy++) {
+              const tyz = tz + ky * ((iy + 0.5) / Ny) * Ly;
+              for (let ix = 0; ix < Nx; ix++) {
+                const v = field[si++];
+                if (v === 0) continue;
+                const arg = tyz + kx * ((ix + 0.5) / Nx) * Lx;
+                re += v * Math.cos(arg);
+                im += v * Math.sin(arg);
+              }
+            }
+          }
+          const sc = 2 / N, a = re * sc, b = im * sc, amp = Math.hypot(a, b);
+          if (amp < 1e-4) continue;
+          cands.push({ kx, ky, kz, phase: Math.atan2(-b, a), amp, nSq, nMag: Math.sqrt(nSq) });
+        }
+      }
+    }
+    cands.sort((a, b) => b.amp - a.amp);
+    const modes = cands.slice(0, 12);
+    const modeKP = new Float32Array(12 * 4);
+    const modeAK = new Float32Array(12 * 4);
+    for (let i = 0; i < modes.length; i++) {
+      const m = modes[i];
+      modeKP[i * 4 + 0] = m.kx; modeKP[i * 4 + 1] = m.ky; modeKP[i * 4 + 2] = m.kz; modeKP[i * 4 + 3] = m.phase;
+      modeAK[i * 4 + 0] = m.amp; modeAK[i * 4 + 1] = m.nSq; modeAK[i * 4 + 2] = m.nMag; modeAK[i * 4 + 3] = 0;
+    }
+    return { origin, size, dc, count: modes.length, modeKP, modeAK };
+  }
+
+  const envelope = fitChunkEnvelope(MACRO_BOXES);
+
+  // =========================================================================
+  // 2. Build Authentic Legacy 512-AABB RGBA32F Texture (8 clusters x 64 boxes x 3 texels = 1,536 fetches/px)
+  // =========================================================================
+  const LEGACY_BOXES = 512;
+  const boxTexData = new Float32Array(LEGACY_BOXES * 3 * 4);
+  for (let i = 0; i < LEGACY_BOXES; i++) {
+    let mn, mx;
+    if (i < MACRO_BOXES.length) {
+      mn = MACRO_BOXES[i].min;
+      mx = MACRO_BOXES[i].max;
+    } else {
+      // Sub-chunk masonry/parapet/crane proxy AABBs matching real 8x64 harbor clusters
+      const bi = i % MACRO_BOXES.length;
+      const b = MACRO_BOXES[bi];
+      const f = ((i * 37) % 100) / 100;
+      const cx = b.min[0] + (b.max[0] - b.min[0]) * f;
+      const cy = b.min[1] + (b.max[1] - b.min[1]) * (((i * 53) % 100) / 100);
+      const cz = b.min[2] + (b.max[2] - b.min[2]) * (((i * 71) % 100) / 100);
+      mn = [cx - 0.35, cy - 0.35, cz - 0.35];
+      mx = [cx + 0.35, cy + 0.35, cz + 0.35];
+    }
+    const base = i * 12;
+    boxTexData[base + 0] = mn[0]; boxTexData[base + 1] = mn[1]; boxTexData[base + 2] = mn[2]; boxTexData[base + 3] = 1.0;
+    boxTexData[base + 4] = mx[0]; boxTexData[base + 5] = mx[1]; boxTexData[base + 6] = mx[2]; boxTexData[base + 7] = 1.0;
+    boxTexData[base + 8] = 0.0;   boxTexData[base + 9] = 1.0;   boxTexData[base + 10] = 0.0;  boxTexData[base + 11] = i < MACRO_BOXES.length ? 1.0 : 0.25;
+  }
+
+  const boxTex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, boxTex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 3, LEGACY_BOXES, 0, gl.RGBA, gl.FLOAT, boxTexData);
+
+  // =========================================================================
+  // 3. WebGL2 Fragment Shader (Harbor Scene + DEC-187 #3 + Legacy 512-AABB)
+  // =========================================================================
+  const VS = `#version 300 es
+  const vec2 P[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
+  void main() { gl_Position = vec4(P[gl_VertexID], 0.0, 1.0); }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  precision highp int;
+
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform vec3 uEye;
+  uniform vec3 uTarget;
+  uniform float uFov;
+  uniform vec3 uSunDir;
+  uniform int uMode;       // 0 = DEC-187 Spectral, 1 = Legacy 512-AABB, 2 = Split Wipe
+  uniform float uSplit;
+  uniform int uContact;    // 1 = ON (Bachari #9), 0 = OFF
+  uniform int uAoMode;     // 0 = Clamped K<=3 Laplacian, 1 = WGS-052 2-Tap, 2 = Unclamped Halo Demo
+  uniform float uTime;
+
+  uniform vec3 uEnvOrigin;
+  uniform vec3 uEnvSize;
+  uniform float uEnvDC;
+  uniform int uEnvCount;
+  uniform vec4 uModeKP[12];
+  uniform vec4 uModeAK[12];
+  uniform sampler2D uLegacyBoxes;
+
+  // --- Signed Distance Primitives ---
+  float sdBox(vec3 p, vec3 b) {
+    vec3 q = abs(p) - b;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+  }
+  float sdCyl(vec3 p, float r, float h) {
+    vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+  }
+  float sdCap(vec3 p, vec3 a, vec3 b, float r) {
+    vec3 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    return length(pa - ba * h) - r;
+  }
+
+  // Returns vec2(dist, matId)
+  // matId: 1=pier stone, 2=lighthouse whitewash, 3=dark iron/roof, 4=watchtower stone,
+  //        5=warehouse plaster, 6=terracotta roof, 7=crate wood, 8=barrel oak,
+  //        9=pedestal figure, 10=boat hull, 11=lantern glow
+  vec2 opU(vec2 a, vec2 b) { return a.x < b.x ? a : b; }
+
+  vec2 mapScene(vec3 p) {
+    // Stone harbor pier deck (y <= 0, x in [-13.5, 13.5], z in [-11.5, 7.2])
+    vec2 res = vec2(sdBox(p - vec3(0.0, -0.75, -2.1), vec3(13.5, 0.75, 9.4)), 1.0);
+    // Forward pier finger extending into harbor water
+    res = opU(res, vec2(sdBox(p - vec3(-1.2, -0.75, 9.2), vec3(4.6, 0.75, 3.0)), 1.0));
+    // Back sea wall
+    res = opU(res, vec2(sdBox(p - vec3(0.0, 1.15, -9.9), vec3(12.5, 1.15, 0.9)), 4.0));
+
+    // 1. Lighthouse at (0, 0, -1.5)
+    vec3 lp = p - vec3(0.0, 0.0, -1.5);
+    float taper = clamp(1.0 - lp.y * 0.025, 0.65, 1.05);
+    float lShaft = sdCyl(lp - vec3(0.0, 5.2, 0.0), 1.95 * taper, 5.2);
+    res = opU(res, vec2(lShaft, 2.0));
+    // Plinth & gallery deck
+    res = opU(res, vec2(sdCyl(lp - vec3(0.0, 0.55, 0.0), 2.35, 0.55), 4.0));
+    res = opU(res, vec2(sdCyl(lp - vec3(0.0, 10.45, 0.0), 2.05, 0.25), 3.0));
+    // Lantern room + dome
+    res = opU(res, vec2(sdCyl(lp - vec3(0.0, 11.4, 0.0), 1.25, 0.75), 11.0));
+    res = opU(res, vec2(length(lp - vec3(0.0, 12.15, 0.0)) - 1.35, 3.0));
+
+    // 2. Watchtower at (8.5, 0, -4.1) with sharp convex stone buttresses & crenels
+    vec3 wp = p - vec3(8.5, 0.0, -4.1);
+    float wKeep = sdBox(wp - vec3(0.0, 4.4, 0.0), vec3(2.05, 4.4, 2.05));
+    // Sharp corner buttresses (ideal convex ridge test for Declan #3!)
+    vec3 bq = vec3(abs(wp.x) - 2.0, wp.y - 3.6, abs(wp.z) - 2.0);
+    float wButt = sdBox(bq, vec3(0.42, 3.6, 0.42));
+    // Crown cornice + merlons
+    float wCorn = sdBox(wp - vec3(0.0, 8.9, 0.0), vec3(2.35, 0.35, 2.35));
+    vec3 mq = vec3(abs(wp.x) - 1.85, wp.y - 9.55, abs(wp.z) - 1.85);
+    float wMerl = sdBox(mq, vec3(0.45, 0.35, 0.45));
+    res = opU(res, vec2(min(min(wKeep, wButt), min(wCorn, wMerl)), 4.0));
+
+    // 3. Harbor Warehouse at (-7.8, 0, -5.6)
+    vec3 hp = p - vec3(-7.8, 0.0, -5.6);
+    res = opU(res, vec2(sdBox(hp - vec3(0.0, 2.4, 0.0), vec3(3.3, 2.4, 2.5)), 5.0));
+    // Pitched terracotta roof
+    vec3 rp = hp - vec3(0.0, 5.2, 0.0);
+    float roof = max(sdBox(rp, vec3(3.6, 1.35, 2.85)), (abs(rp.z) * 0.72 + rp.y - 1.25));
+    res = opU(res, vec2(roof, 6.0));
+
+    // 4. Grounded Props on Pier (Bachari #9 Contact Shadow Showcase!)
+    // Wooden crates cluster
+    res = opU(res, vec2(sdBox(p - vec3(-2.6, 0.55, 4.3), vec3(0.62, 0.55, 0.52)), 7.0));
+    res = opU(res, vec2(sdBox(p - vec3(-3.85, 0.45, 4.8), vec3(0.48, 0.45, 0.48)), 7.0));
+    res = opU(res, vec2(sdBox(p - vec3(-2.75, 1.45, 4.35), vec3(0.42, 0.38, 0.42)), 7.0));
+
+    // Oak barrels cluster
+    res = opU(res, vec2(sdCyl(p - vec3(1.85, 0.52, 4.15), 0.38, 0.52), 8.0));
+    res = opU(res, vec2(sdCyl(p - vec3(2.72, 0.52, 4.45), 0.38, 0.52), 8.0));
+    res = opU(res, vec2(sdCyl(p - vec3(2.25, 0.52, 3.35), 0.38, 0.52), 8.0));
+
+    // Two Pedestal Figures standing on the sunlit foreground pier
+    // Figure A at (-0.4, 0, 5.6)
+    vec3 fa = p - vec3(-0.4, 0.0, 5.6);
+    float figA = min(sdCyl(fa - vec3(0.0, 0.14, 0.0), 0.46, 0.14),
+                 min(sdCap(fa, vec3(0.0, 0.45, 0.0), vec3(0.0, 1.42, 0.0), 0.28),
+                     length(fa - vec3(0.0, 1.88, 0.0)) - 0.24));
+    res = opU(res, vec2(figA, 9.0));
+
+    // Figure B at (4.4, 0, 5.1)
+    vec3 fb = p - vec3(4.4, 0.0, 5.1);
+    float figB = min(sdCyl(fb - vec3(0.0, 0.14, 0.0), 0.46, 0.14),
+                 min(sdCap(fb, vec3(0.0, 0.45, 0.0), vec3(0.0, 1.38, 0.0), 0.27),
+                     length(fb - vec3(0.0, 1.82, 0.0)) - 0.23));
+    res = opU(res, vec2(figB, 9.0));
+
+    // Moored Boat Hull beside pier in harbor water at (6.0, -0.35, 9.3)
+    vec3 bp = p - vec3(6.0, -0.32, 9.3);
+    float hull = length(bp * vec3(0.46, 1.35, 1.05)) - 0.95;
+    hull = max(hull, bp.y - 0.32);
+    float cabin = sdBox(bp - vec3(-0.45, 0.45, 0.0), vec3(0.55, 0.35, 0.42));
+    res = opU(res, vec2(min(hull, cabin), 10.0));
+
+    return res;
+  }
+
+  vec3 calcNormal(vec3 p) {
+    vec2 e = vec2(0.004, -0.004);
+    return normalize(
+      e.xyy * mapScene(p + e.xyy).x +
+      e.yyx * mapScene(p + e.yyx).x +
+      e.yxy * mapScene(p + e.yxy).x +
+      e.xxx * mapScene(p + e.xxx).x
+    );
+  }
+
+  // =========================================================================
+  // DEC-187 #3 Library Functions (Exact match to spectral_shadows_ao.mjs)
+  // =========================================================================
+  float f4ChunkDomainWindow(vec3 r, vec3 sz) {
+    vec3 w0 = smoothstep(vec3(0.0, -0.5, 0.0), vec3(1.5, 0.5, 1.5), r);
+    vec3 w1 = smoothstep(vec3(0.0), vec3(1.5), sz - r);
+    return w0.x * w0.y * w0.z * w1.x * w1.y * w1.z;
+  }
+
+  float f4ChunkLowOccupancy(vec3 p) {
+    vec3 r = p - uEnvOrigin;
+    float win = f4ChunkDomainWindow(r, uEnvSize);
+    if (win <= 1e-4) return 0.0;
+    float val = uEnvDC;
+    for (int i = 0; i < 12; i++) {
+      if (i >= uEnvCount) break;
+      vec4 kp = uModeKP[i];
+      val += uModeAK[i].x * cos(dot(kp.xyz, r) + kp.w);
+    }
+    return clamp(val * win, 0.0, 1.0);
+  }
+
+  // 4-step 1D ray-projected K<=3 spectral shadow (32 ops/px across 8 primary modes, 0 texture fetches)
+  float f4ChunkSpectralShadow(vec3 p, vec3 n, vec3 sunDir) {
+    vec3 o = p + n * 0.18 - uEnvOrigin;
+    float omega[8];
+    float phi0[8];
+    int mCount = min(uEnvCount, 8);
+    for (int m = 0; m < 8; m++) {
+      if (m >= mCount) break;
+      vec4 kp = uModeKP[m];
+      omega[m] = dot(kp.xyz, sunDir);
+      phi0[m] = dot(kp.xyz, o) + kp.w;
+    }
+    float opticalDepth = 0.0;
+    float stepMin = 1.4;
+    float ds = (13.5 - stepMin) * 0.25;
+    for (int i = 0; i < 4; i++) {
+      float s = stepMin + (float(i) + 0.5) * ds;
+      vec3 r = o + sunDir * s;
+      float win = f4ChunkDomainWindow(r, uEnvSize);
+      if (win <= 1e-4) continue;
+      float occ = uEnvDC;
+      for (int m = 0; m < 8; m++) {
+        if (m >= mCount) break;
+        occ += uModeAK[m].x * cos(omega[m] * s + phi0[m]);
+      }
+      opticalDepth += max(0.0, occ * win - 0.14) * ds;
+    }
+    return clamp(exp(-2.85 * opticalDepth), 0.0, 1.0);
+  }
+
+  // Declan Guardrail #3: Clamped K <= 3 Analytic Laplacian Soft AO (1 single eval)
+  float f4ClampedLaplacianAO(vec3 p, bool unclampedDemo) {
+    vec3 r = p - uEnvOrigin;
+    float negLap = 0.0;
+    for (int i = 0; i < 12; i++) {
+      if (i >= uEnvCount) break;
+      if (uModeAK[i].z > 3.001) continue; // strict K <= 3 cap
+      vec4 kp = uModeKP[i];
+      negLap += uModeAK[i].y * uModeAK[i].x * cos(dot(kp.xyz, r) + kp.w);
+    }
+    float gain = unclampedDemo ? 0.42 : 0.18;
+    float rawAO = 0.88 + gain * negLap;
+    return unclampedDemo ? max(0.08, rawAO) : clamp(rawAO, 0.2, 1.0);
+  }
+
+  // Declan Guardrail #3: WGS-052 2-Tap Normal-Offset Fallback AO
+  float f4WGS052TwoTapAO(vec3 p, vec3 n) {
+    float o1 = f4ChunkLowOccupancy(p + n * 0.35);
+    float o2 = f4ChunkLowOccupancy(p + n * 0.90);
+    return clamp(1.0 - 0.85 * 0.5 * (o1 + o2), 0.2, 1.0);
+  }
+
+  // Bachari Guardrail #9: Crisp Analytic Local Contact Shadows
+  float f4ContactOne(vec3 p, vec4 pr, vec4 meta) {
+    float dy = p.y - pr.y;
+    float reach = meta.z;
+    if (dy < -0.25 || dy > reach) return 1.0;
+    float vFade = (1.0 - smoothstep(0.0, reach, max(0.0, dy))) * smoothstep(-0.25, -0.02, dy);
+    if (vFade <= 1e-4) return 1.0;
+    vec2 d = p.xz - pr.xz;
+    float dist = 0.0;
+    if (meta.y > 1.5) {
+      vec2 rr = max(vec2(pr.w, meta.x), vec2(0.1));
+      dist = (length(d / rr) - 1.0) * min(rr.x, rr.y);
+    } else if (meta.y > 0.5) {
+      vec2 q = abs(d) - vec2(pr.w, meta.x);
+      dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+    } else {
+      dist = length(d) - pr.w;
+    }
+    float hf = 1.0 - smoothstep(-0.08, 0.38, dist);
+    return clamp(1.0 - meta.w * hf * vFade, 0.14, 1.0);
+  }
+
+  float f4HarborContactShadows(vec3 p) {
+    float v = 1.0;
+    // Crates (box)
+    v = min(v, f4ContactOne(p, vec4(-2.6, 0.0, 4.3, 0.65), vec4(0.55, 1.0, 0.85, 0.84)));
+    v = min(v, f4ContactOne(p, vec4(-3.85, 0.0, 4.8, 0.52), vec4(0.52, 1.0, 0.80, 0.82)));
+    // Barrels (disc)
+    v = min(v, f4ContactOne(p, vec4(1.85, 0.0, 4.15, 0.42), vec4(0.42, 0.0, 0.80, 0.82)));
+    v = min(v, f4ContactOne(p, vec4(2.72, 0.0, 4.45, 0.42), vec4(0.42, 0.0, 0.80, 0.82)));
+    v = min(v, f4ContactOne(p, vec4(2.25, 0.0, 3.35, 0.42), vec4(0.42, 0.0, 0.80, 0.82)));
+    // Pedestal figures (disc)
+    v = min(v, f4ContactOne(p, vec4(-0.4, 0.0, 5.6, 0.52), vec4(0.52, 0.0, 0.90, 0.86)));
+    v = min(v, f4ContactOne(p, vec4(4.4, 0.0, 5.1, 0.52), vec4(0.52, 0.0, 0.90, 0.86)));
+    // Lighthouse & Watchtower & Warehouse base contact seam
+    v = min(v, f4ContactOne(p, vec4(0.0, 0.0, -1.5, 2.38), vec4(2.38, 0.0, 1.10, 0.68)));
+    v = min(v, f4ContactOne(p, vec4(8.5, 0.0, -4.1, 2.25), vec4(2.25, 1.0, 1.10, 0.68)));
+    v = min(v, f4ContactOne(p, vec4(-7.8, 0.0, -5.6, 3.35), vec4(2.55, 1.0, 1.10, 0.68)));
+    // Moored boat hull on water/pier contact
+    v = min(v, f4ContactOne(p, vec4(6.0, -0.58, 9.3, 2.05), vec4(0.92, 2.0, 0.85, 0.85)));
+    return v;
+  }
+
+  // =========================================================================
+  // Legacy 512-AABB shadowMacro() Loop (1,536 RGBA32F texel fetches/pixel!)
+  // =========================================================================
+  float legacyShadowMacro512(vec3 p, vec3 n, vec3 sunDir) {
+    vec3 ro = p + n * 0.10;
+    vec3 invD = 1.0 / (sunDir + vec3(1e-6));
+    float vis = 1.0;
+    for (int i = 0; i < 512; i++) {
+      vec4 bMin = texelFetch(uLegacyBoxes, ivec2(0, i), 0);
+      vec4 bMax = texelFetch(uLegacyBoxes, ivec2(1, i), 0);
+      vec4 meta = texelFetch(uLegacyBoxes, ivec2(2, i), 0);
+      vec3 t0 = (bMin.xyz - ro) * invD;
+      vec3 t1 = (bMax.xyz - ro) * invD;
+      vec3 tmin = min(t0, t1);
+      vec3 tmax = max(t0, t1);
+      float tn = max(max(tmin.x, tmin.y), tmin.z);
+      float tf = min(min(tmax.x, tmax.y), tmax.z);
+      if (tf > max(tn, 0.08)) {
+        vis = min(vis, 1.0 - 0.88 * meta.w);
+      }
+    }
+    return vis;
+  }
+
+  vec3 getAlbedo(vec3 p, vec3 n, float mat) {
+    if (mat < 1.5) {
+      // Dressed stone harbor pier flagstones
+      vec2 g = abs(fract(p.xz * 0.45) - 0.5);
+      float seam = smoothstep(0.46, 0.495, max(g.x, g.y));
+      return mix(vec3(0.60, 0.57, 0.52), vec3(0.36, 0.34, 0.31), seam);
+    }
+    if (mat < 2.5) {
+      // Lighthouse warm whitewash with red-ochre coastal stripe
+      float band = smoothstep(0.0, 0.12, abs(p.y - 6.2) - 0.85);
+      return mix(vec3(0.72, 0.24, 0.18), vec3(0.89, 0.86, 0.80), band);
+    }
+    if (mat < 3.5) return vec3(0.18, 0.21, 0.25); // dark iron
+    if (mat < 4.5) {
+      // Ashlar watchtower stone
+      float course = smoothstep(0.45, 0.49, abs(fract(p.y * 0.85) - 0.5));
+      return mix(vec3(0.56, 0.53, 0.48), vec3(0.38, 0.36, 0.33), course);
+    }
+    if (mat < 5.5) return vec3(0.78, 0.72, 0.62); // warehouse plaster
+    if (mat < 6.5) return vec3(0.66, 0.31, 0.21); // terracotta roof
+    if (mat < 7.5) {
+      // Wooden crate planks
+      float plank = smoothstep(0.42, 0.49, abs(fract(p.y * 3.0) - 0.5));
+      return mix(vec3(0.60, 0.42, 0.24), vec3(0.38, 0.25, 0.13), plank);
+    }
+    if (mat < 8.5) {
+      // Oak barrel with iron hoops
+      float hoop = 1.0 - smoothstep(0.04, 0.08, abs(abs(p.y - 0.52) - 0.26));
+      return mix(vec3(0.48, 0.30, 0.17), vec3(0.16, 0.18, 0.20), hoop);
+    }
+    if (mat < 9.5) return vec3(0.84, 0.79, 0.71); // marble/stone pedestal figure
+    if (mat < 10.5) return vec3(0.44, 0.25, 0.16); // moored boat hull
+    return vec3(1.0, 0.86, 0.52); // lantern glow
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    vec3 f = normalize(uTarget - uEye);
+    vec3 r = normalize(cross(f, vec3(0.0, 1.0, 0.0)));
+    vec3 u = cross(r, f);
+    vec3 rd = normalize(f + uv.x * r * uFov + uv.y * u * uFov);
+
+    bool useLegacy = (uMode == 1) || (uMode == 2 && (gl_FragCoord.x / uRes.x) > uSplit);
+
+    // Sky gradient
+    float skyT = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+    vec3 skyCol = mix(vec3(0.76, 0.84, 0.92), vec3(0.24, 0.44, 0.72), pow(skyT, 0.65));
+    float sunDot = max(dot(rd, uSunDir), 0.0);
+    skyCol += vec3(1.0, 0.88, 0.65) * pow(sunDot, 48.0) * 0.8;
+
+    // Raymarch solid harbor geometry
+    float t = 0.0;
+    float hitMat = -1.0;
+    for (int i = 0; i < 64; i++) {
+      vec3 p = uEye + rd * t;
+      vec2 h = mapScene(p);
+      if (h.x < 0.007) { hitMat = h.y; break; }
+      t += h.x;
+      if (t > 90.0) break;
+    }
+
+    // Analytic harbor water plane at y = -0.58
+    float tWater = (-0.58 - uEye.y) / (rd.y + (abs(rd.y) < 1e-5 ? 1e-5 : 0.0));
+    bool hitWater = (rd.y < -1e-4 && tWater > 0.0 && (hitMat < 0.0 || tWater < t));
+
+    vec3 col = skyCol;
+
+    if (hitWater) {
+      vec3 wp = uEye + rd * tWater;
+      float wave = 0.025 * sin(wp.x * 1.4 + uTime * 1.3) + 0.018 * cos(wp.z * 1.9 - uTime * 1.1);
+      vec3 wn = normalize(vec3(
+        -0.035 * cos(wp.x * 1.4 + uTime * 1.3),
+        1.0,
+        0.034 * sin(wp.z * 1.9 - uTime * 1.1)
+      ));
+      float sh = useLegacy ? legacyShadowMacro512(wp, wn, uSunDir) : f4ChunkSpectralShadow(wp, wn, uSunDir);
+      float contact = (!useLegacy && uContact == 1) ? f4HarborContactShadows(wp) : 1.0;
+      float fres = pow(1.0 - max(dot(-rd, wn), 0.0), 4.0);
+      vec3 deep = vec3(0.03, 0.24, 0.38) * mix(0.35, 1.0, sh) * contact;
+      vec3 refl = mix(vec3(0.32, 0.58, 0.80), skyCol, 0.55) * contact;
+      vec3 H = normalize(uSunDir - rd);
+      float spec = pow(max(dot(wn, H), 0.0), 96.0) * sh;
+      col = mix(deep, refl, 0.22 + 0.55 * fres) + vec3(1.15, 1.02, 0.82) * spec;
+      float fog = 1.0 - exp(-tWater * 0.0035);
+      col = mix(col, skyCol, clamp(fog, 0.0, 0.48));
+    } else if (hitMat > 0.0) {
+      vec3 p = uEye + rd * t;
+      vec3 n = calcNormal(p);
+      vec3 alb = getAlbedo(p, n, hitMat);
+
+      if (hitMat > 10.5) {
+        col = alb * 1.35;
+      } else {
+        float ndl = max(dot(n, uSunDir), 0.0);
+        float sh = useLegacy ? legacyShadowMacro512(p, n, uSunDir) : f4ChunkSpectralShadow(p, n, uSunDir);
+
+        float ao = 1.0;
+        if (!useLegacy) {
+          if (uAoMode == 0) ao = f4ClampedLaplacianAO(p, false);
+          else if (uAoMode == 1) ao = f4WGS052TwoTapAO(p, n);
+          else ao = f4ClampedLaplacianAO(p, true); // Unclamped Halo Demo (can exceed 1.0 on convex corners!)
+        } else {
+          // Legacy mode has no spectral Laplacian AO (flat ambient)
+          ao = 0.92;
+        }
+
+        float contact = (!useLegacy && uContact == 1) ? f4HarborContactShadows(p) : 1.0;
+
+        vec3 sunCol = vec3(1.65, 1.44, 1.12);
+        vec3 ambCol = vec3(0.24, 0.36, 0.54);
+        vec3 lit = alb * (ambCol * ao * contact + sunCol * ndl * mix(0.08, 1.0, sh) * mix(0.28, 1.0, contact));
+
+        // Subtle rim highlight on sunlit edges
+        float fres = pow(1.0 - max(dot(-rd, n), 0.0), 3.0);
+        lit += vec3(0.16, 0.24, 0.36) * fres * ao * 0.28;
+
+        // If Unclamped Halo Demo exceeds 1.0 on convex corners, show the actual over-bright halo cleanly
+        if (!useLegacy && uAoMode == 2 && ao > 1.02) {
+          lit += vec3(0.75, 0.66, 0.52) * (ao - 1.0) * 1.6;
+        }
+
+        float fog = 1.0 - exp(-t * 0.0028);
+        col = mix(lit, skyCol, clamp(fog, 0.0, 0.42));
+      }
+    }
+
+    // Split-screen crisp divider line
+    if (uMode == 2) {
+      float dx = abs(gl_FragCoord.x - uSplit * uRes.x);
+      if (dx < 1.5) col = vec3(0.98, 0.80, 0.38);
+    }
+
+    // ACES-like filmic tone-map & gamma
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+    col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+
+  const U = {};
+  ['uRes','uEye','uTarget','uFov','uSunDir','uMode','uSplit','uContact','uAoMode','uTime',
+   'uEnvOrigin','uEnvSize','uEnvDC','uEnvCount','uModeKP','uModeAK','uLegacyBoxes'].forEach(n => {
+    U[n] = gl.getUniformLocation(prog, n);
+  });
+
+  // Upload static chunk K<=3 spectral envelope uniforms ONCE
+  gl.uniform3fv(U.uEnvOrigin, envelope.origin);
+  gl.uniform3fv(U.uEnvSize, envelope.size);
+  gl.uniform1f(U.uEnvDC, envelope.dc);
+  gl.uniform1i(U.uEnvCount, envelope.count);
+  gl.uniform4fv(U.uModeKP, envelope.modeKP);
+  gl.uniform4fv(U.uModeAK, envelope.modeAK);
+  gl.uniform1i(U.uLegacyBoxes, 0);
+
+  // =========================================================================
+  // 4. Camera Presets, Interactive Orbit/Pinch & Standing Mobile Collapse Rule
+  // =========================================================================
+  const PRESETS = [
+    { name: 'Harbor Macro',      yaw: 0.44,  pitch: 0.34, dist: 31.0, target: [0.2, 3.4, 0.8] },
+    { name: 'Grounded Props',    yaw: 0.36,  pitch: 0.28, dist: 10.2, target: [0.8, 0.75, 4.9] },
+    { name: 'Corner Halo Check', yaw: -0.62, pitch: 0.26, dist: 11.5, target: [8.5, 4.8, -4.1] },
+    { name: 'Overhead Map',      yaw: 0.05,  pitch: 1.32, dist: 28.0, target: [0.0, 0.0, -0.5] },
+  ];
+
+  const state = {
+    mode: 0,      // 0 = DEC-187, 1 = Legacy 512, 2 = Split
+    split: 0.5,
+    contact: 1,
+    aoMode: 0,    // 0 = Clamped K<=3, 1 = WGS-052 2-Tap, 2 = Unclamped
+    sunAz: 34,
+    sunEl: 28,
+    preset: 0,
+    yaw: PRESETS[0].yaw,
+    pitch: PRESETS[0].pitch,
+    dist: PRESETS[0].dist,
+    target: [...PRESETS[0].target],
+    emaMs: 16.6,
+    frames: 0,
+  };
+
+  // Standing Mobile UX Rule: MUST start collapsed on viewports <= 900px
+  const panelEl = document.getElementById('panel');
+  let panelOpen = window.innerWidth > 900;
+  function syncPanel() {
+    panelEl.classList.toggle('collapsed', !panelOpen);
+    document.getElementById('panelToggle').textContent = panelOpen ? '✕ Close' : '⚙ Controls';
+  }
+  syncPanel();
+  document.getElementById('panelToggle').onclick = () => { panelOpen = !panelOpen; syncPanel(); };
+
+  function setGroupOn(ids, activeId) {
+    ids.forEach(id => document.getElementById(id).classList.toggle('on', id === activeId));
+  }
+
+  function syncUI() {
+    setGroupOn(['mSpec', 'mLeg', 'mSplit'], ['mSpec', 'mLeg', 'mSplit'][state.mode]);
+    document.getElementById('splitRow').style.display = state.mode === 2 ? 'block' : 'none';
+    document.getElementById('splitLabels').classList.toggle('show', state.mode === 2);
+    setGroupOn(['cOn', 'cOff'], state.contact ? 'cOn' : 'cOff');
+    setGroupOn(['aoLap', 'aoTap', 'aoHalo'], ['aoLap', 'aoTap', 'aoHalo'][state.aoMode]);
+    setGroupOn(['p0', 'p1', 'p2', 'p3'], 'p' + state.preset);
+    document.getElementById('vAz').textContent = state.sunAz + '°';
+    document.getElementById('vEl').textContent = state.sunEl + '°';
+    document.getElementById('vSplit').textContent = Math.round(state.split * 100) + '%';
+    document.getElementById('rAz').value = state.sunAz;
+    document.getElementById('rEl').value = state.sunEl;
+    document.getElementById('rSplit').value = state.split;
+
+    const modeNames = ['DEC-187 Spectral', 'Legacy 512-AABB', 'Split Wipe'];
+    const hMode = document.getElementById('hMode');
+    hMode.textContent = modeNames[state.mode];
+    hMode.className = 'v ' + (state.mode === 1 ? 'warn' : 'cyan');
+
+    const hOps = document.getElementById('hOps');
+    if (state.mode === 1) {
+      hOps.textContent = '1,536 AABB fetches';
+      hOps.className = 'v warn';
+    } else if (state.mode === 2) {
+      hOps.textContent = '32 spec | 1,536 leg';
+      hOps.className = 'v cyan';
+    } else {
+      hOps.textContent = '32 spectral (0 fetch)';
+      hOps.className = 'v good';
+    }
+
+    const aoLabels = ['1 (Clamped K≤3)', '2 (WGS-052 2-Tap)', '1 (UNCLAMPED Halo)'];
+    const hAo = document.getElementById('hAo');
+    hAo.textContent = state.mode === 1 ? '0 (Flat Legacy)' : aoLabels[state.aoMode];
+    hAo.className = 'v ' + (state.aoMode === 2 && state.mode !== 1 ? 'warn' : 'good');
+
+    const hContact = document.getElementById('hContact');
+    hContact.textContent = (state.mode === 1 || !state.contact) ? 'OFF' : 'ON';
+    hContact.className = 'v ' + ((state.mode === 1 || !state.contact) ? 'warn' : 'good');
+  }
+
+  function applyPreset(idx) {
+    state.preset = idx;
+    const pr = PRESETS[idx] || PRESETS[0];
+    state.yaw = pr.yaw; state.pitch = pr.pitch; state.dist = pr.dist;
+    state.target = [...pr.target];
+    syncUI();
+  }
+
+  document.getElementById('mSpec').onclick = () => { state.mode = 0; state.emaMs = 16.6; syncUI(); };
+  document.getElementById('mLeg').onclick = () => { state.mode = 1; state.emaMs = 120.0; syncUI(); };
+  document.getElementById('mSplit').onclick = () => { state.mode = 2; syncUI(); };
+  document.getElementById('cOn').onclick = () => { state.contact = 1; syncUI(); };
+  document.getElementById('cOff').onclick = () => { state.contact = 0; syncUI(); };
+  document.getElementById('aoLap').onclick = () => { state.aoMode = 0; syncUI(); };
+  document.getElementById('aoTap').onclick = () => { state.aoMode = 1; syncUI(); };
+  document.getElementById('aoHalo').onclick = () => { state.aoMode = 2; syncUI(); };
+  document.getElementById('rAz').oninput = e => { state.sunAz = Number(e.target.value); syncUI(); };
+  document.getElementById('rEl').oninput = e => { state.sunEl = Number(e.target.value); syncUI(); };
+  document.getElementById('rSplit').oninput = e => { state.split = Number(e.target.value); syncUI(); };
+  [0, 1, 2, 3].forEach(i => document.getElementById('p' + i).onclick = () => applyPreset(i));
+
+  // Orbit & pinch controls
+  let drag = false, lx = 0, ly = 0, pinchD = 0;
+  canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    lx = e.clientX; ly = e.clientY;
+    state.yaw -= dx * 0.007;
+    state.pitch = Math.max(0.08, Math.min(1.48, state.pitch + dy * 0.007));
+  });
+  canvas.addEventListener('pointerup', () => { drag = false; });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.dist = Math.max(5.5, Math.min(42.0, state.dist * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      drag = false;
+      pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinchD > 0) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.dist = Math.max(5.5, Math.min(42.0, state.dist * (pinchD / Math.max(10, d))));
+      pinchD = d;
+    }
+  }, { passive: true });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  syncUI();
+
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+
+  let lastT = performance.now();
+  function render(now) {
+    resize();
+    const dt = Math.max(1, now - lastT);
+    lastT = now;
+    state.emaMs = state.frames < 3 ? dt : state.emaMs * 0.85 + dt * 0.15;
+    state.frames++;
+
+    const az = (state.sunAz * Math.PI) / 180;
+    const el = (state.sunEl * Math.PI) / 180;
+    const sunDir = [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)];
+
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const eye = [
+      state.target[0] + Math.sin(state.yaw) * cp * state.dist,
+      state.target[1] + sp * state.dist,
+      state.target[2] + Math.cos(state.yaw) * cp * state.dist,
+    ];
+
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform3fv(U.uEye, eye);
+    gl.uniform3fv(U.uTarget, state.target);
+    gl.uniform1f(U.uFov, 0.72);
+    gl.uniform3fv(U.uSunDir, sunDir);
+    gl.uniform1i(U.uMode, state.mode);
+    gl.uniform1f(U.uSplit, state.split);
+    gl.uniform1i(U.uContact, state.contact);
+    gl.uniform1i(U.uAoMode, state.aoMode);
+    gl.uniform1f(U.uTime, now * 0.001);
+
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    if (state.frames % 4 === 0) {
+      const fps = 1000 / Math.max(0.5, state.emaMs);
+      const elFps = document.getElementById('hFps');
+      elFps.textContent = fps.toFixed(1) + ' FPS · ' + state.emaMs.toFixed(1) + ' ms';
+      elFps.className = 'v ' + (fps >= 20 ? 'good' : fps >= 10 ? 'cyan' : 'warn');
+    }
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  // Public Playwright verification hook
+  window.__SHADOWS_LAB__ = {
+    setMode(m) { state.mode = m; state.frames = 0; syncUI(); },
+    setPreset(p) { applyPreset(p); state.frames = 0; },
+    setContact(on) { state.contact = on ? 1 : 0; syncUI(); },
+    setAoMode(a) { state.aoMode = a; syncUI(); },
+    setSun(az, el) { state.sunAz = az; state.sunEl = el; syncUI(); },
+    setSplit(s) { state.split = s; syncUI(); },
+    setPanelOpen(o) { panelOpen = !!o; syncPanel(); },
+    getTelemetry() {
+      return {
+        mode: state.mode,
+        preset: state.preset,
+        contact: state.contact === 1,
+        aoMode: state.aoMode,
+        emaMs: Number(state.emaMs.toFixed(2)),
+        fps: Number((1000 / Math.max(0.5, state.emaMs)).toFixed(1)),
+        shadowOpsPerPx: state.mode === 1 ? 1536 : 32,
+        aoEvals: state.mode === 1 ? 0 : (state.aoMode === 1 ? 2 : 1),
+        panelCollapsed: !panelOpen,
+        viewport: [window.innerWidth, window.innerHeight],
+      };
+    },
+  };
+})();
+</script>
+</body>
+</html>
