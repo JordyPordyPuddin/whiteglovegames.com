@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>4Form Whole-Body 4Topo Anatomy &amp; Tissue Materials — DEC-187 + DEC-193</title>
+<style>
+  :root {
+    --bg: #101319;
+    --panel: rgba(14, 18, 25, 0.86);
+    --border: rgba(255, 255, 255, 0.13);
+    --text: #eef1f6;
+    --muted: #98a4b8;
+    --accent: #f0a875;
+    --accent-soft: rgba(240, 168, 117, 0.19);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none; user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+
+  #hud {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 11.5px;
+    line-height: 1.38;
+    max-width: min(350px, calc(100vw - 130px));
+    pointer-events: none;
+    z-index: 10;
+  }
+  #hud .title {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #hud .sub { color: var(--muted); font-size: 10.5px; margin-bottom: 4px; }
+  #hud .metrics {
+    display: flex; flex-wrap: wrap; gap: 3px 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  #hud .metrics span b { color: #ffd7b0; font-weight: 600; }
+  #hud .caveat {
+    margin-top: 5px; padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.09);
+    font-size: 10px; color: #c7d1e0; line-height: 1.28;
+  }
+
+  #scaleBar {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 10.5px; color: #d5dce7;
+    pointer-events: none; z-index: 10;
+    display: flex; align-items: center; gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  #scaleBar .bar { height: 3px; background: var(--accent); border-radius: 2px; }
+
+  #toggleBtn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 30;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  #toggleBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+  #panel {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    width: min(326px, calc(100vw - 20px));
+    max-height: calc(100vh - 60px - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 25;
+    font-size: 11.5px;
+  }
+  #panel.collapsed { display: none; }
+  .sec-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted);
+    margin: 8px 0 4px;
+  }
+  .sec-label:first-child { margin-top: 0; }
+  .btn-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  }
+  .btn-grid.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 7px;
+    padding: 5px 6px;
+    font-size: 10.8px; font-weight: 600;
+    cursor: pointer; text-align: left;
+    line-height: 1.22;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.10); }
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #ffe3ca;
+  }
+  .slider-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin: 4px 0;
+  }
+  .slider-row label { flex: 0 0 106px; color: #d5dce7; font-size: 10.8px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--accent); }
+  .slider-row .val {
+    flex: 0 0 48px; text-align: right; color: var(--accent);
+    font-variant-numeric: tabular-nums; font-size: 10.8px; font-weight: 600;
+  }
+  .legend {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 6px; margin-top: 5px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 5px; font-size: 10px; color: #d5dce7;
+  }
+  .swatch {
+    width: 10px; height: 10px; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.28); flex: 0 0 10px;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="title" id="hudTitle">Loading 4TOPOAN1 Whole-Body Forms…</div>
+  <div class="sub" id="hudSub">Box-normalized 4Topo (W, D, L) · Slots 1–9</div>
+  <div class="metrics">
+    <span>Plane: <b id="hudPlane">y = 0 mm</b></span>
+    <span>Outer: <b id="hudOuter">—</b></span>
+    <span>Bone: <b id="hudBone">—</b></span>
+    <span>Fat: <b id="hudFat">1.00×</b></span>
+    <span>Micro: <b id="hudModes">5 / 5</b></span>
+    <span>FPS: <b id="hudFps">60</b></span>
+  </div>
+  <div class="caveat" id="hudCaveat">Authored living warm perfused human tissue (slots 1–9).</div>
+</div>
+
+<div id="scaleBar"><div class="bar" id="scaleBarPx" style="width:60px"></div><span id="scaleBarTxt">100 mm</span></div>
+
+<button id="toggleBtn" aria-expanded="false">⚙ Controls</button>
+
+<div id="panel">
+  <div class="sec-label">Subject Form (4TOPOAN1)</div>
+  <div class="btn-grid" id="sexBtns"></div>
+
+  <div class="sec-label">View / Canonical Region</div>
+  <div class="btn-grid" id="viewBtns"></div>
+
+  <div class="sec-label">Slice Depth / Cutaway Scrubber</div>
+  <div class="slider-row">
+    <label for="sSlice" id="sliceLbl">Coronal Y</label>
+    <input id="sSlice" type="range" min="-80" max="80" step="2" value="0" />
+    <span class="val" id="vSlice">0 mm</span>
+  </div>
+
+  <div class="sec-label">Box-Size Customization (W/D Scale)</div>
+  <div class="btn-grid tri" id="boxBtns"></div>
+
+  <div class="sec-label">Subcutaneous Fat (Bone Invariant)</div>
+  <div class="btn-grid tri" id="fatBtns"></div>
+
+  <div class="sec-label">Diagnostic Modality (modalityColorKey)</div>
+  <div class="btn-grid" id="modBtns"></div>
+
+  <div class="sec-label">Material &amp; Lighting</div>
+  <div class="slider-row">
+    <label for="sMel">Skin Melanin</label>
+    <input id="sMel" type="range" min="0" max="1" step="0.01" value="0.32" />
+    <span class="val" id="vMel">0.32</span>
+  </div>
+  <div class="slider-row">
+    <label for="sPerf">Perfusion</label>
+    <input id="sPerf" type="range" min="0" max="1" step="0.01" value="0.72" />
+    <span class="val" id="vPerf">0.72</span>
+  </div>
+  <div class="slider-row">
+    <label for="sRel">3D Relief</label>
+    <input id="sRel" type="range" min="0" max="1" step="0.01" value="0.75" />
+    <span class="val" id="vRel">0.75</span>
+  </div>
+  <div class="slider-row">
+    <label for="sSun">Sun Angle</label>
+    <input id="sSun" type="range" min="-3.14" max="3.14" step="0.02" value="0.65" />
+    <span class="val" id="vSun">37°</span>
+  </div>
+
+  <div class="sec-label">Modular Tissue Slots 1–9 (DEC-193)</div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<script type="module">
+import { decodePack, prepareSpec, resolveLayout, samplePoint } from "./slice_evaluator.mjs";
+
+const SEXES = [
+  { id: "male", label: "Male (1875 mm)", file: "./human_anatomy_4topo_male.4topo" },
+  { id: "female", label: "Female (1731 mm)", file: "./human_anatomy_4topo_female.4topo" },
+];
+
+const VIEWS = [
+  { id: "coronal",      label: "Coronal Full-Body",     plane: "coronal" },
+  { id: "chest",        label: "Chest (Axial · #7)",    plane: "axial" },
+  { id: "waist_pelvis", label: "Waist/Pelvis (Ax · #8)",plane: "axial" },
+  { id: "head",         label: "Head/Cranial (Ax · #9)",plane: "axial" },
+  { id: "thigh",        label: "Mid-Thigh (Axial)",     plane: "axial" },
+  { id: "forearm",      label: "Mid-Forearm (Axial)",   plane: "axial" },
+  { id: "hand",         label: "Wrist/Metacarpal",      plane: "axial" },
+  { id: "finger",       label: "Mid-Finger Phalanx",    plane: "axial" },
+];
+
+const BOX_SCALES = [
+  { id: "slender",  label: "Slender 0.85×", wd: 0.85 },
+  { id: "baseline", label: "Baseline 1.0×", wd: 1.00 },
+  { id: "stocky",   label: "Stocky 1.22×",  wd: 1.22 },
+];
+
+const FAT_PRESETS = [
+  { id: "lean",   label: "Lean Hero 1.0×", preset: "lean_athletic_hero" },
+  { id: "cohort", label: "Cohort Base",    preset: "cohort_baseline" },
+  { id: "heavy",  label: "Heavy Fat",      preset: "heavy" },
+];
+
+const MODALITIES = [
+  {
+    id: "living_perfused", label: "Living Perfused (Hero)", short: "Living Perfused",
+    bg: [0.068, 0.076, 0.094],
+    caveat: "Living perfused human tissue across slots 1–9 (hemoglobin SSS, oxygenated crimson muscle, aerated pink lung, cerebral gyri).",
+    swatches: ["#D9A389","#EEBE5A","#EEE7DC","#BD302E","#EAE3CC","#75241F","#D67075","#AD4238","#E0B8AD"],
+  },
+  {
+    id: "cryosection_cadaver", label: "VHP Cryosection (Cadaver)", short: "VHP Cryosection",
+    bg: [29/255, 67/255, 96/255],
+    caveat: "Frozen blood-drained cadaver in blue gelatin (#1D4360) — muted brick muscle (#6D3D2E), pale yellow fat, ivory bone. NOT living color!",
+    swatches: ["#AB9C8A","#C1A97A","#DBDBD4","#6D3D2E","#CEE2C7","#542921","#574042","#704236","#B5A699"],
+  },
+  {
+    id: "ct_hounsfield", label: "CT Hounsfield", short: "CT Hounsfield",
+    bg: [0.015, 0.018, 0.022],
+    caveat: "CT X-ray density: bright white bone (>600 HU), mid-gray muscle/viscera, dark gray fat (-105 HU), near-black aerated lung (-650 HU).",
+    swatches: ["#595959","#383838","#6B6B6B","#616161","#F2F2F2","#7A7A7A","#141414","#5E5E5E","#5B5B5B"],
+  },
+  {
+    id: "mri_t1", label: "MRI T1", short: "MRI T1",
+    bg: [0.018, 0.020, 0.026],
+    caveat: "MRI T1 proton relaxation: bright fat & marrow, mid-bright cortex & viscera, mid-gray muscle, dark lung, black cortical bone.",
+    swatches: ["#949494","#E8E8E8","#242424","#6B6B6B","#0F0F0F","#C7C7C7","#2E2E2E","#808080","#9E9E9E"],
+  },
+  {
+    id: "totalsegmentator_ids", label: "TotalSegmentator IDs", short: "TotalSeg IDs",
+    bg: [0.032, 0.038, 0.054],
+    caveat: "Synthetic segmentation class-ID palette (slots 1–9, NOT tissue color) for crisp anatomical boundary QA.",
+    swatches: ["#F2A37A","#F5D93D","#47E0D1","#E63D8F","#59A6FA","#9452EB","#38BDF0","#F2852E","#D670F5"],
+  },
+];
+
+const LAYER_NAMES = [
+  "1 Skin", "2 Adipose Fat", "3 Fascia/Tendon",
+  "4 Skeletal Muscle", "5 Cortical Bone", "6 Bone Marrow",
+  "7 Thoracic Cavity", "8 Abdominal Cavity", "9 Cranial Cavity",
+];
+const MICRO_FREQS = [90.0, 165.0, 260.0, 420.0, 680.0];
+
+const state = {
+  sexIdx: 0,
+  viewIdx: 0,
+  boxIdx: 1,
+  fatIdx: 0,
+  modIdx: 0,
+  slicePosMm: 0,
+  melanin: 0.32,
+  perfusion: 0.72,
+  relief: 0.75,
+  sunAngle: 0.65,
+  zoom: 1.0,
+  panX: 0.0,
+  panY: 0.0,
+  panelCollapsed: window.innerWidth <= 900,
+  fps: 60,
+  frameMs: 16.7,
+  lastRasterMs: 0,
+  lastStats: { outerMm: 0, boneMm: 0, fatRatio: 1.0, boxMm: [760, 1915], slotsPresent: [] },
+};
+
+const specs = { male: null, female: null };
+const rasterCache = new Map();
+
+// --- DOM Setup ---
+const canvas = document.getElementById("gl");
+const panel = document.getElementById("panel");
+const toggleBtn = document.getElementById("toggleBtn");
+const sSlice = document.getElementById("sSlice");
+const vSlice = document.getElementById("vSlice");
+const sliceLbl = document.getElementById("sliceLbl");
+
+function syncPanel() {
+  panel.classList.toggle("collapsed", state.panelCollapsed);
+  toggleBtn.setAttribute("aria-expanded", String(!state.panelCollapsed));
+}
+toggleBtn.addEventListener("click", () => { state.panelCollapsed = !state.panelCollapsed; syncPanel(); });
+syncPanel();
+
+function buildBtns(id, items, activeIdx, onPick) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  items.forEach((it, idx) => {
+    const b = document.createElement("button");
+    b.className = "btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = it.label;
+    b.onclick = () => onPick(idx);
+    el.appendChild(b);
+  });
+}
+
+function getBoxScaleArg() {
+  const wd = BOX_SCALES[state.boxIdx].wd;
+  const preset = FAT_PRESETS[state.fatIdx].preset;
+  return { global: [wd, wd, 1.0], preset };
+}
+
+function getCanonicalViewSpec(spec, lay, viewId) {
+  const get = (k) => lay.instances.find((i) => i.key === k || i.id === k);
+  const H = lay.statureMm;
+  if (viewId === "coronal") {
+    const halfW = 385 * Math.max(1.0, BOX_SCALES[state.boxIdx].wd);
+    return { plane: "coronal", defaultAt: 0, minAt: -80, maxAt: 80, box: [-halfW, halfW, -25, H + 25], nu: 220, keep: null, clip: null };
+  }
+  const head = get("head"), chest = get("chest_thorax"), pel = get("pelvis_hip"), waist = get("waist_abdomen");
+  const thigh = get("thigh_L"), fa = get("forearm_L"), hand = get("hand_metacarpal_L");
+  const fins = lay.instances.filter((i) => i.id === "finger_phalanx" && i.side === "L");
+  const fin = fins[1] || fins[0];
+  let p, keep = null, clip = null;
+  if (viewId === "chest") {
+    p = { z: chest.z1 - 0.52 * chest.L, cx: 0, cy: 0, half: chest.W * 0.5 + 28 };
+  } else if (viewId === "waist_pelvis") {
+    p = { z: (waist.z0 + waist.z1) * 0.5 - 0.12 * waist.L, cx: 0, cy: 0, half: Math.max(waist.W, pel.W) * 0.5 + 48 };
+  } else if (viewId === "head") {
+    p = { z: (head.z0 + head.z1) * 0.52, cx: 0, cy: head.cy, half: Math.max(head.W, head.D) * 0.55 + 16 };
+  } else if (viewId === "thigh") {
+    p = { z: thigh.z0 + 0.20 * thigh.L, cx: thigh.cx, cy: thigh.cy, half: Math.max(thigh.W, thigh.D) * 0.58 + 14 };
+    keep = ["thigh_L"];
+  } else if (viewId === "forearm") {
+    p = { z: (fa.z0 + fa.z1) * 0.5, cx: fa.cx, cy: fa.cy, half: Math.max(fa.W, fa.D) * 0.62 + 12 };
+    keep = ["forearm_L"];
+  } else if (viewId === "hand") {
+    p = { z: (hand.z0 + hand.z1) * 0.5, cx: hand.cx, cy: hand.cy, half: Math.max(hand.W, hand.D) * 0.62 + 12 };
+    keep = ["hand_metacarpal_L"];
+  } else {
+    p = { z: fin.z0 + 0.5 * fin.L, cx: fin.cx, cy: fin.cy, half: Math.max(fin.W, fin.D) * 0.72 + 2.5 };
+    keep = [fin.key];
+    clip = { cx: fin.cx, cy: fin.cy, others: fins.filter((f) => f !== fin).map((f) => [f.cx, f.cy]) };
+  }
+  return {
+    plane: "axial",
+    defaultAt: Math.round(p.z),
+    minAt: 20,
+    maxAt: Math.round(H - 10),
+    box: [p.cx - p.half, p.cx + p.half, -p.cy - p.half, -p.cy + p.half],
+    nu: 240,
+    keep,
+    clip,
+  };
+}
+
+// --- WebGL2 Pass-2 Renderer ---
+const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+if (!gl) { document.body.innerHTML = "<p style='padding:20px'>WebGL2 required.</p>"; throw new Error("No WebGL2"); }
+
+const VS = `#version 300 es
+const vec2 P[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+out vec2 vUv;
+void main() {
+  gl_Position = vec4(P[gl_VertexID], 0.0, 1.0);
+  vUv = P[gl_VertexID] * 0.5 + 0.5;
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform sampler2D uSliceTex;
+uniform vec2  uRes;
+uniform vec2  uTexSize;
+uniform vec2  uWorldSpanMm; // (spanU_mm, spanV_mm)
+uniform vec2  uPan;
+uniform float uZoom;
+uniform int   uModality;
+uniform float uMelanin;
+uniform float uPerfusion;
+uniform float uRelief;
+uniform float uSunAngle;
+uniform vec3  uBgColor;
+
+// DEC-187 #1 Gaussian Nyquist Band-Limiting (hard < 1/255 skip)
+float ff_nyquistGain(float fp, float kMag) {
+  float x = max(0.0, fp) * abs(kMag);
+  float g = exp(-0.5 * x * x);
+  return (g < (1.0 / 255.0)) ? 0.0 : g;
+}
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float vnoise2(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+    f.y
+  );
+}
+
+// Localized phase-jittered 4Topo Gabor wavelet (zero global cosine plaid)
+float ff_gaborTopo(vec2 uv, float fp, float freqRadM, float aniso, float seed) {
+  float g = ff_nyquistGain(fp, freqRadM);
+  if (g <= 0.0) return 0.0;
+  float cell = 6.2831853 / max(1e-3, freqRadM * 0.25);
+  vec2 q = vec2(uv.x / cell, uv.y / (cell * aniso));
+  vec2 id = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float ph = hash21(id + vec2(seed, -seed * 0.7)) * 6.2831853;
+  float env = exp(-4.5 * dot(f, f));
+  return g * env * cos(uv.x * freqRadM + ph);
+}
+
+vec2 voronoiCell(vec2 p) {
+  vec2 n = floor(p), f = fract(p);
+  float md = 8.0, md2 = 8.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j));
+      vec2 o = vec2(hash21(n + g), hash21(n + g + 17.3));
+      vec2 r = g + 0.15 + 0.70 * o - f;
+      float d = dot(r, r);
+      if (d < md) { md2 = md; md = d; }
+      else if (d < md2) { md2 = d; }
+    }
+  }
+  return vec2(sqrt(md), sqrt(md2) - sqrt(md));
+}
+
+vec3 srgb2lin(vec3 c) { return pow(max(c, 0.0), vec3(2.2)); }
+vec3 lin2srgb(vec3 c) { return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
+
+// ============================================================================
+// DEC-193 Modular Pass-2 Per-Tissue Evaluators (Slots 1..9)
+// ============================================================================
+struct Pass2Mat {
+  vec3 livingSrgb;
+  vec3 cadaverSrgb;
+  float hu;
+  float mriT1;
+  vec3 totalSegSrgb;
+  float roughness;
+  float sssWeight;
+  vec2 bump;
+};
+
+Pass2Mat evalPass2_Skin(vec2 uvM, float fp) {
+  vec3 epi = mix(vec3(0.88, 0.72, 0.61), vec3(0.28, 0.16, 0.11), uMelanin);
+  float ridge = ff_gaborTopo(uvM, fp, 260.0, 2.4, 19.3);
+  float pore  = ff_gaborTopo(uvM, fp, 680.0, 1.0, 29.1);
+  vec3 col = mix(epi, vec3(0.86, 0.28, 0.24), uPerfusion * 0.24 * (1.0 - 0.55 * uMelanin));
+  col += vec3(0.03, 0.02, 0.02) * ridge - vec3(0.04, 0.04, 0.03) * max(0.0, pore);
+  return Pass2Mat(clamp(col, 0.0, 1.0), vec3(0.67, 0.61, 0.54), 25.0, 0.58, vec3(0.95, 0.64, 0.48), 0.44, 0.78, vec2(0.14 * ridge, 0.10 * pore));
+}
+
+Pass2Mat evalPass2_AdiposeFat(vec2 uvM, float fp) {
+  vec2 cell = voronoiCell(uvM * 145.0);
+  float septa = 1.0 - smoothstep(0.03, 0.16, cell.y);
+  float lobG = ff_gaborTopo(uvM, fp, 120.0, 1.1, 37.1);
+  vec3 col = mix(vec3(0.89, 0.69, 0.30), vec3(0.96, 0.83, 0.45), clamp(0.65 - 0.45 * cell.x + 0.18 * lobG, 0.0, 1.0));
+  col = mix(col, vec3(0.94, 0.88, 0.80), septa * 0.44);
+  vec3 cryo = mix(vec3(193.0, 169.0, 122.0) / 255.0, vec3(0.86, 0.82, 0.72), septa * 0.32);
+  return Pass2Mat(col, cryo, -105.0 + 18.0 * septa, 0.91 - 0.08 * septa, vec3(0.96, 0.85, 0.24), mix(0.24, 0.46, septa), 0.84, vec2((cell.x - 0.45) * 0.35, (cell.y - 0.35) * 0.30));
+}
+
+Pass2Mat evalPass2_TendonFascia(vec2 uvM, float fp) {
+  float crimp = ff_gaborTopo(uvM.yx, fp, 260.0, 3.4, 53.7);
+  vec3 col = mix(vec3(0.85, 0.82, 0.78), vec3(0.98, 0.96, 0.93), clamp(0.60 + 0.35 * crimp, 0.0, 1.0));
+  return Pass2Mat(col, vec3(0.86, 0.86, 0.83), 85.0, 0.14, vec3(0.28, 0.88, 0.82), 0.20, 0.34, vec2(0.20 * crimp, 0.06 * crimp));
+}
+
+Pass2Mat evalPass2_SkeletalMuscle(vec2 uvM, float fp) {
+  vec2 bundle = voronoiCell(uvM * 135.0);
+  float peri = 1.0 - smoothstep(0.02, 0.12, bundle.y);
+  float fasc = ff_gaborTopo(uvM, fp, 165.0, 3.6, 71.9);
+  vec3 col = mix(vec3(0.52, 0.11, 0.12), vec3(0.76, 0.19, 0.18), clamp(0.42 + 0.46 * uPerfusion + 0.20 * fasc, 0.0, 1.0));
+  col = mix(col, vec3(0.90, 0.78, 0.74), peri * 0.38);
+  vec3 cryo = mix(vec3(109.0, 61.0, 46.0) / 255.0 * (0.90 + 0.16 * fasc), vec3(0.62, 0.48, 0.42), peri * 0.28);
+  return Pass2Mat(clamp(col, 0.0, 1.0), cryo, 55.0, 0.42, vec3(0.90, 0.24, 0.56), mix(0.24, 0.40, peri), 0.62, vec2(0.26 * fasc, 0.18 * (bundle.x - 0.45)));
+}
+
+Pass2Mat evalPass2_CorticalBone(vec2 uvM, float fp) {
+  float hav = ff_gaborTopo(uvM, fp, 260.0, 3.0, 89.4);
+  vec3 col = mix(vec3(0.83, 0.78, 0.67), vec3(0.95, 0.91, 0.82), clamp(0.62 + 0.28 * hav, 0.0, 1.0));
+  vec3 cryo = vec3(206.0, 226.0, 199.0) / 255.0;
+  return Pass2Mat(col, cryo, 1100.0, 0.06, vec3(0.35, 0.65, 0.98), 0.38, 0.18, vec2(0.14 * hav, 0.08 * hav));
+}
+
+Pass2Mat evalPass2_TrabecularMarrow(vec2 uvM, float fp) {
+  vec2 pore = voronoiCell(uvM * 185.0);
+  float spicule = 1.0 - smoothstep(0.04, 0.20, pore.y);
+  float trab = ff_gaborTopo(uvM, fp, 165.0, 1.0, 101.7);
+  vec3 col = mix(vec3(0.42, 0.12, 0.10), vec3(0.76, 0.65, 0.54), spicule * 0.55 + 0.10 * max(0.0, trab));
+  vec3 cryo = mix(vec3(0.31, 0.15, 0.12), vec3(0.54, 0.44, 0.35), spicule * 0.42);
+  return Pass2Mat(col, cryo, 140.0 + 180.0 * spicule, 0.78 - 0.22 * spicule, vec3(0.58, 0.32, 0.92), 0.56, 0.36, vec2(0.28 * (spicule - 0.5), 0.22 * trab));
+}
+
+Pass2Mat evalPass2_ThoracicCavity(vec2 uvM, float fp) {
+  vec2 alv = voronoiCell(uvM * 95.0);
+  float sept = 1.0 - smoothstep(0.03, 0.15, alv.y);
+  float lob = ff_gaborTopo(uvM, fp, 165.0, 1.3, 113.2);
+  vec3 col = mix(vec3(0.58, 0.16, 0.22), vec3(0.84, 0.44, 0.46), clamp(0.48 + 0.30 * uPerfusion + 0.22 * lob, 0.0, 1.0));
+  col = mix(col, vec3(0.93, 0.79, 0.79), sept * 0.30);
+  vec3 cryo = mix(vec3(0.34, 0.25, 0.26), vec3(0.45, 0.36, 0.37), sept * 0.25);
+  return Pass2Mat(clamp(col, 0.0, 1.0), cryo, -650.0, 0.18, vec3(0.22, 0.74, 0.94), 0.26, 0.58, vec2(0.22 * (alv.x - 0.45), 0.16 * lob));
+}
+
+Pass2Mat evalPass2_AbdominalCavity(vec2 uvM, float fp) {
+  float fold = ff_gaborTopo(uvM, fp, 130.0, 1.8, 127.8);
+  float n = vnoise2(uvM * 42.0);
+  float ser = smoothstep(0.52, 0.85, abs(fold));
+  vec3 col = mix(vec3(0.48, 0.15, 0.14), vec3(0.68, 0.26, 0.22), clamp(0.45 + 0.34 * uPerfusion + 0.24 * (n - 0.5) + 0.16 * fold, 0.0, 1.0));
+  col = mix(col, vec3(0.86, 0.62, 0.46), ser * 0.32);
+  vec3 cryo = mix(vec3(0.44, 0.26, 0.21), vec3(0.56, 0.42, 0.32), ser * 0.22);
+  return Pass2Mat(clamp(col, 0.0, 1.0), cryo, 48.0, 0.50, vec3(0.95, 0.52, 0.18), 0.20, 0.54, vec2(0.24 * fold, 0.18 * (n - 0.5)));
+}
+
+Pass2Mat evalPass2_CranialCavity(vec2 uvM, float fp) {
+  // Convoluted cerebral cortex gyri & pial-vascular sulci
+  vec2 w = uvM * 68.0;
+  float warp = vnoise2(w * 0.85) * 3.8;
+  float gyri = sin(w.x * 1.4 + warp) * cos(w.y * 1.4 - warp * 0.8);
+  float sulcus = 1.0 - smoothstep(-0.18, 0.28, abs(gyri));
+  float gMicro = ff_gaborTopo(uvM, fp, 165.0, 2.2, 141.5);
+  vec3 col = mix(vec3(0.89, 0.73, 0.69), vec3(0.56, 0.26, 0.28), sulcus * 0.72);
+  col = mix(col, vec3(0.96, 0.90, 0.88), (1.0 - sulcus) * 0.16 + 0.08 * max(0.0, gMicro));
+  vec3 cryo = mix(vec3(0.72, 0.66, 0.61), vec3(0.46, 0.40, 0.38), sulcus * 0.65);
+  return Pass2Mat(clamp(col, 0.0, 1.0), cryo, 36.0, 0.62, vec3(0.84, 0.44, 0.96), 0.22, 0.64, vec2(0.32 * (0.5 - sulcus), 0.18 * gMicro));
+}
+
+float ctToGray(float hu) {
+  if (hu <= -950.0) return 0.0;
+  if (hu < -300.0) return clamp(0.02 + 0.10 * ((hu + 950.0) / 650.0), 0.0, 1.0);
+  return clamp(0.14 + 0.82 * ((hu + 300.0) / 1450.0), 0.0, 1.0);
+}
+
+void main() {
+  // Map screen pixel to slice texture UV preserving aspect ratio
+  vec2 ndc = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
+  float screenAsp = uRes.x / uRes.y;
+  float texAsp = uWorldSpanMm.x / max(1.0, uWorldSpanMm.y);
+
+  vec2 p = ndc;
+  p.x *= screenAsp;
+  p = (p - uPan) / max(0.25, uZoom);
+
+  // Fit slice nicely with breathing room inside viewport
+  float fitH = 0.88;
+  vec2 halfExt = (texAsp > screenAsp * 0.82)
+    ? vec2(screenAsp * 0.40, (screenAsp * 0.40) / texAsp)
+    : vec2(fitH * texAsp, fitH);
+  vec2 tuv = (p / (halfExt * 2.0)) + 0.5;
+  tuv.y = 1.0 - tuv.y; // top of image = superior / anterior
+
+  // Background
+  vec3 bg = srgb2lin(uBgColor);
+  float vign = clamp(1.0 - 0.22 * dot(ndc, ndc), 0.68, 1.0);
+  if (uModality == 1) {
+    bg *= (0.94 + 0.08 * vnoise2(ndc * 14.0)) * vign;
+  } else {
+    bg *= (0.88 + 0.22 * vUv.y) * vign;
+  }
+
+  if (tuv.x < 0.0 || tuv.x > 1.0 || tuv.y < 0.0 || tuv.y > 1.0) {
+    fragColor = vec4(lin2srgb(bg), 1.0);
+    return;
+  }
+
+  vec4 smp = texture(uSliceTex, tuv);
+  int tid = int(floor(smp.r * 255.0 + 0.5));
+  if (tid <= 0) {
+    fragColor = vec4(lin2srgb(bg), 1.0);
+    return;
+  }
+
+  // World-space coordinates in meters & Nyquist pixel footprint
+  vec2 uvM = (tuv - 0.5) * (uWorldSpanMm * 0.001);
+  float mmPerPx = (uWorldSpanMm.y / max(1.0, uRes.y * halfExt.y * uZoom));
+  float fp = max(0.0003, mmPerPx * 0.001);
+
+  // Neighbor tap for crisp tissue boundary contour & subtle 3D bevel relief
+  vec2 dx = vec2(1.0 / uTexSize.x, 0.0);
+  vec2 dy = vec2(0.0, 1.0 / uTexSize.y);
+  float dL = texture(uSliceTex, tuv - dx).g;
+  float dR = texture(uSliceTex, tuv + dx).g;
+  float dD = texture(uSliceTex, tuv - dy).g;
+  float dU = texture(uSliceTex, tuv + dy).g;
+  int tidL = int(floor(texture(uSliceTex, tuv - dx).r * 255.0 + 0.5));
+  int tidR = int(floor(texture(uSliceTex, tuv + dx).r * 255.0 + 0.5));
+  int tidD = int(floor(texture(uSliceTex, tuv - dy).r * 255.0 + 0.5));
+  int tidU = int(floor(texture(uSliceTex, tuv + dy).r * 255.0 + 0.5));
+  float isBoundary = (tidL != tid || tidR != tid || tidD != tid || tidU != tid) ? 1.0 : 0.0;
+
+  // DEC-193 Modular Pass-2 Dispatch (Slots 1..9)
+  Pass2Mat m;
+  if      (tid == 1) m = evalPass2_Skin(uvM, fp);
+  else if (tid == 2) m = evalPass2_AdiposeFat(uvM, fp);
+  else if (tid == 3) m = evalPass2_TendonFascia(uvM, fp);
+  else if (tid == 4) m = evalPass2_SkeletalMuscle(uvM, fp);
+  else if (tid == 5) m = evalPass2_CorticalBone(uvM, fp);
+  else if (tid == 6) m = evalPass2_TrabecularMarrow(uvM, fp);
+  else if (tid == 7) m = evalPass2_ThoracicCavity(uvM, fp);
+  else if (tid == 8) m = evalPass2_AbdominalCavity(uvM, fp);
+  else               m = evalPass2_CranialCavity(uvM, fp);
+
+  vec3 albedoSrgb;
+  float rough = m.roughness;
+  float sss = m.sssWeight;
+  if (uModality == 0) {
+    albedoSrgb = m.livingSrgb;
+  } else if (uModality == 1) {
+    albedoSrgb = m.cadaverSrgb;
+    sss *= 0.22;
+    rough = mix(rough, 0.54, 0.45);
+  } else if (uModality == 2) {
+    albedoSrgb = vec3(ctToGray(m.hu));
+    rough = 0.78; sss = 0.0;
+  } else if (uModality == 3) {
+    albedoSrgb = vec3(clamp(m.mriT1, 0.0, 1.0));
+    rough = 0.78; sss = 0.0;
+  } else {
+    albedoSrgb = m.totalSegSrgb;
+    rough = 0.55; sss = 0.0;
+  }
+
+  // 3D anatomical slab relief normal (signed distance bevel + modular Pass-2 tissue bump)
+  vec2 gradD = vec2(dL - dR, dD - dU) * 10.0 * uRelief;
+  vec3 N = normalize(vec3(gradD + m.bump * 0.65 * uRelief, 1.0));
+  vec3 L = normalize(vec3(sin(uSunAngle) * 0.75, cos(uSunAngle) * 0.55, 0.85));
+  vec3 V = vec3(0.0, 0.0, 1.0);
+  vec3 H = normalize(L + V);
+
+  float ndl = max(dot(N, L), 0.0);
+  float wrapDiff = clamp((dot(N, L) + 0.45 * sss) / (1.0 + 0.45 * sss), 0.0, 1.0);
+  float spec = pow(max(dot(N, H), 0.0), mix(88.0, 12.0, rough * rough)) * mix(0.38, 0.04, rough) * uRelief;
+  float edgeAO = 1.0 - 0.14 * isBoundary * uRelief;
+
+  vec3 alb = srgb2lin(albedoSrgb);
+  vec3 col;
+  if (uModality >= 2) {
+    float shade = 0.78 + 0.22 * ndl;
+    col = alb * shade * (1.0 - 0.10 * isBoundary);
+  } else {
+    vec3 sssTint = (uModality == 0) ? vec3(0.95, 0.26, 0.18) : vec3(0.50, 0.30, 0.24);
+    vec3 sssGlow = sssTint * sss * pow(clamp(1.0 - ndl, 0.0, 1.0), 1.7) * 0.16 * (0.5 + 0.5 * uPerfusion);
+    col = alb * (vec3(1.08, 1.04, 0.99) * wrapDiff + vec3(0.24, 0.27, 0.33)) * edgeAO + sssGlow + vec3(1.0, 0.96, 0.92) * spec;
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  }
+
+  fragColor = vec4(lin2srgb(col), 1.0);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+
+const U = {};
+["uSliceTex","uRes","uTexSize","uWorldSpanMm","uPan","uZoom","uModality","uMelanin","uPerfusion","uRelief","uSunAngle","uBgColor"]
+  .forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
+
+const sliceTex = gl.createTexture();
+gl.activeTexture(gl.TEXTURE0);
+gl.bindTexture(gl.TEXTURE_2D, sliceTex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.uniform1i(U.uSliceTex, 0);
+
+let activeTexW = 1, activeTexH = 1, activeSpanU = 500, activeSpanV = 500;
+
+function rasterizeCurrentSlice(resetSlicePos = false) {
+  const sex = SEXES[state.sexIdx].id;
+  const spec = specs[sex];
+  if (!spec) return;
+  const view = VIEWS[state.viewIdx];
+  const scaleArg = getBoxScaleArg();
+  const lay = resolveLayout(spec, scaleArg);
+  const vs = getCanonicalViewSpec(spec, lay, view.id);
+
+  if (resetSlicePos) {
+    state.slicePosMm = vs.defaultAt;
+    sSlice.min = String(vs.minAt);
+    sSlice.max = String(vs.maxAt);
+    sSlice.step = view.plane === "coronal" ? "2" : "4";
+    sSlice.value = String(state.slicePosMm);
+  }
+  sliceLbl.textContent = view.plane === "coronal" ? "Coronal Y" : "Axial Z";
+  vSlice.textContent = state.slicePosMm + " mm";
+
+  const key = [sex, view.id, state.boxIdx, state.fatIdx, state.slicePosMm].join("|");
+  let entry = rasterCache.get(key);
+  if (!entry) {
+    const t0 = performance.now();
+    const [uMin, uMax, vMin, vMax] = vs.box;
+    const spanU = uMax - uMin, spanV = vMax - vMin;
+    const px = spanU / vs.nu;
+    const nu = vs.nu;
+    const nv = Math.max(1, Math.round(spanV / px));
+    const data = new Uint8Array(nu * nv * 4);
+    const present = new Set();
+
+    let outMinU = Infinity, outMaxU = -Infinity;
+    let boneMinU = Infinity, boneMaxU = -Infinity;
+    const midJ = Math.floor(nv * 0.5);
+
+    for (let j = 0; j < nv; j++) {
+      const b = vMax - (j + 0.5) * px;
+      for (let i = 0; i < nu; i++) {
+        const a = uMin + (i + 0.5) * px;
+        let x, y, z;
+        if (vs.plane === "axial") { x = a; y = -b; z = state.slicePosMm; }
+        else { x = a; y = state.slicePosMm; z = b; }
+
+        const smp = samplePoint(spec, lay, x, y, z, { normals: false });
+        let tid = smp.tissueId;
+        if (vs.keep && tid !== 0 && !vs.keep.includes(smp.instance)) tid = 0;
+        if (vs.clip && tid !== 0) {
+          const d0 = Math.hypot(x - vs.clip.cx, y - vs.clip.cy);
+          if (vs.clip.others) {
+            for (const o of vs.clip.others) if (Math.hypot(x - o[0], y - o[1]) + 0.15 < d0) tid = 0;
+          }
+        }
+        const off = (j * nu + i) * 4;
+        data[off] = tid;
+        // Signed distance depth normalized into 0..255 for smooth 3D slab bevel shading
+        const depth = tid > 0 ? Math.min(255, Math.max(0, Math.round((-smp.signedDistanceMm / 35.0) * 255))) : 0;
+        data[off + 1] = depth;
+        data[off + 2] = 0;
+        data[off + 3] = tid > 0 ? 255 : 0;
+
+        if (tid > 0) {
+          present.add(tid);
+          if (vs.plane === "axial" && j === midJ) {
+            if (a < outMinU) outMinU = a;
+            if (a > outMaxU) outMaxU = a;
+            if (tid === 5 || tid === 6) {
+              if (a < boneMinU) boneMinU = a;
+              if (a > boneMaxU) boneMaxU = a;
+            }
+          }
+        }
+      }
+    }
+    state.lastRasterMs = performance.now() - t0;
+    const outerMm = Number.isFinite(outMaxU - outMinU) ? Math.max(0, outMaxU - outMinU) : spanU;
+    const boneMm = Number.isFinite(boneMaxU - boneMinU) ? Math.max(0, boneMaxU - boneMinU) : 0;
+    entry = {
+      nu, nv, spanU, spanV, data,
+      stats: {
+        outerMm: Number(outerMm.toFixed(1)),
+        boneMm: Number(boneMm.toFixed(1)),
+        fatRatio: Number(lay.adiposeScale.toFixed(2)),
+        statureMm: lay.statureMm,
+        boxMm: [Math.round(spanU), Math.round(spanV)],
+        slotsPresent: Array.from(present).sort((a, b) => a - b),
+      },
+    };
+    if (rasterCache.size > 24) rasterCache.delete(rasterCache.keys().next().value);
+    rasterCache.set(key, entry);
+  }
+
+  activeTexW = entry.nu;
+  activeTexH = entry.nv;
+  activeSpanU = entry.spanU;
+  activeSpanV = entry.spanV;
+  state.lastStats = entry.stats;
+
+  gl.bindTexture(gl.TEXTURE_2D, sliceTex);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, entry.nu, entry.nv, 0, gl.RGBA, gl.UNSIGNED_BYTE, entry.data);
+  refreshUI();
+}
+
+function countActiveModes() {
+  const screenAsp = canvas.width / Math.max(1, canvas.height);
+  const texAsp = activeSpanU / Math.max(1, activeSpanV);
+  const fitH = 0.88;
+  const halfH = (texAsp > screenAsp * 0.82) ? (screenAsp * 0.40) / texAsp : fitH;
+  const mmPerPx = activeSpanV / Math.max(1, canvas.height * halfH * state.zoom);
+  const fp = Math.max(0.0003, mmPerPx * 0.001);
+  let n = 0;
+  for (let i = 0; i < MICRO_FREQS.length; i++) {
+    const x = fp * MICRO_FREQS[i];
+    if (Math.exp(-0.5 * x * x) >= 1.0 / 255.0) n++;
+  }
+  // Update millimetre scale bar
+  const targetMm = mmPerPx * 72 < 12 ? 10 : mmPerPx * 72 < 35 ? 25 : mmPerPx * 72 < 80 ? 50 : mmPerPx * 72 < 160 ? 100 : 250;
+  const barPx = Math.max(24, Math.min(130, Math.round(targetMm / Math.max(0.01, mmPerPx))));
+  document.getElementById("scaleBarPx").style.width = barPx + "px";
+  document.getElementById("scaleBarTxt").textContent = targetMm + " mm";
+  return n;
+}
+
+function refreshUI() {
+  const sex = SEXES[state.sexIdx];
+  const view = VIEWS[state.viewIdx];
+  const mod = MODALITIES[state.modIdx];
+  const st = state.lastStats;
+  document.getElementById("hudTitle").textContent = sex.label.split(" ")[0] + " · " + view.label;
+  document.getElementById("hudSub").textContent = mod.short + " · Box " + BOX_SCALES[state.boxIdx].wd.toFixed(2) + "× · Slots [" + (st.slotsPresent || []).join(",") + "]";
+  document.getElementById("hudPlane").textContent = (view.plane === "coronal" ? "y=" : "z=") + state.slicePosMm + " mm";
+  document.getElementById("hudOuter").textContent = view.plane === "axial" && st.outerMm > 0 ? st.outerMm + " mm" : st.statureMm + " mm H";
+  document.getElementById("hudBone").textContent = view.plane === "axial" && st.boneMm > 0 ? st.boneMm + " mm" : "Slots 5–6";
+  document.getElementById("hudFat").textContent = st.fatRatio.toFixed(2) + "×";
+  document.getElementById("hudModes").textContent = countActiveModes() + " / 5";
+  document.getElementById("hudCaveat").textContent = mod.caveat;
+
+  buildBtns("sexBtns", SEXES, state.sexIdx, (i) => { state.sexIdx = i; rasterizeCurrentSlice(true); });
+  buildBtns("viewBtns", VIEWS, state.viewIdx, (i) => { state.viewIdx = i; state.zoom = 1.0; state.panX = 0; state.panY = 0; rasterizeCurrentSlice(true); });
+  buildBtns("boxBtns", BOX_SCALES, state.boxIdx, (i) => { state.boxIdx = i; rasterizeCurrentSlice(false); });
+  buildBtns("fatBtns", FAT_PRESETS, state.fatIdx, (i) => { state.fatIdx = i; rasterizeCurrentSlice(false); });
+  buildBtns("modBtns", MODALITIES, state.modIdx, (i) => { state.modIdx = i; refreshUI(); });
+
+  const leg = document.getElementById("legend");
+  leg.innerHTML = "";
+  LAYER_NAMES.forEach((name, i) => {
+    const d = document.createElement("div");
+    d.className = "legend-item";
+    d.innerHTML = '<span class="swatch" style="background:' + mod.swatches[i] + '"></span><span>' + name + '</span>';
+    leg.appendChild(d);
+  });
+}
+
+sSlice.addEventListener("input", () => {
+  state.slicePosMm = parseFloat(sSlice.value);
+  rasterizeCurrentSlice(false);
+});
+function bindSlider(id, valId, key, fmt) {
+  const inp = document.getElementById(id), out = document.getElementById(valId);
+  inp.addEventListener("input", () => { state[key] = parseFloat(inp.value); out.textContent = fmt(state[key]); });
+  out.textContent = fmt(state[key]);
+}
+bindSlider("sMel", "vMel", "melanin", (v) => v.toFixed(2));
+bindSlider("sPerf", "vPerf", "perfusion", (v) => v.toFixed(2));
+bindSlider("sRel", "vRel", "relief", (v) => v.toFixed(2));
+bindSlider("sSun", "vSun", "sunAngle", (v) => Math.round(v * 57.2958) + "°");
+
+// Pan / zoom interaction
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  const h = Math.max(1, window.innerHeight);
+  state.panX += ((e.clientX - lastX) / h) * 2.0;
+  state.panY -= ((e.clientY - lastY) / h) * 2.0;
+  lastX = e.clientX; lastY = e.clientY;
+});
+canvas.addEventListener("pointerup", () => { dragging = false; });
+canvas.addEventListener("dblclick", () => { state.zoom = 1.0; state.panX = 0; state.panY = 0; refreshUI(); });
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  state.zoom = Math.max(0.5, Math.min(8.0, state.zoom * (1.0 - e.deltaY * 0.0012)));
+  document.getElementById("hudModes").textContent = countActiveModes() + " / 5";
+}, { passive: false });
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.floor(window.innerWidth * dpr);
+  const h = Math.floor(window.innerHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w; canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+}
+window.addEventListener("resize", () => {
+  resize();
+  if (window.innerWidth <= 900 && !state.panelCollapsed) { state.panelCollapsed = true; syncPanel(); }
+});
+resize();
+
+let lastT = performance.now(), smoothMs = 16.7, fCnt = 0;
+function render(now) {
+  const dt = Math.max(0.5, now - lastT);
+  lastT = now;
+  smoothMs = smoothMs * 0.88 + dt * 0.12;
+  state.frameMs = smoothMs;
+  state.fps = 1000.0 / smoothMs;
+  if (++fCnt % 12 === 0) document.getElementById("hudFps").textContent = Math.round(state.fps);
+
+  resize();
+  const mod = MODALITIES[state.modIdx];
+  gl.uniform2f(U.uRes, canvas.width, canvas.height);
+  gl.uniform2f(U.uTexSize, activeTexW, activeTexH);
+  gl.uniform2f(U.uWorldSpanMm, activeSpanU, activeSpanV);
+  gl.uniform2f(U.uPan, state.panX, state.panY);
+  gl.uniform1f(U.uZoom, state.zoom);
+  gl.uniform1i(U.uModality, state.modIdx);
+  gl.uniform1f(U.uMelanin, state.melanin);
+  gl.uniform1f(U.uPerfusion, state.perfusion);
+  gl.uniform1f(U.uRelief, state.relief);
+  gl.uniform1f(U.uSunAngle, state.sunAngle);
+  gl.uniform3f(U.uBgColor, mod.bg[0], mod.bg[1], mod.bg[2]);
+
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(render);
+}
+
+// Load both 4TOPOAN1 binary packs in parallel
+const [mBuf, fBuf] = await Promise.all([
+  fetch("./human_anatomy_4topo_male.4topo").then((r) => { if (!r.ok) throw new Error("Failed male.4topo"); return r.arrayBuffer(); }),
+  fetch("./human_anatomy_4topo_female.4topo").then((r) => { if (!r.ok) throw new Error("Failed female.4topo"); return r.arrayBuffer(); }),
+]);
+specs.male = prepareSpec(decodePack(new Uint8Array(mBuf)));
+specs.female = prepareSpec(decodePack(new Uint8Array(fBuf)));
+
+rasterizeCurrentSlice(true);
+requestAnimationFrame(render);
+
+window.__anatomyLab = {
+  setSex(i) { state.sexIdx = i; rasterizeCurrentSlice(true); },
+  setView(i) { state.viewIdx = i; state.zoom = 1.0; state.panX = 0; state.panY = 0; rasterizeCurrentSlice(true); },
+  setBoxScale(i) { state.boxIdx = i; rasterizeCurrentSlice(false); },
+  setFatPreset(i) { state.fatIdx = i; rasterizeCurrentSlice(false); },
+  setModality(i) { state.modIdx = i; refreshUI(); },
+  setZoom(z) { state.zoom = z; refreshUI(); },
+  getMetrics() {
+    return {
+      sex: SEXES[state.sexIdx].id,
+      view: VIEWS[state.viewIdx].id,
+      boxScale: BOX_SCALES[state.boxIdx].wd,
+      fatPreset: FAT_PRESETS[state.fatIdx].id,
+      modality: MODALITIES[state.modIdx].id,
+      slicePosMm: state.slicePosMm,
+      stats: state.lastStats,
+      rasterMs: Number(state.lastRasterMs.toFixed(1)),
+      fps: Number(state.fps.toFixed(1)),
+      frameMs: Number(state.frameMs.toFixed(2)),
+      panelCollapsed: state.panelCollapsed,
+      viewport: [window.innerWidth, window.innerHeight],
+    };
+  },
+};
+</script>
+</body>
+</html>
