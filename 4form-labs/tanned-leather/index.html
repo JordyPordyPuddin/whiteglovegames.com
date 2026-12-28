@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e0b">
+<link rel="icon" href="data:,">
+<title>4Form Tanned Leather — White Glove Game Studio</title>
+<style>
+  :root{--bg:#120e0b;--panel:rgba(24,18,14,.9);--border:rgba(214,164,96,.24);--text:#f4ece2;--muted:#b9a48e;--accent:#d9a15a;--chip:rgba(255,255,255,.06)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+  #hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  #hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+  #hud .m b{color:#f0c98a;font-weight:600}
+  #toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+  #panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+  #panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+  .sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+  .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+  select{width:100%;background:#1c1511;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+  button.b.on,button.b:hover{border-color:var(--accent);background:rgba(217,161,90,.16);color:#ffe3b0}
+  .sw{display:flex;gap:6px}
+  .sw button{flex:1;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+  .sw button.on{border-color:#fff}
+  .sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+  .sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+  .sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+  .note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="t" id="hudTitle">Veg-Tan Bridle</div>
+  <div class="sub" id="hudSub">DEC-193 Pass-2 · Tanned Leather</div>
+  <div class="m">
+    <span>View <b id="hudView">Creased Flap</b></span>
+    <span>Bands <b id="hudBands">–</b></span>
+    <span>Style <b id="hudStyle">Photoreal</b></span>
+    <span><b id="hudFps">–</b> fps</span>
+  </div>
+</div>
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+<div id="panel">
+  <div class="sec"><div class="lbl">Leather Preset</div>
+    <select id="preset">
+      <option value="0" selected>Veg-Tan Bridle</option>
+      <option value="1">Oil Pull-Up</option>
+      <option value="2">Pebbled Full-Grain</option>
+      <option value="3">Suede / Nubuck</option>
+    </select></div>
+  <div class="sec"><div class="lbl">View Mode</div>
+    <div class="grid three" id="views">
+      <button class="b on" data-v="0">Creased Flap</button>
+      <button class="b" data-v="1">Grain Microscope</button>
+      <button class="b" data-v="2">Split Dry / Wet</button>
+    </div></div>
+  <div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+    <div class="sr"><div class="sh"><span>Pull-Up Crease &amp; Flex</span><span id="vPull">55%</span></div><input type="range" id="pull" min="0" max="100" value="35"></div>
+    <div class="sr"><div class="sh"><span>Rain / Wetness</span><span id="vWet">0%</span></div><input type="range" id="wet" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Wear &amp; Patina</span><span id="vWear">12%</span></div><input type="range" id="wear" min="0" max="100" value="12"></div>
+  </div>
+  <div class="sec"><div class="lbl">Dye Tint</div>
+    <div class="sw" id="tints">
+      <button data-t="0" class="on" title="Natural Tan" style="background:#b88848"></button>
+      <button data-t="1" title="Saddle Chestnut" style="background:#7a3d1c"></button>
+      <button data-t="2" title="Oxblood" style="background:#6b1a17"></button>
+      <button data-t="3" title="Forest Hide" style="background:#294724"></button>
+      <button data-t="4" title="Charcoal" style="background:#292726"></button>
+    </div></div>
+  <div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+    <div class="grid three" id="styles">
+      <button class="b on" data-s="0">Photoreal Base</button>
+      <button class="b" data-s="1">Painterly Oil</button>
+      <button class="b" data-s="2">Storybook Crisp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">Grain Scale <b id="vGrain">1.00×</b></div>
+    <input type="range" id="grain" min="50" max="220" value="100"></div>
+  <div class="sec"><div class="lbl">Camera</div>
+    <div class="grid three">
+      <button class="b" id="zin">Zoom +</button>
+      <button class="b" id="zout">Zoom −</button>
+      <button class="b" id="reset">Reset</button>
+    </div>
+    <div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Grain Microscope shows pebble domes, hair-follicle pores and the waxed saddle-stitch groove.</div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const P=[
+ {name:"Veg-Tan Bridle",craft:"full-grain vegetable-tanned · honey-amber to chestnut",peb:.00072,dome:.38,fine:.00028,fineA:.22,pore:.00034,poreD:.28,poreN:.42,nap:.00055,napA:.04,napAn:.15,stP:.0036,stW:.00115,pull:.22,valley:.18,wet:.38,coat:.42,burn:.55,pat:.46,chest:.72,rough:.48,spec:.055,sheen:.12,expo:2.4,base:[.72,.50,.28],shadow:[.38,.22,.10],patina:[.42,.22,.10],lift:[.86,.70,.46],burnC:[.55,.32,.14],relief:.00018,bevel:.85},
+ {name:"Oil Pull-Up",craft:"wax/oil-stuffed · crest lightening · umber valleys",peb:.00105,dome:.30,fine:.00040,fineA:.16,pore:.00048,poreD:.18,poreN:.30,nap:.00070,napA:.08,napAn:.25,stP:.0040,stW:.00125,pull:1,valley:.42,wet:.28,coat:.55,burn:.48,pat:.28,chest:.40,rough:.40,spec:.070,sheen:.18,expo:2.1,base:[.46,.28,.15],shadow:[.18,.09,.045],patina:[.30,.16,.08],lift:[.78,.58,.34],burnC:[.50,.30,.14],relief:.00016,bevel:.62},
+ {name:"Pebbled Full-Grain",craft:"milled pebble domes · matte valleys · satin crowns",peb:.00235,dome:1,fine:.00055,fineA:.28,pore:.00042,poreD:.34,poreN:.55,nap:.00080,napA:.06,napAn:.10,stP:.0042,stW:.00135,pull:.34,valley:.26,wet:.34,coat:.38,burn:.62,pat:.32,chest:.45,rough:.58,spec:.048,sheen:.22,expo:2.6,base:[.50,.30,.16],shadow:[.22,.11,.05],patina:[.32,.17,.08],lift:[.70,.50,.30],burnC:[.46,.27,.13],relief:.00042,bevel:.70},
+ {name:"Suede / Nubuck",craft:"brushed flesh-side · directional nap · capillary wet",peb:.00055,dome:.10,fine:.00022,fineA:.12,pore:.00026,poreD:.16,poreN:.36,nap:.00048,napA:.92,napAn:.88,stP:.0038,stW:.00105,pull:.16,valley:.12,wet:.62,coat:.12,burn:.40,pat:.22,chest:.30,rough:.88,spec:.018,sheen:.78,expo:3.4,base:[.58,.42,.28],shadow:[.30,.20,.12],patina:[.40,.27,.16],lift:[.70,.56,.40],burnC:[.50,.36,.22],relief:.00010,bevel:.35}
+];
+const TINTS=[null,[.48,.24,.11],[.42,.10,.09],[.16,.28,.14],[.16,.15,.15]];
+const TINT_NAMES=["Natural Tan","Saddle Chestnut","Oxblood","Forest Hide","Charcoal"];
+const VIEWS=["Creased Flap","Grain Microscope","Split Dry / Wet & Worn"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const S={preset:0,view:0,pull:.55,wet:0,wear:.12,tint:0,style:0,grain:1,yaw:.48,pitch:.22,dist:2.35};
+const HOME={yaw:.48,pitch:.22,dist:2.35};
+const panel=document.getElementById("panel"),toggle=document.getElementById("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=document.getElementById("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){document.getElementById("hudSub").textContent="WebGL2 unavailable";return;}
+const VS=`#version 300 es
+in vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+out vec4 oCol;
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal,uGrain,uPull;
+uniform int uPreset,uView,uStyle,uTint;
+uniform vec3 uStress;
+uniform vec3 uTintC;
+uniform int uTintOn;
+
+const float NYQ=1.0/255.0;
+float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
+float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+
+float PEB,DOME,FINE,FINEA,PORE,PORED,POREN,NAP,NAPA,NAPAN,STP,STW,PULLS,VAL,WETD,COAT,BURN,PAT,CHEST,ROUGH,SPEC,SHEEN,EXPO,RELIEF,BEVEL;
+vec3 BASE,SHADOW,PATINA,LIFT,BURNC;
+void loadPreset(){
+  if(uPreset==0){PEB=.00072;DOME=.38;FINE=.00028;FINEA=.22;PORE=.00034;PORED=.28;POREN=.42;NAP=.00055;NAPA=.04;NAPAN=.15;STP=.0036;STW=.00115;PULLS=.22;VAL=.18;WETD=.38;COAT=.42;BURN=.55;PAT=.46;CHEST=.72;ROUGH=.48;SPEC=.055;SHEEN=.12;EXPO=2.4;BASE=vec3(.72,.50,.28);SHADOW=vec3(.38,.22,.10);PATINA=vec3(.42,.22,.10);LIFT=vec3(.86,.70,.46);BURNC=vec3(.55,.32,.14);RELIEF=.00018;BEVEL=.85;}
+  else if(uPreset==1){PEB=.00105;DOME=.30;FINE=.00040;FINEA=.16;PORE=.00048;PORED=.18;POREN=.30;NAP=.00070;NAPA=.08;NAPAN=.25;STP=.0040;STW=.00125;PULLS=1.;VAL=.42;WETD=.28;COAT=.55;BURN=.48;PAT=.28;CHEST=.40;ROUGH=.40;SPEC=.070;SHEEN=.18;EXPO=2.1;BASE=vec3(.46,.28,.15);SHADOW=vec3(.18,.09,.045);PATINA=vec3(.30,.16,.08);LIFT=vec3(.78,.58,.34);BURNC=vec3(.50,.30,.14);RELIEF=.00016;BEVEL=.62;}
+  else if(uPreset==2){PEB=.00235;DOME=1.;FINE=.00055;FINEA=.28;PORE=.00042;PORED=.34;POREN=.55;NAP=.00080;NAPA=.06;NAPAN=.10;STP=.0042;STW=.00135;PULLS=.34;VAL=.26;WETD=.34;COAT=.38;BURN=.62;PAT=.32;CHEST=.45;ROUGH=.58;SPEC=.048;SHEEN=.22;EXPO=2.6;BASE=vec3(.50,.30,.16);SHADOW=vec3(.22,.11,.05);PATINA=vec3(.32,.17,.08);LIFT=vec3(.70,.50,.30);BURNC=vec3(.46,.27,.13);RELIEF=.00042;BEVEL=.70;}
+  else {PEB=.00055;DOME=.10;FINE=.00022;FINEA=.12;PORE=.00026;PORED=.16;POREN=.36;NAP=.00048;NAPA=.92;NAPAN=.88;STP=.0038;STW=.00105;PULLS=.16;VAL=.12;WETD=.62;COAT=.12;BURN=.40;PAT=.22;CHEST=.30;ROUGH=.88;SPEC=.018;SHEEN=.78;EXPO=3.4;BASE=vec3(.58,.42,.28);SHADOW=vec3(.30,.20,.12);PATINA=vec3(.40,.27,.16);LIFT=vec3(.70,.56,.40);BURNC=vec3(.50,.36,.22);RELIEF=.00010;BEVEL=.35;}
+  float gs=max(.25,uGrain);
+  PEB/=gs;FINE/=gs;PORE/=gs;NAP/=gs;
+}
+vec2 pebble(vec2 uv,float pitch){
+  vec2 g=uv/max(pitch,1e-5);vec2 cell=floor(g);float f1=8.,f2=8.;
+  for(int oy=-1;oy<=1;oy++)for(int ox=-1;ox<=1;ox++){
+    vec2 c=cell+vec2(float(ox),float(oy));
+    vec2 j=vec2(h21(c,1.7),h21(c,4.9));
+    float d=length(g-(c+j));
+    if(d<f1){f2=f1;f1=d;} else if(d<f2) f2=d;
+  }
+  float dome=clamp(1.-f1/.72,0.,1.);dome=dome*dome*(3.-2.*dome);
+  return vec2(dome,clamp((f2-f1)*1.6,0.,1.));
+}
+vec4 grain(vec2 uv,float fp){
+  float gP=nyq(fp,6.2831853/max(PEB,1e-5));
+  float gF=nyq(fp,6.2831853/max(FINE,1e-5));
+  float gO=nyq(fp,6.2831853/max(PORE,1e-5));
+  float gN=nyq(fp,6.2831853/max(NAP,1e-5));
+  vec2 peb=pebble(uv,PEB);
+  float ph=.65*sin(uv.x*37.+uv.y*21.)+.35*sin(uv.y*53.-uv.x*17.);
+  float fine=.5+.5*sin((uv.x*.86+uv.y*.51)/max(FINE,1e-5)*6.2831853+ph)*cos((uv.x*-.4+uv.y*.9)/max(FINE,1e-5)*3.4);
+  vec2 pg=uv/max(PORE,1e-5);vec2 pc=floor(pg);
+  vec2 pj=vec2(h21(pc,8.1),h21(pc,3.3));
+  float pd=length(pg-(pc+pj));
+  float present=h21(pc,6.6)<POREN?1.:0.;
+  float pore=present*clamp(1.-pd/.28,0.,1.)*PORED;
+  float nap=sin((uv.x/max(NAP,1e-5))*6.2831853+.7*sin(uv.y/max(NAP*6.,1e-5)*6.2831853))*(.55+.45*NAPAN);
+  float pebbleH=peb.x*DOME*gP;
+  float poreF=pore*gO;
+  float napF=nap*NAPA*gN;
+  float h=clamp(.52+.46*pebbleH+(fine-.5)*FINEA*gF+.18*napF-.55*poreF,0.,1.);
+  return vec4(h,poreF,pebbleH,napF);
+}
+vec2 stitch(float along,float dist){
+  float g=nyq(0.,1.); // placeholder overwritten by caller footprint via global? no
+  return vec2(0.);
+}
+vec2 stitchF(float along,float dist,float fp){
+  float g=nyq(fp,6.2831853/max(STP,1e-5));
+  float phase=fract(along/max(STP,1e-5));
+  float dash=smoothstep(.08,.22,phase)*(1.-smoothstep(.62,.78,phase));
+  float groove=exp(-pow(dist/max(STW,1e-5),2.));
+  float thread=dash*exp(-pow(dist/max(STW*.55,1e-5),2.));
+  return vec2(groove,thread)*g;
+}
+
+float sdRoundBox2(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float sdExtrude(float d2,float z,float h,float bevel){
+  vec2 w=vec2(d2+bevel,abs(z)-h+bevel);
+  return min(max(w.x,w.y),0.)+length(max(w,0.))-bevel;
+}
+// Shared 4Form geometry core: curved satchel flap + creased strap.
+float flapOutline(vec2 p){
+  float d=sdRoundBox2(p-vec2(0.,.02),vec2(.52,.58),.16);
+  // rounder lower corners of a satchel flap
+  float lower=sdRoundBox2(p-vec2(0.,-.10),vec2(.50,.46),.22);
+  return mix(d,min(d,lower),smoothstep(.15,-.45,p.y));
+}
+float strapOutline(vec2 p){
+  return sdRoundBox2(p-vec2(0.,-.01),vec2(.105,.70),.028);
+}
+float curveZ(float x){return .18*x*x;}
+float creaseRidge(float y){float t=(y-.04)/.075;return exp(-t*t);}
+float mapFlap(vec3 p){
+  vec3 q=p; q.z+=curveZ(q.x);
+  return sdExtrude(flapOutline(q.xy),q.z,.030,.013);
+}
+float mapStrap(vec3 p){
+  vec3 q=p; q.z+=curveZ(q.x);
+  float bend=(.020+.070*uPull)*creaseRidge(q.y);
+  q.z-=.040+bend;
+  return sdExtrude(strapOutline(q.xy),q.z,.014,.006);
+}
+float mapScene(vec3 p){return min(mapFlap(p),mapStrap(p));}
+vec3 calcN(vec3 p){
+  vec2 e=vec2(.0012,0.);
+  return normalize(vec3(
+    mapScene(p+e.xyy)-mapScene(p-e.xyy),
+    mapScene(p+e.yxy)-mapScene(p-e.yxy),
+    mapScene(p+e.yyx)-mapScene(p-e.yyx)));
+}
+
+vec3 shadeLeather(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float crest,float edge,float stitchDist,float along,float wet,float wear,float pull){
+  vec4 g=grain(uv,fp);
+  float h=g.x;
+  vec2 st=stitchF(along,stitchDist,fp);
+  vec3 dye=uTintOn==1?uTintC:BASE;
+  vec3 shadow=uTintOn==1?dye*.42:SHADOW;
+  float shade=.40+.60*h;
+  vec3 alb=mix(shadow,dye,shade);
+  // satin crowns vs matte valleys on pebble
+  alb*=1.+.10*g.z;
+  alb=mix(alb,shadow,st.x*.62);
+  vec3 thread=vec3(.74,.64,.46);
+  alb=mix(alb,thread,st.y*.84);
+  float burnishEdge=clamp(edge,0.,1.)*BEVEL;
+  alb=mix(alb,mix(BURNC,dye,.55)*1.08,burnishEdge*.28);
+
+  float crestLighten=pull*PULLS*clamp(crest,0.,1.);
+  float valleyDeepen=pull*VAL*(1.-clamp(crest,0.,1.));
+  alb=alb*(1.+.55*clamp(crestLighten,0.,1.));
+  alb*=1.-valleyDeepen*.85;
+  float wetDark=1.-wet*WETD;
+  alb*=wetDark;
+  float patina=clamp(wear*PAT,0.,1.);
+  float burnish=clamp(wear*BURN*max(edge,crest*.55),0.,1.);
+  vec3 patinaTarget=mix(PATINA,dye*.55,.25);
+  alb=mix(alb,patinaTarget,min(.92,patina*(.85+.55*CHEST)));
+  alb=mix(alb,min(vec3(1.),BURNC*1.15+.04),burnish*.48);
+  float sc=h21(floor(vec2(uv.x/.0007,uv.y/.0045)),5.5);
+  if(sc>.82) alb=min(vec3(1.2),alb*(1.+.035*wear)+.006*wear);
+
+  // relief normal
+  float hx=dFdx(h-st.x*.8), hy=dFdy(h-st.x*.8);
+  vec2 duvdx=dFdx(uv), duvdy=dFdy(uv);
+  float det=duvdx.x*duvdy.y-duvdx.y*duvdy.x;
+  vec2 grad=abs(det)>1e-14?vec2(hx*duvdy.y-hy*duvdx.y, hy*duvdx.x-hx*duvdy.x)/det:vec2(0.);
+  grad=clamp(grad*RELIEF*2.4,vec2(-1.4),vec2(1.4));
+  vec3 T=normalize(cross(abs(N.y)<.95?vec3(0,1,0):vec3(1,0,0),N));
+  vec3 B=cross(N,T);
+  vec3 Np=normalize(N-T*grad.x-B*grad.y);
+
+  float ndl=max(dot(Np,L),0.);
+  float ndv=max(dot(Np,V),0.);
+  vec3 H=normalize(L+V);
+  float wrap=max((dot(Np,L)+.28)/1.28,0.);
+  vec3 col=alb*(.14+.86*wrap);
+  float grazing=pow(1.-ndv,EXPO);
+  float sheen=SHEEN*grazing*(.6+.4*ndl)*(1.+NAPAN*.35);
+  col+=mix(vec3(1.),alb,.5)*sheen*.85;
+  // suede nap direction: brighter when the view grazes across strokes
+  if(NAPA>.4){
+    float across=abs(dot(normalize(V.xz+vec2(1e-4)),vec2(1.,0.)));
+    col+=mix(vec3(1.),alb,.35)*sheen*.35*across;
+  }
+  float clearcoat=wet*COAT;
+  float rough=clamp(ROUGH+.05*wear*(1.-burnish)-.16*burnish-.22*clearcoat, .04,1.);
+  float spec=(SPEC+.28*clearcoat+.10*burnish+.08*burnishEdge)*pow(max(dot(Np,H),0.),mix(220.,8.,rough));
+  col+=vec3(1.,.95,.86)*spec;
+  // groove shadow
+  col*=1.-.48*st.x;
+  // burnished bevel highlight
+  col+=mix(alb,vec3(.85,.72,.52),.25)*burnishEdge*pow(1.-ndv,1.6)*.22;
+
+  float l=dot(col,vec3(.2126,.7152,.0722));
+  if(uStyle==1){
+    float bs=.016;
+    float bq=(uv.x*.55+uv.y*.83)/bs;
+    float stroke=sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1));
+    float gB=nyq(fp,25.1327/bs);
+    float bristle=sin(bq*25.1327+uv.x/bs*.7);
+    col*=1.+.85*(.11*stroke+.04*bristle*gB);
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*.78;
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.10;
+    col+=vec3(.05,.035,.02)*smoothstep(.55,1.,stroke);
+  } else if(uStyle==2){
+    // hue-preserving luminance quantization
+    col=max(col,vec3(0.));
+    float lq=dot(col,vec3(.2126,.7152,.0722));
+    float q=floor(clamp(lq,0.,1.)*4.+.5)/4.;
+    col*=mix(lq,q,.85)/max(lq,1e-4);
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.04;
+    float l4=dot(col,vec3(.2126,.7152,.0722));
+    vec3 dyed=dye*(l4/max(dot(dye,vec3(.2126,.7152,.0722)),1e-3));
+    float m=max(dyed.r,max(dyed.g,dyed.b));
+    if(m>1.) dyed/=m;
+    dyed*=.62;
+    col=mix(col, dyed, .92);
+    float ink=.45*pow(1.-ndv,3.);
+    col*=1.-.50*ink;
+  }
+  return max(col,vec3(0.));
+}
+
+vec3 background(vec2 q){
+  float r=length(q*vec2(.85,1.));
+  return mix(vec3(.22,.16,.12),vec3(.05,.035,.028),smoothstep(0.,1.15,r));
+}
+
+void main(){
+  loadPreset();
+  vec2 fc=gl_FragCoord.xy;
+  vec2 q=(fc-.5*uRes)/uRes.y;
+
+  if(uView==1){
+    float span=.018;
+    vec2 uv=q*span+vec2(.010,.004);
+    float fp=span/uRes.y;
+    vec2 peb=pebble(uv,PEB);
+    float dome=peb.x;
+    // hair-follicle pores
+    vec2 pg=uv/max(PORE,1e-5); vec2 pc=floor(pg);
+    vec2 pj=vec2(h21(pc,8.1),h21(pc,3.3));
+    float pd=length(pg-(pc+pj));
+    float pore=(h21(pc,6.6)<POREN?1.:0.)*clamp(1.-pd/.28,0.,1.)*PORED;
+    float gO=nyq(fp,6.2831853/max(PORE,1e-5));
+    pore*=gO;
+    float stitchDist=abs(uv.y-.0035);
+    vec2 st=stitchF(uv.x,stitchDist,fp);
+    float e=max(PEB*.035, fp);
+    float hx=(pebble(uv+vec2(e,0.),PEB).x-pebble(uv-vec2(e,0.),PEB).x)/(2.*e);
+    float hy=(pebble(uv+vec2(0.,e),PEB).x-pebble(uv-vec2(0.,e),PEB).x)/(2.*e);
+    float grooveSlope=st.x*sign(uv.y-.0035)*2.4;
+    vec3 N=normalize(vec3(-hx*PEB*.55, -hy*PEB*.55 - grooveSlope, 1.));
+    vec3 L=normalize(vec3(-.42,.55,.72));
+    vec3 V=vec3(0.,0.,1.);
+    vec3 dye=uTintOn==1?uTintC:BASE;
+    vec3 shadow=uTintOn==1?dye*.38:SHADOW;
+    float valley=1.-dome;
+    vec3 alb=mix(shadow, dye, .34+.66*dome);
+    alb*=1.-.22*valley*(.4+DOME*.6);
+    alb=mix(alb, shadow*.55, pore*.85);
+    alb=mix(alb, shadow*.7, st.x*.72);
+    alb=mix(alb, vec3(.76,.66,.48), st.y*.92);
+    float ndl=max(dot(N,L),0.);
+    vec3 H=normalize(L+V);
+    vec3 col=alb*(.22+.78*ndl);
+    float wet=uStress.y;
+    float rough=clamp(ROUGH-.20*wet*COAT,.06,1.);
+    float spec=(SPEC+.22*wet*COAT+.10*dome)*pow(max(dot(N,H),0.), mix(140.,8.,rough));
+    col+=vec3(1.,.94,.84)*spec*(.25+.75*dome);
+    col*=1.-wet*WETD;
+    col*=1.-.30*st.x;
+    if(uStyle==1){
+      float bs=.0026;
+      float bq=(uv.x*.55+uv.y*.83)/bs;
+      col*=1.+.10*sin(bq*6.2831853);
+      float l2=dot(col,vec3(.2126,.7152,.0722));
+      col=vec3(l2)+(col-vec3(l2))*.84;
+    } else if(uStyle==2){
+      col=max(col,vec3(0.));
+      float lq=dot(col,vec3(.2126,.7152,.0722));
+      float qq=floor(clamp(lq,0.,1.)*4.+.5)/4.;
+      col*=mix(lq,qq,.85)/max(lq,1e-4);
+      float l3=dot(col,vec3(.2126,.7152,.0722));
+      col=vec3(l3)+(col-vec3(l3))*1.12;
+    }
+    oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+    return;
+  }
+
+  vec2 uv=(fc-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uFwd*uFocal+uRight*uv.x+uUp*uv.y);
+  vec3 ro=uRo;
+  vec3 col=background(q);
+  float t=0.;
+  float hit=-1.;
+  for(int i=0;i<80;i++){
+    vec3 p=ro+rd*t;
+    float d=mapScene(p);
+    if(d<.0007){hit=t;break;}
+    t+=d*.85;
+    if(t>6.) break;
+  }
+  if(hit>0.){
+    vec3 p=ro+rd*hit;
+    vec3 N=calcN(p);
+    vec3 V=-rd;
+    vec3 L=normalize(vec3(-.42,.62,.68));
+    float df=mapFlap(p), ds=mapStrap(p);
+    bool onStrap=ds<df+.0015;
+    vec3 qq=p; qq.z+=curveZ(qq.x);
+    float edgeD=onStrap? -strapOutline(qq.xy) : -flapOutline(qq.xy);
+    float edge=1.-smoothstep(0.,.028,edgeD);
+    float stitchDist=onStrap? abs(edgeD-.016)*0.17 : abs(edgeD-.038)*0.17;
+    float along=onStrap? qq.y : (abs(qq.x)+qq.y*.35);
+    // perimeter stitch: use arc-ish coordinate
+    along=(onStrap? qq.y : atan(qq.y, qq.x)*0.55 + qq.x*.15)*0.17;
+    float crest=onStrap? creaseRidge(qq.y) : smoothstep(.55,.95,N.z)*.15;
+    // flap fold near strap sides
+    if(!onStrap) crest=max(crest, .25*creaseRidge(qq.y)*smoothstep(.22,.12,abs(qq.x)));
+    float fp=length(fwidth(p))*0.17;
+    float wet=uStress.y, wear=uStress.z;
+    if(uView==2){
+      if(fc.x>uRes.x*.5){wet=1.;wear=max(wear,.72);}
+      else {wet=0.;}
+    }
+    vec2 luv=vec2(qq.x,qq.y)*0.17;
+    col=shadeLeather(luv,N,V,L,fp,crest,edge,stitchDist,along,wet,wear,uStress.x);
+    // contact darkening in the crease valley beside the ridge
+    float valley=onStrap? smoothstep(.10,.22,abs(qq.y-.04))*(1.-creaseRidge(qq.y)) : 0.;
+    col*=1.-.10*valley;
+  }
+  if(uView==2 && abs(fc.x-uRes.x*.5)<1.2) col=vec3(.93,.78,.48);
+  oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uPreset","uView","uStyle","uTint","uTintOn","uStress","uTintC","uGrain","uPull"])U[n]=gl.getUniformLocation(prog,n);
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+addEventListener("resize",resize);resize();
+
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function activeBands(){
+  const p=P[S.preset], gs=S.grain;
+  const ks=[2*Math.PI/(p.peb/gs),2*Math.PI/(p.fine/gs),2*Math.PI/(p.pore/gs),2*Math.PI/(p.nap/gs),2*Math.PI/p.stP];
+  let fp=S.view===1?.014/canvas.height:(2*S.dist/1.85)/canvas.height;
+  return {active:ks.filter(k=>nyq(fp,k)>0).length,total:ks.length,fp};
+}
+let frames=0,acc=0,last=performance.now();
+function draw(){
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const ro=[S.dist*cp*sy,S.dist*sp,S.dist*cp*cy];
+  const ta=[0,-.02,0];
+  let f=[ta[0]-ro[0],ta[1]-ro[1],ta[2]-ro[2]];const fl=Math.hypot(...f);f=f.map(x=>x/fl);
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+  gl.uniform1f(U.uFocal,1.85);
+  gl.uniform1i(U.uPreset,S.preset);gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+  gl.uniform1i(U.uTint,S.tint);gl.uniform1i(U.uTintOn,S.tint===0?0:1);
+  gl.uniform3f(U.uStress,S.pull,S.wet,S.wear);
+  gl.uniform3fv(U.uTintC,TINTS[S.tint]||[0,0,0]);
+  gl.uniform1f(U.uGrain,S.grain);
+  gl.uniform1f(U.uPull,S.pull);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ab=activeBands();
+  document.getElementById("hudBands").textContent=ab.active+"/"+ab.total;
+}
+function loop(now){
+  const dt=now-last;last=now;acc+=dt;frames++;
+  if(acc>400){document.getElementById("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+  resize();draw();
+  requestAnimationFrame(loop);
+}
+const $=id=>document.getElementById(id);
+function sync(){
+  $("hudTitle").textContent=P[S.preset].name;
+  $("hudSub").textContent=P[S.preset].craft+" · "+TINT_NAMES[S.tint];
+  $("hudView").textContent=VIEWS[S.view];
+  $("hudStyle").textContent=STYLES[S.style];
+  $("vPull").textContent=Math.round(S.pull*100)+"%";
+  $("vWet").textContent=Math.round(S.wet*100)+"%";
+  $("vWear").textContent=Math.round(S.wear*100)+"%";
+  $("vGrain").textContent=S.grain.toFixed(2)+"×";
+  $("preset").value=String(S.preset);
+  document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+  document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+  document.querySelectorAll("#tints button").forEach(b=>b.classList.toggle("on",+b.dataset.t===S.tint));
+}
+$("preset").onchange=e=>{S.preset=+e.target.value;sync();};
+$("pull").oninput=e=>{S.pull=e.target.value/100;sync();};
+$("wet").oninput=e=>{S.wet=e.target.value/100;sync();};
+$("wear").oninput=e=>{S.wear=e.target.value/100;sync();};
+$("grain").oninput=e=>{S.grain=e.target.value/100;sync();};
+document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+document.querySelectorAll("#tints button").forEach(b=>b.onclick=()=>{S.tint=+b.dataset.t;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.4,S.dist*.8);};
+$("zout").onclick=()=>{S.dist=Math.min(6.5,S.dist*1.25);};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const [px,py]=ptrs.get(e.pointerId);
+  const dx=e.clientX-px,dy=e.clientY-py;
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.4,Math.min(6.5,S.dist*pinch/d));pinch=d;moved=true;return;}
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(S.view!==1){S.yaw-=dx*.006;S.pitch=Math.max(-1.05,Math.min(1.15,S.pitch+dy*.006));}
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.4,Math.min(6.5,S.dist*(1+e.deltaY*.0012)));},{passive:false});
+window.__leatherLab={
+  state:S,
+  set(o){Object.assign(S,o);$("pull").value=String(Math.round(S.pull*100));$("wet").value=String(Math.round(S.wet*100));$("wear").value=String(Math.round(S.wear*100));$("grain").value=String(Math.round(S.grain*100));sync();},
+  panelCollapsed(){return panel.classList.contains("collapsed");},
+  metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+sync();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
