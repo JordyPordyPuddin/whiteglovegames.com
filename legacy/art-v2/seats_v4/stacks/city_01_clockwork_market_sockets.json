@@ -1,0 +1,543 @@
+{
+  "seat_id": "city_01_clockwork_market",
+  "title": "The Living Clockwork Market",
+  "realm": "town",
+  "tile_size_m": 87.04,
+  "schema": "4Form.sockets.v2",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        21.2,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "north clockwork intake grate"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        21.2,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "east clockwork intake grate"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -21.2,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "south clockwork intake grate"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -21.2,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "west clockwork intake grate"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        5.5
+      ],
+      "role": "pulse_core",
+      "structure": "central mana-clockwork core column"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        0.0,
+        0.0,
+        26.8
+      ],
+      "role": "pulse_emit",
+      "structure": "escapement spire crystal emitter"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_MARKET_NE",
+      "kind": "clockwork_steam_conduit",
+      "pinStart": [
+        8.5,
+        8.5,
+        9.2
+      ],
+      "pinEnd": [
+        12.6,
+        12.6,
+        2.2
+      ],
+      "radius_m": 0.26,
+      "k_modes": 4,
+      "idle_hz": 0.38,
+      "idle_amp_ratio": 0.2,
+      "flange_normals": {
+        "start": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "end": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "FT_MARKET_NW",
+      "kind": "clockwork_steam_conduit",
+      "pinStart": [
+        -8.5,
+        8.5,
+        9.2
+      ],
+      "pinEnd": [
+        -12.6,
+        12.6,
+        2.2
+      ],
+      "radius_m": 0.26,
+      "k_modes": 4,
+      "idle_hz": 0.38,
+      "idle_amp_ratio": 0.2,
+      "flange_normals": {
+        "start": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "end": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "FT_MARKET_SE",
+      "kind": "clockwork_steam_conduit",
+      "pinStart": [
+        8.5,
+        -8.5,
+        9.2
+      ],
+      "pinEnd": [
+        12.6,
+        -12.6,
+        2.2
+      ],
+      "radius_m": 0.26,
+      "k_modes": 4,
+      "idle_hz": 0.38,
+      "idle_amp_ratio": 0.2,
+      "flange_normals": {
+        "start": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "end": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "FT_MARKET_SW",
+      "kind": "clockwork_steam_conduit",
+      "pinStart": [
+        -8.5,
+        -8.5,
+        9.2
+      ],
+      "pinEnd": [
+        -12.6,
+        -12.6,
+        2.2
+      ],
+      "radius_m": 0.26,
+      "k_modes": 4,
+      "idle_hz": 0.38,
+      "idle_amp_ratio": 0.2,
+      "flange_normals": {
+        "start": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "end": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    }
+  ],
+  "kinetic_nodes": [
+    {
+      "id": "DOME_Clockwork_Shell",
+      "kind": "dome",
+      "node_name": "DOME_Clockwork_Shell",
+      "pivot": [
+        0.0,
+        0.0,
+        12.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 0.04,
+      "teeth_or_stroke_m": 16,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Dome_Outer",
+      "kind": "gear",
+      "node_name": "GEAR_Dome_Outer",
+      "pivot": [
+        0.0,
+        0.0,
+        10.95
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 4.0,
+      "teeth_or_stroke_m": 20,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Dome_Inner",
+      "kind": "gear",
+      "node_name": "GEAR_Dome_Inner",
+      "pivot": [
+        0.0,
+        0.0,
+        11.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 5.0,
+      "teeth_or_stroke_m": 16,
+      "phase_offset": 0.25
+    },
+    {
+      "id": "GEAR_Clockface_N",
+      "kind": "gear",
+      "node_name": "GEAR_Clockface_N",
+      "pivot": [
+        0.0,
+        10.42,
+        8.8
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 0.25,
+      "teeth_or_stroke_m": 12,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Clockface_S",
+      "kind": "gear",
+      "node_name": "GEAR_Clockface_S",
+      "pivot": [
+        0.0,
+        -10.42,
+        8.8
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 0.25,
+      "teeth_or_stroke_m": 12,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "ESCAPEMENT_Wheel",
+      "kind": "escapement",
+      "node_name": "ESCAPEMENT_Wheel",
+      "pivot": [
+        0.0,
+        0.0,
+        19.65
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 0.5,
+      "teeth_or_stroke_m": 12,
+      "phase_offset": 0.125
+    },
+    {
+      "id": "ESCAPEMENT_Anchor",
+      "kind": "escapement",
+      "node_name": "ESCAPEMENT_Anchor",
+      "pivot": [
+        0.0,
+        0.0,
+        21.85
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.5,
+      "teeth_or_stroke_m": 8,
+      "phase_offset": 0.0
+    }
+  ],
+  "steam_vents": [
+    {
+      "id": "STEAM_VENT_NE",
+      "pos": [
+        12.6,
+        12.6,
+        4.03
+      ],
+      "dir": [
+        0.198,
+        0.198,
+        0.96
+      ],
+      "radius": 0.55,
+      "pressure": 0.95,
+      "interval_s": 5.5,
+      "burst_s": 1.4,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_NW",
+      "pos": [
+        -12.6,
+        12.6,
+        4.03
+      ],
+      "dir": [
+        -0.198,
+        0.198,
+        0.96
+      ],
+      "radius": 0.55,
+      "pressure": 0.85,
+      "interval_s": 6.2,
+      "burst_s": 1.3,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_SE",
+      "pos": [
+        12.6,
+        -12.6,
+        4.03
+      ],
+      "dir": [
+        0.198,
+        -0.198,
+        0.96
+      ],
+      "radius": 0.55,
+      "pressure": 1.05,
+      "interval_s": 5.0,
+      "burst_s": 1.5,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_SW",
+      "pos": [
+        -12.6,
+        -12.6,
+        4.03
+      ],
+      "dir": [
+        -0.198,
+        -0.198,
+        0.96
+      ],
+      "radius": 0.55,
+      "pressure": 0.9,
+      "interval_s": 5.8,
+      "burst_s": 1.3,
+      "fog_blend": true
+    }
+  ],
+  "pigeon_roosts": [
+    {
+      "id": "PIGEON_ROOST_ARCADE_NE",
+      "pos": [
+        7.4,
+        7.4,
+        8.65
+      ],
+      "exit_dir": [
+        0.707,
+        0.707,
+        -0.15
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_ARCADE_NW",
+      "pos": [
+        -7.4,
+        7.4,
+        8.65
+      ],
+      "exit_dir": [
+        -0.707,
+        0.707,
+        -0.15
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_ARCADE_SE",
+      "pos": [
+        7.4,
+        -7.4,
+        8.65
+      ],
+      "exit_dir": [
+        0.707,
+        -0.707,
+        -0.15
+      ],
+      "count": 5,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_ARCADE_SW",
+      "pos": [
+        -7.4,
+        -7.4,
+        8.65
+      ],
+      "exit_dir": [
+        -0.707,
+        -0.707,
+        -0.15
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_EAVE_E",
+      "pos": [
+        10.6,
+        0.0,
+        8.95
+      ],
+      "exit_dir": [
+        0.985,
+        0.0,
+        -0.17
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_EAVE_W",
+      "pos": [
+        -10.6,
+        0.0,
+        8.95
+      ],
+      "exit_dir": [
+        -0.985,
+        0.0,
+        -0.17
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    }
+  ],
+  "crow_perches": [
+    {
+      "id": "CROW_PERCH_DOME_FINIAL",
+      "feature": "dome_finial",
+      "pos": [
+        0.0,
+        0.0,
+        27.75
+      ],
+      "yaw_deg": 40.0,
+      "capacity": 1
+    },
+    {
+      "id": "CROW_PERCH_SPIRE_RAIL",
+      "feature": "spire_rail",
+      "pos": [
+        2.0,
+        0.0,
+        22.35
+      ],
+      "yaw_deg": 135.0,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_ARCH_CORNICE",
+      "feature": "arch_cornice",
+      "pos": [
+        0.0,
+        -10.1,
+        11.25
+      ],
+      "yaw_deg": 270.0,
+      "capacity": 3
+    },
+    {
+      "id": "CROW_PERCH_LAMPPOST_SE",
+      "feature": "lamppost",
+      "pos": [
+        16.5,
+        -16.5,
+        5.65
+      ],
+      "yaw_deg": 315.0,
+      "capacity": 2
+    }
+  ]
+}

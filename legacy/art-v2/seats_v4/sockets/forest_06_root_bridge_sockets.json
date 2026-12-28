@@ -1,0 +1,121 @@
+{
+  "seat_id": "forest_06_root_bridge",
+  "title": "The Braided Root Bridge",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_CORE_HEART": {
+      "pos": [
+        0.0,
+        0.0,
+        0.77
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        0.0,
+        0.0,
+        11.261
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_RAMP_SW": {
+      "pos": [
+        -17.8,
+        -17.8,
+        1.307
+      ],
+      "role": "bridge_ramp_sw"
+    },
+    "JNT_RAMP_NE": {
+      "pos": [
+        17.8,
+        17.8,
+        1.348
+      ],
+      "role": "bridge_ramp_ne"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_BRIDGE_ROOT_NW",
+      "role": "braided_root_arch",
+      "K": 4,
+      "pinStart": [
+        -16.652,
+        -10.925,
+        2.631
+      ],
+      "pinEnd": [
+        10.925,
+        16.652,
+        2.673
+      ],
+      "flange_radius_m": 0.46,
+      "arch_lift_m": 4.2,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_BRIDGE_ROOT_SE",
+      "role": "braided_root_arch",
+      "K": 4,
+      "pinStart": [
+        -10.925,
+        -16.652,
+        2.631
+      ],
+      "pinEnd": [
+        16.652,
+        10.925,
+        2.673
+      ],
+      "flange_radius_m": 0.46,
+      "arch_lift_m": 4.2,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_CREEK_REED_NW",
+      "role": "creek_reed_conduit",
+      "K": 4,
+      "pinStart": [
+        -23.5,
+        22.5,
+        -1.608
+      ],
+      "pinEnd": [
+        -10.5,
+        11.0,
+        -1.65
+      ],
+      "flange_radius_m": 0.46,
+      "arch_lift_m": 1.5,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_CREEK_REED_SE",
+      "role": "creek_reed_conduit",
+      "K": 4,
+      "pinStart": [
+        11.5,
+        -10.5,
+        -1.65
+      ],
+      "pinEnd": [
+        24.5,
+        -22.5,
+        -1.625
+      ],
+      "flange_radius_m": 0.46,
+      "arch_lift_m": 1.5,
+      "material": "MAT_FLANGE_BRONZE"
+    }
+  ]
+}

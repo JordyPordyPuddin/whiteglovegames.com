@@ -1,0 +1,160 @@
+{
+  "seat_id": "city_06_guild_hall",
+  "baked_static_trees": 0,
+  "spruce_trees": 0,
+  "anchor_count": 8,
+  "anchors": [
+    {
+      "id": "TREE_01",
+      "zone": "urban_shade",
+      "variant": "av_tree_oak_ancient",
+      "model": "trees_v2/av_tree_oak_ancient_rigged.glb",
+      "pos": [
+        26.8,
+        11.5,
+        0.06
+      ],
+      "px": [
+        413.6,
+        188.4
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 28.0,
+      "scale": 0.74,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "TREE_02",
+      "zone": "urban_shade",
+      "variant": "av_tree_birch_sentinel",
+      "model": "trees_v2/av_tree_birch_sentinel_rigged.glb",
+      "pos": [
+        11.5,
+        26.8,
+        0.06
+      ],
+      "px": [
+        323.6,
+        98.4
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 112.0,
+      "scale": 0.68,
+      "phase_offset": 0.618
+    },
+    {
+      "id": "TREE_03",
+      "zone": "urban_shade",
+      "variant": "av_tree_birch_sentinel",
+      "model": "trees_v2/av_tree_birch_sentinel_rigged.glb",
+      "pos": [
+        -26.8,
+        11.5,
+        0.06
+      ],
+      "px": [
+        98.4,
+        188.4
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 145.0,
+      "scale": 0.7,
+      "phase_offset": 0.236
+    },
+    {
+      "id": "TREE_04",
+      "zone": "urban_shade",
+      "variant": "av_tree_yew_mana",
+      "model": "trees_v2/av_tree_yew_mana_rigged.glb",
+      "pos": [
+        -11.5,
+        26.8,
+        0.06
+      ],
+      "px": [
+        188.4,
+        98.4
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 205.0,
+      "scale": 0.66,
+      "phase_offset": 0.854
+    },
+    {
+      "id": "TREE_05",
+      "zone": "urban_shade",
+      "variant": "av_tree_oak_ancient",
+      "model": "trees_v2/av_tree_oak_ancient_rigged.glb",
+      "pos": [
+        -26.8,
+        -11.5,
+        0.06
+      ],
+      "px": [
+        98.4,
+        323.6
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 220.0,
+      "scale": 0.72,
+      "phase_offset": 0.472
+    },
+    {
+      "id": "TREE_06",
+      "zone": "urban_shade",
+      "variant": "av_tree_birch_sentinel",
+      "model": "trees_v2/av_tree_birch_sentinel_rigged.glb",
+      "pos": [
+        -11.5,
+        -26.8,
+        0.06
+      ],
+      "px": [
+        188.4,
+        413.6
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 290.0,
+      "scale": 0.68,
+      "phase_offset": 0.09
+    },
+    {
+      "id": "TREE_07",
+      "zone": "urban_shade",
+      "variant": "av_tree_yew_mana",
+      "model": "trees_v2/av_tree_yew_mana_rigged.glb",
+      "pos": [
+        26.8,
+        -11.5,
+        0.06
+      ],
+      "px": [
+        413.6,
+        323.6
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 315.0,
+      "scale": 0.68,
+      "phase_offset": 0.708
+    },
+    {
+      "id": "TREE_08",
+      "zone": "urban_shade",
+      "variant": "av_tree_birch_sentinel",
+      "model": "trees_v2/av_tree_birch_sentinel_rigged.glb",
+      "pos": [
+        11.5,
+        -26.8,
+        0.06
+      ],
+      "px": [
+        323.6,
+        413.6
+      ],
+      "ground_layer": 0.2,
+      "rot_z": 45.0,
+      "scale": 0.7,
+      "phase_offset": 0.326
+    }
+  ]
+}

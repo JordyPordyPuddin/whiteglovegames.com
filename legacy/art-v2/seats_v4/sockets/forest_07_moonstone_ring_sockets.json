@@ -1,0 +1,162 @@
+{
+  "seat_id": "forest_07_moonstone_ring",
+  "title": "Shattered Celestial Observatory",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "pos": [
+        0.0,
+        35.5,
+        0.3
+      ],
+      "role": "pulse_in_n",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_E": {
+      "pos": [
+        35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_e",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_S": {
+      "pos": [
+        0.0,
+        -35.5,
+        0.3
+      ],
+      "role": "pulse_in_s",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_W": {
+      "pos": [
+        -35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_w",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_CORE": {
+      "pos": [
+        0.0,
+        0.0,
+        0.45
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_CORE_HEART": {
+      "pos": [
+        0.0,
+        0.0,
+        0.45
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        0.0,
+        0.0,
+        4.65
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_MOON_ALTAR": {
+      "pos": [
+        0.0,
+        0.0,
+        1.35
+      ],
+      "role": "moon_altar"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_CELESTIAL_ARC_1",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        3.151,
+        0.556,
+        14.05
+      ],
+      "end": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_CELESTIAL_ARC_2",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        1.237,
+        -5.82,
+        11.8
+      ],
+      "end": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_CELESTIAL_ARC_3",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -8.442,
+        -2.105,
+        9.875
+      ],
+      "end": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_CELESTIAL_ARC_4",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -3.156,
+        11.006,
+        8.671
+      ],
+      "end": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_CORE"
+    }
+  ]
+}

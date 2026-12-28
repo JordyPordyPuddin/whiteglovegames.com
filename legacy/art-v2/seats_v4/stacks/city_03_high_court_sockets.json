@@ -1,0 +1,482 @@
+{
+  "seat_id": "city_03_high_court",
+  "schema": "4form_sockets_v2_kinetic",
+  "coord_space": "tile_local_meters_z_up",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        19.8,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "north steps bronze conduit grate"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        19.8,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "east steps bronze conduit grate"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -19.8,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "south steps bronze conduit grate"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -19.8,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "west steps bronze conduit grate"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        19.44
+      ],
+      "role": "pulse_core",
+      "structure": "judicial rotunda dome oculus heart"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        0.0,
+        0.0,
+        22.74
+      ],
+      "role": "pulse_emit",
+      "structure": "stationary luminous decree crown emitter"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FOURIER_COURT_PENDULUM_1",
+      "role": "scales_chain_conduit",
+      "anchor_start": [
+        -6.5,
+        -14.8,
+        10.04
+      ],
+      "anchor_end": [
+        -4.68,
+        -10.656,
+        15.24
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.5,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BRIGHT"
+    },
+    {
+      "id": "FOURIER_COURT_PENDULUM_2",
+      "role": "scales_chain_conduit",
+      "anchor_start": [
+        6.5,
+        -14.8,
+        10.04
+      ],
+      "anchor_end": [
+        4.68,
+        -10.656,
+        15.24
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.5,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BRIGHT"
+    },
+    {
+      "id": "FOURIER_COURT_PENDULUM_3",
+      "role": "scales_chain_conduit",
+      "anchor_start": [
+        -6.5,
+        14.8,
+        10.04
+      ],
+      "anchor_end": [
+        -4.68,
+        10.656,
+        15.24
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.5,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BRIGHT"
+    },
+    {
+      "id": "FOURIER_COURT_PENDULUM_4",
+      "role": "scales_chain_conduit",
+      "anchor_start": [
+        6.5,
+        14.8,
+        10.04
+      ],
+      "anchor_end": [
+        4.68,
+        10.656,
+        15.24
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.5,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BRIGHT"
+    }
+  ],
+  "kinetic_nodes": [
+    {
+      "id": "SCALES_Beam",
+      "kind": "scales",
+      "node_name": "SCALES_Beam",
+      "pivot": [
+        0.0,
+        -14.8,
+        16.54
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.25,
+      "teeth_or_stroke_m": 1.0,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "SCALES_Pan_L",
+      "kind": "scales",
+      "node_name": "SCALES_Pan_L",
+      "pivot": [
+        -6.0,
+        -14.8,
+        16.54
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.25,
+      "teeth_or_stroke_m": 0.9,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "SCALES_Pan_R",
+      "kind": "scales",
+      "node_name": "SCALES_Pan_R",
+      "pivot": [
+        6.0,
+        -14.8,
+        16.54
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.25,
+      "teeth_or_stroke_m": 0.9,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "GEAR_Court_Main",
+      "kind": "gear",
+      "node_name": "GEAR_Court_Main",
+      "pivot": [
+        -1.95,
+        -16.25,
+        12.84
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 4.0,
+      "teeth_or_stroke_m": 18,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Court_Pinion",
+      "kind": "gear",
+      "node_name": "GEAR_Court_Pinion",
+      "pivot": [
+        2.3092,
+        -16.25,
+        12.84
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 6.0,
+      "teeth_or_stroke_m": 12,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "PISTON_Court_L",
+      "kind": "piston",
+      "node_name": "PISTON_Court_L",
+      "pivot": [
+        -4.8,
+        -14.8,
+        12.84
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "reciprocate",
+      "rpm_or_hz": 0.75,
+      "teeth_or_stroke_m": 1.4,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "PISTON_Court_R",
+      "kind": "piston",
+      "node_name": "PISTON_Court_R",
+      "pivot": [
+        4.8,
+        -14.8,
+        12.84
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "reciprocate",
+      "rpm_or_hz": 0.75,
+      "teeth_or_stroke_m": 1.4,
+      "phase_offset": 0.5
+    }
+  ],
+  "steam_vents": [
+    {
+      "id": "STEAM_VENT_S_W",
+      "pos": [
+        -5.4,
+        -18.8,
+        3.57
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.4,
+      "pressure": 0.85,
+      "interval_s": 4.2,
+      "burst_s": 1.3,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_S_E",
+      "pos": [
+        5.4,
+        -18.8,
+        3.57
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.4,
+      "pressure": 0.85,
+      "interval_s": 4.6,
+      "burst_s": 1.3,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_N_W",
+      "pos": [
+        -5.4,
+        18.8,
+        3.57
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.4,
+      "pressure": 0.75,
+      "interval_s": 5.2,
+      "burst_s": 1.3,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_N_E",
+      "pos": [
+        5.4,
+        18.8,
+        3.57
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.4,
+      "pressure": 0.75,
+      "interval_s": 5.0,
+      "burst_s": 1.3,
+      "fog_blend": true
+    }
+  ],
+  "pigeon_roosts": [
+    {
+      "id": "PIGEON_ROOST_PEDIMENT_N",
+      "pos": [
+        0.0,
+        15.6,
+        10.34
+      ],
+      "exit_dir": [
+        0.0,
+        1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_PEDIMENT_S",
+      "pos": [
+        0.0,
+        -15.6,
+        10.34
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_PEDIMENT_E",
+      "pos": [
+        15.6,
+        0.0,
+        10.34
+      ],
+      "exit_dir": [
+        1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_PEDIMENT_W",
+      "pos": [
+        -15.6,
+        0.0,
+        10.34
+      ],
+      "exit_dir": [
+        -1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_COLONNADE",
+      "pos": [
+        10.0,
+        10.0,
+        9.24
+      ],
+      "exit_dir": [
+        0.7,
+        0.7,
+        0.2
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    }
+  ],
+  "crow_perches": [
+    {
+      "id": "CROW_PERCH_DOME_CROWN",
+      "feature": "judicial_dome_crown",
+      "pos": [
+        2.4,
+        0.0,
+        21.04
+      ],
+      "yaw_deg": 90,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_PEDIMENT_N",
+      "feature": "north_pediment_apex",
+      "pos": [
+        0.0,
+        15.4,
+        12.24
+      ],
+      "yaw_deg": 0,
+      "capacity": 3
+    },
+    {
+      "id": "CROW_PERCH_PORTICO_E",
+      "feature": "east_portico_eave",
+      "pos": [
+        15.4,
+        0.0,
+        12.24
+      ],
+      "yaw_deg": 90,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_LAMP_SW",
+      "feature": "plaza_lamppost",
+      "pos": [
+        -18.5,
+        -18.5,
+        5.2
+      ],
+      "yaw_deg": 225,
+      "capacity": 1
+    }
+  ]
+}

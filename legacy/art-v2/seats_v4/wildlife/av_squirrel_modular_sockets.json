@@ -1,0 +1,165 @@
+{
+  "asset_id": "av_squirrel_modular",
+  "title": "AuroraVeil Woodland Squirrel (7-Part Modular 4Form \u2014 Mr. Delightful Contract)",
+  "schema": "4Form.wildlife.v1",
+  "choreography_contract": "wg.auroraveil.woodland_squirrel_choreography.v1",
+  "orientation": {
+    "forward": "+Y",
+    "up": "+Z",
+    "left": "+X"
+  },
+  "dimensions_m": {
+    "nose_to_rump": 1.3,
+    "tail_length": 1.5,
+    "standing_height": 1.15
+  },
+  "harmonic_rig_chain": [
+    {
+      "part": "SQ_Torso",
+      "object_name": "SQ_Torso",
+      "parent": null,
+      "role": "root_locomotion",
+      "pivot_blender_z_up": [
+        0.0,
+        0.0,
+        0.55
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        0.55,
+        -0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Head",
+      "object_name": "SQ_Head",
+      "parent": "SQ_Torso",
+      "role": "look_and_snap",
+      "pivot_blender_z_up": [
+        0.0,
+        0.62,
+        0.8
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        0.8,
+        -0.62
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Ears",
+      "object_name": "SQ_Ears",
+      "parent": "SQ_Head",
+      "role": "ear_twitch",
+      "pivot_blender_z_up": [
+        0.0,
+        0.58,
+        1.08
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        1.08,
+        -0.58
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Tail_Base",
+      "object_name": "SQ_Tail_Base",
+      "parent": "SQ_Torso",
+      "role": "tail_drive",
+      "pivot_blender_z_up": [
+        0.0,
+        -0.7,
+        0.62
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        0.62,
+        0.7
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Tail_Tip",
+      "object_name": "SQ_Tail_Tip",
+      "parent": "SQ_Tail_Base",
+      "role": "tail_follow_through",
+      "pivot_blender_z_up": [
+        0.0,
+        -1.25,
+        1.45
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        1.45,
+        1.25
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Forelegs",
+      "object_name": "SQ_Forelegs",
+      "parent": "SQ_Torso",
+      "role": "fore_reach_grip",
+      "pivot_blender_z_up": [
+        0.0,
+        0.4,
+        0.4
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        0.4,
+        -0.4
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "part": "SQ_Hindlegs",
+      "object_name": "SQ_Hindlegs",
+      "parent": "SQ_Torso",
+      "role": "hind_push_grip",
+      "pivot_blender_z_up": [
+        0.0,
+        -0.32,
+        0.36
+      ],
+      "pivot_gltf_y_up": [
+        0.0,
+        0.36,
+        0.32
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

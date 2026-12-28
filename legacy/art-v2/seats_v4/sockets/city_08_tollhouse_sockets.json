@@ -1,0 +1,425 @@
+{
+  "seat_id": "city_08_tollhouse",
+  "schema": "4form_sockets_v2_kinetic",
+  "coord_space": "tile_local_meters_z_up",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        17.4,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "north toll road bronze grate"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        17.4,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "east toll road bronze grate"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -17.4,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "south toll road bronze grate"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -17.4,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "west toll road bronze grate"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        15.6
+      ],
+      "role": "pulse_core",
+      "structure": "bridgehouse clock-chamber mana heart"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        -10.6,
+        0.0,
+        20.1
+      ],
+      "role": "pulse_emit",
+      "structure": "stationary twin barbican tower beacons"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FOURIER_TOLL_CHAIN_1",
+      "role": "gate_counterweight_conduit",
+      "anchor_start": [
+        -10.6,
+        -4.6,
+        12.6
+      ],
+      "anchor_end": [
+        -2.65,
+        -2.07,
+        15.2
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.48,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_TOLL_CHAIN_2",
+      "role": "gate_counterweight_conduit",
+      "anchor_start": [
+        10.6,
+        -4.6,
+        12.6
+      ],
+      "anchor_end": [
+        2.65,
+        -2.07,
+        15.2
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.48,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_TOLL_CHAIN_3",
+      "role": "gate_counterweight_conduit",
+      "anchor_start": [
+        10.6,
+        4.6,
+        12.6
+      ],
+      "anchor_end": [
+        2.65,
+        2.07,
+        15.2
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.48,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_TOLL_CHAIN_4",
+      "role": "gate_counterweight_conduit",
+      "anchor_start": [
+        -10.6,
+        4.6,
+        12.6
+      ],
+      "anchor_end": [
+        -2.65,
+        2.07,
+        15.2
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.48,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    }
+  ],
+  "kinetic_nodes": [
+    {
+      "id": "BOOM_West",
+      "kind": "boom",
+      "node_name": "BOOM_West",
+      "pivot": [
+        -6.0,
+        -5.8,
+        3.15
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.3,
+      "teeth_or_stroke_m": 1.0,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "BOOM_East",
+      "kind": "boom",
+      "node_name": "BOOM_East",
+      "pivot": [
+        6.0,
+        -5.8,
+        3.15
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.3,
+      "teeth_or_stroke_m": 1.0,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "GEAR_Boom_Drive",
+      "kind": "gear",
+      "node_name": "GEAR_Boom_Drive",
+      "pivot": [
+        -10.6,
+        -6.55,
+        6.2
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 5.0,
+      "teeth_or_stroke_m": 16,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Boom_Pinion",
+      "kind": "gear",
+      "node_name": "GEAR_Boom_Pinion",
+      "pivot": [
+        -6.7457,
+        -6.55,
+        6.2
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 8.0,
+      "teeth_or_stroke_m": 10,
+      "phase_offset": 0.5
+    }
+  ],
+  "steam_vents": [
+    {
+      "id": "STEAM_VENT_GATE_SW",
+      "pos": [
+        -15.8,
+        -5.2,
+        4.27
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.44,
+      "pressure": 1.15,
+      "interval_s": 3.6,
+      "burst_s": 1.4,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_GATE_SE",
+      "pos": [
+        15.8,
+        -5.2,
+        4.27
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.44,
+      "pressure": 1.15,
+      "interval_s": 4.0,
+      "burst_s": 1.4,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_GATE_NW",
+      "pos": [
+        -15.8,
+        5.2,
+        4.27
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.44,
+      "pressure": 1.05,
+      "interval_s": 4.4,
+      "burst_s": 1.4,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_GATE_NE",
+      "pos": [
+        15.8,
+        5.2,
+        4.27
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.44,
+      "pressure": 1.05,
+      "interval_s": 4.8,
+      "burst_s": 1.4,
+      "fog_blend": true
+    }
+  ],
+  "pigeon_roosts": [
+    {
+      "id": "PIGEON_ROOST_ARCH_S",
+      "pos": [
+        0.0,
+        -5.2,
+        6.4
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_ARCH_N",
+      "pos": [
+        0.0,
+        5.2,
+        6.4
+      ],
+      "exit_dir": [
+        0.0,
+        1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_TOWER_W",
+      "pos": [
+        -10.6,
+        -6.4,
+        12.0
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_TOWER_E",
+      "pos": [
+        10.6,
+        -6.4,
+        12.0
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_BRIDGE_N",
+      "pos": [
+        0.0,
+        5.2,
+        12.0
+      ],
+      "exit_dir": [
+        0.0,
+        1.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    }
+  ],
+  "crow_perches": [
+    {
+      "id": "CROW_PERCH_TOWER_W",
+      "feature": "west_gate_turret",
+      "pos": [
+        -10.6,
+        0.0,
+        18.6
+      ],
+      "yaw_deg": 270,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_TOWER_E",
+      "feature": "east_gate_turret",
+      "pos": [
+        10.6,
+        0.0,
+        18.6
+      ],
+      "yaw_deg": 90,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_BRIDGE_TOP",
+      "feature": "bridgehouse_ridge",
+      "pos": [
+        0.0,
+        0.0,
+        18.2
+      ],
+      "yaw_deg": 180,
+      "capacity": 3
+    },
+    {
+      "id": "CROW_PERCH_LAMP_SE",
+      "feature": "toll_lamppost",
+      "pos": [
+        18.4,
+        -18.4,
+        5.2
+      ],
+      "yaw_deg": 135,
+      "capacity": 1
+    }
+  ]
+}

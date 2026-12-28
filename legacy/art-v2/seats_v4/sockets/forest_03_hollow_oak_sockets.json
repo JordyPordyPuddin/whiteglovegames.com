@@ -1,0 +1,163 @@
+{
+  "seat_id": "forest_03_hollow_oak",
+  "title": "Colossal Split-Heart Oak",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "pos": [
+        0.0,
+        35.5,
+        0.3
+      ],
+      "role": "pulse_in_n",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_E": {
+      "pos": [
+        35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_e",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_S": {
+      "pos": [
+        0.0,
+        -35.5,
+        0.3
+      ],
+      "role": "pulse_in_s",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_W": {
+      "pos": [
+        -35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_w",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_CORE": {
+      "pos": [
+        0.0,
+        0.8,
+        4.75
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_CORE_HEART": {
+      "pos": [
+        0.0,
+        0.8,
+        4.75
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        0.0,
+        1.0,
+        20.3
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_RUNE_PILLAR_SE": {
+      "pos": [
+        20.5,
+        -19.5,
+        4.477
+      ],
+      "role": "standing_rune_pillar_se",
+      "material": "MAT_FLOWER_TEAM"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_OAK_BOUGH_E",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        5.347,
+        0.248,
+        10.1
+      ],
+      "end": [
+        15.448,
+        -1.171,
+        18.76
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_OAK_BOUGH_N",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        2.367,
+        5.853,
+        10.1
+      ],
+      "end": [
+        9.168,
+        18.514,
+        21.724
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_OAK_BOUGH_W",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -5.24,
+        -0.306,
+        10.1
+      ],
+      "end": [
+        -18.748,
+        -5.485,
+        21.724
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_OAK_BOUGH_S",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -0.377,
+        -4.387,
+        10.1
+      ],
+      "end": [
+        -2.59,
+        -16.542,
+        20.242
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_CORE"
+    }
+  ]
+}

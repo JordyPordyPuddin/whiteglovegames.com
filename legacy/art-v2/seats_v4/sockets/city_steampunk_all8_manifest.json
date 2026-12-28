@@ -1,0 +1,341 @@
+{
+  "bundle": "rework_v4_city_steampunk_all8",
+  "schema": "4form_sockets_v2_kinetic",
+  "seat_count": 8,
+  "audit_pass_count": 8,
+  "glb_rt_pass_count": 8,
+  "weather_vane_seats": [
+    "city_06_guild_hall"
+  ],
+  "spruce_trees_total": 0,
+  "overhang_verts_total": 0,
+  "bad_top_faces_total": 0,
+  "contact_sheet": "city_steampunk_remaining6_contact_sheet.png",
+  "seats": [
+    {
+      "seat_id": "city_01_clockwork_market",
+      "title": "The Living Clockwork Market",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 8,
+      "kinetic_node_count": 7,
+      "steam_vent_count": 4,
+      "pigeon_roost_count": 6,
+      "crow_perch_count": 4,
+      "total_verts": 68604,
+      "total_faces": 61466,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "note": "verified in proof polish pass"
+      },
+      "files": {
+        "blend": "city_01_clockwork_market.blend",
+        "glb": "city_01_clockwork_market.glb",
+        "sockets": "city_01_clockwork_market_sockets.json",
+        "audit": "city_01_clockwork_market_topology_audit.json",
+        "trees": "city_01_clockwork_market_tree_anchors.json",
+        "banners": "city_01_clockwork_market_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_02_bell_church",
+      "title": "The Clockwork Carillon Cathedral",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 7,
+      "kinetic_node_count": 6,
+      "steam_vent_count": 5,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 67870,
+      "total_faces": 60804,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Belfry_Drive <-> GEAR_Belfry_Pinion",
+            "mode": "external",
+            "teeth": "16:10",
+            "rpm": "5.0:8.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "center_dist_m": 3.8745,
+            "tip_a_to_root_b_m": 0.142,
+            "tip_b_to_root_a_m": 0.14,
+            "tooth_engage_m": 0.1379,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_02_bell_church.blend",
+        "glb": "city_02_bell_church.glb",
+        "sockets": "city_02_bell_church_sockets.json",
+        "audit": "city_02_bell_church_topology_audit.json",
+        "trees": "city_02_bell_church_tree_anchors.json",
+        "banners": "city_02_bell_church_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_03_high_court",
+      "title": "The Clockwork High Court of Justice",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 8,
+      "kinetic_node_count": 7,
+      "steam_vent_count": 4,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 64206,
+      "total_faces": 58330,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Court_Main <-> GEAR_Court_Pinion",
+            "mode": "external",
+            "teeth": "18:12",
+            "rpm": "4.0:6.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "center_dist_m": 4.2592,
+            "tip_a_to_root_b_m": 0.14,
+            "tip_b_to_root_a_m": 0.1521,
+            "tooth_engage_m": 0.1304,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_03_high_court.blend",
+        "glb": "city_03_high_court.glb",
+        "sockets": "city_03_high_court_sockets.json",
+        "audit": "city_03_high_court_topology_audit.json",
+        "trees": "city_03_high_court_tree_anchors.json",
+        "banners": "city_03_high_court_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_04_brass_mint",
+      "title": "The Sovereign Clockwork Brass Mint",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 5,
+      "kinetic_node_count": 4,
+      "steam_vent_count": 5,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 64336,
+      "total_faces": 58170,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Mint_Drive <-> GEAR_Mint_Idler",
+            "mode": "external",
+            "teeth": "16:12",
+            "rpm": "6.0:8.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "center_dist_m": 4.1936,
+            "tip_a_to_root_b_m": 0.14,
+            "tip_b_to_root_a_m": 0.1495,
+            "tooth_engage_m": 0.1275,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_04_brass_mint.blend",
+        "glb": "city_04_brass_mint.glb",
+        "sockets": "city_04_brass_mint_sockets.json",
+        "audit": "city_04_brass_mint_topology_audit.json",
+        "trees": "city_04_brass_mint_tree_anchors.json",
+        "banners": "city_04_brass_mint_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_05_steam_foundry",
+      "title": "The Living Bronze Steam Foundry",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 7,
+      "kinetic_node_count": 6,
+      "steam_vent_count": 6,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 66812,
+      "total_faces": 59994,
+      "max_valence": 4,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "note": "verified in proof polish pass"
+      },
+      "files": {
+        "blend": "city_05_steam_foundry.blend",
+        "glb": "city_05_steam_foundry.glb",
+        "sockets": "city_05_steam_foundry_sockets.json",
+        "audit": "city_05_steam_foundry_topology_audit.json",
+        "trees": "city_05_steam_foundry_tree_anchors.json",
+        "banners": "city_05_steam_foundry_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_06_guild_hall",
+      "title": "The Clockwork Grand Guild Hall",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": true,
+      "total_nodes": 4,
+      "kinetic_node_count": 3,
+      "steam_vent_count": 4,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 65408,
+      "total_faces": 58830,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Orrery_Outer <-> GEAR_Orrery_Inner",
+            "mode": "coaxial_counter_rotating",
+            "teeth": "20:14",
+            "rpm": "3.5:5.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "axial_sep_m": 1.1,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_06_guild_hall.blend",
+        "glb": "city_06_guild_hall.glb",
+        "sockets": "city_06_guild_hall_sockets.json",
+        "audit": "city_06_guild_hall_topology_audit.json",
+        "trees": "city_06_guild_hall_tree_anchors.json",
+        "banners": "city_06_guild_hall_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_07_watchtower",
+      "title": "The Clockwork Fresnel Watchtower",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 5,
+      "kinetic_node_count": 4,
+      "steam_vent_count": 4,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 62032,
+      "total_faces": 56318,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.465,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Turret_Ring <-> GEAR_Turret_Pinion",
+            "mode": "external",
+            "teeth": "20:10",
+            "rpm": "4.0:8.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "center_dist_m": 4.2234,
+            "tip_a_to_root_b_m": 0.1399,
+            "tip_b_to_root_a_m": 0.1692,
+            "tooth_engage_m": 0.1422,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_07_watchtower.blend",
+        "glb": "city_07_watchtower.glb",
+        "sockets": "city_07_watchtower_sockets.json",
+        "audit": "city_07_watchtower_topology_audit.json",
+        "trees": "city_07_watchtower_tree_anchors.json",
+        "banners": "city_07_watchtower_banner_anchors.json"
+      }
+    },
+    {
+      "seat_id": "city_08_tollhouse",
+      "title": "The Geared Barbican Tollhouse",
+      "status": "AUDIT_PASS",
+      "glb_rt": "PASS",
+      "weather_vane": false,
+      "total_nodes": 5,
+      "kinetic_node_count": 4,
+      "steam_vent_count": 4,
+      "pigeon_roost_count": 5,
+      "crow_perch_count": 4,
+      "total_verts": 62364,
+      "total_faces": 56556,
+      "max_valence": 6,
+      "worst_edge_ratio": 3.726,
+      "max_abs_xy": 43.52,
+      "overhang_verts": 0,
+      "gear_mesh_qa": {
+        "pulse_tx_on_kinetic_faces": 0,
+        "gear_pairs": [
+          {
+            "pair": "GEAR_Boom_Drive <-> GEAR_Boom_Pinion",
+            "mode": "external",
+            "teeth": "16:10",
+            "rpm": "5.0:8.0",
+            "ratio_exact": true,
+            "opposite_axis": true,
+            "center_dist_m": 3.8543,
+            "tip_a_to_root_b_m": 0.1426,
+            "tip_b_to_root_a_m": 0.14,
+            "tooth_engage_m": 0.1379,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "files": {
+        "blend": "city_08_tollhouse.blend",
+        "glb": "city_08_tollhouse.glb",
+        "sockets": "city_08_tollhouse_sockets.json",
+        "audit": "city_08_tollhouse_topology_audit.json",
+        "trees": "city_08_tollhouse_tree_anchors.json",
+        "banners": "city_08_tollhouse_banner_anchors.json"
+      }
+    }
+  ]
+}

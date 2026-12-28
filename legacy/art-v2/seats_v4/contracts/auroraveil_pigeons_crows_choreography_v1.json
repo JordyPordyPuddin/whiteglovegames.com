@@ -1,0 +1,777 @@
+{
+  "schema": "wg.auroraveil.pigeons_crows_choreography.v1",
+  "schema_note": "Authoring contract for Declan's 4Form harmonic rigging. Bird parts bind by node name to harmonic_rig_chain in birds/av_pigeon_modular_sockets.json and birds/av_crow_modular_sockets.json (schema 4Form.wildlife.v1). Roosts and perches bind to pigeon_roosts[] and crow_perches[] in the City Seat _sockets.json v2. One discrete entry per behaviour/segment (Jordan's segment-entry rule). Not wired.",
+  "author": "Mr. Delightful",
+  "date": "2026-12-25",
+  "status": "spec only; sources untouched",
+  "units": {
+    "angle": "degrees",
+    "time": "seconds",
+    "pulse_time": "ms relative to hitAt",
+    "length": "Blender units (BU), 1 BU = 1 m",
+    "authoring_fps": 24
+  },
+  "source_assets": {
+    "birds_folder": "/workspace/joiner-games/world/auroraveil-1.0/seats/rework_v4_city_steampunk_proof/birds",
+    "pigeon": {
+      "glb_nodes": [
+        "BIRD_Body",
+        "BIRD_Head",
+        "BIRD_Wing_L_Inner",
+        "BIRD_Wing_L_Outer",
+        "BIRD_Wing_R_Inner",
+        "BIRD_Wing_R_Outer",
+        "BIRD_Tail",
+        "BIRD_Legs"
+      ],
+      "sha256": "d9155b41f36b1f2ddbc58465670460ad55031cbc2e995c7cad1cc78f60976260",
+      "sockets_sha256": "5b8e57f9aca8cafe14d739d1e55a9a03b41452ae92a406436a9a7b44048a8656"
+    },
+    "crow": {
+      "glb_nodes": [
+        "BIRD_Body",
+        "BIRD_Head",
+        "BIRD_Wing_L_Inner",
+        "BIRD_Wing_L_Outer",
+        "BIRD_Wing_R_Inner",
+        "BIRD_Wing_R_Outer",
+        "BIRD_Tail",
+        "BIRD_Legs"
+      ],
+      "sha256": "05a47c1e6e76ce84f18d2246c33d633d7748fef3d50cf343ebbaa6bb17ae9490",
+      "sockets_sha256": "d54f2dabb8471fadabf2ff305ac29a31ce0dc4b99a7b90d76025e4e47c3a669e"
+    },
+    "hierarchy": "GLB nodes are flat roots with identity rotation; rebuild harmonic_rig_chain by node name. Pivots in sockets are Blender Z-up.",
+    "orientation": {
+      "forward": "+Y",
+      "up": "+Z",
+      "left": "+X"
+    },
+    "measured_size_bu": {
+      "pigeon_wingspan": 2.01,
+      "pigeon_length": 1.31,
+      "crow_wingspan": 2.42,
+      "crow_length": 1.72
+    },
+    "seat_sockets": {
+      "city_01_clockwork_market": {
+        "pigeon_roosts": [
+          {
+            "id": "PIGEON_ROOST_ARCADE_NE",
+            "pos": [
+              7.4,
+              7.4,
+              8.65
+            ],
+            "exit_dir": [
+              0.707,
+              0.707,
+              -0.15
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_ARCADE_NW",
+            "pos": [
+              -7.4,
+              7.4,
+              8.65
+            ],
+            "exit_dir": [
+              -0.707,
+              0.707,
+              -0.15
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_ARCADE_SE",
+            "pos": [
+              7.4,
+              -7.4,
+              8.65
+            ],
+            "exit_dir": [
+              0.707,
+              -0.707,
+              -0.15
+            ],
+            "count": 5,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_ARCADE_SW",
+            "pos": [
+              -7.4,
+              -7.4,
+              8.65
+            ],
+            "exit_dir": [
+              -0.707,
+              -0.707,
+              -0.15
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_EAVE_E",
+            "pos": [
+              10.6,
+              0.0,
+              8.95
+            ],
+            "exit_dir": [
+              0.985,
+              0.0,
+              -0.17
+            ],
+            "count": 3,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_EAVE_W",
+            "pos": [
+              -10.6,
+              0.0,
+              8.95
+            ],
+            "exit_dir": [
+              -0.985,
+              0.0,
+              -0.17
+            ],
+            "count": 3,
+            "trigger": "idle_and_pulse"
+          }
+        ],
+        "crow_perches": [
+          {
+            "id": "CROW_PERCH_DOME_FINIAL",
+            "feature": "dome_finial",
+            "pos": [
+              0.0,
+              0.0,
+              27.75
+            ],
+            "yaw_deg": 40.0,
+            "capacity": 1
+          },
+          {
+            "id": "CROW_PERCH_SPIRE_RAIL",
+            "feature": "spire_rail",
+            "pos": [
+              2.0,
+              0.0,
+              22.35
+            ],
+            "yaw_deg": 135.0,
+            "capacity": 2
+          },
+          {
+            "id": "CROW_PERCH_ARCH_CORNICE",
+            "feature": "arch_cornice",
+            "pos": [
+              0.0,
+              -10.1,
+              11.25
+            ],
+            "yaw_deg": 270.0,
+            "capacity": 3
+          },
+          {
+            "id": "CROW_PERCH_LAMPPOST_SE",
+            "feature": "lamppost",
+            "pos": [
+              16.5,
+              -16.5,
+              5.65
+            ],
+            "yaw_deg": 315.0,
+            "capacity": 2
+          }
+        ]
+      },
+      "city_05_steam_foundry": {
+        "pigeon_roosts": [
+          {
+            "id": "PIGEON_ROOST_TRUSS_NW",
+            "pos": [
+              -11.4,
+              6.4,
+              8.65
+            ],
+            "exit_dir": [
+              -0.85,
+              0.5,
+              -0.15
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_TRUSS_NE",
+            "pos": [
+              8.6,
+              6.4,
+              8.65
+            ],
+            "exit_dir": [
+              0.85,
+              0.5,
+              -0.15
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_TRUSS_SW",
+            "pos": [
+              -11.4,
+              -8.6,
+              8.65
+            ],
+            "exit_dir": [
+              -0.85,
+              -0.5,
+              -0.15
+            ],
+            "count": 3,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_GANTRY_W",
+            "pos": [
+              -8.8,
+              11.8,
+              12.55
+            ],
+            "exit_dir": [
+              -0.95,
+              0.25,
+              -0.18
+            ],
+            "count": 5,
+            "trigger": "idle_and_pulse"
+          },
+          {
+            "id": "PIGEON_ROOST_GANTRY_E",
+            "pos": [
+              5.8,
+              11.8,
+              12.55
+            ],
+            "exit_dir": [
+              0.95,
+              0.25,
+              -0.18
+            ],
+            "count": 4,
+            "trigger": "idle_and_pulse"
+          }
+        ],
+        "crow_perches": [
+          {
+            "id": "CROW_PERCH_STACK_RIM",
+            "feature": "stack_rim",
+            "pos": [
+              -5.8,
+              5.2,
+              22.85
+            ],
+            "yaw_deg": 35.0,
+            "capacity": 2
+          },
+          {
+            "id": "CROW_PERCH_HOIST_GANTRY",
+            "feature": "hoist_gantry",
+            "pos": [
+              6.2,
+              11.8,
+              13.85
+            ],
+            "yaw_deg": 180.0,
+            "capacity": 3
+          },
+          {
+            "id": "CROW_PERCH_FOUNDRY_GABLE",
+            "feature": "foundry_gable",
+            "pos": [
+              -1.2,
+              -9.2,
+              12.55
+            ],
+            "yaw_deg": 270.0,
+            "capacity": 2
+          },
+          {
+            "id": "CROW_PERCH_BRONZE_BOLLARD",
+            "feature": "bronze_bollard",
+            "pos": [
+              14.2,
+              -14.8,
+              2.42
+            ],
+            "yaw_deg": 320.0,
+            "capacity": 1
+          }
+        ]
+      }
+    }
+  },
+  "dof_conventions_verified": {
+    "method": "Blender 4.5 read-only: rotated each part about its chain pivot and measured tip movement",
+    "wing_flap": "rotation about axis [0,1,0] (forward). LEFT wing: negative = tip UP, positive = tip DOWN. RIGHT wing: positive = tip UP, negative = tip DOWN. Measured pigeon L tip dz -0.278 at +20 deg, +0.264 at -20 deg; R opposite.",
+    "wing_sweep": "rotation about [0,0,1]: sweeps the wing forward/back (used for tuck and flare)",
+    "wing_pitch": "rotation about [1,0,0]: twists the wing leading edge up/down",
+    "tail_pitch": "rotation about [1,0,0]: positive lowers the tail tip (pigeon -0.124 at +20 deg), negative raises it",
+    "head_pitch": "rotation about [1,0,0]: positive raises the beak (pigeon +0.114 at +20 deg)",
+    "head_yaw": "rotation about [0,0,1]",
+    "head_roll": "rotation about [0,1,0]",
+    "body_pitch": "rotation about [1,0,0]: positive raises the nose (pigeon front dz +0.130 at +20 deg)",
+    "body_roll": "rotation about [0,1,0]: positive lowers the left side (pigeon left dz -0.077 at +20 deg), i.e. bank left",
+    "body_yaw": "rotation about [0,0,1]"
+  },
+  "harmonic_math": {
+    "formula": "theta(t) = base + sum_k A_k * sin(2*pi*f_k*(t - lag_s) + phi_k), plus envelope weights per flight phase",
+    "flap_waveform": "asymmetric flap: flap(phi) = A * (sin(phi) + skew * sin(2*phi + skew_phase)); downstroke faster than upstroke",
+    "fourform_mapping": "sin(phi) and sin(2*phi) terms map onto the WCLK-style channel dc + vs1 sin + vc1 cos + vs2 sin2 + vc2 cos2; phase lags become coefficient rotations",
+    "chain_lag": "outer wing follows inner wing by lag_s; tail follows body"
+  },
+  "entries": [
+    {
+      "id": "pigeon_wingbeat_burst",
+      "asset": "av_pigeon_modular",
+      "kind": "flight_cycle",
+      "phases": {
+        "takeoff_clap": {
+          "hz": 10.0,
+          "hz_range": [
+            8.0,
+            11.0
+          ],
+          "inner_amp_deg": 62,
+          "outer_amp_deg": 34,
+          "outer_lag_s": 0.018,
+          "skew": 0.28,
+          "downstroke_clap": "wings meet above the body on the upstroke peak and below on the downstroke; body bob +0.025 BU per downstroke",
+          "duration_s": 0.55
+        },
+        "climb_flap": {
+          "hz": 8.5,
+          "inner_amp_deg": 50,
+          "outer_amp_deg": 30,
+          "outer_lag_s": 0.022
+        },
+        "tucked_glide": {
+          "hz": 0.0,
+          "inner_deg": -8,
+          "outer_deg": 18,
+          "note": "inner held slightly down, outer folded back by sweep; small 1.2 Hz trim wobble of 3 deg"
+        },
+        "flare_flutter_landing": {
+          "hz": 9.5,
+          "inner_amp_deg": 44,
+          "outer_amp_deg": 26,
+          "outer_lag_s": 0.016,
+          "duration_s": 0.45
+        }
+      },
+      "body": {
+        "pitch_takeoff_deg": 28,
+        "pitch_glide_deg": -6,
+        "pitch_flare_deg": 38,
+        "bank_max_deg": 42
+      },
+      "tail": {
+        "spread_takeoff": 0.4,
+        "fan_landing_pitch_deg": -22,
+        "note": "tail spread has no dedicated spread DOF; fan is shown by tail pitch and slight body pitch"
+      },
+      "legs": {
+        "tuck_flight_deg": -70,
+        "extend_landing_deg": 0
+      },
+      "head": {
+        "stabilize": "head counters body pitch by 60% so the head stays level"
+      }
+    },
+    {
+      "id": "pigeon_roost_idle",
+      "asset": "av_pigeon_modular",
+      "kind": "perched_idle",
+      "tracks": {
+        "BIRD_Head": "peck/look: yaw snaps of +-20 deg held 0.6-1.4 s; occasional pitch -12 deg peck",
+        "BIRD_Body": "breath bob 0.006 BU at 0.7 Hz",
+        "wings": "folded rest = authored rest pose",
+        "BIRD_Tail": "tiny flick -6 deg every 4-7 s"
+      },
+      "per_bird_phase": "each roosted bird gets a deterministic phase from its index so the roost never moves in sync"
+    },
+    {
+      "id": "pigeon_burst_choreography",
+      "asset": "av_pigeon_modular",
+      "kind": "group_burst",
+      "binds_to": "pigeon_roosts[]: id, pos, exit_dir, count, trigger",
+      "roost_frame": "origin = roost pos; +y_local = horizontal part of exit_dir (normalized); +x_local = right of exit; +z = up. Delivered exit_dir z is -0.15..-0.18 (slightly downward out of the eaves), used for the initial drop.",
+      "stagger": {
+        "per_bird_delay_ms": [
+          40,
+          110
+        ],
+        "rule": "bird i leaves at i * delay_i, delay_i deterministic in [40,110] ms from roost id + i"
+      },
+      "path_local": {
+        "erupt": {
+          "u": [
+            0.0,
+            0.16
+          ],
+          "duration_s": 0.55,
+          "shape": "cubic Bezier from roost along exit_dir with a drop of drop_m, then climbing",
+          "drop_m": 1.3
+        },
+        "wheel": {
+          "u": [
+            0.16,
+            0.62
+          ],
+          "duration_s": 1.9,
+          "shape": "climbing spiral around a centre offset outward from the roost; turns 1.25; radius grows from the erupt end distance to R",
+          "radius_m": 4.2,
+          "height_above_roost_m": 5.0,
+          "direction": "alternating per bird: side = +1/-1 by index, so the burst fans both ways"
+        },
+        "glide": {
+          "u": [
+            0.62,
+            0.8
+          ],
+          "duration_s": 0.8,
+          "shape": "tucked glide arc back toward the roost side, descending"
+        },
+        "swoop": {
+          "u": [
+            0.8,
+            1.0
+          ],
+          "duration_s": 0.9,
+          "shape": "swoop back into the roost from outside, flare_flutter_landing over the last 0.45 s"
+        }
+      },
+      "total_flight_s": 4.15,
+      "return_stagger_ms": [
+        60,
+        140
+      ],
+      "readability": "wheel radius 4.2 m, path reaches at most 8.7 m horizontally from the roost and 5.0 m above it (lowest point 0.62 m below the roost on the erupt drop); roosts sit within ~12 m of the Seat centre on an 87 BU tile, so the burst stays over its own Seat. Birds are ~2 BU wingspan, so at board zoom the burst reads as a moving cluster rather than single birds",
+      "path_check": {
+        "1": {
+          "z_min": -0.62,
+          "z_max": 5.01,
+          "max_horiz_radius_from_roost": 8.714,
+          "min_exit_y": 0.0,
+          "max_exit_y": 8.712,
+          "join_gaps": {
+            "0.16": 0.0001,
+            "0.62": 0.0,
+            "0.8": 0.0001
+          },
+          "end": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        "-1": {
+          "z_min": -0.62,
+          "z_max": 5.01,
+          "max_horiz_radius_from_roost": 8.714,
+          "min_exit_y": 0.0,
+          "max_exit_y": 8.712,
+          "join_gaps": {
+            "0.16": 0.0001,
+            "0.62": 0.0,
+            "0.8": 0.0001
+          },
+          "end": [
+            -0.0,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "collision": "erupt drop bottoms 0.62 m below the roost, outside the eave opening along exit_dir; pigeons and perched crows use separate lanes: pigeon wheel tops out ~5 m above roosts (z ~ 13.7 on arcade roosts, ~17.6 on gantry roosts), crow transit apex is 3 m above the higher perch"
+    },
+    {
+      "id": "pigeon_burst_triggers",
+      "kind": "trigger",
+      "trigger_field": "pigeon_roosts[].trigger == 'idle_and_pulse'",
+      "idle": {
+        "interval_s": [
+          18,
+          35
+        ],
+        "rule": "aperiodic; one roost per Seat per burst, chosen round-robin with deterministic jitter; never two roosts at once on the same Seat",
+        "event": "seat:idle_accent with accent pigeon_burst"
+      },
+      "pulse": {
+        "on": "seat:pulse_emitted",
+        "rule": "startled burst from the roost nearest the emitter side, starts at returnAt + 40 ms; if an idle burst is in flight, it is not restarted",
+        "cooldown_s": 6
+      },
+      "inactive_seat": "idle bursts only, 0.6x frequency",
+      "reduced_motion": "no bursts"
+    },
+    {
+      "id": "crow_wingbeat_flight",
+      "asset": "av_crow_modular",
+      "kind": "flight_cycle",
+      "hz": 5.2,
+      "hz_range": [
+        4.5,
+        6.0
+      ],
+      "inner_amp_deg": 48,
+      "outer_amp_deg": 30,
+      "outer_lag_s": 0.045,
+      "shoulder_note": "inner wing leads; outer wing tip lags 45 ms for organic flex",
+      "skew": 0.18,
+      "body_bob_bu": 0.03,
+      "head": "slight counter-bob"
+    },
+    {
+      "id": "crow_banking_glide",
+      "kind": "glide",
+      "wings": {
+        "inner_dihedral_deg": 8,
+        "outer_dihedral_deg": 12,
+        "note": "wings locked slightly dihedral; flap pauses of 0.6-1.2 s between flap bouts"
+      },
+      "bank": {
+        "roll_deg": "clamp(k_bank * turn_curvature * speed^2, -38, 38)",
+        "k_bank": 9.0,
+        "roll_rate_max_deg_s": 120
+      },
+      "tail": {
+        "yaw_follow_deg": "0.3 * bank"
+      }
+    },
+    {
+      "id": "crow_flare_landing_brake",
+      "kind": "landing",
+      "duration_s": 0.7,
+      "body_pitch_deg": 42,
+      "wings": {
+        "inner_pitch_back_deg": 35,
+        "outer_sweep_forward_deg": 20,
+        "flare_flaps_hz": 6.0,
+        "flaps": 2
+      },
+      "tail": {
+        "fan_pitch_deg": -30
+      },
+      "legs": {
+        "extend_deg": 0
+      },
+      "speed": "decelerate from transit speed to 0 with S curve over 0.7 s, ending on the perch slot",
+      "slot": "lands facing crow_perches[].yaw_deg"
+    },
+    {
+      "id": "crow_perched_beats",
+      "kind": "perched_idle",
+      "beats": {
+        "head_cock": {
+          "yaw_deg": [
+            25,
+            38
+          ],
+          "roll_deg": [
+            8,
+            14
+          ],
+          "snap_ms": 90,
+          "hold_s": [
+            0.7,
+            1.6
+          ],
+          "return_ms": 120,
+          "count_per_stop": [
+            2,
+            4
+          ]
+        },
+        "wing_tuck_settle": {
+          "after_landing_s": 0.35,
+          "outer_fold_deg": 12,
+          "body_settle_bu": -0.015
+        },
+        "perch_hop": {
+          "count": [
+            1,
+            2
+          ],
+          "distance_m": [
+            0.25,
+            0.45
+          ],
+          "height_m": 0.12,
+          "duration_s": 0.32,
+          "along": "perch feature line, staying inside slot spacing"
+        }
+      },
+      "schedule": "beats chosen deterministically per crow and stop; never overlapping within one crow"
+    },
+    {
+      "id": "crow_staggered_liftoff",
+      "kind": "liftoff",
+      "leader": "lowest slot index on the perch launches first",
+      "cascade_ms": [
+        120,
+        240
+      ],
+      "launch": {
+        "crouch_s": 0.12,
+        "push_pitch_deg": 30,
+        "first_flaps_hz": 6.0,
+        "climb_m": 2.5,
+        "duration_s": 0.8
+      }
+    },
+    {
+      "id": "crow_board_roaming_state_machine",
+      "kind": "state_machine",
+      "states": [
+        "offboard_entry",
+        "glide_to_perch",
+        "flare_land",
+        "perched_beats",
+        "staggered_liftoff",
+        "hop_to_next_tile",
+        "offboard_exit"
+      ],
+      "transitions": [
+        {
+          "from": "offboard_entry",
+          "to": "glide_to_perch",
+          "on": "flock crosses board edge toward first stop"
+        },
+        {
+          "from": "glide_to_perch",
+          "to": "flare_land",
+          "on": "within 3 m of assigned perch slot"
+        },
+        {
+          "from": "flare_land",
+          "to": "perched_beats",
+          "on": "touchdown"
+        },
+        {
+          "from": "perched_beats",
+          "to": "staggered_liftoff",
+          "on": "perch timer ends (5-9 s) or startled by pulse"
+        },
+        {
+          "from": "staggered_liftoff",
+          "to": "hop_to_next_tile",
+          "on": "stops visited < planned stops (3 or 4)"
+        },
+        {
+          "from": "staggered_liftoff",
+          "to": "offboard_exit",
+          "on": "planned stops reached"
+        },
+        {
+          "from": "hop_to_next_tile",
+          "to": "glide_to_perch",
+          "on": "arriving at next stop"
+        },
+        {
+          "from": "offboard_exit",
+          "to": "cooldown",
+          "on": "flock leaves board"
+        }
+      ],
+      "stops_per_visit": [
+        3,
+        4
+      ],
+      "flock_size": [
+        4,
+        7
+      ],
+      "timing": {
+        "perched_s": [
+          5,
+          9
+        ],
+        "transit_between_tiles_s": [
+          2.5,
+          4.5
+        ],
+        "entry_s": [
+          3.0,
+          4.0
+        ],
+        "exit_s": [
+          3.0,
+          4.5
+        ],
+        "cooldown_s": [
+          45,
+          90
+        ]
+      },
+      "visit_budget_example_s": {
+        "3_stops": "entry 3.5 + 3*perched 7 + 2*transit 3.5 + exit 3.5 = 35 s",
+        "4_stops": "entry 3.5 + 4*7 + 3*3.5 + exit 3.5 = 45.5 s"
+      },
+      "stop_selection": "choose 3-4 placed Seats that have crow_perches[]; prefer alternating City/Forest when Forest perches exist; no Seat repeated in one visit; route = nearest-neighbour from entry edge",
+      "perch_slots": {
+        "rule": "assign each crow a distinct slot on the stop's crow_perches; slot count = sum(capacity); if flock_size > slot count, extra crows circle in a holding glide above the Seat (radius 5 m, 1 lap max) and land when a slot frees",
+        "slot_spacing_m": 0.7,
+        "slot_layout": "slots spread along the perch feature, centred on pos, facing yaw_deg",
+        "capacity_delivered": {
+          "city_01_clockwork_market": {
+            "CROW_PERCH_DOME_FINIAL": 1,
+            "CROW_PERCH_SPIRE_RAIL": 2,
+            "CROW_PERCH_ARCH_CORNICE": 3,
+            "CROW_PERCH_LAMPPOST_SE": 2
+          },
+          "city_05_steam_foundry": {
+            "CROW_PERCH_STACK_RIM": 2,
+            "CROW_PERCH_HOIST_GANTRY": 3,
+            "CROW_PERCH_FOUNDRY_GABLE": 2,
+            "CROW_PERCH_BRONZE_BOLLARD": 1
+          }
+        },
+        "total_capacity": {
+          "city_01_clockwork_market": 8,
+          "city_05_steam_foundry": 8
+        }
+      },
+      "transit_path": "cubic arc between perches, apex +3 m over the higher perch, banking glide with flap bouts; flock follows leader with 0.3-0.6 s trail offsets and lateral spread 1.2-2.0 m",
+      "pulse_reaction": {
+        "on": "seat:pulse_emitted at a Seat where the flock is perched",
+        "rule": "startled early liftoff: perched timer cut short, liftoff cascade tightens to 80-120 ms, flock leaves to next stop or exits if it was the last stop",
+        "delay_ms": 60
+      },
+      "events_for_peter": [
+        {
+          "name": "seat:idle_accent",
+          "accent": "crow_murder_arrive",
+          "at": "first crow touchdown of a stop"
+        },
+        {
+          "name": "seat:idle_accent",
+          "accent": "crow_murder_depart",
+          "at": "leader liftoff"
+        }
+      ]
+    }
+  ],
+  "audio": "none authored; Peter owns mapping",
+  "events_note": "Bird events reuse seat:idle_accent with an accent detail so no new reserved names collide."
+}

@@ -1,0 +1,481 @@
+{
+  "seat_id": "city_02_bell_church",
+  "schema": "4form_sockets_v2_kinetic",
+  "coord_space": "tile_local_meters_z_up",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        16.8,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "north nave bronze floor grate"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        16.8,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "east nave bronze floor grate"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -16.8,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "south nave bronze floor grate"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -16.8,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "west nave bronze floor grate"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        14.75
+      ],
+      "role": "pulse_core",
+      "structure": "belfry resonance mana core"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        0.0,
+        0.0,
+        31.95
+      ],
+      "role": "pulse_emit",
+      "structure": "stationary carillon spire crystal emitter"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FOURIER_BELL_CHAIN_1",
+      "role": "bell_chain_conduit",
+      "anchor_start": [
+        -6.2,
+        -6.2,
+        9.8
+      ],
+      "anchor_end": [
+        -3.4720000000000004,
+        -3.4720000000000004,
+        18.8
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.55,
+      "wind_amp_m": 0.2,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_BELL_CHAIN_2",
+      "role": "bell_chain_conduit",
+      "anchor_start": [
+        6.2,
+        -6.2,
+        9.8
+      ],
+      "anchor_end": [
+        3.4720000000000004,
+        -3.4720000000000004,
+        18.8
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.55,
+      "wind_amp_m": 0.2,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_BELL_CHAIN_3",
+      "role": "bell_chain_conduit",
+      "anchor_start": [
+        6.2,
+        6.2,
+        9.8
+      ],
+      "anchor_end": [
+        3.4720000000000004,
+        3.4720000000000004,
+        18.8
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.55,
+      "wind_amp_m": 0.2,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    },
+    {
+      "id": "FOURIER_BELL_CHAIN_4",
+      "role": "bell_chain_conduit",
+      "anchor_start": [
+        -6.2,
+        6.2,
+        9.8
+      ],
+      "anchor_end": [
+        -3.4720000000000004,
+        3.4720000000000004,
+        18.8
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.55,
+      "wind_amp_m": 0.2,
+      "radius_m": 0.14,
+      "material": "MAT_BRASS_BURNISHED"
+    }
+  ],
+  "kinetic_nodes": [
+    {
+      "id": "BELL_Main",
+      "kind": "bell",
+      "node_name": "BELL_Main",
+      "pivot": [
+        0.0,
+        0.0,
+        19.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.45,
+      "teeth_or_stroke_m": 1.0,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "BELL_Side_W",
+      "kind": "bell",
+      "node_name": "BELL_Side_W",
+      "pivot": [
+        -2.65,
+        0.0,
+        19.3
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.65,
+      "teeth_or_stroke_m": 0.8,
+      "phase_offset": 0.25
+    },
+    {
+      "id": "BELL_Side_E",
+      "kind": "bell",
+      "node_name": "BELL_Side_E",
+      "pivot": [
+        2.65,
+        0.0,
+        19.3
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "pendulum",
+      "rpm_or_hz": 0.65,
+      "teeth_or_stroke_m": 0.8,
+      "phase_offset": 0.75
+    },
+    {
+      "id": "GEAR_Belfry_Drive",
+      "kind": "gear",
+      "node_name": "GEAR_Belfry_Drive",
+      "pivot": [
+        -1.45,
+        -5.25,
+        12.1
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 5.0,
+      "teeth_or_stroke_m": 16,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Belfry_Pinion",
+      "kind": "gear",
+      "node_name": "GEAR_Belfry_Pinion",
+      "pivot": [
+        2.4245,
+        -5.25,
+        12.1
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 8.0,
+      "teeth_or_stroke_m": 10,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "ESCAPEMENT_Belfry",
+      "kind": "escapement",
+      "node_name": "ESCAPEMENT_Belfry",
+      "pivot": [
+        0.0,
+        5.25,
+        12.1
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "ratchet",
+      "rpm_or_hz": 1.0,
+      "teeth_or_stroke_m": 12,
+      "phase_offset": 0.0
+    }
+  ],
+  "steam_vents": [
+    {
+      "id": "STEAM_VENT_NW",
+      "pos": [
+        -11.6,
+        6.2,
+        4.17
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.42,
+      "pressure": 0.9,
+      "interval_s": 4.4,
+      "burst_s": 1.3,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_NE",
+      "pos": [
+        11.6,
+        6.2,
+        4.17
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.42,
+      "pressure": 0.85,
+      "interval_s": 4.8,
+      "burst_s": 1.2,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_SW",
+      "pos": [
+        -11.6,
+        -6.2,
+        4.17
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.42,
+      "pressure": 0.95,
+      "interval_s": 4.2,
+      "burst_s": 1.4,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_SE",
+      "pos": [
+        11.6,
+        -6.2,
+        4.17
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.42,
+      "pressure": 0.85,
+      "interval_s": 5.0,
+      "burst_s": 1.2,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_N_FLUE",
+      "pos": [
+        0.0,
+        13.8,
+        4.87
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.42,
+      "pressure": 1.1,
+      "interval_s": 5.6,
+      "burst_s": 1.6,
+      "fog_blend": true
+    }
+  ],
+  "pigeon_roosts": [
+    {
+      "id": "PIGEON_ROOST_BELFRY_N",
+      "pos": [
+        0.0,
+        3.6,
+        19.55
+      ],
+      "exit_dir": [
+        0.0,
+        1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_BELFRY_S",
+      "pos": [
+        0.0,
+        -3.6,
+        19.55
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_BELFRY_E",
+      "pos": [
+        3.6,
+        0.0,
+        19.55
+      ],
+      "exit_dir": [
+        1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_BELFRY_W",
+      "pos": [
+        -3.6,
+        0.0,
+        19.55
+      ],
+      "exit_dir": [
+        -1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_NAVE_E",
+      "pos": [
+        12.4,
+        0.0,
+        8.549999999999999
+      ],
+      "exit_dir": [
+        1.0,
+        0.0,
+        0.3
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    }
+  ],
+  "crow_perches": [
+    {
+      "id": "CROW_PERCH_SPIRE_RAIL",
+      "feature": "belfry_spire_rail",
+      "pos": [
+        4.2,
+        4.2,
+        21.75
+      ],
+      "yaw_deg": 45,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_NAVE_RIDGE",
+      "feature": "nave_copper_ridge",
+      "pos": [
+        -9.5,
+        0.0,
+        14.35
+      ],
+      "yaw_deg": 270,
+      "capacity": 3
+    },
+    {
+      "id": "CROW_PERCH_BUTTRESS",
+      "feature": "buttress_pinnacle",
+      "pos": [
+        8.1,
+        -5.0,
+        7.95
+      ],
+      "yaw_deg": 180,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_LAMP_SE",
+      "feature": "courtyard_lamppost",
+      "pos": [
+        18.4,
+        -18.4,
+        5.2
+      ],
+      "yaw_deg": 135,
+      "capacity": 1
+    }
+  ]
+}

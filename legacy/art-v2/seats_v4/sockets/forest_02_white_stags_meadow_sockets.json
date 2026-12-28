@@ -1,0 +1,263 @@
+{
+  "seat_id": "forest_02_white_stags_meadow",
+  "title": "White Stag's Enchanted Meadow",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "pos": [
+        0.0,
+        35.5,
+        0.3
+      ],
+      "role": "pulse_in_n",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_E": {
+      "pos": [
+        35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_e",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_S": {
+      "pos": [
+        0.0,
+        -35.5,
+        0.3
+      ],
+      "role": "pulse_in_s",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_W": {
+      "pos": [
+        -35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_w",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_CORE": {
+      "pos": [
+        -10.8,
+        3.8,
+        1.236
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_CORE_HEART": {
+      "pos": [
+        -10.8,
+        3.8,
+        1.236
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        5.801,
+        -3.511,
+        6.4
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_GRAZING_STAG": {
+      "pos": [
+        1.5,
+        -0.5,
+        4.65
+      ],
+      "role": "grazing_stag"
+    }
+  },
+  "harmonic_rig_chain": [
+    {
+      "part": "STAG_Torso",
+      "object_name": "STAG_Torso",
+      "parent": null,
+      "pivot": [
+        1.5,
+        -0.5,
+        4.65
+      ],
+      "role": "breathing"
+    },
+    {
+      "part": "STAG_Neck",
+      "object_name": "STAG_Neck",
+      "parent": "STAG_Torso",
+      "pivot": [
+        2.852,
+        -1.446,
+        4.5
+      ],
+      "role": "grazing_head_dip"
+    },
+    {
+      "part": "STAG_Head",
+      "object_name": "STAG_Head",
+      "parent": "STAG_Neck",
+      "pivot": [
+        4.572,
+        -2.651,
+        2.83
+      ],
+      "role": "grazing_head_dip"
+    },
+    {
+      "part": "STAG_Antlers",
+      "object_name": "STAG_Antlers",
+      "parent": "STAG_Head",
+      "pivot": [
+        4.596,
+        -2.668,
+        3.2
+      ],
+      "role": "ear_antler_sway"
+    },
+    {
+      "part": "STAG_Leg_FL",
+      "object_name": "STAG_Leg_FL",
+      "parent": "STAG_Torso",
+      "pivot": [
+        3.055,
+        -0.807,
+        4.1
+      ],
+      "role": "stance"
+    },
+    {
+      "part": "STAG_Leg_FR",
+      "object_name": "STAG_Leg_FR",
+      "parent": "STAG_Torso",
+      "pivot": [
+        2.263,
+        -1.816,
+        4.1
+      ],
+      "role": "stance"
+    },
+    {
+      "part": "STAG_Leg_BL",
+      "object_name": "STAG_Leg_BL",
+      "parent": "STAG_Torso",
+      "pivot": [
+        0.158,
+        1.245,
+        4.1
+      ],
+      "role": "stance"
+    },
+    {
+      "part": "STAG_Leg_BR",
+      "object_name": "STAG_Leg_BR",
+      "parent": "STAG_Torso",
+      "pivot": [
+        -0.599,
+        0.164,
+        4.1
+      ],
+      "role": "stance"
+    },
+    {
+      "part": "STAG_Tail",
+      "object_name": "STAG_Tail",
+      "parent": "STAG_Torso",
+      "pivot": [
+        -1.326,
+        1.479,
+        4.8
+      ],
+      "role": "tail_flick"
+    }
+  ],
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_SPRING_LEY_N",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -10.8,
+        3.8,
+        1.436
+      ],
+      "end": [
+        -14.5,
+        11.5,
+        -0.152
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_SPRING_LEY_S",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -10.8,
+        3.8,
+        1.436
+      ],
+      "end": [
+        -14.8,
+        -5.5,
+        -0.121
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_MEADOW_HEART",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -10.8,
+        3.8,
+        1.436
+      ],
+      "end": [
+        -3.2,
+        1.2,
+        1.8
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_MEADOW_EAST",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        9.5,
+        6.5,
+        1.46
+      ],
+      "end": [
+        15.5,
+        1.5,
+        0.984
+      ],
+      "radius_m": 0.2,
+      "material": "MAT_PULSE_TX"
+    }
+  ]
+}

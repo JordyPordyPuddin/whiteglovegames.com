@@ -1,0 +1,229 @@
+{
+  "seat_id": "city_06_guild_hall",
+  "title": "The Clockwork Grand Guild Hall",
+  "realm": "town",
+  "edges": "C-C-C-C",
+  "weather_vane": true,
+  "baked_static_trees": 0,
+  "spruce_trees": 0,
+  "overall_pass": true,
+  "status": "AUDIT_PASS",
+  "mesh": {
+    "name": "city_06_guild_hall",
+    "verts": 64154,
+    "faces": 57866,
+    "quads": 57866,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465,
+    "materials": [
+      "MAT_YARD_BRICK",
+      "MAT_STONE_DARK",
+      "MAT_YARD_FLAGSTONE",
+      "MAT_YARD_COBBLE",
+      "MAT_ROAD_CITY",
+      "MAT_PLAZA_WARM",
+      "MAT_STONE_DRESSED",
+      "MAT_CURB_STONE",
+      "MAT_FLOWER_TEAM",
+      "MAT_WALL_CITY",
+      "MAT_LAMP_GLOW",
+      "MAT_TIMBER_DARK",
+      "MAT_ROOF_COPPER",
+      "MAT_BRASS_BRIGHT",
+      "MAT_PULSE_CORE",
+      "MAT_PULSE_TX",
+      "MAT_BRASS_BURNISHED",
+      "MAT_COPPER_STEAM",
+      "MAT_IRON_RIVETED",
+      "MAT_STEAM_NOZZLE",
+      "MAT_FLANGE_BRONZE",
+      "MAT_PULSE_RX",
+      "MAT_ASTRO_BRASS",
+      "MAT_WOOD_DARK",
+      "MAT_AWNING_TEAL",
+      "MAT_AWNING_OCHRE",
+      "MAT_AWNING_RUST",
+      "MAT_WOOD_TRIM",
+      "MAT_BRONZE_RICH",
+      "MAT_BRONZE_GEAR",
+      "MAT_ROOF_SHINGLE",
+      "MAT_BRONZE_DARK",
+      "MAT_ROAD_FOREST",
+      "MAT_MOSS_OLIVE",
+      "MAT_MANA_WATER",
+      "MAT_SHRUB_TEAL",
+      "MAT_STONE_PLINTH",
+      "MAT_PLASTER_POOR",
+      "MAT_WINDOW_WARM",
+      "MAT_ROOF_MOSS",
+      "MAT_LIMESTONE_RICH",
+      "MAT_ROOF_SLATE",
+      "MAT_FENCE_IRON",
+      "MAT_IRON_DARK",
+      "MAT_BRONZE_PATINA",
+      "MAT_DIRT_SKIRT"
+    ],
+    "bounds": {
+      "x_min": -43.52,
+      "x_max": 43.52,
+      "y_min": -43.52,
+      "y_max": 43.52,
+      "z_min": -1.2,
+      "z_max": 24.225,
+      "size_x": 87.04,
+      "size_y": 87.04,
+      "size_z": 25.425
+    },
+    "audit_pass": true
+  },
+  "combined_mesh_totals": {
+    "total_nodes": 4,
+    "kinetic_node_count": 3,
+    "total_verts": 65408,
+    "total_faces": 58830,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465
+  },
+  "normal_qa": {
+    "base": {
+      "shells": 3144,
+      "flipped_fixed": 0,
+      "bad_top_faces": 0
+    },
+    "modular_nodes_bad_top_faces": 0,
+    "pass": true
+  },
+  "modular_nodes": {
+    "VANE_Spire": {
+      "verts": 438,
+      "faces": 352,
+      "max_valence": 4,
+      "worst_edge_ratio": 2.5,
+      "normal_qa": {
+        "shells": 43,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Orrery_Outer": {
+      "verts": 480,
+      "faces": 360,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.094,
+      "normal_qa": {
+        "shells": 60,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Orrery_Inner": {
+      "verts": 336,
+      "faces": 252,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.395,
+      "normal_qa": {
+        "shells": 42,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    }
+  },
+  "bounds_check": {
+    "max_abs_xy": 43.52,
+    "limit_m": 43.52,
+    "overhang_verts": 0,
+    "pass": true
+  },
+  "materials_contract": {
+    "MAT_PULSE_RX_glb_faces": 768,
+    "MAT_PULSE_CORE_glb_faces": 32,
+    "MAT_PULSE_TX_glb_faces": 32,
+    "MAT_FLOWER_TEAM_glb_faces": 1368,
+    "MAT_LAMP_GLOW_glb_faces": 3056,
+    "pass": true
+  },
+  "sockets_contract": {
+    "schema": "4form_sockets_v2_kinetic",
+    "socket_nodes": [
+      "JNT_PULSE_IN_N",
+      "JNT_PULSE_IN_E",
+      "JNT_PULSE_IN_S",
+      "JNT_PULSE_IN_W",
+      "JNT_PULSE_CORE",
+      "JNT_PULSE_OUT"
+    ],
+    "fourier_tube_count": 4,
+    "kinetic_node_count": 3,
+    "steam_vent_count": 4,
+    "pigeon_roost_count": 5,
+    "crow_perch_count": 4,
+    "sockets_file": "city_06_guild_hall_sockets.json"
+  },
+  "dynamic_tree_count": 8,
+  "banner_anchor_count": 4,
+  "km_raided_props_total": 17,
+  "km_raided_props_counts": {
+    "km_striped_stall": 2,
+    "km_bread_stall": 1,
+    "km_butcher_stall": 1,
+    "km_armourer_canopy": 2,
+    "km_handcart": 2,
+    "km_supply_wagon": 1,
+    "km_crate_barrel_cluster": 2,
+    "km_street_well": 1,
+    "km_plank_table_bench": 2,
+    "km_weapon_rack_brazier": 1,
+    "km_terracotta_pots": 2
+  },
+  "prop_counts": {
+    "pocket_yard_slabs": 20,
+    "fences": 4,
+    "stoops": 20,
+    "benches_stools": 8,
+    "smoking_tables": 4,
+    "gate_watching_nooks": 0,
+    "flower_planters": 16,
+    "lampposts": 20,
+    "tree_planter_beds": 8,
+    "bollards_carts_props": 0
+  },
+  "glb_round_trip": {
+    "status": "PASS",
+    "imported_meshes": 4,
+    "imported_node_names": [
+      "GEAR_Orrery_Inner",
+      "GEAR_Orrery_Outer",
+      "VANE_Spire",
+      "city_06_guild_hall"
+    ],
+    "missing_expected_nodes": [],
+    "imported_verts": 142226,
+    "imported_faces": 117660,
+    "glb_bytes": 5308192
+  },
+  "notes": "v4 Steampunk Guild Hall (ONLY seat with weather_vane=True): spinning VANE_Spire, counter-rotating 20:14 rooftop orrery gears, courtyard boiler + 4 steam vents, 5 gable pigeon roosts, 4 crow perches, stationary TX ring.",
+  "gear_mesh_qa": {
+    "pulse_tx_on_kinetic_faces": 0,
+    "gear_pairs": [
+      {
+        "pair": "GEAR_Orrery_Outer <-> GEAR_Orrery_Inner",
+        "mode": "coaxial_counter_rotating",
+        "teeth": "20:14",
+        "rpm": "3.5:5.0",
+        "ratio_exact": true,
+        "opposite_axis": true,
+        "axial_sep_m": 1.1,
+        "pass": true
+      }
+    ],
+    "pass": true
+  }
+}

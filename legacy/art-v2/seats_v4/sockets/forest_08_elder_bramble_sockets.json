@@ -1,0 +1,121 @@
+{
+  "seat_id": "forest_08_elder_bramble",
+  "title": "The Great Willow",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_CORE_HEART": {
+      "pos": [
+        0.0,
+        -1.8,
+        4.85
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        0.0,
+        1.8,
+        29.05
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_ARCH_ENTRY": {
+      "pos": [
+        0.0,
+        -14.0,
+        4.24
+      ],
+      "role": "vaulted_entrance"
+    },
+    "JNT_BOOBY_CHARM": {
+      "pos": [
+        -5.4,
+        -16.8,
+        0.694
+      ],
+      "role": "hidden_charm"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_WILLOW_PLUME_SW",
+      "role": "weeping_plume",
+      "K": 4,
+      "pinStart": [
+        -9.8,
+        -10.0,
+        17.25
+      ],
+      "pinEnd": [
+        -11.4,
+        -12.0,
+        1.261
+      ],
+      "flange_radius_m": 0.48,
+      "arch_lift_m": 1.4,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_WILLOW_PLUME_SE",
+      "role": "weeping_plume",
+      "K": 4,
+      "pinStart": [
+        9.2,
+        -10.4,
+        17.25
+      ],
+      "pinEnd": [
+        10.8,
+        -12.4,
+        1.265
+      ],
+      "flange_radius_m": 0.48,
+      "arch_lift_m": 1.4,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_WILLOW_ROOT_W",
+      "role": "buttress_root",
+      "K": 4,
+      "pinStart": [
+        -3.223,
+        1.197,
+        4.23
+      ],
+      "pinEnd": [
+        -13.169,
+        2.918,
+        0.419
+      ],
+      "flange_radius_m": 0.48,
+      "arch_lift_m": 1.6,
+      "material": "MAT_FLANGE_BRONZE"
+    },
+    {
+      "id": "FT_WILLOW_ROOT_E",
+      "role": "buttress_root",
+      "K": 4,
+      "pinStart": [
+        3.081,
+        0.902,
+        4.23
+      ],
+      "pinEnd": [
+        11.396,
+        -1.341,
+        0.65
+      ],
+      "flange_radius_m": 0.48,
+      "arch_lift_m": 1.6,
+      "material": "MAT_FLANGE_BRONZE"
+    }
+  ]
+}

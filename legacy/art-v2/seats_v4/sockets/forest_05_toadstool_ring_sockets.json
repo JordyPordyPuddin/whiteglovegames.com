@@ -1,0 +1,162 @@
+{
+  "seat_id": "forest_05_toadstool_ring",
+  "title": "Bioluminescent Canopy-Fungi Hollow",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "pos": [
+        0.0,
+        35.5,
+        0.3
+      ],
+      "role": "pulse_in_n",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_E": {
+      "pos": [
+        35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_e",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_S": {
+      "pos": [
+        0.0,
+        -35.5,
+        0.3
+      ],
+      "role": "pulse_in_s",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_W": {
+      "pos": [
+        -35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_w",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_CORE": {
+      "pos": [
+        0.0,
+        0.0,
+        0.7
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_CORE_HEART": {
+      "pos": [
+        0.0,
+        0.0,
+        0.7
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        -3.1,
+        15.3,
+        18.902
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_CENTER_STONE": {
+      "pos": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "role": "center_stone"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_PARASOL_SW",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -16.5,
+        -11.5,
+        -0.714
+      ],
+      "end": [
+        -13.3,
+        -9.3,
+        14.586
+      ],
+      "radius_m": 0.24,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_PARASOL_N",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -4.5,
+        18.8,
+        -0.798
+      ],
+      "end": [
+        -3.1,
+        15.3,
+        15.902
+      ],
+      "radius_m": 0.24,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_PARASOL_E",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        18.2,
+        -6.5,
+        -0.799
+      ],
+      "end": [
+        14.8,
+        -4.9,
+        14.901
+      ],
+      "radius_m": 0.24,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_PARASOL_NW",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -17.8,
+        9.5,
+        -0.71
+      ],
+      "end": [
+        -14.8,
+        7.7,
+        12.39
+      ],
+      "radius_m": 0.24,
+      "material": "MAT_PULSE_CORE"
+    }
+  ]
+}

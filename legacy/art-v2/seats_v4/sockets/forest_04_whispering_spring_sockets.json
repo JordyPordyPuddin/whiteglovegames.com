@@ -1,0 +1,162 @@
+{
+  "seat_id": "forest_04_whispering_spring",
+  "title": "Singing Cliffside Cascade",
+  "realm": "forest",
+  "schema": "4Form.sockets.v1",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "pos": [
+        0.0,
+        35.5,
+        0.3
+      ],
+      "role": "pulse_in_n",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_E": {
+      "pos": [
+        35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_e",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_S": {
+      "pos": [
+        0.0,
+        -35.5,
+        0.3
+      ],
+      "role": "pulse_in_s",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_IN_W": {
+      "pos": [
+        -35.5,
+        0.0,
+        0.3
+      ],
+      "role": "pulse_in_w",
+      "material": "MAT_PULSE_RX"
+    },
+    "JNT_PULSE_CORE": {
+      "pos": [
+        -11.5,
+        5.2,
+        1.634
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_CORE_HEART": {
+      "pos": [
+        -11.5,
+        5.2,
+        1.634
+      ],
+      "role": "pulse_core",
+      "material": "MAT_PULSE_CORE"
+    },
+    "JNT_PULSE_OUT": {
+      "pos": [
+        -6.5,
+        14.5,
+        9.977
+      ],
+      "role": "pulse_emit",
+      "material": "MAT_PULSE_TX"
+    },
+    "JNT_PLUNGE_BASIN": {
+      "pos": [
+        -2.0,
+        -9.5,
+        -0.83
+      ],
+      "role": "plunge_basin"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FT_CASCADE_UPPER_W",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -7.8,
+        10.6,
+        5.776
+      ],
+      "end": [
+        -10.8,
+        7.2,
+        2.988
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_CASCADE_UPPER_E",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -3.2,
+        11.4,
+        4.121
+      ],
+      "end": [
+        3.6,
+        8.8,
+        3.241
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_CORE"
+    },
+    {
+      "id": "FT_CASCADE_MAIN_W",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        -10.2,
+        1.2,
+        0.505
+      ],
+      "end": [
+        -6.8,
+        -5.2,
+        -0.83
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_TX"
+    },
+    {
+      "id": "FT_CASCADE_MAIN_E",
+      "harmonics_K": 4,
+      "K": 4,
+      "pinStart": true,
+      "pinEnd": true,
+      "start": [
+        4.8,
+        3.8,
+        0.838
+      ],
+      "end": [
+        2.6,
+        -4.6,
+        -0.83
+      ],
+      "radius_m": 0.22,
+      "material": "MAT_PULSE_TX"
+    }
+  ]
+}

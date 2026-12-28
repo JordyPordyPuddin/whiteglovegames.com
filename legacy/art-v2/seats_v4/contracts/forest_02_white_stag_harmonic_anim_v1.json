@@ -1,0 +1,940 @@
+{
+  "schema": "wg.auroraveil.white_stag_harmonic_anim.v1",
+  "schema_note": "Proposed authoring schema for Declan's 4Form harmonic rigging. Maps onto the harmonic_rig_chain block of forest_02_white_stags_meadow_sockets.json (schema 4Form.sockets.v1) and onto the 4Form temporal-Fourier channel form dc + vs1*sin(phi) + vc1*cos(phi) + vs2*sin(2phi) + vc2*cos(2phi) used by walk_clip.bin (WCLK). Not yet wired.",
+  "seat_id": "forest_02_white_stags_meadow",
+  "title": "White Stag's Enchanted Meadow",
+  "author": "Mr. Delightful",
+  "date": "2026-12-25",
+  "status": "spec + verified key poses; not wired; Balooner source .blend/.glb/_sockets.json untouched",
+  "source_assets": {
+    "blend": "forest_02_white_stags_meadow.blend",
+    "glb": "forest_02_white_stags_meadow.glb",
+    "sockets": "forest_02_white_stags_meadow_sockets.json",
+    "sha256_at_authoring": {
+      "blend": "e3e4cbe103133c240b93fb16f4138b5bb577b0ca097466bf5a7cc4a9cf2f72d0",
+      "glb": "ec16efa4b3c3f994f1d775555cbeaea519b8d2bde0a5bfbc7185eacebe0df92e",
+      "sockets": "de67a5d901b56e3e322ba946d6309cffe003dba61febc834ed12f81b38d968f7"
+    }
+  },
+  "units": {
+    "angle": "degrees",
+    "phase": "radians",
+    "time_continuous": "seconds",
+    "pulse_time": "ms relative to hitAt",
+    "length": "Blender units (BU), 1 BU = 1 m",
+    "authoring_fps": 24
+  },
+  "frames": {
+    "authoring_space": "Blender world, Z-up. All 9 STAG_* objects have identity rotation, so object-local axes equal world axes.",
+    "gltf_space": "GLB is Y-up: gltf(x,y,z) = blender(x, z, -y). GLB nodes are flat (no parent links); the hierarchy below comes from _sockets.json harmonic_rig_chain and must be rebuilt at runtime.",
+    "stag_yaw_deg": -35.0,
+    "stag_forward_world": [
+      0.819152,
+      -0.573576,
+      0.0
+    ],
+    "stag_left_world": [
+      0.573576,
+      0.819152,
+      0.0
+    ],
+    "stag_up_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "dof_conventions": {
+      "pitch": {
+        "axis_world": [
+          0.573576,
+          0.819152,
+          0.0
+        ],
+        "axis_name": "stag left lateral axis",
+        "positive": "nose DOWN toward the grass (verified: STAG_Neck pitch +10 deg lowers muzzle z 1.550 -> 1.041; pitch -10 raises it to 2.149)",
+        "negative": "nose UP"
+      },
+      "yaw": {
+        "axis_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "positive": "toward the stag's LEFT (verified: +15 deg moves muzzle to stag-local ly +0.826)"
+      },
+      "roll": {
+        "axis_world": [
+          0.819152,
+          -0.573576,
+          0.0
+        ],
+        "positive": "raises the stag's LEFT ear / left antler side (verified on head)"
+      },
+      "translate_z": {
+        "axis_world": [
+          0,
+          0,
+          1
+        ],
+        "unit": "BU",
+        "positive": "up"
+      },
+      "translate_fwd": {
+        "axis_world": [
+          0.819152,
+          -0.573576,
+          0.0
+        ],
+        "unit": "BU",
+        "positive": "toward the muzzle"
+      },
+      "composition": "local rotation = R_left(pitch) * R_up(yaw) * R_fwd(roll), about the node's own pivot; world = parent_world * local. Translation d is applied in world axes before the parent transform (parent torso rotation is authored as 0, so no re-orientation)."
+    }
+  },
+  "harmonic_chain": {
+    "source": "forest_02_white_stags_meadow_sockets.json#harmonic_rig_chain",
+    "nodes": [
+      {
+        "part": "STAG_Torso",
+        "object_name": "STAG_Torso",
+        "parent": null,
+        "pivot_blender_z_up": [
+          1.5,
+          -0.5,
+          4.65
+        ],
+        "pivot_gltf_y_up": [
+          1.5,
+          4.65,
+          0.5
+        ],
+        "role": "breathing",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Neck",
+        "object_name": "STAG_Neck",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          2.852,
+          -1.446,
+          4.5
+        ],
+        "pivot_gltf_y_up": [
+          2.852,
+          4.5,
+          1.446
+        ],
+        "role": "grazing_head_dip",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Head",
+        "object_name": "STAG_Head",
+        "parent": "STAG_Neck",
+        "pivot_blender_z_up": [
+          4.572,
+          -2.651,
+          2.83
+        ],
+        "pivot_gltf_y_up": [
+          4.572,
+          2.83,
+          2.651
+        ],
+        "role": "grazing_head_dip",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Antlers",
+        "object_name": "STAG_Antlers",
+        "parent": "STAG_Head",
+        "pivot_blender_z_up": [
+          4.596,
+          -2.668,
+          3.2
+        ],
+        "pivot_gltf_y_up": [
+          4.596,
+          3.2,
+          2.668
+        ],
+        "role": "ear_antler_sway",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Leg_FL",
+        "object_name": "STAG_Leg_FL",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          3.055,
+          -0.807,
+          4.1
+        ],
+        "pivot_gltf_y_up": [
+          3.055,
+          4.1,
+          0.807
+        ],
+        "role": "stance",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Leg_FR",
+        "object_name": "STAG_Leg_FR",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          2.263,
+          -1.816,
+          4.1
+        ],
+        "pivot_gltf_y_up": [
+          2.263,
+          4.1,
+          1.816
+        ],
+        "role": "stance",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Leg_BL",
+        "object_name": "STAG_Leg_BL",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          0.158,
+          1.245,
+          4.1
+        ],
+        "pivot_gltf_y_up": [
+          0.158,
+          4.1,
+          -1.245
+        ],
+        "role": "stance",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Leg_BR",
+        "object_name": "STAG_Leg_BR",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          -0.599,
+          0.164,
+          4.1
+        ],
+        "pivot_gltf_y_up": [
+          -0.599,
+          4.1,
+          -0.164
+        ],
+        "role": "stance",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      },
+      {
+        "part": "STAG_Tail",
+        "object_name": "STAG_Tail",
+        "parent": "STAG_Torso",
+        "pivot_blender_z_up": [
+          -1.326,
+          1.479,
+          4.8
+        ],
+        "pivot_gltf_y_up": [
+          -1.326,
+          4.8,
+          -1.479
+        ],
+        "role": "tail_flick",
+        "rest_rotation": "identity (object rotation 0,0,0; local axes == world axes)"
+      }
+    ],
+    "evaluation_order": [
+      "STAG_Torso",
+      "STAG_Neck",
+      "STAG_Head",
+      "STAG_Antlers",
+      "STAG_Leg_FL",
+      "STAG_Leg_FR",
+      "STAG_Leg_BL",
+      "STAG_Leg_BR",
+      "STAG_Tail"
+    ]
+  },
+  "harmonic_math": {
+    "formula": "theta(t) = base + sum_k A_k * sin(2*pi*f_k*(t - lag_s) + phi_k)",
+    "fourform_channel_equivalence": "For a term with f_k = m*f0 (integer multiple of a loop fundamental) : vs_m += A_k*cos(phi_k - 2*pi*f_k*lag_s), vc_m += A_k*sin(phi_k - 2*pi*f_k*lag_s), dc += base. The existing WCLK channel holds only m = 1, 2 of ONE shared phi, so incommensurate idle frequencies need either independent per-term oscillators (recommended) or a long common period.",
+    "phase_coupling": "child term uses the parent term's phase minus 2*pi*f_k*lag_s, so the neck leads the head and the head leads the antlers",
+    "time_base": "t = seconds since idle start; pulse envelopes use ms relative to hitAt"
+  },
+  "safety_clamps": {
+    "STAG_Torso": {
+      "pitch": [
+        -1.0,
+        1.0
+      ],
+      "yaw": [
+        -1.0,
+        1.0
+      ],
+      "roll": [
+        -1.0,
+        1.0
+      ],
+      "translate_z": [
+        -0.02,
+        0.06
+      ]
+    },
+    "STAG_Neck": {
+      "pitch": [
+        -40.0,
+        3.0
+      ],
+      "yaw": [
+        -20.0,
+        20.0
+      ],
+      "roll": [
+        -4.0,
+        4.0
+      ]
+    },
+    "STAG_Head": {
+      "pitch": [
+        -34.0,
+        2.0
+      ],
+      "yaw": [
+        -18.0,
+        18.0
+      ],
+      "roll": [
+        -6.0,
+        6.0
+      ]
+    },
+    "STAG_Antlers": {
+      "pitch": [
+        -10.0,
+        6.0
+      ],
+      "yaw": [
+        -6.0,
+        6.0
+      ],
+      "roll": [
+        -5.0,
+        5.0
+      ]
+    },
+    "STAG_Leg_FL": {
+      "pitch": [
+        -2.0,
+        2.0
+      ]
+    },
+    "STAG_Leg_FR": {
+      "pitch": [
+        -2.0,
+        2.0
+      ]
+    },
+    "STAG_Leg_BL": {
+      "pitch": [
+        -1.5,
+        1.5
+      ]
+    },
+    "STAG_Leg_BR": {
+      "pitch": [
+        -1.5,
+        1.5
+      ]
+    },
+    "STAG_Tail": {
+      "pitch": [
+        -20.0,
+        24.0
+      ],
+      "yaw": [
+        -28.0,
+        28.0
+      ],
+      "roll": [
+        -10.0,
+        10.0
+      ]
+    },
+    "clamp_notes": {
+      "neck_pitch_down_max_3": "STAG_Neck pitch +5 deg puts the muzzle at z 1.283, +6 deg at 1.233 (below the meadow ground plane z 1.250). +3.0 keeps muzzle z >= 1.36.",
+      "torso_pitch": "torso pitch is authored 0; any torso pitch swings the rigidly parented legs and unplants hooves unless counter-solved."
+    }
+  },
+  "behaviors": {
+    "breathing_torso": {
+      "id": "breathing_torso",
+      "kind": "continuous_idle",
+      "layer": "additive_always_on",
+      "description": "Calm chest rise: torso bobs up on world +Z at 0.30 Hz with a slow 0.113 Hz depth drift. No torso pitch. Each leg gets the opposite world-Z offset so the hooves stay planted.",
+      "tracks": [
+        {
+          "node": "STAG_Torso",
+          "dof": "translate_z",
+          "base": 0.012,
+          "harmonics": [
+            {
+              "amp": 0.018,
+              "freq_hz": 0.3,
+              "phase_rad": 0.0
+            },
+            {
+              "amp": 0.004,
+              "freq_hz": 0.113,
+              "phase_rad": 1.1
+            }
+          ],
+          "lag_s": 0.0
+        },
+        {
+          "node": "STAG_Neck",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 0.35,
+              "freq_hz": 0.3,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.1,
+          "note": "neck rides the breath slightly, lagging the torso by 0.10 s"
+        }
+      ],
+      "leg_compensation": {
+        "rule": "for each leg in [STAG_Leg_FL, STAG_Leg_FR, STAG_Leg_BL, STAG_Leg_BR]: leg.translate_z -= STAG_Torso.translate_z (world Z), leg pitch stays 0",
+        "legs": [
+          "STAG_Leg_FL",
+          "STAG_Leg_FR",
+          "STAG_Leg_BL",
+          "STAG_Leg_BR"
+        ],
+        "verified": "pure world-Z torso bob is cancelled exactly by the opposite leg offset (foot drift 0.0000 BU)"
+      }
+    },
+    "grazing_dip_nibble": {
+      "id": "grazing_dip_nibble",
+      "kind": "continuous_idle",
+      "layer": "primary_grazing_state",
+      "description": "The authored rest pose is already the grazing pose (muzzle resting in the gold wildflower clump). A slow 0.19 Hz dip presses the muzzle a little deeper into the flowers, and a 1.9 Hz nibble rides on top. The head follows the neck 0.12 s later. Front-left leg braces forward slightly in counter-phase with the dip.",
+      "rest_pose_is_grazing": true,
+      "tracks": [
+        {
+          "node": "STAG_Neck",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 1.6,
+              "freq_hz": 0.19,
+              "phase_rad": 1.5707963
+            },
+            {
+              "amp": 0.7,
+              "freq_hz": 1.9,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 0.9,
+              "freq_hz": 0.19,
+              "phase_rad": 1.5707963
+            },
+            {
+              "amp": 0.8,
+              "freq_hz": 1.9,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.12
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 1.2,
+              "freq_hz": 1.9,
+              "phase_rad": 1.5707963
+            },
+            {
+              "amp": 0.6,
+              "freq_hz": 0.071,
+              "phase_rad": 0.4
+            }
+          ],
+          "lag_s": 0.12,
+          "note": "micro side-to-side chew"
+        },
+        {
+          "node": "STAG_Leg_FL",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 0.8,
+              "freq_hz": 0.19,
+              "phase_rad": -1.5707963
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "negative pitch swings the FL leg forward; paired with foot_pin so the hoof itself stays planted",
+          "foot_pin": {
+            "translate_fwd_per_deg": 0.05,
+            "translate_z_per_deg": 0.015,
+            "note": "leg.translate_fwd += 0.05*pitch_deg; leg.translate_z += 0.015*pitch_deg. Verified: at pitch -0.8 deg with fwd -0.040 / z -0.012 the hoof centre moves 0.0013 BU and 6 leg verts stay inside the torso (same as rest)."
+          }
+        }
+      ]
+    },
+    "antler_sway_follow": {
+      "id": "antler_sway_follow",
+      "kind": "continuous_idle",
+      "layer": "secondary_follow_through",
+      "description": "Antler crown and ears follow the head with delay: antler pitch copies the head pitch trend lagging 0.22 s, plus a soft 0.37 Hz sway; head micro-roll at 0.23 Hz.",
+      "tracks": [
+        {
+          "node": "STAG_Antlers",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 1.4,
+              "freq_hz": 0.19,
+              "phase_rad": 1.5707963
+            },
+            {
+              "amp": 0.6,
+              "freq_hz": 1.9,
+              "phase_rad": 0.0
+            },
+            {
+              "amp": 0.8,
+              "freq_hz": 0.37,
+              "phase_rad": 2.2
+            }
+          ],
+          "lag_s": 0.22
+        },
+        {
+          "node": "STAG_Antlers",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 0.9,
+              "freq_hz": 0.23,
+              "phase_rad": 0.7
+            }
+          ],
+          "lag_s": 0.26
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 0.7,
+              "freq_hz": 0.23,
+              "phase_rad": 0.7
+            }
+          ],
+          "lag_s": 0.18
+        }
+      ],
+      "ears_note": "Ears are part of the STAG_Head mesh (no separate ear nodes), so ear motion is the head micro-roll/yaw plus the antler follow-through."
+    },
+    "alert_lookup_tail_flick": {
+      "id": "alert_lookup_tail_flick",
+      "kind": "aperiodic_accent",
+      "layer": "overrides_grazing_while_active",
+      "trigger": {
+        "event": "seat:idle_accent",
+        "accent": "stag_alert_lookup",
+        "schedule": "idle only; next accent 9-15 s after the previous one ends (deterministic hash of seatUid + accent index), never during a pulse beat"
+      },
+      "timing_s": {
+        "lift_end": 0.55,
+        "scan_start": 0.55,
+        "scan_end": 1.95,
+        "hold_end": 1.95,
+        "flick_start": 0.7,
+        "total": 2.9
+      },
+      "envelope": "lift = S(tau/0.55) until 0.55 s, 1 until 1.95 s, then 1 - S((tau-1.95)/0.95); S(x)=x^2(3-2x)",
+      "lift_targets": [
+        {
+          "node": "STAG_Neck",
+          "dof": "pitch",
+          "value": -28.0
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "pitch",
+          "value": -26.0
+        },
+        {
+          "node": "STAG_Antlers",
+          "dof": "pitch",
+          "value": -3.0
+        }
+      ],
+      "scan_targets": [
+        {
+          "node": "STAG_Neck",
+          "dof": "yaw",
+          "value": 6.0
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "yaw",
+          "value": 10.0
+        },
+        {
+          "node": "STAG_Antlers",
+          "dof": "yaw",
+          "value": 2.0
+        }
+      ],
+      "scan_shape": "sin(2*pi*(tau-0.55)/1.40) windowed by S at both ends: looks left (+), then right (-)",
+      "flick_targets": [
+        {
+          "node": "STAG_Tail",
+          "dof": "yaw",
+          "value": 22.0
+        }
+      ],
+      "tail_flick": {
+        "freq_hz": 4.0,
+        "damping_per_s": 3.2,
+        "attack_s": 0.04,
+        "shape": "sin(2*pi*4.0*tt) * exp(-3.2*tt) * min(1, tt/0.04)"
+      },
+      "blend": {
+        "grazing_weight_during_accent": "1 - lift",
+        "note": "nibble and dip fade out as the head lifts and fade back in as it dips"
+      }
+    },
+    "pulse_reaction_lift": {
+      "id": "pulse_reaction_lift",
+      "kind": "reactive_pulse",
+      "layer": "overrides_idle_during_beat",
+      "clock": "ms relative to hitAt (Stage 3 burst at the Seat); returnAt = hitAt + 220 ms (linkPairGapMs)",
+      "states_ms": {
+        "anticipate": [
+          -200,
+          0
+        ],
+        "pulse_receive": [
+          0,
+          83
+        ],
+        "pulse_charge": [
+          83,
+          220
+        ],
+        "pulse_emit": [
+          220,
+          470
+        ],
+        "settle": [
+          470,
+          1070
+        ]
+      },
+      "receive_level": 0.55,
+      "lift_envelope": "anticipate: 0.35*S((t+200)/200); receive: 0.35 -> 0.55 via S(t/83); charge: 0.55 -> 1 via S((t-83)/137); emit: 1; settle: 1 - S((t-470)/600)",
+      "lift_targets": [
+        {
+          "node": "STAG_Neck",
+          "dof": "pitch",
+          "value": -34.0
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "pitch",
+          "value": -22.0
+        },
+        {
+          "node": "STAG_Antlers",
+          "dof": "pitch",
+          "value": -4.0
+        }
+      ],
+      "emit_accent_envelope": "0 at 220 ms (charge peak), rises to 1 at 290 ms via S((t-220)/70), holds to 330 ms, decays to 0 at 470 ms via 1 - S((t-330)/140)",
+      "emit_targets": [
+        {
+          "node": "STAG_Neck",
+          "dof": "pitch",
+          "value": -4.0,
+          "note": "neck lifts a further 4 deg on release"
+        },
+        {
+          "node": "STAG_Head",
+          "dof": "pitch",
+          "value": 4.0,
+          "note": "head nods 4 deg forward relative to the neck so the antler crown, which sweeps forward in the rest mesh, stands up; verified antler top rises 8.124 -> 8.433 BU"
+        },
+        {
+          "node": "STAG_Antlers",
+          "dof": "pitch",
+          "value": 4.0,
+          "note": "returns the antlers from the -4 deg charge set to 0 so the crown stands tallest at release"
+        }
+      ],
+      "bristle_targets": [
+        {
+          "node": "STAG_Tail",
+          "dof": "pitch",
+          "value": 14.0,
+          "note": "positive tail pitch lifts the tail (bristle)"
+        }
+      ],
+      "tail_bristle": {
+        "freq_hz": 3.8,
+        "damping_per_s": 4.0
+      },
+      "emit_alignment": {
+        "emitter_socket": "JNT_PULSE_OUT",
+        "emitter_socket_pos_blender": [
+          5.801,
+          -3.511,
+          6.4
+        ],
+        "emitter_material": "MAT_PULSE_TX (antlers)",
+        "voxel_ripple": "fire the full-render 4Form voxel ripple (u_ripples) at 220 ms from the posed JNT_PULSE_OUT; the socket rides STAG_Antlers, so use its posed position",
+        "hoof_stamp": "committee note lists 'hoof-stamp radial spore-pulse'; NOT authored as a hoof lift because lifting a hoof breaks ground contact. Optional: a 1.0 deg FL/FR pitch press is within clamps if Bachari wants a visible stamp."
+      },
+      "receivers": {
+        "JNT_PULSE_IN_N": [
+          0.0,
+          35.5,
+          0.3
+        ],
+        "JNT_PULSE_IN_E": [
+          35.5,
+          0.0,
+          0.3
+        ],
+        "JNT_PULSE_IN_S": [
+          0.0,
+          -35.5,
+          0.3
+        ],
+        "JNT_PULSE_IN_W": [
+          -35.5,
+          0.0,
+          0.3
+        ]
+      },
+      "core": [
+        -10.8,
+        3.8,
+        1.236
+      ],
+      "inactive_amplitude": 0.6,
+      "reduced_motion": "motion x0, glow only (per seat pulse spec)"
+    }
+  },
+  "state_machine": {
+    "states": [
+      "idle_graze",
+      "idle_accent",
+      "pulse_receive",
+      "pulse_charge",
+      "pulse_emit",
+      "settle"
+    ],
+    "transitions": [
+      {
+        "from": "idle_graze",
+        "to": "idle_accent",
+        "when": "accent schedule / seat:idle_accent",
+        "blend_ms": 0,
+        "note": "accent envelope starts at 0 so no blend needed"
+      },
+      {
+        "from": "idle_accent",
+        "to": "idle_graze",
+        "when": "tau >= 2.90 s",
+        "blend_ms": 0
+      },
+      {
+        "from": [
+          "idle_graze",
+          "idle_accent"
+        ],
+        "to": "pulse_receive",
+        "when": "hitAt (or anticipation starts at hitAt-200)",
+        "blend_ms": 120,
+        "note": "crossfade current pose into the pulse curve over 120 ms; an accent in progress is abandoned"
+      },
+      {
+        "from": "pulse_receive",
+        "to": "pulse_charge",
+        "when": "hitAt + 83 ms",
+        "blend_ms": 0
+      },
+      {
+        "from": "pulse_charge",
+        "to": "pulse_emit",
+        "when": "returnAt = hitAt + 220 ms",
+        "blend_ms": 0
+      },
+      {
+        "from": "pulse_emit",
+        "to": "settle",
+        "when": "hitAt + 470 ms",
+        "blend_ms": 0
+      },
+      {
+        "from": "settle",
+        "to": "idle_graze",
+        "when": "hitAt + 1070 ms",
+        "blend_ms": 0
+      },
+      {
+        "from": "settle",
+        "to": "pulse_receive",
+        "when": "new hit during settle",
+        "blend_ms": 60
+      }
+    ],
+    "crown_arrival": "receive+charge compressed to 125 ms, local emit flourish, no road pulse (seat pulse spec)"
+  },
+  "events_for_peter": [
+    {
+      "name": "seat:pulse_received",
+      "at": "hitAt"
+    },
+    {
+      "name": "seat:charge_peak",
+      "at": "returnAt = hitAt + 220 ms"
+    },
+    {
+      "name": "seat:pulse_emitted",
+      "at": "returnAt, after seat:charge_peak"
+    },
+    {
+      "name": "seat:idle_accent",
+      "at": "start of alert_lookup_tail_flick",
+      "detail_accent": "stag_alert_lookup"
+    }
+  ],
+  "audio": "none authored; Peter owns mapping",
+  "qa_key_poses": [
+    {
+      "id": "neutral_rest",
+      "label": "Neutral Rest",
+      "source": "authored rest (already grazing)",
+      "pose": {}
+    },
+    {
+      "id": "grazing_dip",
+      "label": "Grazing Dip (Muzzle at Grass)",
+      "source": "grazing_dip_nibble at slow-dip bottom",
+      "pose": {
+        "STAG_Neck": {
+          "pitch": 2.0
+        },
+        "STAG_Head": {
+          "pitch": 1.0
+        },
+        "STAG_Leg_FL": {
+          "pitch": -0.8,
+          "translate_fwd": -0.04,
+          "translate_z": -0.012
+        }
+      }
+    },
+    {
+      "id": "nibble_apex",
+      "label": "Nibble Apex",
+      "source": "grazing_dip_nibble at nibble top",
+      "pose": {
+        "STAG_Neck": {
+          "pitch": -2.6
+        },
+        "STAG_Head": {
+          "pitch": -2.2,
+          "yaw": 1.2
+        }
+      }
+    },
+    {
+      "id": "alert_lookup_tail_flick",
+      "label": "Alert Look-Up + Tail Flick",
+      "source": "alert hold, scan to stag left, tail flick peak",
+      "pose": {
+        "STAG_Neck": {
+          "pitch": -28.0,
+          "yaw": 6.0
+        },
+        "STAG_Head": {
+          "pitch": -26.0,
+          "yaw": 10.0
+        },
+        "STAG_Antlers": {
+          "pitch": -3.0,
+          "yaw": 2.0
+        },
+        "STAG_Tail": {
+          "yaw": 22.0
+        }
+      }
+    },
+    {
+      "id": "pulse_charge_peak",
+      "label": "Pulse Charge Peak",
+      "source": "pulse_reaction_lift at 220 ms, lift = 1",
+      "pose": {
+        "STAG_Neck": {
+          "pitch": -34.0
+        },
+        "STAG_Head": {
+          "pitch": -22.0
+        },
+        "STAG_Antlers": {
+          "pitch": -4.0
+        }
+      }
+    },
+    {
+      "id": "pulse_emit_crown_lift",
+      "label": "Pulse Emit Crown Lift",
+      "source": "pulse_reaction_lift at 300 ms, lift = 1 and emit accent = 1",
+      "pose": {
+        "STAG_Neck": {
+          "pitch": -38.0
+        },
+        "STAG_Head": {
+          "pitch": -18.0
+        },
+        "STAG_Antlers": {
+          "pitch": 0.0
+        },
+        "STAG_Tail": {
+          "pitch": 14.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "seat_id": "city_07_watchtower",
+  "schema": "4form_sockets_v2_kinetic",
+  "coord_space": "tile_local_meters_z_up",
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        16.2,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "north citadel approach grate"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        16.2,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "east citadel approach grate"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -16.2,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "south citadel approach grate"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -16.2,
+        0.0,
+        0.28
+      ],
+      "role": "pulse_receive",
+      "structure": "west citadel approach grate"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        25.2
+      ],
+      "role": "pulse_core",
+      "structure": "watchtower inner Fresnel beacon core"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        0.0,
+        0.0,
+        30.8
+      ],
+      "role": "pulse_emit",
+      "structure": "stationary watchtower spire crystal emitter"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "fourier_tubes": [
+    {
+      "id": "FOURIER_TOWER_PULLEY_1",
+      "role": "counterweight_cable_conduit",
+      "anchor_start": [
+        -6.0,
+        -6.0,
+        5.8
+      ],
+      "anchor_end": [
+        -5.1,
+        -5.1,
+        19.0
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.45,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_IRON_GANTRY"
+    },
+    {
+      "id": "FOURIER_TOWER_PULLEY_2",
+      "role": "counterweight_cable_conduit",
+      "anchor_start": [
+        6.0,
+        -6.0,
+        5.8
+      ],
+      "anchor_end": [
+        5.1,
+        -5.1,
+        19.0
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.45,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_IRON_GANTRY"
+    },
+    {
+      "id": "FOURIER_TOWER_PULLEY_3",
+      "role": "counterweight_cable_conduit",
+      "anchor_start": [
+        6.0,
+        6.0,
+        5.8
+      ],
+      "anchor_end": [
+        5.1,
+        5.1,
+        19.0
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.45,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_IRON_GANTRY"
+    },
+    {
+      "id": "FOURIER_TOWER_PULLEY_4",
+      "role": "counterweight_cable_conduit",
+      "anchor_start": [
+        -6.0,
+        6.0,
+        5.8
+      ],
+      "anchor_end": [
+        -5.1,
+        5.1,
+        19.0
+      ],
+      "harmonics_K": 4,
+      "rest_sag_m": 0.45,
+      "wind_amp_m": 0.18,
+      "radius_m": 0.14,
+      "material": "MAT_IRON_GANTRY"
+    }
+  ],
+  "kinetic_nodes": [
+    {
+      "id": "TURRET_Lantern",
+      "kind": "turret",
+      "node_name": "TURRET_Lantern",
+      "pivot": [
+        0.0,
+        0.0,
+        23.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 2.5,
+      "teeth_or_stroke_m": 16,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Turret_Ring",
+      "kind": "gear",
+      "node_name": "GEAR_Turret_Ring",
+      "pivot": [
+        -1.65,
+        -7.85,
+        14.4
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 4.0,
+      "teeth_or_stroke_m": 20,
+      "phase_offset": 0.0
+    },
+    {
+      "id": "GEAR_Turret_Pinion",
+      "kind": "gear",
+      "node_name": "GEAR_Turret_Pinion",
+      "pivot": [
+        2.5734,
+        -7.85,
+        14.4
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "motion": "continuous",
+      "rpm_or_hz": 8.0,
+      "teeth_or_stroke_m": 10,
+      "phase_offset": 0.5
+    },
+    {
+      "id": "HOIST_Counterweight",
+      "kind": "hoist",
+      "node_name": "HOIST_Counterweight",
+      "pivot": [
+        8.6,
+        0.0,
+        11.2
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "motion": "shuttle",
+      "rpm_or_hz": 0.4,
+      "teeth_or_stroke_m": 4.5,
+      "phase_offset": 0.0
+    }
+  ],
+  "steam_vents": [
+    {
+      "id": "STEAM_VENT_WHISTLE_N",
+      "pos": [
+        0.0,
+        8.4,
+        24.87
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.36,
+      "pressure": 1.15,
+      "interval_s": 3.6,
+      "burst_s": 1.1,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_WHISTLE_S",
+      "pos": [
+        0.0,
+        -8.4,
+        24.87
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.36,
+      "pressure": 1.15,
+      "interval_s": 4.0,
+      "burst_s": 1.1,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_WHISTLE_E",
+      "pos": [
+        8.4,
+        0.0,
+        24.87
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.36,
+      "pressure": 1.05,
+      "interval_s": 4.4,
+      "burst_s": 1.1,
+      "fog_blend": true
+    },
+    {
+      "id": "STEAM_VENT_WHISTLE_W",
+      "pos": [
+        -8.4,
+        0.0,
+        24.87
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.36,
+      "pressure": 1.05,
+      "interval_s": 4.8,
+      "burst_s": 1.1,
+      "fog_blend": true
+    }
+  ],
+  "pigeon_roosts": [
+    {
+      "id": "PIGEON_ROOST_HOARD_N",
+      "pos": [
+        0.0,
+        9.2,
+        19.8
+      ],
+      "exit_dir": [
+        0.0,
+        1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_HOARD_S",
+      "pos": [
+        0.0,
+        -9.2,
+        19.8
+      ],
+      "exit_dir": [
+        0.0,
+        -1.0,
+        0.25
+      ],
+      "count": 4,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_HOARD_E",
+      "pos": [
+        9.2,
+        0.0,
+        19.8
+      ],
+      "exit_dir": [
+        1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_HOARD_W",
+      "pos": [
+        -9.2,
+        0.0,
+        19.8
+      ],
+      "exit_dir": [
+        -1.0,
+        0.0,
+        0.25
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    },
+    {
+      "id": "PIGEON_ROOST_PULLEY",
+      "pos": [
+        8.2,
+        0.0,
+        17.0
+      ],
+      "exit_dir": [
+        1.0,
+        0.0,
+        0.2
+      ],
+      "count": 3,
+      "trigger": "idle_and_pulse"
+    }
+  ],
+  "crow_perches": [
+    {
+      "id": "CROW_PERCH_PARAPET_N",
+      "feature": "hoarding_parapet",
+      "pos": [
+        0.0,
+        8.8,
+        23.400000000000002
+      ],
+      "yaw_deg": 0,
+      "capacity": 3
+    },
+    {
+      "id": "CROW_PERCH_BUTTRESS_NW",
+      "feature": "nw_stone_buttress",
+      "pos": [
+        -8.2,
+        8.2,
+        10.0
+      ],
+      "yaw_deg": 315,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_PULLEY_CAP",
+      "feature": "pulley_gantry_cap",
+      "pos": [
+        8.2,
+        0.0,
+        18.0
+      ],
+      "yaw_deg": 90,
+      "capacity": 2
+    },
+    {
+      "id": "CROW_PERCH_LAMP_SW",
+      "feature": "tower_lamppost",
+      "pos": [
+        -18.4,
+        -18.4,
+        5.2
+      ],
+      "yaw_deg": 225,
+      "capacity": 1
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "seat_id": "forest_01_mana_pool",
+  "title": "The Amethyst Mana Pool",
+  "realm": "forest",
+  "tile_size_m": 87.04,
+  "sockets": {
+    "JNT_PULSE_IN_N": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        16.8,
+        0.08
+      ],
+      "role": "pulse_receive",
+      "structure": "north bronze intake channel"
+    },
+    "JNT_PULSE_IN_E": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        16.8,
+        0.0,
+        0.08
+      ],
+      "role": "pulse_receive",
+      "structure": "east bronze intake channel"
+    },
+    "JNT_PULSE_IN_S": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        0.0,
+        -16.8,
+        0.08
+      ],
+      "role": "pulse_receive",
+      "structure": "south bronze intake channel"
+    },
+    "JNT_PULSE_IN_W": {
+      "parent": "SOCKET_PULSE_IN",
+      "pos": [
+        -16.8,
+        0.0,
+        0.08
+      ],
+      "role": "pulse_receive",
+      "structure": "west bronze intake channel"
+    },
+    "JNT_PULSE_CORE": {
+      "parent": "SOCKET_PULSE_CORE",
+      "pos": [
+        0.0,
+        0.0,
+        -0.35
+      ],
+      "role": "pulse_core",
+      "structure": "submerged glowing sanctuary basin & amethyst geode heart"
+    },
+    "JNT_PULSE_OUT": {
+      "parent": "SOCKET_PULSE_OUT",
+      "pos": [
+        4.765,
+        4.373,
+        8.256
+      ],
+      "role": "pulse_emit",
+      "structure": "primary true-quartz leaning purple amethyst crystal apex"
+    }
+  },
+  "emissive_mask_materials": {
+    "R_receiver": "MAT_PULSE_RX",
+    "G_core": "MAT_PULSE_CORE",
+    "B_emitter": "MAT_PULSE_TX"
+  },
+  "team_mask_materials": {
+    "standing_rune_stone_glyphs": "MAT_FLOWER_TEAM",
+    "refined_flagpole_pennant": "MAT_FLOWER_TEAM"
+  },
+  "fourier_tubes": [
+    {
+      "id": "tube_central_mana_spire",
+      "kind": "amethyst_mana_spire",
+      "pinStart": [
+        0.172,
+        0.24,
+        -0.561
+      ],
+      "pinEnd": [
+        4.53,
+        4.162,
+        7.806
+      ],
+      "radius_m": 0.64,
+      "k_modes": 4,
+      "idle_hz": 0.42,
+      "idle_amp_ratio": 0.2,
+      "flange_normals": {
+        "start": [
+          0.4265,
+          0.3839,
+          0.819
+        ],
+        "end": [
+          -0.4265,
+          -0.3839,
+          -0.819
+        ]
+      }
+    },
+    {
+      "id": "tube_root_conduit_n",
+      "kind": "root_conduit_draw",
+      "pinStart": [
+        0.0,
+        15.2,
+        0.35
+      ],
+      "pinEnd": [
+        0.0,
+        3.1,
+        -0.15
+      ],
+      "radius_m": 0.24,
+      "k_modes": 4,
+      "idle_hz": 0.32,
+      "idle_amp_ratio": 0.18,
+      "flange_normals": {
+        "start": [
+          -0.0,
+          -1.0,
+          0.25
+        ],
+        "end": [
+          0.0,
+          1.0,
+          0.15
+        ]
+      }
+    },
+    {
+      "id": "tube_root_conduit_e",
+      "kind": "root_conduit_draw",
+      "pinStart": [
+        15.2,
+        0.0,
+        0.35
+      ],
+      "pinEnd": [
+        3.1,
+        0.0,
+        -0.15
+      ],
+      "radius_m": 0.24,
+      "k_modes": 4,
+      "idle_hz": 0.32,
+      "idle_amp_ratio": 0.18,
+      "flange_normals": {
+        "start": [
+          -1.0,
+          -0.0,
+          0.25
+        ],
+        "end": [
+          1.0,
+          0.0,
+          0.15
+        ]
+      }
+    },
+    {
+      "id": "tube_root_conduit_w",
+      "kind": "root_conduit_draw",
+      "pinStart": [
+        -15.2,
+        0.0,
+        0.35
+      ],
+      "pinEnd": [
+        -3.1,
+        0.0,
+        -0.15
+      ],
+      "radius_m": 0.24,
+      "k_modes": 4,
+      "idle_hz": 0.32,
+      "idle_amp_ratio": 0.18,
+      "flange_normals": {
+        "start": [
+          1.0,
+          -0.0,
+          0.25
+        ],
+        "end": [
+          -1.0,
+          0.0,
+          0.15
+        ]
+      }
+    }
+  ]
+}

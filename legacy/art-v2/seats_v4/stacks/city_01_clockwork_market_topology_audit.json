@@ -1,0 +1,262 @@
+{
+  "seat_id": "city_01_clockwork_market",
+  "title": "The Living Clockwork Market",
+  "realm": "town",
+  "edges": "C-C-C-C",
+  "weather_vane": false,
+  "baked_static_trees": 0,
+  "spruce_trees": 0,
+  "overall_pass": true,
+  "status": "AUDIT_PASS",
+  "mesh": {
+    "name": "city_01_clockwork_market",
+    "verts": 65160,
+    "faces": 58862,
+    "quads": 58862,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465,
+    "materials": [
+      "MAT_YARD_BRICK",
+      "MAT_STONE_DARK",
+      "MAT_YARD_FLAGSTONE",
+      "MAT_YARD_COBBLE",
+      "MAT_ROAD_CITY",
+      "MAT_PLAZA_WARM",
+      "MAT_STONE_PLINTH",
+      "MAT_STONE_DRESSED",
+      "MAT_WALL_CITY",
+      "MAT_BRASS_BURNISHED",
+      "MAT_COPPER_STEAM",
+      "MAT_IRON_RIVETED",
+      "MAT_PULSE_CORE",
+      "MAT_BRASS_BRIGHT",
+      "MAT_PULSE_TX",
+      "MAT_CLOCK_DIAL",
+      "MAT_STEAM_NOZZLE",
+      "MAT_FLANGE_BRONZE",
+      "MAT_PULSE_RX",
+      "MAT_ASTRO_BRASS",
+      "MAT_WOOD_DARK",
+      "MAT_AWNING_TEAL",
+      "MAT_AWNING_OCHRE",
+      "MAT_AWNING_RUST",
+      "MAT_WOOD_TRIM",
+      "MAT_BRONZE_RICH",
+      "MAT_BRONZE_GEAR",
+      "MAT_ROOF_SHINGLE",
+      "MAT_CURB_STONE",
+      "MAT_BRONZE_DARK",
+      "MAT_ROAD_FOREST",
+      "MAT_MOSS_OLIVE",
+      "MAT_MANA_WATER",
+      "MAT_LAMP_GLOW",
+      "MAT_SHRUB_TEAL",
+      "MAT_FLOWER_TEAM",
+      "MAT_LIMESTONE_RICH",
+      "MAT_ROOF_SLATE",
+      "MAT_WINDOW_WARM",
+      "MAT_PLASTER_POOR",
+      "MAT_ROOF_MOSS",
+      "MAT_ROOF_COPPER",
+      "MAT_FENCE_IRON",
+      "MAT_IRON_DARK",
+      "MAT_BRONZE_PATINA",
+      "MAT_DIRT_SKIRT"
+    ],
+    "bounds": {
+      "x_min": -43.52,
+      "x_max": 43.52,
+      "y_min": -43.52,
+      "y_max": 43.52,
+      "z_min": -2.2013,
+      "z_max": 27.695,
+      "size_x": 87.04,
+      "size_y": 87.04,
+      "size_z": 29.8963
+    },
+    "audit_pass": true
+  },
+  "combined_mesh_totals": {
+    "total_nodes": 8,
+    "kinetic_node_count": 7,
+    "total_verts": 68604,
+    "total_faces": 61466,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465
+  },
+  "normal_qa": {
+    "base": {
+      "shells": 3149,
+      "flipped_fixed": 0,
+      "bad_top_faces": 0
+    },
+    "modular_nodes_bad_top_faces": 0,
+    "pass": true
+  },
+  "modular_nodes": {
+    "DOME_Clockwork_Shell": {
+      "verts": 498,
+      "faces": 392,
+      "max_valence": 6,
+      "worst_edge_ratio": 2.521,
+      "normal_qa": {
+        "shells": 53,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Dome_Outer": {
+      "verts": 480,
+      "faces": 360,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.394,
+      "normal_qa": {
+        "shells": 60,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Dome_Inner": {
+      "verts": 1024,
+      "faces": 768,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.359,
+      "normal_qa": {
+        "shells": 128,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Clockface_N": {
+      "verts": 432,
+      "faces": 324,
+      "max_valence": 3,
+      "worst_edge_ratio": 1.64,
+      "normal_qa": {
+        "shells": 54,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Clockface_S": {
+      "verts": 432,
+      "faces": 324,
+      "max_valence": 3,
+      "worst_edge_ratio": 1.64,
+      "normal_qa": {
+        "shells": 54,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "ESCAPEMENT_Wheel": {
+      "verts": 496,
+      "faces": 372,
+      "max_valence": 3,
+      "worst_edge_ratio": 1.686,
+      "normal_qa": {
+        "shells": 62,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "ESCAPEMENT_Anchor": {
+      "verts": 82,
+      "faces": 64,
+      "max_valence": 4,
+      "worst_edge_ratio": 2.5,
+      "normal_qa": {
+        "shells": 9,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    }
+  },
+  "bounds_check": {
+    "max_abs_xy": 43.52,
+    "limit_m": 43.52,
+    "overhang_verts": 0,
+    "pass": true
+  },
+  "materials_contract": {
+    "MAT_PULSE_RX_glb_faces": 896,
+    "MAT_PULSE_CORE_glb_faces": 48,
+    "MAT_PULSE_TX_glb_faces": 208,
+    "MAT_FLOWER_TEAM_glb_faces": 936,
+    "MAT_LAMP_GLOW_glb_faces": 2480,
+    "pass": true
+  },
+  "sockets_contract": {
+    "schema": "4Form.sockets.v2",
+    "socket_nodes": [
+      "JNT_PULSE_IN_N",
+      "JNT_PULSE_IN_E",
+      "JNT_PULSE_IN_S",
+      "JNT_PULSE_IN_W",
+      "JNT_PULSE_CORE",
+      "JNT_PULSE_OUT"
+    ],
+    "fourier_tube_count": 4,
+    "kinetic_node_count": 7,
+    "steam_vent_count": 4,
+    "pigeon_roost_count": 6,
+    "crow_perch_count": 4,
+    "sockets_file": "city_01_clockwork_market_sockets.json"
+  },
+  "dynamic_tree_count": 8,
+  "banner_anchor_count": 4,
+  "km_raided_props_total": 18,
+  "km_raided_props_counts": {
+    "km_striped_stall": 2,
+    "km_bread_stall": 1,
+    "km_butcher_stall": 1,
+    "km_armourer_canopy": 2,
+    "km_handcart": 2,
+    "km_supply_wagon": 1,
+    "km_crate_barrel_cluster": 2,
+    "km_street_well": 1,
+    "km_plank_table_bench": 2,
+    "km_weapon_rack_brazier": 1,
+    "km_terracotta_pots": 2,
+    "km_yoke_buckets": 1
+  },
+  "prop_counts": {
+    "pocket_yard_slabs": 20,
+    "fences": 4,
+    "stoops": 20,
+    "benches_stools": 8,
+    "smoking_tables": 4,
+    "gate_watching_nooks": 0,
+    "flower_planters": 16,
+    "lampposts": 20,
+    "tree_planter_beds": 8,
+    "bollards_carts_props": 0
+  },
+  "glb_round_trip": {
+    "status": "PASS",
+    "imported_meshes": 8,
+    "imported_node_names": [
+      "DOME_Clockwork_Shell",
+      "ESCAPEMENT_Anchor",
+      "ESCAPEMENT_Wheel",
+      "GEAR_Clockface_N",
+      "GEAR_Clockface_S",
+      "GEAR_Dome_Inner",
+      "GEAR_Dome_Outer",
+      "city_01_clockwork_market"
+    ],
+    "missing_expected_nodes": [],
+    "imported_verts": 150422,
+    "imported_faces": 122932,
+    "glb_bytes": 5600984
+  },
+  "notes": "v4 Steampunk Proof Seat 1: counter-rotating toothed brass gearwork (20T outer + 16T inner), N/S clockface gears, ticking escapement spire + wheel, 4 corner copper steam-vent valves, 6 arcade pigeon roosts, 4 crow perches, 0 weather vanes, 0 spruce."
+}

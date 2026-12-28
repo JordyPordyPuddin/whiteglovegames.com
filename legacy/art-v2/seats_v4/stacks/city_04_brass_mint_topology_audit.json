@@ -1,0 +1,246 @@
+{
+  "seat_id": "city_04_brass_mint",
+  "title": "The Sovereign Clockwork Brass Mint",
+  "realm": "town",
+  "edges": "C-C-C-C",
+  "weather_vane": false,
+  "baked_static_trees": 0,
+  "spruce_trees": 0,
+  "overall_pass": true,
+  "status": "AUDIT_PASS",
+  "mesh": {
+    "name": "city_04_brass_mint",
+    "verts": 62740,
+    "faces": 56960,
+    "quads": 56960,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465,
+    "materials": [
+      "MAT_YARD_BRICK",
+      "MAT_STONE_DARK",
+      "MAT_YARD_FLAGSTONE",
+      "MAT_YARD_COBBLE",
+      "MAT_ROAD_CITY",
+      "MAT_PLAZA_WARM",
+      "MAT_STONE_DRESSED",
+      "MAT_WALL_CITY",
+      "MAT_BRASS_BURNISHED",
+      "MAT_FORGE_EMBERS",
+      "MAT_IRON_RIVETED",
+      "MAT_IRON_GANTRY",
+      "MAT_ROOF_COPPER",
+      "MAT_BRASS_BRIGHT",
+      "MAT_PULSE_CORE",
+      "MAT_PULSE_TX",
+      "MAT_COPPER_STEAM",
+      "MAT_STEAM_NOZZLE",
+      "MAT_FLANGE_BRONZE",
+      "MAT_PULSE_RX",
+      "MAT_ASTRO_BRASS",
+      "MAT_WOOD_DARK",
+      "MAT_AWNING_TEAL",
+      "MAT_AWNING_OCHRE",
+      "MAT_AWNING_RUST",
+      "MAT_WOOD_TRIM",
+      "MAT_BRONZE_RICH",
+      "MAT_BRONZE_GEAR",
+      "MAT_ROOF_SHINGLE",
+      "MAT_CURB_STONE",
+      "MAT_BRONZE_DARK",
+      "MAT_ROAD_FOREST",
+      "MAT_MOSS_OLIVE",
+      "MAT_MANA_WATER",
+      "MAT_LAMP_GLOW",
+      "MAT_SHRUB_TEAL",
+      "MAT_FLOWER_TEAM",
+      "MAT_STONE_PLINTH",
+      "MAT_LIMESTONE_RICH",
+      "MAT_WINDOW_WARM",
+      "MAT_ROOF_SLATE",
+      "MAT_PLASTER_POOR",
+      "MAT_ROOF_MOSS",
+      "MAT_FENCE_IRON",
+      "MAT_IRON_DARK",
+      "MAT_BRONZE_PATINA",
+      "MAT_DIRT_SKIRT"
+    ],
+    "bounds": {
+      "x_min": -43.52,
+      "x_max": 43.52,
+      "y_min": -43.52,
+      "y_max": 43.52,
+      "z_min": -1.2,
+      "z_max": 23.2,
+      "size_x": 87.04,
+      "size_y": 87.04,
+      "size_z": 24.4
+    },
+    "audit_pass": true
+  },
+  "combined_mesh_totals": {
+    "total_nodes": 5,
+    "kinetic_node_count": 4,
+    "total_verts": 64336,
+    "total_faces": 58170,
+    "tris": 0,
+    "ngons": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "max_valence": 6,
+    "worst_edge_ratio": 3.465
+  },
+  "normal_qa": {
+    "base": {
+      "shells": 2890,
+      "flipped_fixed": 0,
+      "bad_top_faces": 0
+    },
+    "modular_nodes_bad_top_faces": 0,
+    "pass": true
+  },
+  "modular_nodes": {
+    "TURBINE_Flywheel": {
+      "verts": 592,
+      "faces": 444,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.023,
+      "normal_qa": {
+        "shells": 74,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "PISTON_Press": {
+      "verts": 108,
+      "faces": 94,
+      "max_valence": 4,
+      "worst_edge_ratio": 2.286,
+      "normal_qa": {
+        "shells": 7,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Mint_Drive": {
+      "verts": 496,
+      "faces": 372,
+      "max_valence": 3,
+      "worst_edge_ratio": 2.298,
+      "normal_qa": {
+        "shells": 62,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    },
+    "GEAR_Mint_Idler": {
+      "verts": 400,
+      "faces": 300,
+      "max_valence": 3,
+      "worst_edge_ratio": 1.628,
+      "normal_qa": {
+        "shells": 50,
+        "flipped_fixed": 0,
+        "bad_top_faces": 0
+      }
+    }
+  },
+  "bounds_check": {
+    "max_abs_xy": 43.52,
+    "limit_m": 43.52,
+    "overhang_verts": 0,
+    "pass": true
+  },
+  "materials_contract": {
+    "MAT_PULSE_RX_glb_faces": 768,
+    "MAT_PULSE_CORE_glb_faces": 48,
+    "MAT_PULSE_TX_glb_faces": 64,
+    "MAT_FLOWER_TEAM_glb_faces": 936,
+    "MAT_LAMP_GLOW_glb_faces": 2480,
+    "pass": true
+  },
+  "sockets_contract": {
+    "schema": "4form_sockets_v2_kinetic",
+    "socket_nodes": [
+      "JNT_PULSE_IN_N",
+      "JNT_PULSE_IN_E",
+      "JNT_PULSE_IN_S",
+      "JNT_PULSE_IN_W",
+      "JNT_PULSE_CORE",
+      "JNT_PULSE_OUT"
+    ],
+    "fourier_tube_count": 4,
+    "kinetic_node_count": 4,
+    "steam_vent_count": 5,
+    "pigeon_roost_count": 5,
+    "crow_perch_count": 4,
+    "sockets_file": "city_04_brass_mint_sockets.json"
+  },
+  "dynamic_tree_count": 8,
+  "banner_anchor_count": 4,
+  "km_raided_props_total": 18,
+  "km_raided_props_counts": {
+    "km_striped_stall": 2,
+    "km_bread_stall": 1,
+    "km_butcher_stall": 1,
+    "km_armourer_canopy": 2,
+    "km_handcart": 2,
+    "km_supply_wagon": 1,
+    "km_crate_barrel_cluster": 2,
+    "km_street_well": 1,
+    "km_plank_table_bench": 2,
+    "km_weapon_rack_brazier": 1,
+    "km_terracotta_pots": 2,
+    "km_yoke_buckets": 1
+  },
+  "prop_counts": {
+    "pocket_yard_slabs": 20,
+    "fences": 4,
+    "stoops": 20,
+    "benches_stools": 8,
+    "smoking_tables": 4,
+    "gate_watching_nooks": 0,
+    "flower_planters": 16,
+    "lampposts": 20,
+    "tree_planter_beds": 8,
+    "bollards_carts_props": 0
+  },
+  "glb_round_trip": {
+    "status": "PASS",
+    "imported_meshes": 5,
+    "imported_node_names": [
+      "GEAR_Mint_Drive",
+      "GEAR_Mint_Idler",
+      "PISTON_Press",
+      "TURBINE_Flywheel",
+      "city_04_brass_mint"
+    ],
+    "missing_expected_nodes": [],
+    "imported_verts": 138046,
+    "imported_faces": 116340,
+    "glb_bytes": 5169932
+  },
+  "notes": "v4 Steampunk Brass Mint: 20T stamping-press flywheel, reciprocating press ram, meshing 16:12 cog-wall, 5 high-pressure steam vents, 5 pigeon roosts, 4 crow perches, stationary TX stacks, 0 weather vanes.",
+  "gear_mesh_qa": {
+    "pulse_tx_on_kinetic_faces": 0,
+    "gear_pairs": [
+      {
+        "pair": "GEAR_Mint_Drive <-> GEAR_Mint_Idler",
+        "mode": "external",
+        "teeth": "16:12",
+        "rpm": "6.0:8.0",
+        "ratio_exact": true,
+        "opposite_axis": true,
+        "center_dist_m": 4.1936,
+        "tip_a_to_root_b_m": 0.14,
+        "tip_b_to_root_a_m": 0.1495,
+        "tooth_engage_m": 0.1275,
+        "pass": true
+      }
+    ],
+    "pass": true
+  }
+}

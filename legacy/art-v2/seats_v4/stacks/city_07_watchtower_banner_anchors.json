@@ -1,0 +1,54 @@
+{
+  "seat_id": "city_07_watchtower",
+  "banner_count": 4,
+  "anchors": [
+    {
+      "id": "BANNER_N",
+      "pos": [
+        6.8,
+        29.2,
+        0.06
+      ],
+      "rot_z": 0.0,
+      "dual_sided": true,
+      "height_m": 6.4,
+      "cloth_type": "banner_cloth"
+    },
+    {
+      "id": "BANNER_E",
+      "pos": [
+        29.2,
+        -6.8,
+        0.06
+      ],
+      "rot_z": -90.0,
+      "dual_sided": true,
+      "height_m": 6.4,
+      "cloth_type": "banner_cloth"
+    },
+    {
+      "id": "BANNER_S",
+      "pos": [
+        -6.8,
+        -29.2,
+        0.06
+      ],
+      "rot_z": 180.0,
+      "dual_sided": true,
+      "height_m": 6.4,
+      "cloth_type": "banner_cloth"
+    },
+    {
+      "id": "BANNER_W",
+      "pos": [
+        -29.2,
+        6.8,
+        0.06
+      ],
+      "rot_z": 90.0,
+      "dual_sided": true,
+      "height_m": 6.4,
+      "cloth_type": "banner_cloth"
+    }
+  ]
+}

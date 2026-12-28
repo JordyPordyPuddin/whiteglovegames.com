@@ -1,0 +1,2096 @@
+{
+  "schema": "wg.auroraveil.woodland_squirrel_choreography.v1",
+  "schema_note": "Proposed authoring schema for Declan's 4Form harmonic rigging. Same top-level structure and track form as rework_v4_enchanted_forest_seats/forest_02_white_stag_harmonic_anim_v1.json (theta(t) = base + sum A_k sin(2*pi*f_k*(t - lag_s) + phi_k)). Each choreographed state is one discrete entry in `segments` (Jordan's rule: one entry per animation segment inside a shared file). Not yet wired.",
+  "asset_id": "av_squirrel_modular",
+  "title": "Woodland Squirrel \u2014 tree-to-tree dash",
+  "author": "Mr. Delightful",
+  "date": "2026-12-25",
+  "requested_via": "Bachari ask-hv5sed",
+  "status": "spec + planned node contract; av_squirrel_modular.glb not on disk at authoring (still in flight with Balooner); not wired; no existing source files modified",
+  "source_assets": {
+    "squirrel_glb": "av_squirrel_modular.glb",
+    "squirrel_glb_on_disk": false,
+    "squirrel_search": "find /workspace -iname '*squirrel*' returned nothing on Dec 25, 2026 ~02:45 PT",
+    "trees": "trees_v2/<variant>_rigged.glb (read-only)",
+    "tree_sha256_at_authoring": {
+      "av_tree_birch_sentinel": "8e8b67391caddc23e8367c54926a7bbe7b402b2e83b7034765808a90c2ccd6a2",
+      "av_tree_cedar_shadow": "f5466e5e315ef4dc7cd1f79ba50bb256d4f819e72a57cd2a180784576d39b9c5",
+      "av_tree_oak_ancient": "17a9b6be9383904a2c9d72674da80b5623c58b90fa3d1d7e6b1e3e5a6eeb7d4c",
+      "av_tree_spruce_broad": "ef28484718cb9f79746bd52c7694ad66c15e877b34fa575289948454058b22df",
+      "av_tree_spruce_tall": "e5358624fc542aadae2c0b5cf8a8d921fda12a6dde14fc75cd3ef317ed711b18",
+      "av_tree_yew_mana": "94aa5e32b36b0c317413082e8f4c7e3a926a09f59983979ecfe945d05276ed26"
+    },
+    "schema_reference": "seats/rework_v4_enchanted_forest_seats/forest_02_white_stag_harmonic_anim_v1.json (read-only)",
+    "schema_reference_sha256": "e8b93cf6a863e38f1a035ffdcda20d56bd79cfea06e855f5f6b3b23a264af9c6",
+    "tree_anchors_read": [
+      "overhaul_18_tiles/rework_v2/*_tree_anchors.json (av.tree_anchors v2)",
+      "seats/rework_v4_enchanted_forest_seats/*_tree_anchors.json"
+    ]
+  },
+  "units": {
+    "angle": "degrees",
+    "phase": "radians",
+    "time_continuous": "seconds",
+    "pulse_time": "ms relative to hitAt",
+    "length": "metres (Blender units, 1 BU = 1 m); tree-local heights are multiplied by the anchor scale",
+    "authoring_fps": 24
+  },
+  "frames": {
+    "authoring_space": "Blender world, Z-up. Planned: all SQ_* objects authored with identity rotation so object-local axes equal world axes (same as the stag).",
+    "gltf_space": "GLB is Y-up: gltf(x,y,z) = blender(x, z, -y). Tree bone heights below are glTF Y (up). Planned GLB nodes flat; rebuild the chain from node_contract at runtime.",
+    "squirrel_rest_orientation": "PLANNED: nose toward Blender +Y, up +Z, squirrel left +X. If Balooner authors a different facing, rotate the semantic frame; do not change the DOF signs.",
+    "dof_conventions": {
+      "pitch": {
+        "axis": "squirrel left lateral axis",
+        "positive": "nose UP (tail down). NOTE: opposite sign to the White Stag file, where positive pitch is nose down. Chosen so the brief's climb 'pitch-up 0 -> +82..88 deg' is positive.",
+        "negative": "nose DOWN"
+      },
+      "yaw": {
+        "axis": "squirrel up",
+        "positive": "toward the squirrel's LEFT"
+      },
+      "roll": {
+        "axis": "squirrel forward (nose)",
+        "positive": "raises the squirrel's LEFT side"
+      },
+      "translate_z": {
+        "axis": "world up",
+        "unit": "m",
+        "positive": "up"
+      },
+      "translate_fwd": {
+        "axis": "squirrel forward",
+        "unit": "m",
+        "positive": "toward the nose"
+      },
+      "translate_lat": {
+        "axis": "squirrel left",
+        "unit": "m",
+        "positive": "to the squirrel's left"
+      },
+      "tail_pitch": {
+        "positive": "raises the tail (toward vertical / over the back)"
+      },
+      "leg_pitch": {
+        "positive": "swings the feet backward (push); negative swings the feet forward (reach)"
+      },
+      "composition": "local rotation = R_left(pitch) * R_up(yaw) * R_fwd(roll), about the node's own pivot; world = parent_world * local. Root path position is applied in world axes."
+    }
+  },
+  "planned_body": {
+    "status": "PLANNED \u2014 confirm against Balooner's model",
+    "nose_to_rump_m": 1.3,
+    "tail_length_m": 1.5,
+    "standing_height_m": 1.15,
+    "body_half_thickness_m": 0.42,
+    "surface_clearance_m": 0.06,
+    "belly_offset_from_surface_m": 0.48,
+    "ground_torso_pivot_height_m": 0.55,
+    "readability_note": "Seat tile is 87.04 m across at 0.17 m/px (512 px artboard), so 1 m = 5.88 px. A life-size squirrel (~0.25 m) would be ~1.5 px. Planned stylized size ~1.3 m body + 1.5 m tail reads at ~8 px body / ~16 px with tail. Bachari to confirm size.",
+    "display_scale_default": 1.0
+  },
+  "node_contract": {
+    "status": "PLANNED node contract for Balooner (model) and Declan (runtime). av_squirrel_modular.glb was not on disk; replace names/pivots with measured values when it lands, keep the chain.",
+    "count": 7,
+    "nodes": [
+      {
+        "part": "SQ_Torso",
+        "object_name": "SQ_Torso",
+        "parent": null,
+        "role": "root_locomotion",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          0.55,
+          -0.0
+        ],
+        "rest_rotation": "planned identity",
+        "note": "body centre; carries world path, hop, pitch, roll, yaw"
+      },
+      {
+        "part": "SQ_Head",
+        "object_name": "SQ_Head",
+        "parent": "SQ_Torso",
+        "role": "look_and_snap",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          0.62,
+          0.8
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          0.8,
+          -0.62
+        ],
+        "rest_rotation": "planned identity",
+        "note": "head turns, alert snaps, nose-down on descent"
+      },
+      {
+        "part": "SQ_Ears",
+        "object_name": "SQ_Ears",
+        "parent": "SQ_Head",
+        "role": "ear_twitch",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          0.58,
+          1.08
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          1.08,
+          -0.58
+        ],
+        "rest_rotation": "planned identity",
+        "note": "both ears as one shell; micro-flicks and perk"
+      },
+      {
+        "part": "SQ_Tail_Base",
+        "object_name": "SQ_Tail_Base",
+        "parent": "SQ_Torso",
+        "role": "tail_drive",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          -0.7,
+          0.62
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          0.62,
+          0.7
+        ],
+        "rest_rotation": "planned identity",
+        "note": "tail root; S-curve bob, question-mark curl, balance press"
+      },
+      {
+        "part": "SQ_Tail_Tip",
+        "object_name": "SQ_Tail_Tip",
+        "parent": "SQ_Tail_Base",
+        "role": "tail_follow_through",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          -1.25,
+          1.45
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          1.45,
+          1.25
+        ],
+        "rest_rotation": "planned identity",
+        "note": "bushy tip; lags the base so the tail whips"
+      },
+      {
+        "part": "SQ_Forelegs",
+        "object_name": "SQ_Forelegs",
+        "parent": "SQ_Torso",
+        "role": "fore_reach_grip",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          0.4,
+          0.4
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          0.4,
+          -0.4
+        ],
+        "rest_rotation": "planned identity",
+        "note": "both forelegs as one shell; reach, brace, alternating grip via roll"
+      },
+      {
+        "part": "SQ_Hindlegs",
+        "object_name": "SQ_Hindlegs",
+        "parent": "SQ_Torso",
+        "role": "hind_push_grip",
+        "planned_pivot_blender_z_up": [
+          0.0,
+          -0.32,
+          0.36
+        ],
+        "planned_pivot_gltf_y_up": [
+          0.0,
+          0.36,
+          0.32
+        ],
+        "rest_rotation": "planned identity",
+        "note": "both hindlegs as one shell; push-off, tuck, alternating grip via roll"
+      }
+    ],
+    "chains": [
+      "SQ_Torso -> SQ_Head -> SQ_Ears",
+      "SQ_Torso -> SQ_Tail_Base -> SQ_Tail_Tip",
+      "SQ_Torso -> SQ_Forelegs",
+      "SQ_Torso -> SQ_Hindlegs"
+    ],
+    "evaluation_order": [
+      "SQ_Torso",
+      "SQ_Head",
+      "SQ_Ears",
+      "SQ_Tail_Base",
+      "SQ_Tail_Tip",
+      "SQ_Forelegs",
+      "SQ_Hindlegs"
+    ],
+    "optional_split": "If Balooner ships left/right legs or ears separately, drive each side with the same track and a half-cycle phase offset (pi) instead of the roll-based alternation noted on SQ_Forelegs/SQ_Hindlegs.",
+    "sockets_request": "Ask Balooner to add a harmonic_rig_chain block (as on forest_02_white_stags_meadow_sockets.json) listing these 7 parts, parents and pivots."
+  },
+  "harmonic_chain": {
+    "source": "node_contract (planned)",
+    "nodes": [
+      {
+        "part": "SQ_Torso",
+        "object_name": "SQ_Torso",
+        "parent": null,
+        "pivot_blender_z_up": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "role": "root_locomotion"
+      },
+      {
+        "part": "SQ_Head",
+        "object_name": "SQ_Head",
+        "parent": "SQ_Torso",
+        "pivot_blender_z_up": [
+          0.0,
+          0.62,
+          0.8
+        ],
+        "role": "look_and_snap"
+      },
+      {
+        "part": "SQ_Ears",
+        "object_name": "SQ_Ears",
+        "parent": "SQ_Head",
+        "pivot_blender_z_up": [
+          0.0,
+          0.58,
+          1.08
+        ],
+        "role": "ear_twitch"
+      },
+      {
+        "part": "SQ_Tail_Base",
+        "object_name": "SQ_Tail_Base",
+        "parent": "SQ_Torso",
+        "pivot_blender_z_up": [
+          0.0,
+          -0.7,
+          0.62
+        ],
+        "role": "tail_drive"
+      },
+      {
+        "part": "SQ_Tail_Tip",
+        "object_name": "SQ_Tail_Tip",
+        "parent": "SQ_Tail_Base",
+        "pivot_blender_z_up": [
+          0.0,
+          -1.25,
+          1.45
+        ],
+        "role": "tail_follow_through"
+      },
+      {
+        "part": "SQ_Forelegs",
+        "object_name": "SQ_Forelegs",
+        "parent": "SQ_Torso",
+        "pivot_blender_z_up": [
+          0.0,
+          0.4,
+          0.4
+        ],
+        "role": "fore_reach_grip"
+      },
+      {
+        "part": "SQ_Hindlegs",
+        "object_name": "SQ_Hindlegs",
+        "parent": "SQ_Torso",
+        "pivot_blender_z_up": [
+          0.0,
+          -0.32,
+          0.36
+        ],
+        "role": "hind_push_grip"
+      }
+    ],
+    "evaluation_order": [
+      "SQ_Torso",
+      "SQ_Head",
+      "SQ_Ears",
+      "SQ_Tail_Base",
+      "SQ_Tail_Tip",
+      "SQ_Forelegs",
+      "SQ_Hindlegs"
+    ],
+    "follow_lags_s": {
+      "torso_to_head": 0.03,
+      "head_to_ears": 0.02,
+      "torso_to_tail_base": 0.08,
+      "tail_base_to_tail_tip": 0.04,
+      "torso_to_tail_tip_total": 0.12,
+      "tail_tip_total_range": [
+        0.08,
+        0.14
+      ],
+      "note": "tail tip trails torso bounds by 0.08-0.14 s (nominal 0.12 s): snappy whip, not a floaty drag"
+    }
+  },
+  "harmonic_math": {
+    "formula": "theta(t) = base + sum_k A_k * sin(2*pi*f_k*(t - lag_s) + phi_k)",
+    "fourform_channel_equivalence": "For a term with f_k = m*f0 (integer multiple of a loop fundamental): vs_m += A_k*cos(phi_k - 2*pi*f_k*lag_s), vc_m += A_k*sin(phi_k - 2*pi*f_k*lag_s), dc += base. WCLK holds only m = 1, 2 of ONE shared phi.",
+    "aperiodic_terms": "Damped accents use A * sin(2*pi*f*tt) * exp(-damping_per_s*tt) * min(1, tt/attack_s) (same form as the stag tail flick). Envelopes use S(x) = x^2(3-2x), clamped to [0,1]. One-sided hops use max(0, sin(.))^shape.",
+    "phase_coupling": "child term uses the parent term's phase minus 2*pi*f_k*lag_s",
+    "time_base": "segment-local tau = seconds since the segment starts; dash clock t = seconds since peek start; pulse reactions use ms relative to hitAt",
+    "rigid_parts": "planned rigid modular shells: each node is a rigid transform about its pivot (harmonic FK), as on the stag"
+  },
+  "safety_clamps": {
+    "SQ_Torso": {
+      "pitch": [
+        -80.0,
+        90.0
+      ],
+      "yaw": [
+        -35.0,
+        35.0
+      ],
+      "roll": [
+        -25.0,
+        25.0
+      ],
+      "translate_z": [
+        -0.25,
+        1.1
+      ]
+    },
+    "SQ_Head": {
+      "pitch": [
+        -45.0,
+        40.0
+      ],
+      "yaw": [
+        -60.0,
+        60.0
+      ],
+      "roll": [
+        -20.0,
+        20.0
+      ]
+    },
+    "SQ_Ears": {
+      "pitch": [
+        -25.0,
+        25.0
+      ],
+      "yaw": [
+        -15.0,
+        15.0
+      ],
+      "roll": [
+        -20.0,
+        20.0
+      ]
+    },
+    "SQ_Tail_Base": {
+      "pitch": [
+        -60.0,
+        110.0
+      ],
+      "yaw": [
+        -35.0,
+        35.0
+      ],
+      "roll": [
+        -15.0,
+        15.0
+      ]
+    },
+    "SQ_Tail_Tip": {
+      "pitch": [
+        -70.0,
+        90.0
+      ],
+      "yaw": [
+        -40.0,
+        40.0
+      ],
+      "roll": [
+        -15.0,
+        15.0
+      ]
+    },
+    "SQ_Forelegs": {
+      "pitch": [
+        -60.0,
+        55.0
+      ],
+      "roll": [
+        -20.0,
+        20.0
+      ]
+    },
+    "SQ_Hindlegs": {
+      "pitch": [
+        -55.0,
+        60.0
+      ],
+      "roll": [
+        -20.0,
+        20.0
+      ]
+    },
+    "clamp_notes": {
+      "planned": "Clamps are planned limits for the planned proportions; re-check joint overlap once the model exists (parts should stay seated like the stag's interpenetrating shells).",
+      "ground": "On the forest floor the lowest foot/belly point must stay >= ground - 0.02 m; hop is one-sided upward.",
+      "climb_pitch": "Scramble body pitch stays within +82..+88 deg, inside torso pitch clamp +90."
+    }
+  },
+  "tree_anchors": {
+    "status": "DERIVED from measured trees_v2 rigged GLBs (read-only). No climb/hide sockets exist on trees_v2; these anchors are computed, not authored sockets.",
+    "height_axis": "glTF Y-up height above the tree ROOT (ROOT head at y 0). Multiply heights and radii by the anchor's `scale` and add the anchor `pos` / ground height.",
+    "anchor_fields_used": [
+      "id",
+      "variant",
+      "pos",
+      "rot_z / yaw_deg",
+      "scale",
+      "zone (forest seats: forest_border | forest_canopy)"
+    ],
+    "anchor_stats": {
+      "files_scanned": 25,
+      "anchor_scale_min_median_max": [
+        0.85,
+        1.22,
+        1.35
+      ],
+      "nearest_neighbour_distance_m_p10_median_p90": [
+        5.24,
+        6.81,
+        10.47
+      ],
+      "variant_anchor_counts": {
+        "av_tree_spruce_broad": 602,
+        "av_tree_spruce_tall": 258,
+        "av_tree_cedar_shadow": 138,
+        "av_tree_oak_ancient": 54,
+        "av_tree_yew_mana": 49,
+        "av_tree_birch_sentinel": 12
+      }
+    },
+    "surface_rule": {
+      "bark": [
+        "av_tree_oak_ancient",
+        "av_tree_birch_sentinel",
+        "av_tree_yew_mana"
+      ],
+      "outer_skirt": [
+        "av_tree_cedar_shadow",
+        "av_tree_spruce_broad",
+        "av_tree_spruce_tall"
+      ],
+      "formula": "bark: climb_path_radius = trunk_radius + 0.48. outer_skirt: climb_path_radius = max(trunk_radius + 0.48, outer_surface_r92 + 0.48), because cedar/spruce foliage reaches the ground (lowest outer foliage 0.62-1.09 m) and hides the trunk.",
+      "outer_surface_r92": "92nd percentile radial distance of all vertices within +-0.45 m of the station height, from the trunk centre"
+    },
+    "derived_points": {
+      "hide_A": "Tree A, azimuth = direction from A to B + 180 deg (far side) + 35 deg to the peek side, at peek height, radial = peek.radial_m - 0.15 (tucked)",
+      "peek_A": "Tree A, azimuth = direction from A to B + 110 deg (side edge facing the board camera side), at peek height, radial = peek.radial_m",
+      "base_exit_A": "ground at Tree A foot, azimuth = direction from A to B, radial = base outer + 0.30",
+      "base_arrive_B": "ground at Tree B foot, azimuth = direction from B to A, radial = base outer + 0.30",
+      "climb_B": "helical path around Tree B through climb_stations TRUNK_01 -> TRUNK_02 -> TRUNK_03 -> CROWN at climb_path_radius_m, starting on the side facing A",
+      "vanish_B": "Tree B at vanish_height_m (CROWN head + 35% of the way to the top), radial pulled inward to 45% of the CROWN climb_path_radius so the body is inside the foliage"
+    },
+    "variants": {
+      "av_tree_birch_sentinel": {
+        "height_m": 12.343,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 2.107,
+          "TRUNK_02": 4.6,
+          "TRUNK_03": 7.2,
+          "CROWN": 9.5
+        },
+        "foliage_lowest_outer_m": 4.647,
+        "canopy_radius_p95_m": 2.384,
+        "surface_mode": "bark",
+        "peek": {
+          "height_m": 2.6,
+          "radial_m": 0.741,
+          "trunk_radius_m": 0.261,
+          "outer_surface_r92_m": 0.418
+        },
+        "base": {
+          "trunk_radius_m": 0.332,
+          "outer_surface_r92_m": 0.607
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 2.107,
+            "trunk_radius_m": 0.274,
+            "outer_surface_r92_m": 0.31,
+            "climb_path_radius_m": 0.754,
+            "trunk_centre_xz_gltf": [
+              0.138,
+              0.05
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 4.6,
+            "trunk_radius_m": 0.178,
+            "outer_surface_r92_m": 0.368,
+            "climb_path_radius_m": 0.658,
+            "trunk_centre_xz_gltf": [
+              0.279,
+              -0.104
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 7.2,
+            "trunk_radius_m": 0.154,
+            "outer_surface_r92_m": 2.269,
+            "climb_path_radius_m": 0.634,
+            "trunk_centre_xz_gltf": [
+              0.042,
+              -0.161
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 9.5,
+            "trunk_radius_m": 0.109,
+            "outer_surface_r92_m": 2.302,
+            "climb_path_radius_m": 0.589,
+            "trunk_centre_xz_gltf": [
+              -0.077,
+              -0.036
+            ]
+          }
+        ],
+        "vanish_height_m": 10.495,
+        "climb_length_m": 10.045
+      },
+      "av_tree_cedar_shadow": {
+        "height_m": 11.198,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 2.3,
+          "TRUNK_02": 4.9,
+          "TRUNK_03": 7.497,
+          "CROWN": 9.7
+        },
+        "foliage_lowest_outer_m": 1.085,
+        "canopy_radius_p95_m": 3.14,
+        "surface_mode": "outer_skirt",
+        "peek": {
+          "height_m": 1.45,
+          "radial_m": 3.811,
+          "trunk_radius_m": 0.269,
+          "outer_surface_r92_m": 3.331
+        },
+        "base": {
+          "trunk_radius_m": 0.546,
+          "outer_surface_r92_m": 0.965
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 2.3,
+            "trunk_radius_m": 0.275,
+            "outer_surface_r92_m": 3.601,
+            "climb_path_radius_m": 4.081,
+            "trunk_centre_xz_gltf": [
+              0.179,
+              0.001
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 4.9,
+            "trunk_radius_m": 0.232,
+            "outer_surface_r92_m": 2.705,
+            "climb_path_radius_m": 3.185,
+            "trunk_centre_xz_gltf": [
+              0.03,
+              -0.096
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 7.497,
+            "trunk_radius_m": 0.123,
+            "outer_surface_r92_m": 1.82,
+            "climb_path_radius_m": 2.3,
+            "trunk_centre_xz_gltf": [
+              0.07,
+              0.046
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 9.7,
+            "trunk_radius_m": 0.097,
+            "outer_surface_r92_m": 1.283,
+            "climb_path_radius_m": 1.763,
+            "trunk_centre_xz_gltf": [
+              0.009,
+              -0.001
+            ]
+          }
+        ],
+        "vanish_height_m": 10.224,
+        "climb_length_m": 9.774
+      },
+      "av_tree_oak_ancient": {
+        "height_m": 8.989,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 1.25,
+          "TRUNK_02": 2.816,
+          "TRUNK_03": 4.329,
+          "CROWN": 5.55
+        },
+        "foliage_lowest_outer_m": 3.308,
+        "canopy_radius_p95_m": 4.586,
+        "surface_mode": "bark",
+        "peek": {
+          "height_m": 2.3,
+          "radial_m": 1.023,
+          "trunk_radius_m": 0.543,
+          "outer_surface_r92_m": 0.644
+        },
+        "base": {
+          "trunk_radius_m": 1.086,
+          "outer_surface_r92_m": 1.61
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 1.25,
+            "trunk_radius_m": 0.506,
+            "outer_surface_r92_m": 0.743,
+            "climb_path_radius_m": 0.986,
+            "trunk_centre_xz_gltf": [
+              0.048,
+              0.001
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 2.816,
+            "trunk_radius_m": 0.37,
+            "outer_surface_r92_m": 0.743,
+            "climb_path_radius_m": 0.85,
+            "trunk_centre_xz_gltf": [
+              0.152,
+              -0.077
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 4.329,
+            "trunk_radius_m": 0.43,
+            "outer_surface_r92_m": 3.647,
+            "climb_path_radius_m": 0.91,
+            "trunk_centre_xz_gltf": [
+              0.006,
+              -0.01
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 5.55,
+            "trunk_radius_m": 0.344,
+            "outer_surface_r92_m": 4.406,
+            "climb_path_radius_m": 0.824,
+            "trunk_centre_xz_gltf": [
+              0.151,
+              0.038
+            ]
+          }
+        ],
+        "vanish_height_m": 6.754,
+        "climb_length_m": 6.304
+      },
+      "av_tree_spruce_broad": {
+        "height_m": 9.545,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 1.966,
+          "TRUNK_02": 4.1,
+          "TRUNK_03": 6.232,
+          "CROWN": 8.15
+        },
+        "foliage_lowest_outer_m": 0.626,
+        "canopy_radius_p95_m": 2.877,
+        "surface_mode": "outer_skirt",
+        "peek": {
+          "height_m": 1.35,
+          "radial_m": 3.534,
+          "trunk_radius_m": 0.265,
+          "outer_surface_r92_m": 3.054
+        },
+        "base": {
+          "trunk_radius_m": 0.532,
+          "outer_surface_r92_m": 1.015
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 1.966,
+            "trunk_radius_m": 0.237,
+            "outer_surface_r92_m": 3.132,
+            "climb_path_radius_m": 3.612,
+            "trunk_centre_xz_gltf": [
+              -0.051,
+              -0.165
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 4.1,
+            "trunk_radius_m": 0.167,
+            "outer_surface_r92_m": 2.506,
+            "climb_path_radius_m": 2.986,
+            "trunk_centre_xz_gltf": [
+              0.113,
+              -0.106
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 6.232,
+            "trunk_radius_m": 0.112,
+            "outer_surface_r92_m": 1.813,
+            "climb_path_radius_m": 2.293,
+            "trunk_centre_xz_gltf": [
+              0.035,
+              0.057
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 8.15,
+            "trunk_radius_m": 0.096,
+            "outer_surface_r92_m": 1.29,
+            "climb_path_radius_m": 1.77,
+            "trunk_centre_xz_gltf": [
+              0.005,
+              -0.003
+            ]
+          }
+        ],
+        "vanish_height_m": 8.638,
+        "climb_length_m": 8.188
+      },
+      "av_tree_spruce_tall": {
+        "height_m": 12.552,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 2.638,
+          "TRUNK_02": 5.5,
+          "TRUNK_03": 8.306,
+          "CROWN": 10.7
+        },
+        "foliage_lowest_outer_m": 0.624,
+        "canopy_radius_p95_m": 1.958,
+        "surface_mode": "outer_skirt",
+        "peek": {
+          "height_m": 1.45,
+          "radial_m": 2.756,
+          "trunk_radius_m": 0.194,
+          "outer_surface_r92_m": 2.276
+        },
+        "base": {
+          "trunk_radius_m": 0.416,
+          "outer_surface_r92_m": 0.823
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 2.638,
+            "trunk_radius_m": 0.235,
+            "outer_surface_r92_m": 2.009,
+            "climb_path_radius_m": 2.489,
+            "trunk_centre_xz_gltf": [
+              -0.017,
+              -0.058
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 5.5,
+            "trunk_radius_m": 0.135,
+            "outer_surface_r92_m": 1.618,
+            "climb_path_radius_m": 2.098,
+            "trunk_centre_xz_gltf": [
+              0.024,
+              -0.115
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 8.306,
+            "trunk_radius_m": 0.099,
+            "outer_surface_r92_m": 1.168,
+            "climb_path_radius_m": 1.648,
+            "trunk_centre_xz_gltf": [
+              0.06,
+              0.029
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 10.7,
+            "trunk_radius_m": 0.07,
+            "outer_surface_r92_m": 0.838,
+            "climb_path_radius_m": 1.318,
+            "trunk_centre_xz_gltf": [
+              0.007,
+              -0.001
+            ]
+          }
+        ],
+        "vanish_height_m": 11.348,
+        "climb_length_m": 10.898
+      },
+      "av_tree_yew_mana": {
+        "height_m": 6.732,
+        "bone_head_heights_m": {
+          "ROOT": 0.0,
+          "TRUNK_01": 1.05,
+          "TRUNK_02": 2.15,
+          "TRUNK_03": 3.239,
+          "CROWN": 4.1
+        },
+        "foliage_lowest_outer_m": 2.434,
+        "canopy_radius_p95_m": 4.683,
+        "surface_mode": "bark",
+        "peek": {
+          "height_m": 1.7,
+          "radial_m": 0.96,
+          "trunk_radius_m": 0.48,
+          "outer_surface_r92_m": 0.73
+        },
+        "base": {
+          "trunk_radius_m": 1.264,
+          "outer_surface_r92_m": 1.773
+        },
+        "climb_stations": [
+          {
+            "bone": "TRUNK_01",
+            "height_m": 1.05,
+            "trunk_radius_m": 0.641,
+            "outer_surface_r92_m": 1.033,
+            "climb_path_radius_m": 1.121,
+            "trunk_centre_xz_gltf": [
+              0.04,
+              -0.023
+            ]
+          },
+          {
+            "bone": "TRUNK_02",
+            "height_m": 2.15,
+            "trunk_radius_m": 0.412,
+            "outer_surface_r92_m": 4.08,
+            "climb_path_radius_m": 0.892,
+            "trunk_centre_xz_gltf": [
+              0.416,
+              -0.193
+            ]
+          },
+          {
+            "bone": "TRUNK_03",
+            "height_m": 3.239,
+            "trunk_radius_m": 0.398,
+            "outer_surface_r92_m": 5.106,
+            "climb_path_radius_m": 0.878,
+            "trunk_centre_xz_gltf": [
+              0.009,
+              -0.282
+            ]
+          },
+          {
+            "bone": "CROWN",
+            "height_m": 4.1,
+            "trunk_radius_m": 0.302,
+            "outer_surface_r92_m": 4.774,
+            "climb_path_radius_m": 0.782,
+            "trunk_centre_xz_gltf": [
+              0.005,
+              -0.068
+            ]
+          }
+        ],
+        "vanish_height_m": 5.021,
+        "climb_length_m": 4.571
+      }
+    }
+  },
+  "activation": {
+    "gate": {
+      "match_progress_gte": 0.25,
+      "configurable": true,
+      "param": "squirrel.activationMatchProgress",
+      "continues_through_match_end": true,
+      "match_progress_source": "runtime normalized match progress 0..1 (turns played / expected turns, or Declan's existing progress value)",
+      "before_gate": "squirrel hidden; no events"
+    },
+    "first_dash_delay_s": [
+      3.0,
+      8.0
+    ],
+    "cooldown_s": {
+      "range": [
+        22.0,
+        45.0
+      ],
+      "distribution": "uniform, deterministic hash of matchSeed + dashIndex",
+      "measured": "from canopy_vanish end to next tree_a_peek_and_dart start"
+    },
+    "concurrency": {
+      "max_active_squirrels": 1,
+      "note": "one dash at a time keeps it a readable event"
+    },
+    "pair_selection": {
+      "candidates": "tree anchor pairs (Tree A, Tree B) on the same tile or on adjacent tiles",
+      "distance_m": {
+        "min": 4.0,
+        "preferred": [
+          5.0,
+          11.0
+        ],
+        "max": 14.0
+      },
+      "weights": {
+        "both_on_forest_seat_or_forest_zone": 3.0,
+        "one_on_forest": 1.6,
+        "other": 1.0,
+        "adjacent_tiles_cross_edge": 0.8,
+        "tree_b_bark_visible_bonus": 1.25,
+        "repeat_same_pair_within_3_dashes": 0.25
+      },
+      "tree_b_preference": "prefer Tree B in bark mode (oak, birch, yew) or birch, so the scramble reads; skirt-mode Tree B allowed",
+      "avoid": "paths crossing road ribbons carrying an active Stage 3 pulse; pairs whose straight line crosses a Seat emitter"
+    },
+    "pulse_reaction": {
+      "nearby_radius_m": 18.0,
+      "while_hidden": {
+        "action": "hold",
+        "extra_delay_s": [
+          1.5,
+          3.0
+        ],
+        "then": "dash at speed_multiplier 1.30 (dart faster)"
+      },
+      "during_peek": {
+        "action": "duck back behind trunk for 0.6 s, then dart"
+      },
+      "during_ground_dash": {
+        "action": "skip pending freeze; speed_multiplier 1.35 until canopy_vanish"
+      },
+      "during_climb": {
+        "action": "press flat (torso roll toward trunk 0), climb speed_multiplier 1.25"
+      },
+      "never": "never delays, reorders or lengthens Stage 3 timing"
+    },
+    "reduced_motion": {
+      "reduced": "no dashes; optional single still peek silhouette is NOT authored",
+      "off": "hidden, zero events",
+      "lowfx": "dashes play, CROWN rustle impulse skipped"
+    }
+  },
+  "segments": [
+    {
+      "id": "hidden_cooldown",
+      "label": "Hidden Cooldown (supporting)",
+      "order": 0,
+      "core": false,
+      "kind": "inactive_between_dashes",
+      "layer": "none_visible",
+      "description": "Squirrel is hidden inside Tree A's crown/trunk between dashes. Holds the next dash timer.",
+      "duration_s": "cooldown_s from activation",
+      "exit_to": "tree_a_peek_and_dart"
+    },
+    {
+      "id": "tree_a_peek_and_dart",
+      "label": "Tree A Peek and Dart",
+      "order": 1,
+      "core": true,
+      "kind": "dash_segment",
+      "layer": "root_path_plus_pose",
+      "description": "Quick peek around Tree A's side edge at peek height, a beat of stillness, then an explosive head-first drop down the trunk to the base and onto the forest floor.",
+      "timing_s": {
+        "peek_out": [
+          0.25,
+          0.4
+        ],
+        "peek_nominal": 0.32,
+        "peek_hold": 0.06,
+        "drop": [
+          0.3,
+          0.42
+        ],
+        "drop_nominal": 0.36,
+        "landing_squash": 0.06,
+        "total_nominal": 0.8
+      },
+      "path": {
+        "peek": "hide_A -> peek_A, eased by S over peek_out; small overshoot 6% then settle",
+        "drop": "peek_A -> base_exit_A: vertical descent along the trunk surface, accelerating (ease-in s^1.8), slight outward bow 0.10 m at mid-drop, ends on the ground heading toward Tree B"
+      },
+      "tracks": [
+        {
+          "node": "SQ_Head",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "peek: head turns 28 deg toward the open side over peek_out; drops to -10 deg (look down the trunk) during drop"
+        },
+        {
+          "node": "SQ_Head",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "drop: -25 deg (nose down)"
+        },
+        {
+          "node": "SQ_Ears",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 4.0,
+              "freq_hz": 14.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.02,
+          "note": "one alert ear flick during the hold"
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "drop: -72 deg (head-first, nose down) via S over first 35% of drop; returns to -8 deg at landing"
+        },
+        {
+          "node": "SQ_Forelegs",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "drop: -35 deg reach down the trunk"
+        },
+        {
+          "node": "SQ_Hindlegs",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "drop: +20 deg trailing"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.08
+          ],
+          "note": "drop: +55 deg, tail streams upward behind the falling body"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.12
+          ],
+          "note": "follows base"
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "translate_z",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "landing squash -0.06 m for 0.06 s, rebound"
+        }
+      ],
+      "events": [
+        {
+          "name": "wildlife:squirrel_dart",
+          "at": "start of drop"
+        }
+      ],
+      "exit_to": "bounding_sprint"
+    },
+    {
+      "id": "bounding_sprint",
+      "label": "Bounding Sprint",
+      "order": 2,
+      "core": true,
+      "kind": "dash_segment",
+      "layer": "root_path_plus_pose",
+      "description": "Rapid 4-beat bound across the forest floor from Tree A base to Tree B base, with a slight lateral weave. Forelegs reach forward while hindlegs push off; the bushy tail bobs in an S-curve and snaps with each bound.",
+      "gait": {
+        "name": "bound (rotary gallop-like)",
+        "beats_per_cycle": 4,
+        "cycle_hz": {
+          "range": [
+            6.5,
+            8.5
+          ],
+          "nominal": 7.5
+        },
+        "beat_order": [
+          "hind push-off (both hind feet)",
+          "extension flight",
+          "fore landing (both fore feet)",
+          "gathered flight"
+        ],
+        "stride_m": {
+          "range": [
+            0.8,
+            1.0
+          ],
+          "nominal": 0.9
+        },
+        "ground_speed_mps": "stride_m * cycle_hz -> 5.2-8.5, nominal 6.75"
+      },
+      "duration_s": "path_length / ground_speed (median anchor spacing 6.81 m -> ~1.0 s, ~7-8 bounds)",
+      "path": {
+        "line": "base_exit_A -> base_arrive_B",
+        "lateral_weave": {
+          "amp_m": [
+            0.35,
+            0.6
+          ],
+          "nominal_m": 0.45,
+          "cycles_per_dash": [
+            1.0,
+            1.5
+          ],
+          "shape": "sin along path fraction, zero at both ends",
+          "purpose": "organic readability at top-down board zoom"
+        },
+        "obstacle_bend": "if the straight line passes within 0.8 m of another trunk, bend the weave away from it"
+      },
+      "tracks": [
+        {
+          "node": "SQ_Torso",
+          "dof": "translate_z",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "hop = 0.42 m * max(0, sin(2*pi*7.5*tau))^1.3 ; one-sided, peak during extension flight",
+          "hop": {
+            "amp_m": 0.42,
+            "shape_exponent": 1.3,
+            "freq_hz": 7.5
+          }
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 12.0,
+              "freq_hz": 7.5,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "+ = nose up at push-off/extension, nose down at fore landing"
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 4.0,
+              "freq_hz": 7.5,
+              "phase_rad": 1.5707963
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "small bank into the weave"
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "align to path tangent + weave"
+        },
+        {
+          "node": "SQ_Forelegs",
+          "dof": "pitch",
+          "base": -5.0,
+          "harmonics": [
+            {
+              "amp": 38.0,
+              "freq_hz": 7.5,
+              "phase_rad": 3.1415927
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "negative = reach forward; reaches during extension, opposite the hind push"
+        },
+        {
+          "node": "SQ_Hindlegs",
+          "dof": "pitch",
+          "base": 5.0,
+          "harmonics": [
+            {
+              "amp": 42.0,
+              "freq_hz": 7.5,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "positive = push back at launch"
+        },
+        {
+          "node": "SQ_Head",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 6.0,
+              "freq_hz": 7.5,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.03,
+          "note": "head stabilizes, counter to torso pitch"
+        },
+        {
+          "node": "SQ_Ears",
+          "dof": "pitch",
+          "base": -8.0,
+          "harmonics": [
+            {
+              "amp": 5.0,
+              "freq_hz": 15.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.02,
+          "note": "ears swept back, tiny flutter"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "pitch",
+          "base": 35.0,
+          "harmonics": [
+            {
+              "amp": 22.0,
+              "freq_hz": 7.5,
+              "phase_rad": 0.0
+            },
+            {
+              "amp": 6.0,
+              "freq_hz": 15.0,
+              "phase_rad": 0.8
+            }
+          ],
+          "lag_s": 0.08,
+          "note": "carried up and back; bobs with each bound"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 10.0,
+              "freq_hz": 3.75,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.08,
+          "note": "half-frequency sway gives the S-curve"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "pitch",
+          "base": 10.0,
+          "harmonics": [
+            {
+              "amp": 26.0,
+              "freq_hz": 7.5,
+              "phase_rad": 0.0
+            },
+            {
+              "amp": 8.0,
+              "freq_hz": 15.0,
+              "phase_rad": 0.8
+            }
+          ],
+          "lag_s": 0.12,
+          "note": "tip whips, total lag 0.12 s behind torso"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 14.0,
+              "freq_hz": 3.75,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.12
+        }
+      ],
+      "events": [],
+      "optional_branch": {
+        "to": "split_second_freeze_ear_twitch",
+        "chance": 0.45,
+        "at_path_fraction": [
+          0.4,
+          0.6
+        ]
+      },
+      "exit_to": "vertical_trunk_scramble"
+    },
+    {
+      "id": "split_second_freeze_ear_twitch",
+      "label": "Split-Second Freeze and Ear Twitch",
+      "order": 3,
+      "core": true,
+      "optional": true,
+      "kind": "dash_accent",
+      "layer": "overrides_sprint_while_active",
+      "description": "Optional mid-dash accent: instant braking tuck on the forest floor, rigid freeze, rapid alert head-snap, high-frequency ear twitch and a single question-mark tail flick, then explosive resume.",
+      "chance": 0.45,
+      "timing_s": {
+        "brake_tuck": 0.08,
+        "freeze_hold": [
+          0.35,
+          0.65
+        ],
+        "freeze_nominal": 0.48,
+        "resume_launch": 0.1,
+        "total_nominal": 0.66
+      },
+      "tracks": [
+        {
+          "node": "SQ_Torso",
+          "dof": "translate_z",
+          "base": -0.08,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "tuck low during brake; translate_fwd -0.05 m skid"
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "pitch",
+          "base": -6.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "nose slightly down, gathered"
+        },
+        {
+          "node": "SQ_Head",
+          "dof": "yaw",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "snap to +/- U(22,32) deg in 0.05 s (sign from hash), hold, snap back 0.04 s before resume",
+          "snap_deg_range": [
+            22.0,
+            32.0
+          ],
+          "snap_s": 0.05
+        },
+        {
+          "node": "SQ_Head",
+          "dof": "pitch",
+          "base": 8.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "head up, alert"
+        },
+        {
+          "node": "SQ_Ears",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 9.0,
+              "freq_hz": 14.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "micro-flick 12-16 Hz (nominal 14), windowed to the hold",
+          "freq_range_hz": [
+            12.0,
+            16.0
+          ]
+        },
+        {
+          "node": "SQ_Ears",
+          "dof": "pitch",
+          "base": 12.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "ears perked"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "pitch",
+          "base": 70.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "question-mark curl: tail up over the back"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "pitch",
+          "base": -55.0,
+          "harmonics": [],
+          "lag_s": [
+            0.04
+          ],
+          "note": "tip curls forward = question mark"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "flick",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.04
+          ],
+          "note": "single flick",
+          "damped": {
+            "amp_deg": 18.0,
+            "dof": "yaw",
+            "freq_hz": 5.0,
+            "damping_per_s": 4.5,
+            "attack_s": 0.03,
+            "at_s": 0.16
+          }
+        },
+        {
+          "node": "SQ_Forelegs",
+          "dof": "pitch",
+          "base": -10.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ]
+        },
+        {
+          "node": "SQ_Hindlegs",
+          "dof": "pitch",
+          "base": 15.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "coiled for resume"
+        }
+      ],
+      "resume": {
+        "speed_multiplier_first_bound": 1.15,
+        "blend_into_sprint_s": 0.06
+      },
+      "events": [
+        {
+          "name": "wildlife:squirrel_freeze",
+          "at": "end of brake_tuck"
+        }
+      ],
+      "exit_to": "bounding_sprint (remaining path)"
+    },
+    {
+      "id": "vertical_trunk_scramble",
+      "label": "Vertical Trunk Scramble up Tree B",
+      "order": 4,
+      "core": true,
+      "kind": "dash_segment",
+      "layer": "root_path_plus_pose",
+      "description": "Smooth pitch-up from the floor into a rapid helical/zigzag scramble up Tree B, passing the TRUNK_01, TRUNK_02, TRUNK_03 and CROWN station heights, with rapid alternating fore/hind grips and the tail pressed and fluttering for balance.",
+      "timing_s": {
+        "pitch_up": [
+          0.18,
+          0.26
+        ],
+        "pitch_up_nominal": 0.22
+      },
+      "pitch_up": {
+        "torso_pitch_deg": {
+          "from": 0.0,
+          "to": [
+            82.0,
+            88.0
+          ],
+          "nominal": 85.0
+        },
+        "align": "to Tree B trunk tangent (vertical)",
+        "ease": "S"
+      },
+      "climb": {
+        "vertical_speed_mps": {
+          "range": [
+            4.5,
+            6.0
+          ],
+          "nominal": 5.2
+        },
+        "duration_s_by_variant": {
+          "av_tree_birch_sentinel": 1.93,
+          "av_tree_cedar_shadow": 1.88,
+          "av_tree_oak_ancient": 1.21,
+          "av_tree_spruce_broad": 1.57,
+          "av_tree_spruce_tall": 2.1,
+          "av_tree_yew_mana": 0.88
+        },
+        "stations": [
+          "TRUNK_01",
+          "TRUNK_02",
+          "TRUNK_03",
+          "CROWN"
+        ],
+        "helix": {
+          "turns": [
+            1.25,
+            1.75
+          ],
+          "nominal_turns": 1.5,
+          "direction": "hash sign per dash",
+          "start_azimuth": "side of Tree B facing Tree A"
+        },
+        "zigzag": {
+          "lateral_deg": [
+            18.0,
+            28.0
+          ],
+          "freq_hz": 3.2,
+          "note": "azimuth wobble added on top of helix"
+        },
+        "grip_hz": {
+          "range": [
+            9.0,
+            11.0
+          ],
+          "nominal": 10.0
+        }
+      },
+      "tracks": [
+        {
+          "node": "SQ_Forelegs",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 30.0,
+              "freq_hz": 10.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "alternating grip"
+        },
+        {
+          "node": "SQ_Forelegs",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 12.0,
+              "freq_hz": 10.0,
+              "phase_rad": 1.5707963
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "left/right alternation within the combined shell"
+        },
+        {
+          "node": "SQ_Hindlegs",
+          "dof": "pitch",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 32.0,
+              "freq_hz": 10.0,
+              "phase_rad": 3.1415927
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "opposite phase to forelegs"
+        },
+        {
+          "node": "SQ_Hindlegs",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 12.0,
+              "freq_hz": 10.0,
+              "phase_rad": 4.712389
+            }
+          ],
+          "lag_s": 0.0
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "translate_fwd",
+          "base": 0.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "body bobs 0.05 m toward the trunk per grip cycle",
+          "bob": {
+            "amp_m": 0.05,
+            "freq_hz": 10.0
+          }
+        },
+        {
+          "node": "SQ_Torso",
+          "dof": "roll",
+          "base": 0.0,
+          "harmonics": [
+            {
+              "amp": 6.0,
+              "freq_hz": 3.2,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.0,
+          "note": "leans into zigzag"
+        },
+        {
+          "node": "SQ_Head",
+          "dof": "pitch",
+          "base": -10.0,
+          "harmonics": [
+            {
+              "amp": 4.0,
+              "freq_hz": 10.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.03,
+          "note": "looks up the trunk"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "pitch",
+          "base": -40.0,
+          "harmonics": [
+            {
+              "amp": 5.0,
+              "freq_hz": 10.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.08,
+          "note": "pressed down along the trunk/skirt for balance"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "pitch",
+          "base": -15.0,
+          "harmonics": [
+            {
+              "amp": 9.0,
+              "freq_hz": 10.0,
+              "phase_rad": 0.0
+            },
+            {
+              "amp": 4.0,
+              "freq_hz": 15.0,
+              "phase_rad": 1.1
+            }
+          ],
+          "lag_s": 0.12,
+          "note": "flutter"
+        }
+      ],
+      "events": [
+        {
+          "name": "wildlife:squirrel_scramble",
+          "at": "end of pitch_up, first grip"
+        }
+      ],
+      "exit_to": "canopy_vanish"
+    },
+    {
+      "id": "canopy_vanish",
+      "label": "Canopy Vanish",
+      "order": 5,
+      "core": true,
+      "kind": "dash_segment",
+      "layer": "root_path_plus_pose",
+      "description": "Quick dive from the CROWN station into Tree B's crown foliage, then a tiny 1-2 beat foliage rustle. Can trigger a localized gentle impulse on Tree B's CROWN wind bone and Peter's optional rustle/chitter cue.",
+      "timing_s": {
+        "dive": [
+          0.22,
+          0.32
+        ],
+        "dive_nominal": 0.26,
+        "rustle": [
+          0.3,
+          0.45
+        ],
+        "rustle_nominal": 0.36,
+        "rustle_beats": [
+          1,
+          2
+        ]
+      },
+      "path": "CROWN station -> vanish_B (inward to 45% of CROWN climb_path_radius, up to vanish_height_m), ease-in",
+      "tracks": [
+        {
+          "node": "SQ_Torso",
+          "dof": "pitch",
+          "base": 85.0,
+          "harmonics": [],
+          "lag_s": [
+            0.0
+          ],
+          "note": "dives forward into foliage: pitch 85 -> 60 deg"
+        },
+        {
+          "node": "SQ_Tail_Base",
+          "dof": "pitch",
+          "base": -40.0,
+          "harmonics": [],
+          "lag_s": [
+            0.08
+          ],
+          "note": "tail follows in last"
+        },
+        {
+          "node": "SQ_Tail_Tip",
+          "dof": "pitch",
+          "base": -15.0,
+          "harmonics": [
+            {
+              "amp": 12.0,
+              "freq_hz": 12.0,
+              "phase_rad": 0.0
+            }
+          ],
+          "lag_s": 0.12,
+          "note": "last visible flick before disappearing"
+        }
+      ],
+      "visibility": "hide the squirrel once fully inside foliage (occlusion); no opacity fade authored",
+      "tree_impulse": {
+        "target_bone": "CROWN",
+        "tree": "Tree B",
+        "kind": "localized_gentle_impulse",
+        "bend_deg": [
+          2.5,
+          4.0
+        ],
+        "nominal_bend_deg": 3.2,
+        "direction": "away from dive entry, horizontal",
+        "beats": [
+          1,
+          2
+        ],
+        "beat_hz": 5.5,
+        "decay_s": 0.6,
+        "limit": "well within CROWN maxBendDeg (7.0 oak; see each wind_rig)",
+        "additive_to": "existing wind motion",
+        "skip_if": "lowfx or reduced motion"
+      },
+      "events": [
+        {
+          "name": "wildlife:squirrel_canopy_rustle",
+          "at": "dive end"
+        }
+      ],
+      "exit_to": "hidden_cooldown (Tree B becomes a candidate Tree A for a later dash)"
+    }
+  ],
+  "segment_entry_rule": "One discrete entry per animation segment inside this shared file; Jordan interacts with each segment entry.",
+  "state_machine": {
+    "states": [
+      "inactive_before_gate",
+      "hidden_cooldown",
+      "tree_a_peek_and_dart",
+      "bounding_sprint",
+      "split_second_freeze_ear_twitch",
+      "vertical_trunk_scramble",
+      "canopy_vanish"
+    ],
+    "transitions": [
+      {
+        "from": "inactive_before_gate",
+        "to": "hidden_cooldown",
+        "when": "match_progress >= 0.25",
+        "blend_ms": 0
+      },
+      {
+        "from": "hidden_cooldown",
+        "to": "tree_a_peek_and_dart",
+        "when": "cooldown elapsed (after first_dash_delay on first dash) and pair selected",
+        "blend_ms": 0
+      },
+      {
+        "from": "tree_a_peek_and_dart",
+        "to": "bounding_sprint",
+        "when": "landing at base_exit_A",
+        "blend_ms": 40
+      },
+      {
+        "from": "bounding_sprint",
+        "to": "split_second_freeze_ear_twitch",
+        "when": "accent roll < 0.45 at path fraction 0.40-0.60, and no nearby pulse speed-up",
+        "blend_ms": 0
+      },
+      {
+        "from": "split_second_freeze_ear_twitch",
+        "to": "bounding_sprint",
+        "when": "resume_launch done",
+        "blend_ms": 60
+      },
+      {
+        "from": "bounding_sprint",
+        "to": "vertical_trunk_scramble",
+        "when": "arrive base_arrive_B",
+        "blend_ms": 0
+      },
+      {
+        "from": "vertical_trunk_scramble",
+        "to": "canopy_vanish",
+        "when": "reach CROWN station height",
+        "blend_ms": 40
+      },
+      {
+        "from": "canopy_vanish",
+        "to": "hidden_cooldown",
+        "when": "rustle done",
+        "blend_ms": 0
+      },
+      {
+        "from": "hidden_cooldown",
+        "to": "inactive_before_gate",
+        "when": "match end / rematch reset",
+        "blend_ms": 0
+      }
+    ]
+  },
+  "events_for_peter": [
+    {
+      "name": "wildlife:squirrel_dart",
+      "at": "start of drop in tree_a_peek_and_dart"
+    },
+    {
+      "name": "wildlife:squirrel_freeze",
+      "at": "freeze begins (optional accent)"
+    },
+    {
+      "name": "wildlife:squirrel_scramble",
+      "at": "first grip of vertical_trunk_scramble"
+    },
+    {
+      "name": "wildlife:squirrel_canopy_rustle",
+      "at": "dive end in canopy_vanish; pairs with CROWN impulse"
+    }
+  ],
+  "audio": "none authored; Peter owns mapping",
+  "qa_key_poses": [
+    {
+      "id": "hidden_tucked",
+      "label": "Hidden behind Tree A",
+      "segment": "hidden_cooldown",
+      "pose": {}
+    },
+    {
+      "id": "peek_out",
+      "label": "Peek at Tree A side edge",
+      "segment": "tree_a_peek_and_dart",
+      "pose": {
+        "SQ_Head": {
+          "yaw": 28.0
+        },
+        "SQ_Ears": {
+          "pitch": 10.0
+        }
+      }
+    },
+    {
+      "id": "drop_mid",
+      "label": "Head-first drop mid-trunk",
+      "segment": "tree_a_peek_and_dart",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": -72.0
+        },
+        "SQ_Head": {
+          "pitch": -25.0
+        },
+        "SQ_Forelegs": {
+          "pitch": -35.0
+        },
+        "SQ_Hindlegs": {
+          "pitch": 20.0
+        },
+        "SQ_Tail_Base": {
+          "pitch": 55.0
+        },
+        "SQ_Tail_Tip": {
+          "pitch": 20.0
+        }
+      }
+    },
+    {
+      "id": "bound_extension",
+      "label": "Bound extension flight",
+      "segment": "bounding_sprint",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": 12.0,
+          "translate_z": 0.42
+        },
+        "SQ_Forelegs": {
+          "pitch": -43.0
+        },
+        "SQ_Hindlegs": {
+          "pitch": 47.0
+        },
+        "SQ_Tail_Base": {
+          "pitch": 35.0
+        },
+        "SQ_Tail_Tip": {
+          "pitch": 10.0
+        }
+      }
+    },
+    {
+      "id": "bound_gather",
+      "label": "Bound gathered / fore landing",
+      "segment": "bounding_sprint",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": -12.0
+        },
+        "SQ_Forelegs": {
+          "pitch": 33.0
+        },
+        "SQ_Hindlegs": {
+          "pitch": -37.0
+        },
+        "SQ_Tail_Base": {
+          "pitch": 57.0
+        }
+      }
+    },
+    {
+      "id": "freeze_question_tail",
+      "label": "Freeze, head snap, question-mark tail",
+      "segment": "split_second_freeze_ear_twitch",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": -6.0,
+          "translate_z": -0.08
+        },
+        "SQ_Head": {
+          "yaw": 27.0,
+          "pitch": 8.0
+        },
+        "SQ_Ears": {
+          "pitch": 12.0
+        },
+        "SQ_Tail_Base": {
+          "pitch": 70.0
+        },
+        "SQ_Tail_Tip": {
+          "pitch": -55.0
+        }
+      }
+    },
+    {
+      "id": "scramble_grip",
+      "label": "Scramble on Tree B at TRUNK_02",
+      "segment": "vertical_trunk_scramble",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": 85.0
+        },
+        "SQ_Forelegs": {
+          "pitch": 30.0
+        },
+        "SQ_Hindlegs": {
+          "pitch": -32.0
+        },
+        "SQ_Head": {
+          "pitch": -10.0
+        },
+        "SQ_Tail_Base": {
+          "pitch": -40.0
+        },
+        "SQ_Tail_Tip": {
+          "pitch": -15.0
+        }
+      }
+    },
+    {
+      "id": "canopy_dive",
+      "label": "Dive into Tree B crown",
+      "segment": "canopy_vanish",
+      "pose": {
+        "SQ_Torso": {
+          "pitch": 60.0
+        },
+        "SQ_Tail_Tip": {
+          "pitch": -15.0
+        }
+      }
+    }
+  ]
+}

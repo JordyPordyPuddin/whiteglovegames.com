@@ -1,0 +1,132 @@
+{
+  "asset_id": "av_crow_modular",
+  "title": "AuroraVeil Murder Crow (8-Part Modular 4Form)",
+  "schema": "4Form.wildlife.v1",
+  "orientation": {
+    "forward": "+Y",
+    "up": "+Z",
+    "left": "+X"
+  },
+  "harmonic_rig_chain": [
+    {
+      "node": "BIRD_Body",
+      "parent": null,
+      "role": "flight_bob_and_bank",
+      "pivot": [
+        0.0,
+        0.0,
+        0.48
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Head",
+      "parent": "BIRD_Body",
+      "role": "head_bob_and_look",
+      "pivot": [
+        0.0,
+        0.36,
+        0.62
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Wing_L_Inner",
+      "parent": "BIRD_Body",
+      "role": "wing_flap_inner",
+      "pivot": [
+        0.197,
+        0.08,
+        0.58
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Wing_L_Outer",
+      "parent": "BIRD_Wing_L_Inner",
+      "role": "wing_flap_outer_lag",
+      "pivot": [
+        0.637,
+        0.04,
+        0.64
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Wing_R_Inner",
+      "parent": "BIRD_Body",
+      "role": "wing_flap_inner",
+      "pivot": [
+        -0.197,
+        0.08,
+        0.58
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Wing_R_Outer",
+      "parent": "BIRD_Wing_R_Inner",
+      "role": "wing_flap_outer_lag",
+      "pivot": [
+        -0.637,
+        0.04,
+        0.64
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Tail",
+      "parent": "BIRD_Body",
+      "role": "tail_spread_and_pitch",
+      "pivot": [
+        0.0,
+        -0.408,
+        0.44
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "BIRD_Legs",
+      "parent": "BIRD_Body",
+      "role": "perch_tuck",
+      "pivot": [
+        0.0,
+        -0.02,
+        0.314
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
