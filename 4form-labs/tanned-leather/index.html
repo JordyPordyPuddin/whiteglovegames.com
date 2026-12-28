@@ -53,10 +53,22 @@
 <div id="panel">
   <div class="sec"><div class="lbl">Leather Preset</div>
     <select id="preset">
-      <option value="0" selected>Veg-Tan Bridle</option>
-      <option value="1">Oil Pull-Up</option>
-      <option value="2">Pebbled Full-Grain</option>
-      <option value="3">Suede / Nubuck</option>
+      <optgroup label="Workhorse Hides">
+        <option value="0" selected>Veg-Tan Bridle</option>
+        <option value="1">Oil Pull-Up</option>
+        <option value="2">Pebbled Full-Grain</option>
+        <option value="3">Suede / Nubuck</option>
+      </optgroup>
+      <optgroup label="Fine Dress Leathers">
+        <option value="4">Glazed Box Calfskin</option>
+        <option value="5">Shell Cordovan</option>
+        <option value="6">Embossed Court Saffiano</option>
+        <option value="9">Patent Lacquered Dress</option>
+      </optgroup>
+      <optgroup label="Specialty / Historical Leathers">
+        <option value="7">Boiled Cuir Bouilli</option>
+        <option value="8">Rawhide Vellum</option>
+      </optgroup>
     </select></div>
   <div class="sec"><div class="lbl">View Mode</div>
     <div class="grid three" id="views">
@@ -101,7 +113,13 @@ const P=[
  {name:"Veg-Tan Bridle",craft:"full-grain vegetable-tanned · honey-amber to chestnut",peb:.00072,dome:.38,fine:.00028,fineA:.22,pore:.00034,poreD:.28,poreN:.42,nap:.00055,napA:.04,napAn:.15,stP:.0036,stW:.00115,pull:.22,valley:.18,wet:.38,coat:.42,burn:.55,pat:.46,chest:.72,rough:.48,spec:.055,sheen:.12,expo:2.4,base:[.72,.50,.28],shadow:[.38,.22,.10],patina:[.42,.22,.10],lift:[.86,.70,.46],burnC:[.55,.32,.14],relief:.00018,bevel:.85},
  {name:"Oil Pull-Up",craft:"wax/oil-stuffed · crest lightening · umber valleys",peb:.00105,dome:.30,fine:.00040,fineA:.16,pore:.00048,poreD:.18,poreN:.30,nap:.00070,napA:.08,napAn:.25,stP:.0040,stW:.00125,pull:1,valley:.42,wet:.28,coat:.55,burn:.48,pat:.28,chest:.40,rough:.40,spec:.070,sheen:.18,expo:2.1,base:[.46,.28,.15],shadow:[.18,.09,.045],patina:[.30,.16,.08],lift:[.78,.58,.34],burnC:[.50,.30,.14],relief:.00016,bevel:.62},
  {name:"Pebbled Full-Grain",craft:"milled pebble domes · matte valleys · satin crowns",peb:.00235,dome:1,fine:.00055,fineA:.28,pore:.00042,poreD:.34,poreN:.55,nap:.00080,napA:.06,napAn:.10,stP:.0042,stW:.00135,pull:.34,valley:.26,wet:.34,coat:.38,burn:.62,pat:.32,chest:.45,rough:.58,spec:.048,sheen:.22,expo:2.6,base:[.50,.30,.16],shadow:[.22,.11,.05],patina:[.32,.17,.08],lift:[.70,.50,.30],burnC:[.46,.27,.13],relief:.00042,bevel:.70},
- {name:"Suede / Nubuck",craft:"brushed flesh-side · directional nap · capillary wet",peb:.00055,dome:.10,fine:.00022,fineA:.12,pore:.00026,poreD:.16,poreN:.36,nap:.00048,napA:.92,napAn:.88,stP:.0038,stW:.00105,pull:.16,valley:.12,wet:.62,coat:.12,burn:.40,pat:.22,chest:.30,rough:.88,spec:.018,sheen:.78,expo:3.4,base:[.58,.42,.28],shadow:[.30,.20,.12],patina:[.40,.27,.16],lift:[.70,.56,.40],burnC:[.50,.36,.22],relief:.00010,bevel:.35}
+ {name:"Suede / Nubuck",craft:"brushed flesh-side · directional nap · capillary wet",peb:.00055,dome:.10,fine:.00022,fineA:.12,pore:.00026,poreD:.16,poreN:.36,nap:.00048,napA:.92,napAn:.88,stP:.0038,stW:.00105,pull:.16,valley:.12,wet:.62,coat:.12,burn:.40,pat:.22,chest:.30,rough:.88,spec:.018,sheen:.78,expo:3.4,base:[.58,.42,.28],shadow:[.30,.20,.12],patina:[.40,.27,.16],lift:[.70,.56,.40],burnC:[.50,.36,.22],relief:.00010,bevel:.35,patn:0,pp:.004,ps:0,imp:1,tr:0,bc:0,fr:.03},
+ {name:"Glazed Box Calfskin",craft:"satin-glazed calf · sub-0.4 mm pores · micro-creases",peb:.00062,dome:.22,fine:.00024,fineA:.16,pore:.00032,poreD:.34,poreN:.62,nap:.00040,napA:.02,napAn:.08,stP:.0032,stW:.0009,pull:.18,valley:.12,wet:.22,coat:.36,burn:.42,pat:.20,chest:.35,rough:.28,spec:.16,sheen:.20,expo:2.0,base:[.38,.20,.12],shadow:[.16,.07,.04],patina:[.28,.14,.08],lift:[.62,.40,.24],burnC:[.42,.24,.14],relief:.00010,bevel:.55,patn:3,pp:.0016,ps:.55,imp:.62,tr:.04,bc:.42,fr:.22},
+ {name:"Shell Cordovan",craft:"equine shell · mirror gloss · burgundy depth · broad waves",peb:.0018,dome:.16,fine:.00070,fineA:.08,pore:.00055,poreD:.10,poreN:.22,nap:.00080,napA:.01,napAn:.05,stP:.0038,stW:.0010,pull:.12,valley:.10,wet:.16,coat:.30,burn:.36,pat:.18,chest:.30,rough:.19,spec:.28,sheen:.10,expo:1.8,base:[.36,.12,.10],shadow:[.12,.035,.03],patina:[.24,.08,.06],lift:[.55,.24,.18],burnC:[.40,.14,.10],relief:.00014,bevel:.48,patn:2,pp:.012,ps:.42,imp:.28,tr:.10,bc:.62,fr:.38},
+ {name:"Embossed Court Saffiano",craft:"cross-hatched Saffiano · hide showing through ridges",peb:.00090,dome:.26,fine:.00036,fineA:.14,pore:.00040,poreD:.18,poreN:.34,nap:.00060,napA:.02,napAn:.08,stP:.0036,stW:.00105,pull:.14,valley:.12,wet:.26,coat:.28,burn:.40,pat:.22,chest:.32,rough:.40,spec:.09,sheen:.14,expo:2.2,base:[.42,.22,.13],shadow:[.18,.08,.045],patina:[.30,.15,.08],lift:[.64,.40,.24],burnC:[.46,.26,.14],relief:.00028,bevel:.60,patn:1,pp:.0024,ps:.85,imp:.40,tr:.02,bc:.18,fr:.12},
+ {name:"Boiled Cuir Bouilli",craft:"heat-hardened armor · waxy crust · crackled stress lines",peb:.0014,dome:.20,fine:.00050,fineA:.10,pore:.00060,poreD:.12,poreN:.20,nap:.00070,napA:.01,napAn:.05,stP:.0044,stW:.0012,pull:.10,valley:.16,wet:.18,coat:.22,burn:.30,pat:.26,chest:.40,rough:.52,spec:.06,sheen:.16,expo:2.0,base:[.28,.16,.09],shadow:[.10,.05,.03],patina:[.18,.10,.05],lift:[.46,.30,.16],burnC:[.34,.20,.10],relief:.00032,bevel:.50,patn:4,pp:.0048,ps:.9,imp:.35,tr:0,bc:.16,fr:.10},
+ {name:"Rawhide Vellum",craft:"untanned cream-ivory · fibrous veins · translucent glow",peb:.0011,dome:.12,fine:.00034,fineA:.18,pore:.00046,poreD:.10,poreN:.24,nap:.00050,napA:.06,napAn:.30,stP:.0040,stW:.0009,pull:.08,valley:.08,wet:.30,coat:.10,burn:.22,pat:.16,chest:.22,rough:.70,spec:.03,sheen:.10,expo:2.0,base:[.90,.84,.68],shadow:[.70,.62,.46],patina:[.74,.64,.44],lift:[.96,.92,.80],burnC:[.84,.76,.58],relief:.00012,bevel:.30,patn:5,pp:.0032,ps:.55,imp:.55,tr:.62,bc:.04,fr:.06},
+ {name:"Patent Lacquered Dress",craft:"mirror lacquer · Fresnel gloss · faint grain imprint",peb:.00080,dome:.20,fine:.00030,fineA:.12,pore:.00036,poreD:.22,poreN:.40,nap:.00045,napA:.01,napAn:.05,stP:.0034,stW:.00085,pull:.08,valley:.08,wet:.10,coat:.18,burn:.24,pat:.34,chest:.20,rough:.09,spec:.42,sheen:.06,expo:1.6,base:[.12,.08,.07],shadow:[.04,.025,.022],patina:[.05,.03,.025],lift:[.28,.18,.14],burnC:[.18,.12,.10],relief:.00008,bevel:.42,patn:3,pp:.0018,ps:.28,imp:.34,tr:.02,bc:.88,fr:.72}
 ];
 const TINTS=[null,[.48,.24,.11],[.42,.10,.09],[.16,.28,.14],[.16,.15,.15]];
 const TINT_NAMES=["Natural Tan","Saddle Chestnut","Oxblood","Forest Hide","Charcoal"];
@@ -133,13 +151,20 @@ const float NYQ=1.0/255.0;
 float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
 float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
 
-float PEB,DOME,FINE,FINEA,PORE,PORED,POREN,NAP,NAPA,NAPAN,STP,STW,PULLS,VAL,WETD,COAT,BURN,PAT,CHEST,ROUGH,SPEC,SHEEN,EXPO,RELIEF,BEVEL;
+float PEB,DOME,FINE,FINEA,PORE,PORED,POREN,NAP,NAPA,NAPAN,STP,STW,PULLS,VAL,WETD,COAT,BURN,PAT,CHEST,ROUGH,SPEC,SHEEN,EXPO,RELIEF,BEVEL,PP,PS,IMP,TR,BC,FR;
+int PATN;
 vec3 BASE,SHADOW,PATINA,LIFT,BURNC;
 void loadPreset(){
-  if(uPreset==0){PEB=.00072;DOME=.38;FINE=.00028;FINEA=.22;PORE=.00034;PORED=.28;POREN=.42;NAP=.00055;NAPA=.04;NAPAN=.15;STP=.0036;STW=.00115;PULLS=.22;VAL=.18;WETD=.38;COAT=.42;BURN=.55;PAT=.46;CHEST=.72;ROUGH=.48;SPEC=.055;SHEEN=.12;EXPO=2.4;BASE=vec3(.72,.50,.28);SHADOW=vec3(.38,.22,.10);PATINA=vec3(.42,.22,.10);LIFT=vec3(.86,.70,.46);BURNC=vec3(.55,.32,.14);RELIEF=.00018;BEVEL=.85;}
-  else if(uPreset==1){PEB=.00105;DOME=.30;FINE=.00040;FINEA=.16;PORE=.00048;PORED=.18;POREN=.30;NAP=.00070;NAPA=.08;NAPAN=.25;STP=.0040;STW=.00125;PULLS=1.;VAL=.42;WETD=.28;COAT=.55;BURN=.48;PAT=.28;CHEST=.40;ROUGH=.40;SPEC=.070;SHEEN=.18;EXPO=2.1;BASE=vec3(.46,.28,.15);SHADOW=vec3(.18,.09,.045);PATINA=vec3(.30,.16,.08);LIFT=vec3(.78,.58,.34);BURNC=vec3(.50,.30,.14);RELIEF=.00016;BEVEL=.62;}
-  else if(uPreset==2){PEB=.00235;DOME=1.;FINE=.00055;FINEA=.28;PORE=.00042;PORED=.34;POREN=.55;NAP=.00080;NAPA=.06;NAPAN=.10;STP=.0042;STW=.00135;PULLS=.34;VAL=.26;WETD=.34;COAT=.38;BURN=.62;PAT=.32;CHEST=.45;ROUGH=.58;SPEC=.048;SHEEN=.22;EXPO=2.6;BASE=vec3(.50,.30,.16);SHADOW=vec3(.22,.11,.05);PATINA=vec3(.32,.17,.08);LIFT=vec3(.70,.50,.30);BURNC=vec3(.46,.27,.13);RELIEF=.00042;BEVEL=.70;}
-  else {PEB=.00055;DOME=.10;FINE=.00022;FINEA=.12;PORE=.00026;PORED=.16;POREN=.36;NAP=.00048;NAPA=.92;NAPAN=.88;STP=.0038;STW=.00105;PULLS=.16;VAL=.12;WETD=.62;COAT=.12;BURN=.40;PAT=.22;CHEST=.30;ROUGH=.88;SPEC=.018;SHEEN=.78;EXPO=3.4;BASE=vec3(.58,.42,.28);SHADOW=vec3(.30,.20,.12);PATINA=vec3(.40,.27,.16);LIFT=vec3(.70,.56,.40);BURNC=vec3(.50,.36,.22);RELIEF=.00010;BEVEL=.35;}
+  if(uPreset==0){PEB=.00072;DOME=.38;FINE=.00028;FINEA=.22;PORE=.00034;PORED=.28;POREN=.42;NAP=.00055;NAPA=.04;NAPAN=.15;STP=.0036;STW=.00115;PULLS=.22;VAL=.18;WETD=.38;COAT=.42;BURN=.55;PAT=.46;CHEST=.72;ROUGH=.48;SPEC=.055;SHEEN=.12;EXPO=2.4;BASE=vec3(.72,.50,.28);SHADOW=vec3(.38,.22,.10);PATINA=vec3(.42,.22,.10);LIFT=vec3(.86,.70,.46);BURNC=vec3(.55,.32,.14);RELIEF=.00018;BEVEL=.85;PATN=0;PP=.004;PS=0.;IMP=1.;TR=0.;BC=0.;FR=.04;}
+  else if(uPreset==1){PEB=.00105;DOME=.30;FINE=.00040;FINEA=.16;PORE=.00048;PORED=.18;POREN=.30;NAP=.00070;NAPA=.08;NAPAN=.25;STP=.0040;STW=.00125;PULLS=1.;VAL=.42;WETD=.28;COAT=.55;BURN=.48;PAT=.28;CHEST=.40;ROUGH=.40;SPEC=.070;SHEEN=.18;EXPO=2.1;BASE=vec3(.46,.28,.15);SHADOW=vec3(.18,.09,.045);PATINA=vec3(.30,.16,.08);LIFT=vec3(.78,.58,.34);BURNC=vec3(.50,.30,.14);RELIEF=.00016;BEVEL=.62;PATN=0;PP=.004;PS=0.;IMP=1.;TR=0.;BC=0.;FR=.04;}
+  else if(uPreset==2){PEB=.00235;DOME=1.;FINE=.00055;FINEA=.28;PORE=.00042;PORED=.34;POREN=.55;NAP=.00080;NAPA=.06;NAPAN=.10;STP=.0042;STW=.00135;PULLS=.34;VAL=.26;WETD=.34;COAT=.38;BURN=.62;PAT=.32;CHEST=.45;ROUGH=.58;SPEC=.048;SHEEN=.22;EXPO=2.6;BASE=vec3(.50,.30,.16);SHADOW=vec3(.22,.11,.05);PATINA=vec3(.32,.17,.08);LIFT=vec3(.70,.50,.30);BURNC=vec3(.46,.27,.13);RELIEF=.00042;BEVEL=.70;PATN=0;PP=.004;PS=0.;IMP=1.;TR=0.;BC=0.;FR=.04;}
+  else if(uPreset==3){PEB=.00055;DOME=.10;FINE=.00022;FINEA=.12;PORE=.00026;PORED=.16;POREN=.36;NAP=.00048;NAPA=.92;NAPAN=.88;STP=.0038;STW=.00105;PULLS=.16;VAL=.12;WETD=.62;COAT=.12;BURN=.40;PAT=.22;CHEST=.30;ROUGH=.88;SPEC=.018;SHEEN=.78;EXPO=3.4;BASE=vec3(.58,.42,.28);SHADOW=vec3(.30,.20,.12);PATINA=vec3(.40,.27,.16);LIFT=vec3(.70,.56,.40);BURNC=vec3(.50,.36,.22);RELIEF=.00010;BEVEL=.35;PATN=0;PP=.004;PS=0.;IMP=1.;TR=0.;BC=0.;FR=.03;}
+  else if(uPreset==4){PEB=.00062;DOME=.22;FINE=.00024;FINEA=.16;PORE=.00032;PORED=.34;POREN=.62;NAP=.00040;NAPA=.02;NAPAN=.08;STP=.0032;STW=.0009;PULLS=.18;VAL=.12;WETD=.22;COAT=.36;BURN=.42;PAT=.20;CHEST=.35;ROUGH=.28;SPEC=.16;SHEEN=.20;EXPO=2.0;BASE=vec3(.38,.20,.12);SHADOW=vec3(.16,.07,.04);PATINA=vec3(.28,.14,.08);LIFT=vec3(.62,.40,.24);BURNC=vec3(.42,.24,.14);RELIEF=.00010;BEVEL=.55;PATN=3;PP=.0016;PS=.55;IMP=.62;TR=.04;BC=.42;FR=.22;}
+  else if(uPreset==5){PEB=.0018;DOME=.16;FINE=.00070;FINEA=.08;PORE=.00055;PORED=.10;POREN=.22;NAP=.00080;NAPA=.01;NAPAN=.05;STP=.0038;STW=.0010;PULLS=.12;VAL=.10;WETD=.16;COAT=.30;BURN=.36;PAT=.18;CHEST=.30;ROUGH=.19;SPEC=.28;SHEEN=.10;EXPO=1.8;BASE=vec3(.11,.020,.018);SHADOW=vec3(.035,.006,.006);PATINA=vec3(.24,.08,.06);LIFT=vec3(.55,.24,.18);BURNC=vec3(.40,.14,.10);RELIEF=.00014;BEVEL=.48;PATN=2;PP=.014;PS=.85;IMP=.28;TR=.10;BC=.62;FR=.38;}
+  else if(uPreset==6){PEB=.00090;DOME=.26;FINE=.00036;FINEA=.14;PORE=.00040;PORED=.18;POREN=.34;NAP=.00060;NAPA=.02;NAPAN=.08;STP=.0036;STW=.00105;PULLS=.14;VAL=.12;WETD=.26;COAT=.28;BURN=.40;PAT=.22;CHEST=.32;ROUGH=.40;SPEC=.09;SHEEN=.14;EXPO=2.2;BASE=vec3(.42,.22,.13);SHADOW=vec3(.18,.08,.045);PATINA=vec3(.30,.15,.08);LIFT=vec3(.64,.40,.24);BURNC=vec3(.46,.26,.14);RELIEF=.00028;BEVEL=.60;PATN=1;PP=.0032;PS=1.;IMP=.40;TR=.02;BC=.18;FR=.12;}
+  else if(uPreset==7){PEB=.0014;DOME=.20;FINE=.00050;FINEA=.10;PORE=.00060;PORED=.12;POREN=.20;NAP=.00070;NAPA=.01;NAPAN=.05;STP=.0044;STW=.0012;PULLS=.10;VAL=.16;WETD=.18;COAT=.22;BURN=.30;PAT=.26;CHEST=.40;ROUGH=.52;SPEC=.06;SHEEN=.16;EXPO=2.0;BASE=vec3(.16,.085,.045);SHADOW=vec3(.05,.025,.015);PATINA=vec3(.18,.10,.05);LIFT=vec3(.46,.30,.16);BURNC=vec3(.34,.20,.10);RELIEF=.00032;BEVEL=.50;PATN=4;PP=.0048;PS=.9;IMP=.35;TR=0.;BC=.16;FR=.10;}
+  else if(uPreset==8){PEB=.0011;DOME=.12;FINE=.00034;FINEA=.18;PORE=.00046;PORED=.10;POREN=.24;NAP=.00050;NAPA=.06;NAPAN=.30;STP=.0040;STW=.0009;PULLS=.08;VAL=.08;WETD=.30;COAT=.10;BURN=.22;PAT=.16;CHEST=.22;ROUGH=.70;SPEC=.03;SHEEN=.10;EXPO=2.0;BASE=vec3(.90,.84,.68);SHADOW=vec3(.70,.62,.46);PATINA=vec3(.74,.64,.44);LIFT=vec3(.96,.92,.80);BURNC=vec3(.84,.76,.58);RELIEF=.00012;BEVEL=.30;PATN=5;PP=.0026;PS=.9;IMP=.55;TR=.62;BC=.04;FR=.06;}
+  else {PEB=.00080;DOME=.20;FINE=.00030;FINEA=.12;PORE=.00036;PORED=.22;POREN=.40;NAP=.00045;NAPA=.01;NAPAN=.05;STP=.0034;STW=.00085;PULLS=.08;VAL=.08;WETD=.10;COAT=.18;BURN=.24;PAT=.34;CHEST=.20;ROUGH=.09;SPEC=.42;SHEEN=.06;EXPO=1.6;BASE=vec3(.12,.08,.07);SHADOW=vec3(.04,.025,.022);PATINA=vec3(.05,.03,.025);LIFT=vec3(.28,.18,.14);BURNC=vec3(.18,.12,.10);RELIEF=.00008;BEVEL=.42;PATN=3;PP=.0018;PS=.28;IMP=.34;TR=.02;BC=.88;FR=.72;}
   float gs=max(.25,uGrain);
   PEB/=gs;FINE/=gs;PORE/=gs;NAP/=gs;
 }
@@ -223,14 +248,54 @@ vec3 calcN(vec3 p){
     mapScene(p+e.yyx)-mapScene(p-e.yyx)));
 }
 
+
+vec2 leatherPattern(vec2 uv,float fp,float wear,float pull){
+  float pitch=max(PP/max(.25,uGrain),1e-5);
+  float g=nyq(fp,6.2831853/pitch);
+  float ridge=0., crack=0.;
+  if(PATN==1){
+    float a=abs(fract((uv.x+uv.y)/pitch)-.5);
+    float b=abs(fract((uv.x-uv.y)/pitch)-.5);
+    ridge=clamp(max(1.-a/.16,1.-b/.16),0.,1.);
+  } else if(PATN==2){
+    ridge=.5+.5*sin((uv.x/pitch)*6.2831853+.85*sin((uv.y/(pitch*1.65))*6.2831853));
+  } else if(PATN==3){
+    float c=abs(sin((uv.x*1.25+uv.y*.35)/pitch*6.2831853+1.3*sin((uv.y/(pitch*2.1))*6.2831853)));
+    crack=pow(1.-c,10.);
+  } else if(PATN==4){
+    vec2 peb=pebble(uv,pitch);
+    float stressAmt=clamp(.28+.72*clamp(wear*.55+pull*.75,0.,1.),0.,1.);
+    crack=pow(1.-peb.y,2.4)*stressAmt;
+  } else if(PATN==5){
+    float n=sin((uv.x*.65+uv.y)/pitch*6.2831853+1.5*sin((uv.y-uv.x*.35)/(pitch*2.3)*6.2831853));
+    ridge=pow(abs(n),5.);
+  }
+  return vec2(ridge,crack)*PS*g;
+}
+
 vec3 shadeLeather(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float crest,float edge,float stitchDist,float along,float wet,float wear,float pull){
   vec4 g=grain(uv,fp);
   float h=g.x;
   vec2 st=stitchF(along,stitchDist,fp);
   vec3 dye=uTintOn==1?uTintC:BASE;
   vec3 shadow=uTintOn==1?dye*.42:SHADOW;
-  float shade=.40+.60*h;
+  vec2 pat=leatherPattern(uv,fp,wear,pull);
+  float hideH=.52+(h-.52)*IMP;
+  float shade=clamp(.40+.60*hideH+.42*pat.x-.55*pat.y,0.,1.);
+  if(PATN==5) shade=clamp(shade-.55*pat.x,0.,1.);
+  if(PATN==2) shade=clamp(shade+.22*(pat.x-.35),0.,1.);
   vec3 alb=mix(shadow,dye,shade);
+  if(PATN==5) alb=mix(alb, vec3(.58,.48,.32), clamp(pat.x*1.6,0.,1.));
+  if(uPreset==4 || uPreset==9){
+    float mp=.0017;
+    float gm=nyq(fp,6.2831853/mp);
+    float mott=.5+.5*sin((uv.x*1.15+uv.y*.42)/mp*6.2831853+1.6*sin((uv.y-uv.x*.28)/(mp*2.2)*6.2831853));
+    float poreDot=smoothstep(.72,.95,mott);
+    alb*=1.-(.16*mott+.22*poreDot)*gm*(uPreset==9?.75:1.);
+  }
+  alb*=1.-.22*g.y*IMP;
+  alb=mix(alb,shadow,pat.y*.55);
+  if(TR>0.) alb=mix(alb,vec3(.98,.93,.78),TR*.22);
   // satin crowns vs matte valleys on pebble
   alb*=1.+.10*g.z;
   alb=mix(alb,shadow,st.x*.62);
@@ -277,9 +342,10 @@ vec3 shadeLeather(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float crest,float edge,f
     col+=mix(vec3(1.),alb,.35)*sheen*.35*across;
   }
   float clearcoat=wet*COAT;
-  float rough=clamp(ROUGH+.05*wear*(1.-burnish)-.16*burnish-.22*clearcoat, .04,1.);
-  float spec=(SPEC+.28*clearcoat+.10*burnish+.08*burnishEdge)*pow(max(dot(Np,H),0.),mix(220.,8.,rough));
-  col+=vec3(1.,.95,.86)*spec;
+  float rough=clamp(ROUGH+.05*wear*(1.-burnish)-.16*burnish-.22*clearcoat-.015*BC+.08*pat.y, .04,1.);
+  float fres=FR*pow(1.-ndv,5.);
+  float spec=(SPEC+.28*clearcoat+.22*BC+.55*fres+.10*burnish+.08*burnishEdge)*pow(max(dot(Np,H),0.),mix(280.,8.,rough));
+  col+=vec3(1.,.96,.90)*spec;
   // groove shadow
   col*=1.-.48*st.x;
   // burnished bevel highlight
@@ -355,6 +421,31 @@ void main(){
     float valley=1.-dome;
     vec3 alb=mix(shadow, dye, .34+.66*dome);
     alb*=1.-.22*valley*(.4+DOME*.6);
+    vec2 mpat=leatherPattern(uv,fp,uStress.z,uStress.x);
+    if(PATN==1){
+      float eP=max(PP*.08, fp);
+      float px=(leatherPattern(uv+vec2(eP,0.),fp,uStress.z,uStress.x).x-leatherPattern(uv-vec2(eP,0.),fp,uStress.z,uStress.x).x)/(2.*eP);
+      float py=(leatherPattern(uv+vec2(0.,eP),fp,uStress.z,uStress.x).x-leatherPattern(uv-vec2(0.,eP),fp,uStress.z,uStress.x).x)/(2.*eP);
+      N=normalize(vec3(-px*.0016, -py*.0016, 1.));
+      dome=.18+.82*mpat.x;
+      vec3 ridgeC=mix(dye, LIFT, .35)*1.15;
+      vec3 valleyC=shadow*.42;
+      alb=mix(valleyC, ridgeC, smoothstep(.05,.85,mpat.x));
+      alb=mix(alb, mix(shadow,dye,.45+.4*dome), .18*(1.-mpat.x));
+    } else if(PATN==2){
+      alb*=.78+.42*mpat.x;
+    } else if(PATN==4){
+      alb=mix(alb, shadow*.28, clamp(mpat.y*1.6,0.,1.));
+      dome*=1.-.7*clamp(mpat.y,0.,1.);
+    } else if(PATN==5){
+      dome=.55;
+      N=normalize(mix(N, vec3(0.,0.,1.), .72));
+      alb=mix(vec3(.93,.88,.74), vec3(.99,.96,.86), .55);
+      alb=mix(alb, vec3(.62,.52,.36), clamp(mpat.x*1.35,0.,1.));
+      alb=mix(alb, vec3(1.,.97,.88), TR*.12);
+    } else if(PATN==3){
+      alb=mix(alb, shadow*.6, clamp(mpat.y*.9,0.,1.));
+    }
     alb=mix(alb, shadow*.55, pore*.85);
     alb=mix(alb, shadow*.7, st.x*.72);
     alb=mix(alb, vec3(.76,.66,.48), st.y*.92);
