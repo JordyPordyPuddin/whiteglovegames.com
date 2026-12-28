@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="data:,">
+<title>4Form 4-Layer Bark &amp; Wood Cylinder — White Glove Game Studio</title>
+<style>
+  :root {
+    --bg: #0d0b0a;
+    --panel: rgba(18, 15, 13, 0.88);
+    --border: rgba(235, 198, 152, 0.20);
+    --text: #f1ebe3;
+    --muted: #b5a695;
+    --accent: #f0b44c;
+    --chip: rgba(255, 255, 255, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none; user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Compact Telemetry HUD (top-left) */
+  #hud {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 11px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 11.5px;
+    line-height: 1.38;
+    max-width: min(290px, calc(100vw - 135px));
+    pointer-events: none;
+    z-index: 10;
+  }
+  #hud .species-title {
+    font-size: 12.5px; font-weight: 700; color: var(--accent);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #hud .sub { color: var(--muted); font-size: 10.5px; margin-bottom: 4px; }
+  #hud .metrics {
+    display: flex; flex-wrap: wrap; gap: 4px 10px;
+    font-variant-numeric: tabular-nums; color: var(--text);
+  }
+  #hud .metrics span b { color: #f7d594; font-weight: 600; }
+
+  /* Top-right toggle pill */
+  #toggleBtn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 30;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  #toggleBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Controls drawer */
+  #panel {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    width: min(312px, calc(100vw - 20px));
+    max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 13px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 25;
+    transition: opacity .15s, transform .15s;
+  }
+  #panel.collapsed {
+    opacity: 0; pointer-events: none; transform: translateY(-6px) scale(.98);
+  }
+  .sec { margin-bottom: 11px; }
+  .sec:last-child { margin-bottom: 0; }
+  .sec-label {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec-label b { color: var(--accent); font-weight: 700; letter-spacing: 0; text-transform: none; }
+  select {
+    width: 100%; background: #1c1714; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 9px; font-size: 12.5px; font-weight: 600; outline: none;
+  }
+  select:focus { border-color: var(--accent); }
+  .btn-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+  }
+  .cam-btn {
+    background: var(--chip); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 7px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; text-align: left; line-height: 1.2;
+  }
+  .cam-btn.active, .cam-btn:hover {
+    border-color: var(--accent); background: rgba(240, 180, 76, 0.14); color: #ffe3b0;
+  }
+  .slider-row { margin-bottom: 8px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11.5px;
+    margin-bottom: 3px; color: var(--text);
+  }
+  .slider-head span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--accent); height: 5px; cursor: pointer;
+  }
+  .pheno-bar {
+    font-size: 10.8px; color: var(--muted); background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 7px;
+    padding: 5px 8px; margin-top: 4px; line-height: 1.35;
+  }
+  .pheno-bar b { color: #e8d3b3; }
+  .layer-key {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px;
+    font-size: 10.5px; color: var(--muted); margin-top: 6px;
+  }
+  .swatch {
+    display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+    margin-right: 5px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.25);
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="species-title" id="hudSpecies">Smooth Cherry · Prunus serotina</div>
+  <div class="sub" id="hudMatch">Matches cherry-bench wood &amp; smooth_cherry leaf</div>
+  <div class="metrics">
+    <span><b id="hudFps">--</b> FPS (<b id="hudMs">--</b> ms)</span>
+    <span>Carrier: <b>DEC-182 Cylinder</b></span>
+    <span>Micro-Modes: <b id="hudModes">5/5</b></span>
+    <span>Layers: <b id="hudLayers">4/4</b></span>
+    <span>Season: <b id="hudSeason">Spring</b></span>
+  </div>
+</div>
+
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+
+<div id="panel">
+  <div class="sec">
+    <div class="sec-label">Matched Species Preset</div>
+    <select id="speciesSel">
+      <option value="0">Smooth Cherry (cherry-bench match)</option>
+      <option value="1">White Oak (Harbor/AV match)</option>
+      <option value="2">Silver Birch (silver_birch match)</option>
+      <option value="3">Harbor Mossy Oak (coastal wet)</option>
+    </select>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">4-Layer Peel-Back / Inspection</div>
+    <select id="peelSel">
+      <option value="0">Stepped 4-Layer Cutaway (All 4 Visible)</option>
+      <option value="1">Intact Cylinder (L1 Outer Bark)</option>
+      <option value="2">Peel to L2 Inner Phloem (Bast)</option>
+      <option value="3">Peel to L3 Cambium &amp; Sapwood</option>
+      <option value="4">Peel to L4 Heartwood Core</option>
+    </select>
+    <div class="layer-key" id="layerKey">
+      <span><i class="swatch" id="sw1" style="background:#372623"></i>L1 Outer Bark</span>
+      <span><i class="swatch" id="sw2" style="background:#9F4B32"></i>L2 Inner Phloem</span>
+      <span><i class="swatch" id="sw3" style="background:#C98256"></i>L3 Cambium/Sap</span>
+      <span><i class="swatch" id="sw4" style="background:#8E3B28"></i>L4 Heartwood</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Camera Presets</div>
+    <div class="btn-grid">
+      <button class="cam-btn active" data-cam="hero">Hero 3/4 Cutaway</button>
+      <button class="cam-btn" data-cam="macro">Macro Bark &amp; Lenticels</button>
+      <button class="cam-btn" data-cam="endgrain">Cut End-Grain Rings</button>
+      <button class="cam-btn" data-cam="blaze">Axe-Blaze 4-Layer Step</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Unified Season &amp; Phenology <b id="valSeasonName">Spring</b></div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Season (Spring → Winter)</span><span id="valSeason">0.18</span></div>
+      <input type="range" id="slSeason" min="0" max="1" step="0.01" value="0.18">
+      <div class="pheno-bar" id="phenoReadout">Sap: <b>Glistening</b> · Flower: <b>Blossoms</b> · Fruit: <b>Dormant</b></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Cylinder &amp; Bark Controls</div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Peel Window Size</span><span id="valPeel">0.72</span></div>
+      <input type="range" id="slPeel" min="0.20" max="1.00" step="0.01" value="0.72">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Bark Age / Fissure Depth</span><span id="valAge">1.00</span></div>
+      <input type="range" id="slAge" min="0.25" max="1.80" step="0.05" value="1.00">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Moss / Weathering</span><span id="valMoss">0.12</span></div>
+      <input type="range" id="slMoss" min="0.00" max="1.00" step="0.01" value="0.12">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Sun Angle</span><span id="valSun">42°</span></div>
+      <input type="range" id="slSun" min="-180" max="180" step="1" value="42">
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SPECIES = [
+    {
+      id: "smooth_cherry",
+      title: "Smooth Cherry · Prunus serotina",
+      match: "Matches cherry-bench wood (DEC-178) & smooth_cherry leaf",
+      flowerName: "White Raceme Blossoms",
+      fruitName: "Black Cherry Drupes",
+      flowerWin: [0.04, 0.28],
+      fruitWin: [0.42, 0.78],
+      defaultSeason: 0.18,
+      defaultMoss: 0.12,
+      radii: [0.775, 0.895, 0.912, 0.946], // heart, sap, cambium, phloem
+      barkBase: [0.215, 0.148, 0.138],
+      barkRidge: [0.295, 0.212, 0.196],
+      barkFissure: [0.105, 0.062, 0.055],
+      barkLenticel: [0.745, 0.595, 0.505],
+      barkParams: [0.92, 8.5, 42.0, 0.0085], // lentStr, lentAspect, lentFreqY, fissureDepth
+      barkParams2: [11.0, 6.5, 0.44, 0.22],  // fissFreqTheta, plateScaleY, rough, peelCurl
+      phloemBase: [0.625, 0.295, 0.195],
+      phloemDark: [0.420, 0.175, 0.115],
+      cambiumCol: [0.935, 0.875, 0.775],
+      sapCol: [0.788, 0.510, 0.337],         // exact cherry-bench #C98256
+      rayCol: [0.875, 0.675, 0.505],
+      heartBase: [0.557, 0.231, 0.157],      // exact cherry-bench #8E3B28
+      heartLate: [0.355, 0.135, 0.092],
+      heartFleck: [0.290, 0.110, 0.078],     // exact cherry-bench #4A1C14
+      woodParams: [0.0095, 0.38, 0.32, 44.0], // ringSpacing, poreDensity, rayStrength, rayCount
+      woodRough: [0.78, 0.36, 0.34, 0.80],    // phloemRough, sapRough, heartRough, endDarken
+      swatches: ["#372623", "#9F4B32", "#C98256", "#8E3B28"],
+    },
+    {
+      id: "white_oak",
+      title: "White Oak · Quercus alba",
+      match: "Matches Harbor/AuroraVeil oak timber & white_oak leaf",
+      flowerName: "Yellow-Green Catkins",
+      fruitName: "White Oak Acorns",
+      flowerWin: [0.08, 0.26],
+      fruitWin: [0.50, 0.86],
+      defaultSeason: 0.42,
+      defaultMoss: 0.20,
+      radii: [0.755, 0.875, 0.892, 0.934],
+      barkBase: [0.465, 0.445, 0.405],
+      barkRidge: [0.585, 0.562, 0.515],
+      barkFissure: [0.165, 0.145, 0.125],
+      barkLenticel: [0.385, 0.365, 0.330],
+      barkParams: [0.12, 3.0, 22.0, 0.0225],
+      barkParams2: [15.0, 3.2, 0.88, 0.08],
+      phloemBase: [0.645, 0.455, 0.275],
+      phloemDark: [0.435, 0.285, 0.165],
+      cambiumCol: [0.925, 0.870, 0.745],
+      sapCol: [0.835, 0.745, 0.575],
+      rayCol: [0.915, 0.835, 0.675],
+      heartBase: [0.555, 0.415, 0.270],
+      heartLate: [0.375, 0.265, 0.162],
+      heartFleck: [0.265, 0.185, 0.110],
+      woodParams: [0.0115, 0.78, 0.72, 36.0],
+      woodRough: [0.84, 0.48, 0.52, 0.76],
+      swatches: ["#777167", "#A47446", "#D5BE93", "#8E6A45"],
+    },
+    {
+      id: "silver_birch",
+      title: "Silver Birch · Betula pendula",
+      match: "Matches silver_birch leaf & northern birch timber",
+      flowerName: "Pendulous Catkins",
+      fruitName: "Winged Nutlets",
+      flowerWin: [0.04, 0.22],
+      fruitWin: [0.48, 0.82],
+      defaultSeason: 0.68,
+      defaultMoss: 0.06,
+      radii: [0.785, 0.905, 0.920, 0.955],
+      barkBase: [0.885, 0.865, 0.825],
+      barkRidge: [0.950, 0.935, 0.905],
+      barkFissure: [0.155, 0.135, 0.120],
+      barkLenticel: [0.195, 0.165, 0.145],
+      barkParams: [0.96, 9.5, 48.0, 0.0070],
+      barkParams2: [8.5, 9.0, 0.62, 0.85],
+      phloemBase: [0.795, 0.435, 0.215],
+      phloemDark: [0.565, 0.275, 0.135],
+      cambiumCol: [0.965, 0.930, 0.845],
+      sapCol: [0.915, 0.845, 0.710],
+      rayCol: [0.955, 0.900, 0.795],
+      heartBase: [0.825, 0.710, 0.545],
+      heartLate: [0.665, 0.545, 0.395],
+      heartFleck: [0.510, 0.395, 0.275],
+      woodParams: [0.0088, 0.28, 0.25, 48.0],
+      woodRough: [0.70, 0.38, 0.36, 0.84],
+      swatches: ["#E2DDD2", "#CB6F37", "#E9D7B5", "#D2B58B"],
+    },
+    {
+      id: "harbor_mossy_oak",
+      title: "Harbor Mossy Oak · Quercus alba",
+      match: "Matches wet Harbor pilings & mossy oak timber",
+      flowerName: "Coastal Catkins",
+      fruitName: "Coastal Acorns",
+      flowerWin: [0.08, 0.26],
+      fruitWin: [0.52, 0.86],
+      defaultSeason: 0.14,
+      defaultMoss: 0.78,
+      radii: [0.750, 0.870, 0.888, 0.932],
+      barkBase: [0.275, 0.255, 0.228],
+      barkRidge: [0.385, 0.360, 0.320],
+      barkFissure: [0.095, 0.088, 0.075],
+      barkLenticel: [0.255, 0.240, 0.215],
+      barkParams: [0.14, 3.2, 20.0, 0.0240],
+      barkParams2: [14.0, 3.0, 0.56, 0.12],
+      phloemBase: [0.485, 0.325, 0.195],
+      phloemDark: [0.305, 0.195, 0.115],
+      cambiumCol: [0.845, 0.785, 0.645],
+      sapCol: [0.675, 0.580, 0.430],
+      rayCol: [0.785, 0.695, 0.535],
+      heartBase: [0.395, 0.285, 0.180],
+      heartLate: [0.245, 0.172, 0.105],
+      heartFleck: [0.165, 0.112, 0.068],
+      woodParams: [0.0115, 0.80, 0.68, 36.0],
+      woodRough: [0.68, 0.34, 0.40, 0.72],
+      swatches: ["#46413A", "#7C5332", "#AC946E", "#65492E"],
+    }
+  ];
+
+  const CAM_PRESETS = {
+    hero:     { yaw: 0.32,  pitch: 0.34, dist: 2.02, targetY: 0.05 },
+    macro:    { yaw: -0.92, pitch: 0.08, dist: 0.86, targetY: 0.02 },
+    endgrain: { yaw: 0.18,  pitch: 1.04, dist: 1.28, targetY: 0.42 },
+    blaze:    { yaw: 0.06,  pitch: 0.10, dist: 1.08, targetY: -0.02 },
+  };
+
+  const state = {
+    speciesIdx: 0,
+    peelMode: 0,
+    peelWindow: 0.72,
+    barkAge: 1.00,
+    moss: 0.12,
+    season: 0.18,
+    sunDeg: 42,
+    yaw: CAM_PRESETS.hero.yaw,
+    pitch: CAM_PRESETS.hero.pitch,
+    dist: CAM_PRESETS.hero.dist,
+    targetY: CAM_PRESETS.hero.targetY,
+    camPreset: "hero",
+    fps: 60,
+    ms: 16.6,
+    activeMicroModes: 5,
+  };
+
+  // Standing Mobile UX Rule: collapse controls panel by default on <= 900px viewports
+  const panelEl = document.getElementById("panel");
+  const toggleBtn = document.getElementById("toggleBtn");
+  function setPanelOpen(open) {
+    panelEl.classList.toggle("collapsed", !open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+  }
+  setPanelOpen(window.innerWidth > 900);
+  toggleBtn.addEventListener("click", () => {
+    setPanelOpen(panelEl.classList.contains("collapsed"));
+  });
+
+  // WebGL2 Setup
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl2", { antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  if (!gl) {
+    document.body.innerHTML = "<p style='padding:24px;color:#fff'>WebGL2 required.</p>";
+    return;
+  }
+
+  const VS = `#version 300 es
+  layout(location=0) in vec2 aPos;
+  void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+  `;
+
+  const FS = `#version 300 es
+  precision highp float;
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform vec3 uRo, uFwd, uRight, uUp;
+  uniform float uFocal;
+  uniform int uPeelMode;
+  uniform float uPeelWin, uBarkAge, uMoss, uSeason, uSunRad;
+
+  uniform vec4 uRadii;       // rHeart, rSap, rCambium, rPhloem
+  uniform vec3 uBarkBase, uBarkRidge, uBarkFissure, uBarkLenticel;
+  uniform vec4 uBarkP1, uBarkP2;
+  uniform vec3 uPhloemBase, uPhloemDark, uCambiumCol, uSapCol, uRayCol;
+  uniform vec3 uHeartBase, uHeartLate, uHeartFleck;
+  uniform vec4 uWoodP, uWoodRough;
+
+  const float PI = 3.14159265359;
+  const float CYL_R = 0.34;
+  const float CYL_H = 0.58;
+  const float TOP_SLOPE = 0.16;
+  const float NYQ_SKIP = 1.0 / 255.0;
+
+  vec3 srgb(vec3 c) { return pow(max(c, 0.0), vec3(2.2)); }
+
+  float ff_nyquistGain(float fp, float kMag) {
+    float x = max(0.0, fp) * abs(kMag);
+    float g = exp(-0.5 * x * x);
+    return (g < NYQ_SKIP) ? 0.0 : g;
+  }
+
+  float hash21(vec2 p, float seed) {
+    p = fract(p * vec2(123.34, 456.21) + seed * 0.173);
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  // Bachari #7: Localized phase-jittered Gabor wavelet in 4Topo cylindrical tangent space
+  float gaborCyl(vec2 uv, float fp, float seed, float aniso, float baseFreq) {
+    float gBand = ff_nyquistGain(fp, baseFreq);
+    if (gBand <= 0.0) return 0.0;
+    vec2 s = vec2(uv.x * baseFreq * 0.15915494, uv.y * baseFreq * 0.15915494 / max(0.25, aniso));
+    vec2 i = floor(s), f = fract(s);
+    float sum = 0.0, wsum = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+      for (int dx = -1; dx <= 1; dx++) {
+        vec2 cell = i + vec2(float(dx), float(dy));
+        vec2 j = vec2(hash21(cell, seed), hash21(cell, seed + 19.3)) - 0.5;
+        float ph = hash21(cell, seed + 41.7) * 6.2831853;
+        float ang = (hash21(cell, seed + 83.1) - 0.5) * 0.55;
+        vec2 d = f - vec2(float(dx), float(dy)) - 0.5 - j * 0.45;
+        float env = exp(-3.6 * dot(d, d));
+        float w = cos(6.2831853 * (d.x * cos(ang) + d.y * sin(ang)) + ph);
+        sum += env * w;
+        wsum += env;
+      }
+    }
+    return gBand * (wsum > 1e-5 ? sum / wsum : 0.0);
+  }
+
+  float vnoise2(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i, 1.0), b = hash21(i + vec2(1,0), 1.0);
+    float c = hash21(i + vec2(0,1), 1.0), d = hash21(i + vec2(1,1), 1.0);
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  // Unified Season weights: x=spring, y=summer, z=autumn, w=winter
+  vec4 seasonWeights(float s) {
+    s = clamp(s, 0.0, 1.0);
+    float sp = 1.0 - smoothstep(0.18, 0.36, s);
+    float su = smoothstep(0.22, 0.36, s) * (1.0 - smoothstep(0.52, 0.66, s));
+    float au = smoothstep(0.52, 0.66, s) * (1.0 - smoothstep(0.78, 0.90, s));
+    float wi = smoothstep(0.76, 0.90, s);
+    return vec4(sp, su, au, wi);
+  }
+
+  // Sharp unblurred 4Anno stepped 4-layer axe-blaze window with Lipschitz-safe chisel bevels
+  float targetLayerRadius(float theta, float y, out int outLayer, out float l1Weight) {
+    if (uPeelMode == 1) { outLayer = 1; l1Weight = 1.0; return 1.0; }
+    if (uPeelMode == 2) { outLayer = 2; l1Weight = 0.0; return uRadii.w; }
+    if (uPeelMode == 3) { outLayer = 3; l1Weight = 0.0; return uRadii.z; }
+    if (uPeelMode == 4) { outLayer = 4; l1Weight = 0.0; return uRadii.x; }
+
+    float dTh = atan(sin(theta), cos(theta));
+    float wobble = 0.025 * sin(y * 13.0 + 0.6) + 0.012 * cos(theta * 8.0);
+    float halfA = 0.90 * uPeelWin;
+    float halfY = 0.43 * uPeelWin;
+    float qx = abs(dTh) / max(0.05, halfA);
+    float qy = abs(y + 0.02) / max(0.05, halfY);
+    float w = max(qx, qy) + wobble * 0.4;
+
+    // Crisp material assignment (Bachari #10 unblurred 4Anno boundaries)
+    if (w < 0.38) outLayer = 4;
+    else if (w < 0.68) outLayer = 3;
+    else if (w < 1.00) outLayer = 2;
+    else outLayer = 1;
+
+    // Lipschitz-safe 3-step chisel bevel radii (prevents raymarch overshoot speckles!)
+    float s43 = smoothstep(0.355, 0.405, w);
+    float s32 = smoothstep(0.655, 0.705, w);
+    float s21 = smoothstep(0.975, 1.025, w);
+    float r3 = mix(uRadii.y, uRadii.z, smoothstep(0.52, 0.66, w));
+    float rVal = mix(uRadii.x, r3, s43);
+    rVal = mix(rVal, uRadii.w, s32);
+    rVal = mix(rVal, 1.0, s21);
+    l1Weight = s21;
+    return rVal;
+  }
+
+  // DEC-184 physical radial bark ridge/fissure displacement in 4Topo cylindrical tangent space (fast march-safe!)
+  float barkHeight(float theta, float y, out float fissureMask, out float plateMask) {
+    float fTheta = uBarkP2.x;
+    float pScaleY = uBarkP2.y;
+    float curl = uBarkP2.w;
+
+    float warp = 0.65 * vnoise2(vec2(theta * 3.5, y * pScaleY * 0.7))
+               + 0.35 * sin(y * pScaleY * 1.4 + theta * 2.0);
+    float ridge = sin(theta * fTheta + warp * 2.4);
+    float ridge2 = cos(theta * (fTheta * 2.15) - warp * 1.8 + y * pScaleY * 0.8);
+    float combined = 0.68 * ridge + 0.32 * ridge2;
+
+    float hBreak = sin(y * pScaleY * 3.2 + 1.8 * vnoise2(vec2(theta * 4.0, y * 3.0)));
+    plateMask = smoothstep(-0.2, 0.6, hBreak);
+    fissureMask = smoothstep(0.28, -0.58, combined);
+
+    float curlEdge = curl * 0.45 * smoothstep(0.72, 0.96, hBreak) * (0.5 + 0.5 * sin(theta * 7.0 + y * 9.0));
+    float h = (0.52 + 0.48 * combined) * (1.0 - 0.16 * (1.0 - plateMask)) + curlEdge;
+    return clamp(h, 0.0, 1.35) * uBarkP1.w * uBarkAge;
+  }
+
+  // Exact analytic DEC-182 bounding cylinder interval [t0, t1]
+  bool intersectBoundCyl(vec3 ro, vec3 rd, float rMax, out float t0, out float t1) {
+    float a = dot(rd.xz, rd.xz);
+    float b = 2.0 * dot(ro.xz, rd.xz);
+    float c = dot(ro.xz, ro.xz) - rMax * rMax;
+    t0 = 0.02; t1 = 16.0;
+    if (a > 1e-6) {
+      float disc = b * b - 4.0 * a * c;
+      if (disc < 0.0) return false;
+      float sq = sqrt(disc);
+      t0 = max(t0, (-b - sq) / (2.0 * a));
+      t1 = min(t1, (-b + sq) / (2.0 * a));
+    } else if (c > 0.0) {
+      return false;
+    }
+    if (abs(rd.y) > 1e-6) {
+      float yMin = -CYL_H - 0.02;
+      float yMax = CYL_H + TOP_SLOPE * rMax + 0.03;
+      float ty0 = (yMin - ro.y) / rd.y;
+      float ty1 = (yMax - ro.y) / rd.y;
+      t0 = max(t0, min(ty0, ty1));
+      t1 = min(t1, max(ty0, ty1));
+    }
+    return t1 > t0;
+  }
+
+  // Signed distance to the 4-layer displaced DEC-182 cylinder with angled cut top end-grain
+  float mapCylOnly(vec3 p, out int hitPart, out int hitLayer) {
+    float r = length(p.xz);
+    float theta = atan(p.x, p.z);
+    int lay;
+    float l1W;
+    float baseRNorm = targetLayerRadius(theta, p.y, lay, l1W);
+    float rSurf = CYL_R * baseRNorm;
+
+    if (l1W > 0.001) {
+      float fm, pm;
+      rSurf += l1W * barkHeight(theta, p.y, fm, pm);
+    }
+    if (lay == 2) {
+      rSurf += 0.0014 * (vnoise2(vec2(theta * 36.0, p.y * 6.0)) - 0.5);
+    }
+
+    float dSide = r - rSurf;
+    float dTop = (p.y + TOP_SLOPE * p.z - CYL_H) / sqrt(1.0 + TOP_SLOPE * TOP_SLOPE);
+    float dBot = -CYL_H - p.y;
+    float dCap = max(dTop, dBot);
+    float dCyl = max(dSide, dCap);
+
+    hitLayer = lay;
+    hitPart = (dTop > dSide - 0.0025 && dTop > dBot) ? 2 : 1;
+    return dCyl * 0.68;
+  }
+
+  float mapDist(vec3 p) {
+    int hp, hl;
+    return mapCylOnly(p, hp, hl);
+  }
+
+  vec3 calcNormal(vec3 p) {
+    vec2 e = vec2(0.0016, -0.0016);
+    return normalize(
+      e.xyy * mapDist(p + e.xyy) +
+      e.yyx * mapDist(p + e.yyx) +
+      e.yxy * mapDist(p + e.yxy) +
+      e.xxx * mapDist(p + e.xxx)
+    );
+  }
+
+  float calcAO(vec3 p, vec3 n) {
+    float occ = 0.0, sca = 1.0;
+    for (int i = 1; i <= 3; i++) {
+      float h = 0.010 + 0.030 * float(i);
+      float d = mapDist(p + n * h);
+      occ += (h - d) * sca;
+      sca *= 0.70;
+    }
+    return clamp(1.0 - 2.5 * occ, 0.20, 1.0);
+  }
+
+  float softShadow(vec3 ro, vec3 rd) {
+    float t0, t1;
+    float rMax = CYL_R + uBarkP1.w * uBarkAge * 1.4 + 0.01;
+    if (!intersectBoundCyl(ro, rd, rMax, t0, t1)) return 1.0;
+    float res = 1.0, t = max(0.016, t0);
+    for (int i = 0; i < 16; i++) {
+      float h = mapDist(ro + rd * t);
+      res = min(res, 10.0 * h / t);
+      t += clamp(h, 0.012, 0.09);
+      if (res < 0.03 || t > t1) break;
+    }
+    return clamp(res, 0.0, 1.0);
+  }
+
+  // Evaluate cut top end-grain cross-section (all 4 concentric rings + pith checks + rays + winter rim frost)
+  void evalEndGrain(vec3 p, float fp, out vec3 albedo, out float rough) {
+    vec4 sw = seasonWeights(uSeason);
+    float r = length(p.xz);
+    float rNorm = r / CYL_R;
+    float theta = atan(p.x, p.z);
+
+    // Organic ring eccentricity
+    float warp = 0.004 * sin(theta * 2.0 + 0.7) + 0.0025 * cos(theta * 3.0 - 1.1)
+               + 0.002 * (vnoise2(p.xz * 12.0) - 0.5);
+    float ringCoord = max(0.0, (r + warp) / uWoodP.x);
+    float rf = fract(ringCoord);
+    float late = smoothstep(0.60, 0.90, rf) * (1.0 - smoothstep(0.90, 1.0, rf));
+
+    // Radial medullary rays
+    float rayW = 0.5 + 0.5 * cos(theta * uWoodP.w + 0.4 * sin(r * 26.0));
+    float rayMask = pow(rayW, 6.0) * uWoodP.z * smoothstep(0.04, 0.22, rNorm);
+
+    // Hairline radial pith drying checks (2 crisp cracks near center)
+    float c1 = abs(atan(sin(theta - 0.85), cos(theta - 0.85))) * r;
+    float c2 = abs(atan(sin(theta + 1.95), cos(theta + 1.95))) * r;
+    float checkMask = (1.0 - smoothstep(0.0008, 0.0028, min(c1, c2))) * (1.0 - smoothstep(0.18, 0.55, rNorm));
+
+    // Nyquist-gated cellular vessels/tracheids
+    float pore = 0.0;
+    float g1 = ff_nyquistGain(fp, 196.0);
+    if (g1 > 0.0) pore += g1 * (0.5 + 0.5 * vnoise2(p.xz * 165.0));
+    float g2 = ff_nyquistGain(fp, 274.0);
+    if (g2 > 0.0) pore += 0.6 * g2 * (0.5 + 0.5 * vnoise2(p.xz * 290.0));
+    pore = clamp(pore, 0.0, 1.0);
+
+    vec3 hCol = srgb(uHeartBase);
+    vec3 lCol = srgb(uHeartLate);
+    vec3 fCol = srgb(uHeartFleck);
+    vec3 sCol = srgb(uSapCol);
+    vec3 cCol = srgb(uCambiumCol);
+    vec3 rCol = srgb(uRayCol);
+    vec3 phCol = srgb(uPhloemBase);
+    vec3 bCol = srgb(uBarkBase);
+
+    if (rNorm <= uRadii.x) {
+      // L4 Heartwood Core
+      float broad = 0.5 + 0.5 * sin(r * 24.0 + warp * 8.0);
+      albedo = mix(hCol, mix(hCol, sCol, 0.22), broad * (1.0 - late));
+      albedo = mix(albedo, lCol, late * 0.72);
+      albedo = mix(albedo, fCol, smoothstep(0.76, 0.90, vnoise2(p.xz * 65.0)) * 0.45);
+      albedo *= uWoodRough.w;
+      rough = uWoodRough.z + 0.14;
+    } else if (rNorm <= uRadii.z) {
+      // L3 Sapwood + bright living Cambium ring
+      float isCamb = smoothstep(uRadii.y - 0.008, uRadii.y + 0.008, rNorm);
+      vec3 base3 = mix(sCol, cCol, isCamb);
+      albedo = mix(base3, lCol, late * 0.34 * (1.0 - isCamb));
+      albedo *= mix(0.88, 0.98, isCamb);
+      // Spring glistening cambium sap
+      float sapWet = (0.18 + 0.82 * sw.x) * isCamb;
+      rough = mix(uWoodRough.y + 0.10, 0.16, sapWet);
+    } else if (rNorm <= uRadii.w) {
+      // L2 Inner Phloem ring
+      albedo = phCol * (0.82 + 0.18 * vnoise2(p.xz * 95.0));
+      rough = uWoodRough.x;
+    } else {
+      // L1 Outer Bark cross-section rim
+      albedo = bCol * (0.76 + 0.24 * vnoise2(p.xz * 60.0));
+      rough = uBarkP2.z;
+    }
+
+    albedo = mix(albedo, rCol, rayMask * 0.38);
+    albedo *= 1.0 - 0.24 * uWoodP.y * pore;
+    albedo = mix(albedo, vec3(0.025, 0.014, 0.010), checkMask * 0.88);
+
+    // Winter crystalline hoarfrost settled along the top cut rim
+    float frostNoise = 0.55 + 0.45 * vnoise2(p.xz * 48.0);
+    float rimFrost = sw.w * smoothstep(0.72, 0.97, rNorm) * frostNoise;
+    vec3 frostCol = srgb(vec3(0.86, 0.92, 0.98));
+    albedo = mix(albedo, frostCol, rimFrost * 0.78);
+    rough = mix(rough, 0.24, rimFrost * 0.70);
+  }
+
+  // Evaluate cylindrical side + 4-layer stepped cutaway surface
+  void evalCylinderSide(vec3 p, vec3 n, float fp, int lay, out vec3 albedo, out float rough) {
+    vec4 sw = seasonWeights(uSeason);
+    float theta = atan(p.x, p.z);
+    vec2 uv = vec2(theta * CYL_R, p.y);
+    float rNorm = length(p.xz) / CYL_R;
+
+    // Nyquist micro-cellular texture modes
+    float micro = 0.0;
+    float g3 = ff_nyquistGain(fp, 196.0);
+    if (g3 > 0.0) micro += g3 * gaborCyl(uv, fp, 61.0, 2.6, 196.0);
+    float g4 = ff_nyquistGain(fp, 274.0);
+    if (g4 > 0.0) micro += 0.6 * g4 * gaborCyl(uv, fp, 97.0, 3.0, 274.0);
+
+    // Detect if we are on a vertical bevel wall of the stepped cutaway -> show cross-layer contrast
+    float stepBevel = 1.0 - abs(dot(normalize(vec2(p.x, p.z)), normalize(n.xz + 1e-5)));
+
+    if (lay == 1) {
+      float fm, pm;
+      barkHeight(theta, p.y, fm, pm);
+      vec3 bBase = srgb(uBarkBase);
+      vec3 bRidge = srgb(uBarkRidge);
+      vec3 bFiss = srgb(uBarkFissure);
+      vec3 bLent = srgb(uBarkLenticel);
+
+      // Autumn weathered warmth on cork bark
+      vec3 auTint = vec3(1.0 + 0.14 * sw.z, 1.0 + 0.04 * sw.z, 1.0 - 0.10 * sw.z);
+      albedo = mix(bBase, bRidge, pm * 0.55) * auTint;
+
+      // Expose subtle hint of L2 warm inner phloem deep inside severe fissures
+      vec3 deepCol = mix(bFiss, srgb(uPhloemDark) * 0.65, 0.35 * smoothstep(0.65, 0.95, fm));
+      albedo = mix(albedo, deepCol, fm * 0.86);
+
+      // Crisp organic horizontal lenticel dashes (pale on Smooth Cherry, dark on Silver Birch!)
+      float lFreqY = uBarkP1.z;
+      float lAsp = uBarkP1.y;
+      float rowCoord = p.y * lFreqY * 0.58 + 0.18 * sin(theta * 2.5);
+      float rowId = floor(rowCoord);
+      float colCoord = theta * (lFreqY * 0.26 / max(1.0, lAsp * 0.16)) + hash21(vec2(rowId, 3.0), 5.0) * 17.0;
+      float colId = floor(colCoord);
+      float cellRand = hash21(vec2(colId, rowId), 11.0);
+      float dashY = abs(fract(rowCoord) - 0.5);
+      float dashX = abs(fract(colCoord) - 0.5);
+      float dashLen = 0.14 + 0.26 * hash21(vec2(colId, rowId), 29.0);
+      float lent = (1.0 - smoothstep(0.04, 0.11, dashY)) * (1.0 - smoothstep(dashLen * 0.6, dashLen, dashX)) * step(0.42, cellRand);
+      lent *= uBarkP1.x * (1.0 - fm * 0.82);
+      albedo = mix(albedo, bLent, lent);
+
+      // Seasonal moss tucked into shaded north-side fissures
+      vec3 mossSpring = srgb(vec3(0.24, 0.52, 0.17));
+      vec3 mossSummer = srgb(vec3(0.21, 0.39, 0.18));
+      vec3 mossAutumn = srgb(vec3(0.46, 0.35, 0.14));
+      vec3 mossWinter = srgb(vec3(0.36, 0.40, 0.36));
+      vec3 mossCol = mossSpring * sw.x + mossSummer * sw.y + mossAutumn * sw.z + mossWinter * sw.w;
+      float north = clamp(0.5 - 0.5 * sin(theta + 0.7), 0.0, 1.0);
+      float mossNoise = vnoise2(vec2(theta * 6.0, p.y * 9.0));
+      float mossMask = clamp(uMoss * (0.35 + 0.75 * fm) * (0.35 + 0.65 * north) * smoothstep(0.22, 0.68, mossNoise) * (1.0 - 0.45 * sw.w), 0.0, 1.0);
+      albedo = mix(albedo, mossCol, mossMask * 0.86);
+
+      // Winter crystalline hoarfrost/rime settled into deep bark fissures & upper cut edge
+      float frostNoise = 0.5 + 0.5 * vnoise2(vec2(theta * 18.0, p.y * 28.0));
+      float topRim = smoothstep(CYL_H - 0.20, CYL_H + 0.02, p.y + TOP_SLOPE * p.z);
+      float frostMask = clamp(sw.w * (0.72 * fm + 0.55 * topRim) * frostNoise, 0.0, 1.0);
+      vec3 frostCol = srgb(vec3(0.86, 0.92, 0.98));
+      albedo = mix(albedo, frostCol, frostMask * 0.82);
+
+      albedo *= 1.0 + 0.11 * micro;
+      rough = clamp(uBarkP2.z + 0.06 * sw.y - 0.04 * sw.x - 0.12 * lent + 0.10 * mossMask - 0.26 * frostMask, 0.16, 0.96);
+    } else if (lay == 2) {
+      // L2 Inner Phloem (Bast) — warm vertical fibrous layer
+      vec3 pBase = srgb(uPhloemBase);
+      vec3 pDark = srgb(uPhloemDark);
+      float fiber = 0.5 + 0.5 * gaborCyl(uv, fp, 53.0, 7.5, 52.0);
+      float fineFib = vnoise2(vec2(theta * 54.0 + 2.0 * sin(p.y * 4.0), p.y * 7.0));
+      albedo = mix(pBase, pDark, 0.34 * fiber + 0.34 * fineFib);
+      albedo *= 1.0 + 0.10 * micro;
+      rough = clamp(uWoodRough.x - 0.10 * sw.x, 0.25, 0.95);
+    } else if (lay == 3) {
+      // L3 Vascular Cambium & Sapwood — moist living cambium + exact cherry-bench sapwood
+      float isCamb = smoothstep(uRadii.y - 0.004, uRadii.z - 0.002, rNorm);
+      vec3 sBase = mix(srgb(uSapCol), srgb(uCambiumCol), isCamb * 0.82);
+      vec3 rCol = srgb(uRayCol);
+      float grain = 0.5 + 0.5 * gaborCyl(uv, fp, 89.0, 6.5, 38.0);
+      float rayStreak = pow(0.5 + 0.5 * cos(theta * uWoodP.w), 8.0) * uWoodP.z;
+      albedo = mix(sBase, rCol, 0.14 * grain + 0.22 * rayStreak);
+      // Spring glistening sap wetness on L3 cambium!
+      float sapWet = (0.18 + 0.82 * sw.x);
+      albedo *= (1.0 - 0.07 * sapWet * isCamb) * (1.0 + 0.07 * micro);
+      rough = clamp(uWoodRough.y - 0.24 * sapWet * (0.45 + 0.55 * isCamb), 0.10, 0.85);
+    } else {
+      // L4 Heartwood Core — exact DEC-178 cherry-bench Smooth Cherry wood grain!
+      vec3 hBase = srgb(uHeartBase);
+      vec3 hLate = srgb(uHeartLate);
+      vec3 hFleck = srgb(uHeartFleck);
+      vec3 sCol = srgb(uSapCol);
+      float warp = 0.40 * (vnoise2(vec2(theta * 3.0, p.y * 2.4)) - 0.5);
+      float cathedral = (rNorm * CYL_R + warp * 0.045) / uWoodP.x;
+      float cf = fract(cathedral + 0.08 * sin(p.y * 5.0));
+      float late = smoothstep(0.60, 0.90, cf) * (1.0 - smoothstep(0.90, 1.0, cf));
+      float broad = 0.5 + 0.5 * sin(p.y * 6.0 + theta * 4.0 + warp * 3.0);
+      albedo = mix(hBase, sCol, 0.14 + 0.28 * broad * (1.0 - late));
+      albedo = mix(albedo, hLate, late * 0.70);
+      // Characteristic Smooth Cherry dark gum flecks
+      float fleckN = smoothstep(0.78, 0.88, vnoise2(vec2(theta * 24.0, p.y * 12.0)));
+      albedo = mix(albedo, hFleck, fleckN * 0.65);
+      albedo *= 1.0 + 0.08 * micro;
+      rough = clamp(uWoodRough.z, 0.18, 0.85);
+    }
+
+    // Crisp darkening along physical cutaway step edges
+    albedo *= (1.0 - 0.22 * clamp(stepBevel, 0.0, 1.0));
+  }
+
+  float ggx(float ndh, float a) {
+    float a2 = a * a;
+    float d = ndh * ndh * (a2 - 1.0) + 1.0;
+    return a2 / max(1e-5, PI * d * d);
+  }
+
+  vec3 backdrop(vec2 uv) {
+    vec3 top = srgb(vec3(0.145, 0.128, 0.118));
+    vec3 bot = srgb(vec3(0.075, 0.066, 0.062));
+    vec3 c = mix(bot, top, smoothstep(0.0, 1.0, uv.y));
+    float rad = length((uv - vec2(0.5, 0.54)) * vec2(1.15, 1.0));
+    c += srgb(vec3(0.24, 0.16, 0.105)) * 0.62 * (1.0 - smoothstep(0.0, 0.68, rad));
+    return c;
+  }
+
+  vec3 tonemap(vec3 x) {
+    vec3 y = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
+    return pow(clamp(y, 0.0, 1.0), vec3(1.0 / 2.2));
+  }
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / uRes;
+    float aspect = uRes.x / uRes.y;
+    vec3 rd = normalize(uFwd * uFocal + uRight * ((uv.x - 0.5) * 2.0 * aspect) + uUp * ((uv.y - 0.5) * 2.0));
+    vec3 ro = uRo;
+
+    // Pixel footprint estimate for DEC-187 Nyquist band-limiting
+    float baseFp = 2.0 / (uRes.y * uFocal);
+
+    vec3 col = backdrop(uv);
+
+    // Exact analytic DEC-182 bounding cylinder + analytic floor plane (0 march steps for sky/floor!)
+    float rMax = CYL_R + uBarkP1.w * uBarkAge * 1.4 + 0.015;
+    float t0, t1;
+    float t = 1e6;
+    int hitPart = 0, hitLayer = 0;
+    bool hit = false;
+
+    if (intersectBoundCyl(ro, rd, rMax, t0, t1)) {
+      float tm = t0;
+      for (int i = 0; i < 56; i++) {
+        vec3 p = ro + rd * tm;
+        int hp, hl;
+        float d = mapCylOnly(p, hp, hl);
+        if (d < 0.0009) {
+          hit = true; t = tm; hitPart = hp; hitLayer = hl;
+          break;
+        }
+        tm += max(d, 0.0025);
+        if (tm > t1) break;
+      }
+    }
+
+    // Analytic studio floor plane at y = -CYL_H - 0.002
+    if (rd.y < -1e-4) {
+      float tf = (-CYL_H - 0.002 - ro.y) / rd.y;
+      if (tf > 0.02 && tf < t) {
+        hit = true; t = tf; hitPart = 3; hitLayer = 0;
+      }
+    }
+
+    if (hit) {
+      vec3 p = ro + rd * t;
+      float fp = t * baseFp;
+      vec3 n = (hitPart == 3) ? vec3(0.0, 1.0, 0.0) : calcNormal(p);
+      vec3 v = -rd;
+
+      vec3 keyDir = normalize(vec3(sin(uSunRad) * 0.82, 0.74, cos(uSunRad) * 0.82));
+      vec3 keyCol = vec3(1.32, 1.18, 0.98);
+      vec3 fillCol = vec3(0.38, 0.48, 0.62) * 0.36;
+      vec3 rimDir = normalize(vec3(-keyDir.x, 0.42, -keyDir.z));
+      vec3 rimCol = vec3(1.00, 0.80, 0.56) * 0.32;
+
+      vec3 albedo;
+      float rough;
+
+      if (hitPart == 3) {
+        float rad = length(p.xz);
+        float contactShadow = smoothstep(CYL_R * 0.72, CYL_R * 1.38, rad);
+        float sh = softShadow(p + n * 0.005, keyDir);
+        vec3 floorCol = srgb(vec3(0.14, 0.125, 0.115)) * (0.65 + 0.35 * exp(-rad * 0.9));
+        float ndl = max(dot(n, keyDir), 0.0);
+        col = floorCol * (fillCol + keyCol * ndl * (0.28 + 0.72 * sh)) * (0.24 + 0.76 * contactShadow);
+        col = mix(col, backdrop(uv), smoothstep(1.35, 3.4, rad));
+      } else {
+        if (hitPart == 2) {
+          evalEndGrain(p, fp, albedo, rough);
+        } else {
+          evalCylinderSide(p, n, fp, hitLayer, albedo, rough);
+        }
+
+        float ao = calcAO(p, n);
+        float sh = softShadow(p + n * 0.006, keyDir);
+        float baseContact = smoothstep(-CYL_H - 0.01, -CYL_H + 0.14, p.y);
+        ao *= (0.48 + 0.52 * baseContact);
+
+        float ndl = max(dot(n, keyDir), 0.0);
+        float ndv = max(dot(n, v), 0.001);
+        vec3 hKey = normalize(keyDir + v);
+        float ndh = max(dot(n, hKey), 0.0);
+        float f0 = 0.04;
+        float fres = f0 + (1.0 - f0) * pow(1.0 - max(dot(hKey, v), 0.0), 5.0);
+        float spec = ggx(ndh, max(0.08, rough * rough)) * fres * 0.35;
+
+        float rimNdl = max(dot(n, rimDir), 0.0);
+        float rimPow = pow(1.0 - ndv, 3.0);
+
+        vec3 diff = albedo / PI;
+        col = (diff * keyCol * ndl * (0.22 + 0.78 * sh) + spec * keyCol * ndl * sh)
+            + albedo * fillCol * (0.55 + 0.45 * n.y) * ao
+            + (albedo * 0.4 + vec3(0.08)) * rimCol * (0.35 * rimNdl + 0.65 * rimPow) * ao;
+      }
+    }
+
+    fragColor = vec4(tonemap(col), 1.0);
+  }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(s));
+    }
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(gl.getProgramInfoLog(prog));
+  }
+  gl.useProgram(prog);
+
+  const quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  const U = {};
+  [
+    "uRes","uRo","uFwd","uRight","uUp","uFocal",
+    "uPeelMode","uPeelWin","uBarkAge","uMoss","uSeason","uSunRad",
+    "uRadii","uBarkBase","uBarkRidge","uBarkFissure","uBarkLenticel",
+    "uBarkP1","uBarkP2","uPhloemBase","uPhloemDark","uCambiumCol","uSapCol","uRayCol",
+    "uHeartBase","uHeartLate","uHeartFleck","uWoodP","uWoodRough"
+  ].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+
+  // UI elements
+  const speciesSel = document.getElementById("speciesSel");
+  const peelSel = document.getElementById("peelSel");
+  const slSeason = document.getElementById("slSeason");
+  const slPeel = document.getElementById("slPeel");
+  const slAge = document.getElementById("slAge");
+  const slMoss = document.getElementById("slMoss");
+  const slSun = document.getElementById("slSun");
+
+  function seasonInfo(sp, s) {
+    const label = s < 0.25 ? "Spring" : s < 0.55 ? "Summer" : s < 0.80 ? "Autumn" : "Winter";
+    const [f0, f1] = sp.flowerWin;
+    const fl = (s > f0 && s < f1) ? Math.sin(((s - f0) / (f1 - f0)) * Math.PI) : 0;
+    const [r0, r1] = sp.fruitWin;
+    const fr = (s > r0 && s < r1) ? Math.sin(((s - r0) / (r1 - r0)) * Math.PI) : 0;
+    const sapState = s < 0.28 ? "Glistening Wet" : s < 0.80 ? "Dry / Active" : "Dormant Frosted";
+    return {
+      label,
+      sapState,
+      flowerTxt: fl > 0.25 ? sp.flowerName : "Dormant",
+      fruitTxt: fr > 0.25 ? sp.fruitName : "Dormant",
+    };
+  }
+
+  function countActiveMicroModes(dist, resY) {
+    const fp = (dist - 0.34) * (2.0 / Math.max(1, resY * 1.95));
+    const freqs = [140, 220, 320, 460, 640];
+    let c = 0;
+    for (const k of freqs) {
+      const x = Math.max(0, fp) * k;
+      if (Math.exp(-0.5 * x * x) >= 1.0 / 255.0) c++;
+    }
+    return c;
+  }
+
+  function syncUI() {
+    const sp = SPECIES[state.speciesIdx];
+    const si = seasonInfo(sp, state.season);
+    document.getElementById("hudSpecies").textContent = sp.title;
+    document.getElementById("hudMatch").textContent = sp.match;
+    document.getElementById("hudSeason").textContent = si.label;
+    document.getElementById("hudLayers").textContent = state.peelMode === 0 ? "4/4" : ("L" + state.peelMode);
+    document.getElementById("valSeasonName").textContent = si.label;
+    document.getElementById("valSeason").textContent = state.season.toFixed(2);
+    document.getElementById("valPeel").textContent = state.peelWindow.toFixed(2);
+    document.getElementById("valAge").textContent = state.barkAge.toFixed(2);
+    document.getElementById("valMoss").textContent = state.moss.toFixed(2);
+    document.getElementById("valSun").textContent = state.sunDeg + "°";
+    document.getElementById("phenoReadout").innerHTML =
+      "Sap: <b>" + si.sapState + "</b> · Flower: <b>" + si.flowerTxt + "</b> · Fruit: <b>" + si.fruitTxt + "</b>";
+    for (let i = 0; i < 4; i++) {
+      document.getElementById("sw" + (i + 1)).style.background = sp.swatches[i];
+    }
+    speciesSel.value = String(state.speciesIdx);
+    peelSel.value = String(state.peelMode);
+    slSeason.value = String(state.season);
+    slPeel.value = String(state.peelWindow);
+    slAge.value = String(state.barkAge);
+    slMoss.value = String(state.moss);
+    slSun.value = String(state.sunDeg);
+    document.querySelectorAll(".cam-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.cam === state.camPreset);
+    });
+  }
+
+  function applySpecies(idx) {
+    state.speciesIdx = idx;
+    const sp = SPECIES[idx];
+    state.season = sp.defaultSeason;
+    state.moss = sp.defaultMoss;
+    syncUI();
+  }
+
+  function applyCam(name) {
+    const p = CAM_PRESETS[name] || CAM_PRESETS.hero;
+    state.camPreset = name;
+    state.yaw = p.yaw;
+    state.pitch = p.pitch;
+    state.dist = p.dist;
+    state.targetY = p.targetY;
+    syncUI();
+  }
+
+  speciesSel.addEventListener("change", () => applySpecies(Number(speciesSel.value)));
+  peelSel.addEventListener("change", () => { state.peelMode = Number(peelSel.value); syncUI(); });
+  slSeason.addEventListener("input", () => { state.season = Number(slSeason.value); syncUI(); });
+  slPeel.addEventListener("input", () => { state.peelWindow = Number(slPeel.value); syncUI(); });
+  slAge.addEventListener("input", () => { state.barkAge = Number(slAge.value); syncUI(); });
+  slMoss.addEventListener("input", () => { state.moss = Number(slMoss.value); syncUI(); });
+  slSun.addEventListener("input", () => { state.sunDeg = Number(slSun.value); syncUI(); });
+  document.querySelectorAll(".cam-btn").forEach(b => {
+    b.addEventListener("click", () => applyCam(b.dataset.cam));
+  });
+
+  // Pointer orbit & pinch zoom
+  const pointers = new Map();
+  let lastPinch = 0;
+  let lastTap = 0;
+  canvas.addEventListener("pointerdown", e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      const now = performance.now();
+      if (now - lastTap < 300) applyCam("hero");
+      lastTap = now;
+    }
+  });
+  canvas.addEventListener("pointermove", e => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      state.yaw -= dx * 0.0075;
+      state.pitch = Math.max(-0.55, Math.min(1.28, state.pitch + dy * 0.0065));
+      state.camPreset = "";
+    } else if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinch > 0) {
+        state.dist = Math.max(0.68, Math.min(12.5, state.dist * (lastPinch / Math.max(10, d))));
+      }
+      lastPinch = d;
+    }
+  });
+  const endPtr = e => { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; };
+  canvas.addEventListener("pointerup", endPtr);
+  canvas.addEventListener("pointercancel", endPtr);
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    state.dist = Math.max(0.68, Math.min(12.5, state.dist * (1.0 + e.deltaY * 0.0012)));
+  }, { passive: false });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  syncUI();
+
+  let lastT = performance.now();
+  let frameAcc = 0, frames = 0;
+
+  function renderFrame() {
+    const now = performance.now();
+    const dt = Math.max(0.5, now - lastT);
+    lastT = now;
+    frameAcc += dt;
+    frames++;
+    if (frameAcc >= 350) {
+      state.ms = frameAcc / frames;
+      state.fps = 1000 / state.ms;
+      document.getElementById("hudFps").textContent = state.fps.toFixed(1);
+      document.getElementById("hudMs").textContent = state.ms.toFixed(1);
+      frameAcc = 0;
+      frames = 0;
+    }
+
+    const sp = SPECIES[state.speciesIdx];
+    const cp = Math.cos(state.pitch), spitch = Math.sin(state.pitch);
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    const ro = [state.dist * cp * sy, state.targetY + state.dist * spitch, state.dist * cp * cy];
+    const ta = [0, state.targetY, 0];
+    let fwd = [ta[0] - ro[0], ta[1] - ro[1], ta[2] - ro[2]];
+    const fl = Math.hypot(fwd[0], fwd[1], fwd[2]);
+    fwd = [fwd[0] / fl, fwd[1] / fl, fwd[2] / fl];
+    let right = [-fwd[2], 0, fwd[0]];
+    const rl = Math.hypot(right[0], right[1], right[2]) || 1;
+    right = [right[0] / rl, 0, right[2] / rl];
+    const up = [
+      right[1] * fwd[2] - right[2] * fwd[1],
+      right[2] * fwd[0] - right[0] * fwd[2],
+      right[0] * fwd[1] - right[1] * fwd[0],
+    ];
+
+    state.activeMicroModes = countActiveMicroModes(state.dist, canvas.height);
+    document.getElementById("hudModes").textContent = state.activeMicroModes + "/5";
+
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform3fv(U.uRo, ro);
+    gl.uniform3fv(U.uFwd, fwd);
+    gl.uniform3fv(U.uRight, right);
+    gl.uniform3fv(U.uUp, up);
+    gl.uniform1f(U.uFocal, 1.95);
+    gl.uniform1i(U.uPeelMode, state.peelMode);
+    gl.uniform1f(U.uPeelWin, state.peelWindow);
+    gl.uniform1f(U.uBarkAge, state.barkAge);
+    gl.uniform1f(U.uMoss, state.moss);
+    gl.uniform1f(U.uSeason, state.season);
+    gl.uniform1f(U.uSunRad, state.sunDeg * Math.PI / 180.0);
+
+    gl.uniform4fv(U.uRadii, sp.radii);
+    gl.uniform3fv(U.uBarkBase, sp.barkBase);
+    gl.uniform3fv(U.uBarkRidge, sp.barkRidge);
+    gl.uniform3fv(U.uBarkFissure, sp.barkFissure);
+    gl.uniform3fv(U.uBarkLenticel, sp.barkLenticel);
+    gl.uniform4fv(U.uBarkP1, sp.barkParams);
+    gl.uniform4fv(U.uBarkP2, sp.barkParams2);
+    gl.uniform3fv(U.uPhloemBase, sp.phloemBase);
+    gl.uniform3fv(U.uPhloemDark, sp.phloemDark);
+    gl.uniform3fv(U.uCambiumCol, sp.cambiumCol);
+    gl.uniform3fv(U.uSapCol, sp.sapCol);
+    gl.uniform3fv(U.uRayCol, sp.rayCol);
+    gl.uniform3fv(U.uHeartBase, sp.heartBase);
+    gl.uniform3fv(U.uHeartLate, sp.heartLate);
+    gl.uniform3fv(U.uHeartFleck, sp.heartFleck);
+    gl.uniform4fv(U.uWoodP, sp.woodParams);
+    gl.uniform4fv(U.uWoodRough, sp.woodRough);
+
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(renderFrame);
+  }
+  requestAnimationFrame(renderFrame);
+
+  // Deterministic QA hook
+  window.__barkLab = {
+    setSpecies: (idx) => { applySpecies(idx); },
+    setCam: (name) => { applyCam(name); },
+    setSeason: (s) => { state.season = s; syncUI(); },
+    setPeelMode: (m) => { state.peelMode = m; syncUI(); },
+    setDist: (d) => { state.dist = d; syncUI(); },
+    setPanelOpen: (open) => { setPanelOpen(open); },
+    getMetrics: () => ({
+      species: SPECIES[state.speciesIdx].id,
+      season: state.season,
+      seasonLabel: seasonInfo(SPECIES[state.speciesIdx], state.season).label,
+      fps: Number(state.fps.toFixed(1)),
+      ms: Number(state.ms.toFixed(2)),
+      activeMicroModes: state.activeMicroModes,
+      panelCollapsed: panelEl.classList.contains("collapsed"),
+    }),
+  };
+})();
+</script>
+</body>
+</html>
