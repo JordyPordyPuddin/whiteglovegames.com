@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08110c">
+<title>Multilayer Biological Leaf &amp; Cellular Structures — 4Form Lab</title>
+<style>
+  :root {
+    --bg: #08110c;
+    --panel: rgba(10, 18, 14, 0.88);
+    --border: rgba(132, 184, 142, 0.28);
+    --text: #eef6ef;
+    --muted: #9eb7a3;
+    --accent: #f0b44c;
+    --green: #72e59a;
+    --cyan: #67d8f5;
+    --rose: #f79ab5;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+
+  #telemetry {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+    z-index: 10;
+    max-width: min(265px, 58vw);
+  }
+  #telemetry .t-title {
+    font-weight: 800; letter-spacing: .03em; font-size: 11.5px;
+    color: var(--accent); display: flex; align-items: center; gap: 6px;
+  }
+  #telemetry .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none;
+  }
+  #telemetry .t-sub {
+    color: var(--muted); font-size: 10px; margin-top: 1px; font-style: italic;
+  }
+  #telemetry .t-grid {
+    display: grid; grid-template-columns: auto auto; gap: 1px 10px;
+    margin-top: 4px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  #telemetry .t-val { color: var(--text); font-weight: 700; text-align: right; }
+  #telemetry .t-val.good { color: var(--green); }
+  #telemetry .t-val.warm { color: var(--accent); }
+
+  #ctrl-toggle {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 25;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  #ctrl-toggle:hover { border-color: var(--accent); }
+
+  #panel {
+    position: fixed;
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    width: min(312px, calc(100vw - 20px));
+    max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  #panel.collapsed {
+    opacity: 0; pointer-events: none; transform: translateY(-6px);
+  }
+  .sec-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 10px 0 5px;
+  }
+  .sec-label:first-child { margin-top: 0; }
+  .btn-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+  }
+  .btn-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .pill-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border: 1px solid rgba(150, 195, 160, 0.22);
+    border-radius: 8px;
+    padding: 6px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.2;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .pill-btn:hover { border-color: var(--accent); }
+  .pill-btn.active {
+    background: rgba(114, 229, 154, 0.18);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .pill-btn.wide { grid-column: span 2; }
+  .slider-row {
+    margin: 7px 0;
+  }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11px;
+    color: var(--muted); margin-bottom: 2px;
+  }
+  .slider-head span:last-child {
+    color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%; accent-color: var(--green); cursor: pointer;
+    height: 18px; margin: 0;
+  }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(150,195,160,.16);
+    font-size: 11.5px; color: var(--text);
+  }
+  .toggle-row input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+  .note {
+    margin-top: 8px; font-size: 10.5px; color: var(--muted); line-height: 1.38;
+  }
+  .back-link {
+    display: inline-block; margin-top: 8px; color: var(--accent);
+    font-size: 11px; font-weight: 700; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="telemetry">
+  <div class="t-title"><span class="dot"></span><span id="hud-name">Smooth Cherry</span></div>
+  <div class="t-sub" id="hud-species">Prunus serotina · 4-Layer Optical Stack</div>
+  <div class="t-grid">
+    <span>Frame</span><span class="t-val good" id="hud-fps">-- FPS / -- ms</span>
+    <span>Zoom Dist</span><span class="t-val" id="hud-dist">0.34 m</span>
+    <span>Cellular Modes</span><span class="t-val good" id="hud-modes">5 / 5</span>
+    <span>Season</span><span class="t-val warm" id="hud-season">Summer</span>
+    <span>Backlit SSS</span><span class="t-val good" id="hud-sss">ON (Beer-Lambert)</span>
+  </div>
+</div>
+
+<button id="ctrl-toggle" aria-expanded="false">⚙ Controls</button>
+
+<aside id="panel" class="collapsed">
+  <div class="sec-label">Species Render Config (Studio Matched)</div>
+  <div class="btn-grid" id="cfg-btns">
+    <button class="pill-btn active" data-cfg="0">Smooth Cherry</button>
+    <button class="pill-btn" data-cfg="1">White Oak</button>
+    <button class="pill-btn" data-cfg="2">Silver Birch</button>
+    <button class="pill-btn" data-cfg="3">Autumn Cherry</button>
+    <button class="pill-btn wide" data-cfg="4">Cellular Microscope (Macro)</button>
+  </div>
+
+  <div class="sec-label">Multilayer Optical Peel-Back</div>
+  <div class="btn-grid" id="layer-btns">
+    <button class="pill-btn wide active" data-layer="0">Full 4-Layer Composite</button>
+    <button class="pill-btn" data-layer="1">L1: Cuticle</button>
+    <button class="pill-btn" data-layer="2">L2: Cellular</button>
+    <button class="pill-btn" data-layer="3">L3: Venation</button>
+    <button class="pill-btn" data-layer="4">L4: Backlit SSS</button>
+  </div>
+
+  <div class="sec-label">Camera &amp; Phenology Views</div>
+  <div class="btn-grid" id="cam-btns">
+    <button class="pill-btn active" data-cam="hero">Hero 3/4 Sunlit</button>
+    <button class="pill-btn" data-cam="backlit">Backlit SSS</button>
+    <button class="pill-btn" data-cam="macro">Macro Cellular</button>
+    <button class="pill-btn" data-cam="abaxial">Underside Veins</button>
+    <button class="pill-btn" data-cam="blossom">Spring Blossom</button>
+    <button class="pill-btn" data-cam="fruiting">Fruiting Body</button>
+  </div>
+
+  <div class="sec-label">Phenology &amp; Lighting Parameters</div>
+  <div class="slider-row">
+    <div class="slider-head"><span>Season (Spring → Winter)</span><span id="val-season">Summer (0.35)</span></div>
+    <input id="sl-season" type="range" min="0" max="1" step="0.01" value="0.35">
+  </div>
+  <div class="slider-row">
+    <div class="slider-head"><span>Flowers (Blossom / Catkins)</span><span id="val-flower">0%</span></div>
+    <input id="sl-flower" type="range" min="0" max="1" step="0.01" value="0">
+  </div>
+  <div class="slider-row">
+    <div class="slider-head"><span>Fruiting Body (Drupe / Acorn)</span><span id="val-fruit">0%</span></div>
+    <input id="sl-fruit" type="range" min="0" max="1" step="0.01" value="0">
+  </div>
+  <div class="slider-row">
+    <div class="slider-head"><span>Backlight Sun Angle</span><span id="val-sun">35°</span></div>
+    <input id="sl-sun" type="range" min="-180" max="180" step="1" value="35">
+  </div>
+  <div class="slider-row">
+    <div class="slider-head"><span>Morning Dew Beads</span><span id="val-dew">28%</span></div>
+    <input id="sl-dew" type="range" min="0" max="1" step="0.01" value="0.28">
+  </div>
+
+  <label class="toggle-row">
+    <span>4Anno Insect Bite Stamp (Sharp)</span>
+    <input id="chk-anno" type="checkbox" checked>
+  </label>
+
+  <div class="note">
+    Drag to orbit 360° (spin underneath for abaxial venation!), pinch/scroll to zoom from canopy distance (0/5 cellular ALU) into macro cellular histology (5/5).
+  </div>
+  <a class="back-link" href="../">← All 4Form Labs</a>
+</aside>
+
+<script>
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+  if (!gl) {
+    document.body.innerHTML = "<p style='padding:24px;color:#fff'>WebGL2 is required for this 4Form lab.</p>";
+    return;
+  }
+
+  // ---- Species Render Configs (exact match to leaf_cellular_configs.mjs) ----
+  const CONFIGS = [
+    {
+      id: "smooth_cherry", name: "Smooth Cherry", species: "Prunus serotina · Cherry Bench Match",
+      kind: 0, aspect: 0.43, serrFreq: 34.0, serrDepth: 0.036, lobeCount: 0.0, lobeDepth: 0.0,
+      tipTaper: 1.55, baseRound: 0.92, arch: 0.16, cup: 0.085, curl: 0.025,
+      waxF0: 0.055, waxRough: 0.18, adGloss: 0.86, abMatte: 0.58, epiRelief: 0.36, stomaDens: 0.45, dew: 0.28,
+      sheenTint: [0.74, 0.89, 0.62],
+      cellScale: 1.0, chloroDens: 0.86, baseGreen: [0.06, 0.27, 0.05], deepGreen: [0.02, 0.13, 0.02], wallTint: [0.24, 0.48, 0.12],
+      midribW: 0.030, secPairs: 10.5, secAngle: 0.66, secCurve: 0.42, tertScale: 24.0, abBoost: 1.65, veinCol: [0.46, 0.60, 0.23],
+      baseThick: 0.21, midribThick: 1.25, veinThick: 0.54, sigmaAbs: [3.8, 1.35, 5.4], sssCol: [0.58, 0.86, 0.14], backlitGain: 1.48,
+      bite: [0.98, 0.58, 0.17], lesion: [-0.34, 0.42, 0.042], annoDefault: true,
+      season: 0.35, flower: 0.0, fruit: 0.0, flowerKind: 0, fruitKind: 0,
+      flowerCol: [0.99, 0.90, 0.94], stamenCol: [0.98, 0.78, 0.20], fruitCol: [0.42, 0.012, 0.028], fruitCapCol: [0.24, 0.36, 0.12],
+    },
+    {
+      id: "white_oak", name: "White Oak", species: "Quercus alba · Harbor / AuroraVeil Oak",
+      kind: 1, aspect: 0.58, serrFreq: 0.0, serrDepth: 0.0, lobeCount: 4.0, lobeDepth: 0.42,
+      tipTaper: 1.15, baseRound: 0.46, arch: 0.13, cup: 0.065, curl: 0.045,
+      waxF0: 0.040, waxRough: 0.34, adGloss: 0.56, abMatte: 0.78, epiRelief: 0.48, stomaDens: 0.52, dew: 0.10,
+      sheenTint: [0.68, 0.79, 0.54],
+      cellScale: 0.92, chloroDens: 0.82, baseGreen: [0.14, 0.31, 0.09], deepGreen: [0.07, 0.18, 0.04], wallTint: [0.31, 0.44, 0.19],
+      midribW: 0.038, secPairs: 5.0, secAngle: 0.72, secCurve: 0.18, tertScale: 20.0, abBoost: 1.95, veinCol: [0.52, 0.56, 0.27],
+      baseThick: 0.28, midribThick: 1.55, veinThick: 0.68, sigmaAbs: [3.5, 1.55, 5.1], sssCol: [0.54, 0.74, 0.16], backlitGain: 1.22,
+      bite: [-0.96, 0.54, 0.18], lesion: [0.28, 0.36, 0.048], annoDefault: true,
+      season: 0.38, flower: 0.0, fruit: 0.0, flowerKind: 1, fruitKind: 1,
+      flowerCol: [0.74, 0.80, 0.28], stamenCol: [0.90, 0.84, 0.36], fruitCol: [0.38, 0.18, 0.06], fruitCapCol: [0.22, 0.15, 0.08],
+    },
+    {
+      id: "silver_birch", name: "Silver Birch", species: "Betula pendula · Translucent Canopy",
+      kind: 2, aspect: 0.56, serrFreq: 22.0, serrDepth: 0.062, lobeCount: 0.0, lobeDepth: 0.0,
+      tipTaper: 1.75, baseRound: 0.88, arch: 0.19, cup: 0.055, curl: 0.020,
+      waxF0: 0.048, waxRough: 0.24, adGloss: 0.72, abMatte: 0.52, epiRelief: 0.32, stomaDens: 0.42, dew: 0.18,
+      sheenTint: [0.82, 0.94, 0.60],
+      cellScale: 1.12, chloroDens: 0.72, baseGreen: [0.19, 0.44, 0.10], deepGreen: [0.10, 0.28, 0.05], wallTint: [0.40, 0.62, 0.20],
+      midribW: 0.024, secPairs: 7.5, secAngle: 0.58, secCurve: 0.14, tertScale: 28.0, abBoost: 1.45, veinCol: [0.56, 0.71, 0.26],
+      baseThick: 0.14, midribThick: 1.08, veinThick: 0.38, sigmaAbs: [3.1, 1.22, 4.6], sssCol: [0.76, 0.95, 0.16], backlitGain: 1.88,
+      bite: [0.96, 0.46, 0.15], lesion: [-0.26, 0.62, 0.036], annoDefault: true,
+      season: 0.32, flower: 0.0, fruit: 0.0, flowerKind: 2, fruitKind: 2,
+      flowerCol: [0.88, 0.72, 0.22], stamenCol: [0.96, 0.82, 0.32], fruitCol: [0.54, 0.44, 0.19], fruitCapCol: [0.38, 0.32, 0.15],
+    },
+    {
+      id: "autumn_cherry", name: "Autumn Cherry", species: "Prunus serotina · Anthocyanin Senescence",
+      kind: 0, aspect: 0.43, serrFreq: 34.0, serrDepth: 0.038, lobeCount: 0.0, lobeDepth: 0.0,
+      tipTaper: 1.55, baseRound: 0.92, arch: 0.22, cup: 0.13, curl: 0.095,
+      waxF0: 0.044, waxRough: 0.36, adGloss: 0.58, abMatte: 0.72, epiRelief: 0.44, stomaDens: 0.45, dew: 0.12,
+      sheenTint: [0.92, 0.64, 0.38],
+      cellScale: 1.0, chloroDens: 0.42, baseGreen: [0.11, 0.34, 0.08], deepGreen: [0.05, 0.20, 0.04], wallTint: [0.29, 0.50, 0.17],
+      midribW: 0.031, secPairs: 10.5, secAngle: 0.66, secCurve: 0.42, tertScale: 24.0, abBoost: 1.80, veinCol: [0.54, 0.36, 0.15],
+      baseThick: 0.22, midribThick: 1.28, veinThick: 0.56, sigmaAbs: [1.45, 3.10, 6.20], sssCol: [0.96, 0.42, 0.08], backlitGain: 1.62,
+      bite: [0.98, 0.58, 0.17], lesion: [-0.30, 0.48, 0.056], annoDefault: true,
+      season: 0.82, flower: 0.0, fruit: 0.15, flowerKind: 0, fruitKind: 0,
+      flowerCol: [0.99, 0.90, 0.94], stamenCol: [0.98, 0.78, 0.20], fruitCol: [0.42, 0.02, 0.05], fruitCapCol: [0.32, 0.22, 0.10],
+    },
+    {
+      id: "cellular_microscope", name: "Cellular Microscope", species: "Prunus serotina · DEC-185 Macro Histology",
+      kind: 0, aspect: 0.46, serrFreq: 32.0, serrDepth: 0.034, lobeCount: 0.0, lobeDepth: 0.0,
+      tipTaper: 1.48, baseRound: 0.74, arch: 0.09, cup: 0.045, curl: 0.015,
+      waxF0: 0.062, waxRough: 0.14, adGloss: 0.92, abMatte: 0.48, epiRelief: 0.82, stomaDens: 0.90, dew: 0.52,
+      sheenTint: [0.78, 0.95, 0.70],
+      cellScale: 0.52, chloroDens: 0.96, baseGreen: [0.05, 0.30, 0.07], deepGreen: [0.015, 0.12, 0.025], wallTint: [0.42, 0.74, 0.24],
+      midribW: 0.028, secPairs: 10.0, secAngle: 0.64, secCurve: 0.40, tertScale: 20.0, abBoost: 1.75, veinCol: [0.54, 0.72, 0.30],
+      baseThick: 0.18, midribThick: 1.18, veinThick: 0.48, sigmaAbs: [3.6, 1.15, 5.2], sssCol: [0.52, 0.92, 0.22], backlitGain: 1.68,
+      bite: [0.74, 0.60, 0.13], lesion: [-0.32, 0.44, 0.040], annoDefault: false,
+      season: 0.35, flower: 0.0, fruit: 0.0, flowerKind: 0, fruitKind: 0,
+      flowerCol: [0.99, 0.90, 0.94], stamenCol: [0.98, 0.78, 0.20], fruitCol: [0.56, 0.03, 0.07], fruitCapCol: [0.24, 0.36, 0.12],
+    },
+  ];
+
+  // ---- State ----
+  const state = {
+    cfgIdx: 0,
+    layerMode: 0,
+    season: 0.35,
+    flower: 0.0,
+    fruit: 0.0,
+    sunAngleDeg: 35,
+    dew: 0.28,
+    annoOn: true,
+    // Camera spherical coords around target (in meters, 1 unit = 0.125 m blade length, we work in normalized blade units where blade length = 1.0 = 0.125m)
+    yaw: 0.42,
+    pitch: 0.56,
+    dist: 1.85,
+    target: [0.0, 0.06, 0.02],
+    time: 0.0,
+    paused: false,
+  };
+
+  // ---- Math helpers ----
+  function normalize3(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+  function cross3(a, b) {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function mat4Perspective(fovY, aspect, near, far) {
+    const f = 1 / Math.tan(fovY * 0.5);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0,
+    ]);
+  }
+  function mat4LookAt(eye, target, up) {
+    const z = normalize3([eye[0] - target[0], eye[1] - target[1], eye[2] - target[2]]);
+    const x = normalize3(cross3(up, z));
+    const y = cross3(z, x);
+    return new Float32Array([
+      x[0], y[0], z[0], 0,
+      x[1], y[1], z[1], 0,
+      x[2], y[2], z[2], 0,
+      -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1,
+    ]);
+  }
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] =
+          a[r] * b[c * 4] +
+          a[4 + r] * b[c * 4 + 1] +
+          a[8 + r] * b[c * 4 + 2] +
+          a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+
+  // ---- Compile Shaders ----
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(sh) || "Shader compile error");
+    }
+    return sh;
+  }
+  function link(vsSrc, fsSrc) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(p) || "Program link error");
+    }
+    return p;
+  }
+
+  // ---- 1. Sunlit Forest Canopy Bokeh Background Shader ----
+  const bgProg = link(
+    `#version 300 es
+    out vec2 vUv;
+    void main() {
+      vec2 p = vec2((gl_VertexID & 1) * 2, (gl_VertexID >> 1) * 2) * 2.0 - 1.0;
+      vUv = p * 0.5 + 0.5;
+      gl_Position = vec4(p, 0.9999, 1.0);
+    }`,
+    `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    out vec4 oCol;
+    uniform vec3 uSunDir;
+    uniform vec3 uCamRight;
+    uniform vec3 uCamUp;
+    uniform vec3 uCamFwd;
+    uniform float uAspect;
+    uniform float uSeason;
+    void main() {
+      vec2 ndc = vUv * 2.0 - 1.0;
+      vec3 rd = normalize(uCamFwd + ndc.x * uAspect * 0.52 * uCamRight + ndc.y * 0.52 * uCamUp);
+      float up = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+
+      // Forest bokeh palette shifting smoothly with season
+      float autumn = smoothstep(0.62, 0.88, uSeason);
+      float winter = smoothstep(0.87, 0.98, uSeason);
+      vec3 botSummer = vec3(0.03, 0.08, 0.04);
+      vec3 topSummer = vec3(0.09, 0.20, 0.12);
+      vec3 botAutumn = vec3(0.09, 0.05, 0.03);
+      vec3 topAutumn = vec3(0.24, 0.14, 0.07);
+      vec3 botWinter = vec3(0.06, 0.09, 0.12);
+      vec3 topWinter = vec3(0.18, 0.24, 0.30);
+
+      vec3 bot = mix(mix(botSummer, botAutumn, autumn), botWinter, winter);
+      vec3 top = mix(mix(topSummer, topAutumn, autumn), topWinter, winter);
+      vec3 col = mix(bot, top, pow(up, 0.85));
+
+      // Soft dappled canopy bokeh discs
+      for (int i = 0; i < 6; i++) {
+        float fi = float(i);
+        vec3 bDir = normalize(vec3(sin(fi * 2.1 + 0.4), 0.18 + 0.32 * cos(fi * 1.7), cos(fi * 2.1 + 0.4)));
+        float d = max(0.0, dot(rd, bDir));
+        float disc = smoothstep(0.955, 0.992, d);
+        vec3 bCol = mix(vec3(0.28, 0.45, 0.18), vec3(0.55, 0.32, 0.10), autumn);
+        bCol = mix(bCol, vec3(0.42, 0.55, 0.68), winter);
+        col += bCol * disc * 0.22;
+      }
+
+      // Warm backlit sun disc & atmospheric halo
+      float sd = max(0.0, dot(rd, normalize(uSunDir)));
+      vec3 sunHaloCol = mix(vec3(1.0, 0.88, 0.56), vec3(1.0, 0.68, 0.34), autumn);
+      sunHaloCol = mix(sunHaloCol, vec3(0.84, 0.92, 1.0), winter);
+      col += sunHaloCol * (pow(sd, 9.0) * 0.42 + pow(sd, 96.0) * 0.95 + smoothstep(0.9985, 0.9996, sd) * 1.2);
+
+      // Gentle vignette
+      float vig = 1.0 - 0.32 * dot(ndc, ndc);
+      col *= clamp(vig, 0.55, 1.0);
+      col = col / (1.0 + col * 0.65);
+      oCol = vec4(pow(max(col, 0.0), vec3(1.0 / 2.2)), 1.0);
+    }`
+  );
+
+  // ---- 2. 4-Layer Biological Leaf Blade Shader (4Topo blade-tangent UV) ----
+  const leafProg = link(
+    `#version 300 es
+    layout(location = 0) in vec2 aUv; // u in [-1, 1], v in [0, 1]
+    uniform mat4 uViewProj;
+    uniform vec4 uShape0; // kind, aspect, arch, cup
+    uniform vec4 uShape1; // curl, time, season, _
+    out vec2 vUv;
+    out vec3 vWorldPos;
+    out vec3 vBladePosM;
+    out vec3 vNormal;
+
+    vec3 evalLeafPos(vec2 uv) {
+      float u = uv.x;
+      float v = uv.y;
+      float aspect = uShape0.y;
+      float arch = uShape0.z;
+      float cup = uShape0.w;
+      float curl = uShape1.x + 0.055 * smoothstep(0.68, 0.96, uShape1.z);
+      float t = uShape1.y;
+
+      // Natural botanical width carrier (fragment shader clips exact serrations/lobes cleanly)
+      float envW = max(0.06, sin(3.14159265 * pow(clamp(v, 0.001, 0.999), 0.68)));
+      float x = u * aspect * (0.42 + 0.68 * envW);
+      float z = (v - 0.45);
+      // Graceful midrib arch + transverse cupping + subtle margin undulation + gentle breeze sway
+      float sway = 0.018 * sin(t * 1.45 + v * 2.1) * v * v;
+      float y = -arch * (v * v * 1.15 - 0.55 * v)
+                + cup * (u * u) * sin(3.14159265 * v)
+                + curl * pow(abs(u), 2.4) * sin(v * 9.0 + 0.4)
+                + sway;
+      return vec3(x, y, z);
+    }
+
+    void main() {
+      vUv = aUv;
+      vec3 p = evalLeafPos(aUv);
+      vec3 pu = evalLeafPos(aUv + vec2(0.008, 0.0)) - p;
+      vec3 pv = evalLeafPos(aUv + vec2(0.0, 0.008)) - p;
+      vNormal = normalize(cross(pv, pu));
+      vWorldPos = p;
+      vBladePosM = p * 0.125; // physical 12.5 cm botanical scale in meters
+      gl_Position = uViewProj * vec4(p, 1.0);
+    }`,
+    `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    in vec3 vWorldPos;
+    in vec3 vBladePosM;
+    in vec3 vNormal;
+    out vec4 oCol;
+
+    uniform vec3 uCamPos;
+    uniform vec3 uSunDir;
+    uniform int uLayerMode;
+    uniform float uSeason;
+    uniform float uDew;
+    uniform int uAnnoOn;
+
+    uniform vec4 uSil0;   // kind, aspect, serrFreq, serrDepth
+    uniform vec4 uSil1;   // lobeCount, lobeDepth, tipTaper, baseRound
+    uniform vec4 uCut0;   // waxF0, waxRough, adGloss, abMatte
+    uniform vec4 uCut1;   // epiRelief, stomaDens, cellScale, chloroDens
+    uniform vec3 uSheenTint;
+    uniform vec3 uBaseGreen;
+    uniform vec3 uDeepGreen;
+    uniform vec3 uWallTint;
+    uniform vec4 uVen0;   // midribW, secPairs, secAngle, secCurve
+    uniform vec4 uVen1;   // tertScale, abBoost, baseThick, midribThick
+    uniform vec3 uVeinCol;
+    uniform vec4 uSss0;   // veinThick, backlitGain, _, _
+    uniform vec3 uSigmaAbs;
+    uniform vec3 uSssCol;
+    uniform vec3 uBite;
+    uniform vec3 uLesion;
+
+    float leafNyquistGain(float footprintM, float kMag) {
+      float x = max(0.0, footprintM) * abs(kMag);
+      float g = exp(-0.5 * x * x);
+      return g < (1.0 / 255.0) ? 0.0 : g;
+    }
+
+    float evalSilhouetteHalfW(float v) {
+      float vc = clamp(v, 0.0, 1.0);
+      if (vc <= 0.001 || vc >= 0.999) return 0.0;
+      float kind = uSil0.x;
+      float aspect = uSil0.y;
+      float baseW;
+      if (kind > 1.5) {
+        // Silver Birch triangular-ovate
+        baseW = pow(vc, 0.42) * pow(1.0 - vc, 0.88) * 2.55;
+      } else {
+        baseW = pow(sin(3.14159265 * pow(vc, uSil1.w)), 0.82);
+      }
+      baseW *= aspect;
+      float tipPinch = 1.0 - 0.18 * smoothstep(0.76, 1.0, vc) * (uSil1.z - 1.0);
+      baseW *= clamp(tipPinch, 0.45, 1.15);
+
+      if (uSil1.x > 0.5 && uSil1.y > 0.0) {
+        // White Oak rounded lobes
+        float lp = sin(3.14159265 * (uSil1.x * vc - 0.35));
+        float rl = 0.5 + 0.5 * tanh(2.1 * lp);
+        float env = smoothstep(0.06, 0.20, vc) * smoothstep(1.0, 0.86, vc);
+        baseW *= 1.0 - uSil1.y * env * (1.0 - rl);
+      }
+      if (uSil0.z > 0.5 && uSil0.w > 0.0) {
+        float p = vc * uSil0.z;
+        float saw = fract(p);
+        float tooth = pow(saw, 0.55) * (1.0 - 0.65 * smoothstep(0.78, 1.0, saw));
+        float env = smoothstep(0.05, 0.14, vc) * smoothstep(0.99, 0.90, vc);
+        float dbl = kind > 1.5 ? (0.55 + 0.45 * sin(vc * uSil0.z * 1.570796)) : 1.0;
+        baseW += uSil0.w * env * (tooth - 0.42) * dbl * aspect;
+      }
+      return max(0.0, baseW);
+    }
+
+    // Hash-free smooth morning dew micro-beads in 4Topo blade space
+    vec3 evalDewBeads(vec2 uv, float amount) {
+      if (amount <= 0.01) return vec3(0.0);
+      vec2 grid = uv * vec2(11.0, 16.0);
+      vec2 cell = floor(grid);
+      vec2 f = fract(grid) - 0.5;
+      float h = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+      float h2 = fract(sin(dot(cell, vec2(269.5, 183.3))) * 43758.5453);
+      if (h > amount * 0.68) return vec3(0.0);
+      vec2 off = (vec2(h, h2) - 0.5) * 0.44;
+      vec2 d = f - off;
+      float rad = 0.09 + 0.14 * fract(h * 17.3);
+      float r2 = dot(d, d) / (rad * rad);
+      if (r2 >= 1.0) return vec3(0.0);
+      float dome = sqrt(1.0 - r2);
+      return vec3(d / rad, dome);
+    }
+
+    void main() {
+      // Physical blade-tangent coords uPhys in [-aspect, aspect], v in [0, 1]
+      float v = vUv.y;
+      float halfW = evalSilhouetteHalfW(v);
+      float uPhys = vWorldPos.x;
+      float edgeDist = halfW - abs(uPhys);
+      if (edgeDist < 0.0) discard;
+
+      // Normalized blade-tangent coords (uNorm in [-1, 1] across actual blade width)
+      float uNorm = uPhys / max(0.005, halfW);
+      vec2 leafUv = vec2(uPhys / max(0.15, uSil0.y), v);
+
+      // Bachari #10: Sharp unblurred 4Anno insect chew-notch & lesion
+      float necroticRim = 0.0;
+      float lesionMask = 0.0;
+      if (uAnnoOn == 1) {
+        float dBite = length(vec2((uNorm - uBite.x) * 1.15, v - uBite.y));
+        if (dBite < uBite.z) discard;
+        necroticRim = smoothstep(uBite.z + 0.036, uBite.z + 0.005, dBite);
+        float dLes = length(vec2((uNorm - uLesion.x) * 0.75, v - uLesion.y));
+        lesionMask = smoothstep(uLesion.z + 0.008, uLesion.z - 0.006, dLes);
+      }
+
+      // Hardware pixel footprint in meters for exact DEC-187 Nyquist band-limiting
+      float fpM = max(length(dFdx(vBladePosM)), length(dFdy(vBladePosM)));
+      float g0 = leafNyquistGain(fpM, 120.0);
+      float g1 = leafNyquistGain(fpM, 240.0);
+      float g2 = leafNyquistGain(fpM, 390.0);
+      float g3 = leafNyquistGain(fpM, 580.0);
+      float g4 = leafNyquistGain(fpM, 820.0);
+
+      // ---- Layer 3: Hierarchical Venation & Optical Thickness (mm) ----
+      float absU = abs(leafUv.x);
+      float midHW = uVen0.x * (1.05 - 0.82 * pow(v, 0.85));
+      float midMask = exp(-pow(absU / max(0.002, midHW), 2.0));
+
+      float archV = v - uVen0.z * absU - uVen0.w * absU * absU;
+      float secPhase = archV * uVen0.y * 3.14159265;
+      float secDist = abs(sin(secPhase)) / (3.14159265 * max(1.0, uVen0.y));
+      float secHW = 0.011 * (1.0 - 0.50 * absU) * (1.0 - 0.30 * v);
+      float secFade = smoothstep(0.02, 0.09, v) * smoothstep(0.98, 0.84, v);
+      float secMask = secFade * exp(-pow(secDist / max(0.0015, secHW), 2.0));
+
+      float tu = leafUv.x * uVen1.x;
+      float tv = v * uVen1.x;
+      float w1 = abs(sin(tu * 1.15 + tv * 0.85 + 0.35 * sin(tv * 1.7)));
+      float w2 = abs(sin(-tu * 0.95 + tv * 1.25 + 0.35 * cos(tu * 1.5)));
+      float tertMask = max(exp(-pow(w1 / 0.14, 2.0)), exp(-pow(w2 / 0.14, 2.0))) * 0.65 * (0.35 + 0.65 * g0);
+
+      float veinStrength = clamp(max(midMask, max(secMask * 0.88, tertMask * 0.45)), 0.0, 1.0);
+      float bladeTaper = 1.0 - 0.24 * v;
+      float thickMm = uVen1.z * bladeTaper
+        + (uVen1.w - uVen1.z) * midMask
+        + (uSss0.x - uVen1.z) * secMask * (1.0 - 0.6 * midMask)
+        + 0.09 * tertMask * (1.0 - midMask);
+
+      // ---- Layer 2: Nyquist-Band-Limited Cellular Mesophyll ----
+      float invScale = 1.0 / max(0.25, uCut1.z);
+      float hexWall = 0.0;
+      float hexInterior = 0.5;
+      float pavementWall = 0.0;
+      float chloro = 0.0;
+      float stoma = 0.0;
+
+      if (g2 > 0.0) {
+        vec2 sc = leafUv * 48.0 * invScale;
+        float c0 = cos(sc.x);
+        float c1 = cos(-0.5 * sc.x + 0.8660254 * sc.y);
+        float c2 = cos(-0.5 * sc.x - 0.8660254 * sc.y);
+        float lat = (c0 + c1 + c2) / 3.0;
+        hexWall = smoothstep(0.24, 0.70, -lat + 0.34) * g2;
+        hexInterior = clamp((lat + 0.5) / 1.5, 0.0, 1.0) * g2 + 0.5 * (1.0 - g2);
+      }
+      if (g1 > 0.0) {
+        vec2 pc = leafUv * 28.0 * invScale;
+        float pu = pc.x + 0.42 * sin(pc.y * 0.78);
+        float pv = pc.y + 0.42 * cos(pc.x * 0.72);
+        float pLat = abs(sin(pu) * cos(pv));
+        pavementWall = exp(-pow(pLat / 0.16, 2.0)) * g1;
+      }
+      if (g3 > 0.0) {
+        vec2 cc = leafUv * 96.0 * invScale;
+        float gran = 0.5 + 0.5 * cos(cc.x) * cos(cc.y + 0.5 * sin(cc.x * 0.5));
+        chloro = smoothstep(0.54, 0.90, gran) * uCut1.w * g3;
+      }
+      if (g4 > 0.0) {
+        vec2 stc = leafUv * 34.0 * invScale;
+        vec2 sf = fract(stc) - 0.5;
+        float sd = length(vec2(sf.x * 1.45, sf.y * 2.15));
+        float guardRing = exp(-pow((sd - 0.16) / 0.065, 2.0));
+        float poreSlit = exp(-pow(sf.x / 0.025, 2.0)) * exp(-pow(sf.y / 0.08, 2.0));
+        stoma = clamp(guardRing + poreSlit * 0.6, 0.0, 1.0) * uCut1.y * g4;
+      }
+
+      // ---- Surface Normal with DEC-184 Venation + Cellular Relief ----
+      bool isAdaxial = gl_FrontFacing;
+      vec3 N = normalize(isAdaxial ? vNormal : -vNormal);
+      vec3 T = normalize(dFdx(vWorldPos) + vec3(1e-5, 0.0, 0.0));
+      vec3 B = normalize(cross(N, T));
+
+      float reliefScale = isAdaxial ? 0.55 : (0.55 * uVen1.y);
+      float hField = (midMask * 0.95 + secMask * 0.48 + tertMask * 0.18) * reliefScale
+                   + (pavementWall * 0.22 - hexWall * 0.14) * uCut1.x;
+      float dhx = dFdx(hField);
+      float dhy = dFdy(hField);
+      N = normalize(N - (T * clamp(dhx, -0.15, 0.15) + B * clamp(dhy, -0.15, 0.15)) * 3.0);
+
+      // Morning dew beads on adaxial cuticle
+      vec3 dew = isAdaxial ? evalDewBeads(leafUv, uDew) : vec3(0.0);
+      if (dew.z > 0.0) {
+        N = normalize(mix(N, normalize(T * dew.x + B * dew.y + N * dew.z), 0.78));
+      }
+
+      vec3 V = normalize(uCamPos - vWorldPos);
+      vec3 L = normalize(uSunDir);
+      vec3 H = normalize(L + V);
+      float ndotv = max(0.001, dot(N, V));
+      float ndotl = max(0.0, dot(N, L));
+      float ndoth = max(0.0, dot(N, H));
+
+      // Bachari #6: Canopy Energy Transfer when high-|k| cellular modes attenuate
+      float attEnergy = 0.14 * (1.0 - g0) + 0.20 * (1.0 - g1) + 0.28 * (1.0 - g2)
+                      + 0.22 * (1.0 - g3) + 0.16 * (1.0 - g4);
+      float grazing = pow(1.0 - ndotv, 2.5);
+      float canopyCov = 1.0 - 0.14 * attEnergy;
+      float canopySheen = attEnergy * (0.18 + 0.52 * grazing);
+
+      // ---- Seasonal Pigment Evolution (Spring -> Summer -> Fruiting -> Autumn -> Winter) ----
+      float marginGrad = smoothstep(0.25, 0.98, abs(uNorm)) * 0.55 + 0.45 * v;
+      float springTint = 1.0 - smoothstep(0.0, 0.26, uSeason);
+      float autumnAmt = smoothstep(0.58, 0.86, uSeason);
+      float winterAmt = smoothstep(0.86, 0.98, uSeason);
+      float senLocal = clamp(autumnAmt * (0.65 + 0.55 * marginGrad) - veinStrength * 0.22, 0.0, 1.0);
+
+      vec3 freshBase = mix(uBaseGreen, uBaseGreen * vec3(1.35, 1.32, 0.78), springTint * 0.55);
+      vec3 autumnGold = vec3(0.76, 0.42, 0.04);
+      vec3 autumnCrimson = vec3(0.56, 0.04, 0.02);
+      vec3 senCol = mix(autumnGold, autumnCrimson, smoothstep(0.20, 0.78, senLocal));
+      vec3 winterDry = vec3(0.34, 0.24, 0.15);
+
+      vec3 mesoBase = mix(freshBase, senCol, senLocal);
+      mesoBase = mix(mesoBase, winterDry, winterAmt * 0.85);
+      vec3 mesoDeep = mix(uDeepGreen, autumnCrimson * 0.52, senLocal);
+      mesoDeep = mix(mesoDeep, winterDry * 0.55, winterAmt * 0.85);
+      vec3 wallC = mix(uWallTint, vec3(0.90, 0.58, 0.18), senLocal);
+      wallC = mix(wallC, vec3(0.54, 0.44, 0.34), winterAmt * 0.85);
+
+      // Abaxial underside is naturally paler/silvery-green
+      if (!isAdaxial) {
+        mesoBase = mix(mesoBase, vec3(0.42, 0.52, 0.36), 0.30);
+      }
+
+      // Layer 2 cellular albedo
+      float macroBoost = smoothstep(0.00055, 0.00018, fpM); float cellBlend = clamp((hexWall * 0.62 + pavementWall * 0.24) * (0.28 + 0.72 * macroBoost), 0.0, 1.0);
+      float chloroDark = 1.0 - 0.34 * chloro * (1.0 - senLocal * 0.75);
+      vec3 cellAlbedo = mix(mesoDeep, mesoBase, hexInterior) * chloroDark;
+      cellAlbedo = mix(cellAlbedo, wallC, cellBlend);
+      // Stomatal guard cells (brighter pale-green rings, dark pore center, more visible on abaxial)
+      float stomaVis = stoma * (isAdaxial ? 0.55 : 1.0);
+      cellAlbedo = mix(cellAlbedo, wallC * 1.18, stomaVis * 0.65);
+
+      // Layer 3 venation color blend
+      vec3 veinC = mix(uVeinCol, vec3(0.58, 0.34, 0.14), senLocal * 0.85);
+      veinC = mix(veinC, vec3(0.44, 0.35, 0.26), winterAmt * 0.8);
+      vec3 albedo = mix(cellAlbedo, veinC, veinStrength * (isAdaxial ? 0.68 : 0.84));
+
+      // Winter crystalline rime frost on margins & raised veins
+      float rimeMask = winterAmt * smoothstep(0.62, 0.98, abs(uNorm) * 0.85 + veinStrength * 0.45);
+      albedo = mix(albedo, vec3(0.84, 0.91, 0.98), rimeMask * 0.78);
+
+      // Bachari #10 sharp 4Anno necrotic rim & lesion
+      if (necroticRim > 0.0) {
+        albedo = mix(albedo, vec3(0.22, 0.12, 0.04), necroticRim * 0.90);
+      }
+      if (lesionMask > 0.0) {
+        albedo = mix(albedo, vec3(0.18, 0.10, 0.04), lesionMask * 0.82);
+      }
+
+      // ---- Layer 1: Waxy Cuticle Specular (Fresnel + GGX-like lobe + dew lens highlight) ----
+      float gloss = isAdaxial ? uCut0.z : (1.0 - uCut0.w);
+      gloss = mix(gloss, 0.96, step(0.01, dew.z));
+      float rough = mix(uCut0.y, 0.62, isAdaxial ? 0.0 : 0.55);
+      rough = mix(rough, 0.04, step(0.01, dew.z));
+      float f0 = mix(uCut0.x, 0.02, step(0.01, dew.z));
+      float fres = f0 + (1.0 - f0) * pow(1.0 - ndotv, 5.0);
+      float specPow = mix(58.0, 12.0, rough * rough);
+      float specLobe = pow(ndoth, specPow) * (specPow + 6.0) * 0.018 * gloss;
+      vec3 waxSpec = (fres * 0.65 * gloss + specLobe + canopySheen * 0.28) * mix(uSheenTint, vec3(1.0), 0.55);
+      if (dew.z > 0.0) {
+        // Refractive caustic rim inside dew bead
+        float caustic = pow(1.0 - dew.z, 2.5) * 0.45;
+        waxSpec += vec3(0.95, 1.0, 0.92) * (caustic + pow(ndoth, 240.0) * 2.2);
+      }
+
+      // ---- Layer 4: Physical Beer-Lambert Backlit SSS Translucency ----
+      vec3 sigma = mix(uSigmaAbs, vec3(1.45, 3.10, 6.20), senLocal);
+      vec3 sssTint = mix(uSssCol, vec3(0.96, 0.42, 0.08), senLocal);
+      sssTint = mix(sssTint, vec3(0.42, 0.36, 0.32), winterAmt * 0.8);
+      vec3 tr = exp(-sigma * max(0.04, thickMm));
+      // Strong backlit alignment + soft wrap scatter from sky/sun behind blade
+      float backAlign = clamp(dot(V, -L) * 0.5 + 0.5, 0.0, 1.0);
+      float sunBehind = clamp(dot(-N, L) * 0.65 + 0.35, 0.0, 1.0);
+      float sssWeight = pow(backAlign, 2.0) * 0.95 + sunBehind * 0.18;
+      vec3 backlitSSS = tr * sssTint * uSss0.y * sssWeight * (1.0 - necroticRim * 0.85) * (1.0 - lesionMask * 0.7);
+
+      // Direct + ambient lighting
+      vec3 skyAmb = mix(vec3(0.16, 0.24, 0.18), vec3(0.24, 0.28, 0.34), winterAmt);
+      vec3 sunCol = mix(vec3(1.05, 0.97, 0.82), vec3(1.10, 0.80, 0.54), autumnAmt * 0.7);
+      vec3 directDiff = albedo * (skyAmb * 0.72 + sunCol * (ndotl * 0.98 + 0.05)) * canopyCov;
+      vec3 composite = directDiff + backlitSSS + waxSpec;
+
+      // ---- Multilayer Peel-Back Inspection Modes ----
+      vec3 outRgb = composite;
+      if (uLayerMode == 1) {
+        // L1: Cuticle & Epidermis (Fresnel wax + pavement relief + dew + stomata)
+        outRgb = vec3(0.04, 0.07, 0.06) + waxSpec * 1.65 + vec3(0.32, 0.58, 0.45) * pavementWall * 0.55 + vec3(0.75, 0.95, 0.55) * stomaVis * 0.7;
+      } else if (uLayerMode == 2) {
+        // L2: Cellular Mesophyll (hexagonal palisade walls + chloroplasts + stomata)
+        outRgb = cellAlbedo * 1.45;
+      } else if (uLayerMode == 3) {
+        // L3: Venation & Optical Thickness heat visualization
+        float normT = clamp((thickMm - 0.10) / 1.30, 0.0, 1.0);
+        outRgb = mix(vec3(0.05, 0.22, 0.14), vec3(0.95, 0.85, 0.28), veinStrength) + vec3(0.4, 0.12, 0.04) * normT;
+      } else if (uLayerMode == 4) {
+        // L4: Pure Beer-Lambert Backlit SSS Translucency
+        outRgb = tr * sssTint * 1.35;
+      }
+
+      // Soft anti-aliased edge
+      float edgeAA = smoothstep(0.0, max(0.0012, fwidth(edgeDist) * 1.25), edgeDist);
+      outRgb = outRgb / (1.0 + outRgb * 0.55); // Filmic-lite shoulder
+      outRgb = pow(max(outRgb, 0.0), vec3(1.0 / 2.2));
+      oCol = vec4(outRgb, edgeAA);
+    }`
+  );
+
+  // ---- 3. Botanical Organ Shader (Woody Twig, Petiole, 5-Petal Blossoms, Catkins, Drupes, Acorn, Strobile) ----
+  const organProg = link(
+    `#version 300 es
+    layout(location = 0) in vec3 aPos;
+    layout(location = 1) in vec3 aNor;
+    layout(location = 2) in vec3 aCol;
+    layout(location = 3) in float aSpec; // gloss/material tag
+    uniform mat4 uViewProj;
+    uniform float uTime;
+    out vec3 vPos;
+    out vec3 vNor;
+    out vec3 vCol;
+    out float vSpec;
+    void main() {
+      vec3 p = aPos;
+      // Subtle matching breeze sway
+      p.y += 0.006 * sin(uTime * 1.45 + p.z * 2.0) * max(0.0, p.z + 0.5);
+      vPos = p;
+      vNor = normalize(aNor);
+      vCol = aCol;
+      vSpec = aSpec;
+      gl_Position = uViewProj * vec4(p, 1.0);
+    }`,
+    `#version 300 es
+    precision highp float;
+    in vec3 vPos;
+    in vec3 vNor;
+    in vec3 vCol;
+    in float vSpec;
+    out vec4 oCol;
+    uniform vec3 uCamPos;
+    uniform vec3 uSunDir;
+    uniform float uSeason;
+    void main() {
+      vec3 N = normalize(gl_FrontFacing ? vNor : -vNor);
+      vec3 V = normalize(uCamPos - vPos);
+      vec3 L = normalize(uSunDir);
+      vec3 H = normalize(L + V);
+      float ndotl = max(0.0, dot(N, L));
+      float ndoth = max(0.0, dot(N, H));
+      float ndotv = max(0.001, dot(N, V));
+
+      // Subtle bark/petal/cupule procedural micro-grain
+      float grain = 0.92 + 0.08 * sin(vPos.x * 85.0 + sin(vPos.z * 60.0)) * cos(vPos.y * 85.0);
+      vec3 base = vCol * grain;
+      float winter = smoothstep(0.87, 0.98, uSeason);
+      base = mix(base, vec3(0.82, 0.89, 0.96), winter * 0.25 * max(0.0, N.y));
+
+      // Soft petal / fruit subsurface wrap
+      float wrap = clamp(dot(N, L) * 0.5 + 0.5, 0.0, 1.0);
+      float sssAmt = (vSpec > 0.75) ? 0.12 : (vSpec > 0.45 ? 0.35 : 0.06);
+      vec3 diff = base * (vec3(0.14, 0.16, 0.14) + vec3(1.0, 0.95, 0.84) * (ndotl * 0.88 + wrap * sssAmt));
+
+      // Specular clearcoat (especially glossy cherry drupes & oak acorn nut!)
+      float fres = 0.04 + 0.96 * pow(1.0 - ndotv, 5.0);
+      float shininess = mix(16.0, 190.0, vSpec);
+      float spec = (pow(ndoth, shininess) * (0.18 + 1.85 * vSpec) + fres * 0.22 * vSpec);
+      vec3 col = diff + vec3(1.0, 0.97, 0.93) * spec;
+
+      col = col / (1.0 + col * 0.55);
+      oCol = vec4(pow(max(col, 0.0), vec3(1.0 / 2.2)), 1.0);
+    }`
+  );
+
+  // ---- Build High-Res Parametric Leaf Blade Grid (96 x 144) ----
+  const leafVao = gl.createVertexArray();
+  gl.bindVertexArray(leafVao);
+  const segU = 72, segV = 112;
+  const leafVerts = new Float32Array((segU + 1) * (segV + 1) * 2);
+  let ptr = 0;
+  for (let j = 0; j <= segV; j++) {
+    const v = j / segV;
+    for (let i = 0; i <= segU; i++) {
+      const u = (i / segU) * 2.0 - 1.0;
+      leafVerts[ptr++] = u;
+      leafVerts[ptr++] = v;
+    }
+  }
+  const leafIdx = new Uint32Array(segU * segV * 6);
+  let ip = 0;
+  for (let j = 0; j < segV; j++) {
+    for (let i = 0; i < segU; i++) {
+      const a = j * (segU + 1) + i;
+      const b = a + 1;
+      const c = a + (segU + 1);
+      const d = c + 1;
+      leafIdx[ip++] = a; leafIdx[ip++] = d; leafIdx[ip++] = b;
+      leafIdx[ip++] = a; leafIdx[ip++] = c; leafIdx[ip++] = d;
+    }
+  }
+  const leafVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, leafVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, leafVerts, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const leafIbo = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, leafIbo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, leafIdx, gl.STATIC_DRAW);
+  const leafIndexCount = leafIdx.length;
+
+  // ---- Dynamic Botanical Organ Mesh Builder (Twig, Petiole, Blossoms, Catkins, Cherry Drupes, Acorn, Strobile) ----
+  const organVao = gl.createVertexArray();
+  const organVbo = gl.createBuffer();
+  const organIbo = gl.createBuffer();
+  let organIndexCount = 0;
+  let lastOrganKey = "";
+
+  function createMeshBuilder() {
+    const verts = [];
+    const idx = [];
+    function addTube(pts, radii, col, spec, sides = 10) {
+      const base = verts.length / 10;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const prev = pts[Math.max(0, i - 1)];
+        const next = pts[Math.min(pts.length - 1, i + 1)];
+        const tan = normalize3([next[0] - prev[0], next[1] - prev[1], next[2] - prev[2]]);
+        const up = Math.abs(tan[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        const side = normalize3(cross3(up, tan));
+        const bin = cross3(tan, side);
+        const r = radii[i];
+        for (let s = 0; s <= sides; s++) {
+          const a = (s / sides) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const nx = side[0] * ca + bin[0] * sa;
+          const ny = side[1] * ca + bin[1] * sa;
+          const nz = side[2] * ca + bin[2] * sa;
+          verts.push(p[0] + nx * r, p[1] + ny * r, p[2] + nz * r, nx, ny, nz, col[0], col[1], col[2], spec);
+        }
+      }
+      const stride = sides + 1;
+      for (let i = 0; i < pts.length - 1; i++) {
+        for (let s = 0; s < sides; s++) {
+          const a = base + i * stride + s;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          idx.push(a, b, d, a, d, c);
+        }
+      }
+    }
+    function addEllipsoid(center, rx, ry, rz, col, spec, segLat = 12, segLon = 16, dimple = false) {
+      const base = verts.length / 10;
+      for (let j = 0; j <= segLat; j++) {
+        const th = (j / segLat) * Math.PI;
+        const st = Math.sin(th), ct = Math.cos(th);
+        for (let i = 0; i <= segLon; i++) {
+          const ph = (i / segLon) * Math.PI * 2;
+          const sp = Math.sin(ph), cp = Math.cos(ph);
+          let dx = st * cp * rx;
+          let dy = ct * ry;
+          let dz = st * sp * rz;
+          if (dimple && ct > 0.55) {
+            dy -= 0.22 * ry * Math.pow((ct - 0.55) / 0.45, 2.0);
+          }
+          const n = normalize3([st * cp / rx, ct / ry, st * sp / rz]);
+          verts.push(center[0] + dx, center[1] + dy, center[2] + dz, n[0], n[1], n[2], col[0], col[1], col[2], spec);
+        }
+      }
+      const stride = segLon + 1;
+      for (let j = 0; j < segLat; j++) {
+        for (let i = 0; i < segLon; i++) {
+          const a = base + j * stride + i;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          idx.push(a, d, c, a, b, d);
+        }
+      }
+    }
+    function addPetal(center, dir, upHint, len, wid, colInner, colOuter, spec) {
+      const fwd = normalize3(dir);
+      const right = normalize3(cross3(fwd, upHint));
+      const up = cross3(right, fwd);
+      const base = verts.length / 10;
+      const rSeg = 6, wSeg = 5;
+      for (let j = 0; j <= rSeg; j++) {
+        const t = j / rSeg;
+        const w = Math.sin(Math.PI * Math.pow(t, 0.78)) * wid * (1.0 - 0.12 * t);
+        const cup = 0.24 * len * Math.sin(Math.PI * t);
+        for (let i = 0; i <= wSeg; i++) {
+          const s = (i / wSeg) * 2 - 1;
+          const notch = (t > 0.85 && Math.abs(s) < 0.22) ? -0.08 * len * (1.0 - Math.abs(s) / 0.22) : 0.0;
+          const dist = t * len + notch;
+          const px = center[0] + fwd[0] * dist + right[0] * (s * w) + up[0] * (cup - 0.08 * len * s * s);
+          const py = center[1] + fwd[1] * dist + right[1] * (s * w) + up[1] * (cup - 0.08 * len * s * s);
+          const pz = center[2] + fwd[2] * dist + right[2] * (s * w) + up[2] * (cup - 0.08 * len * s * s);
+          const c = [
+            colInner[0] + (colOuter[0] - colInner[0]) * Math.pow(t, 0.65),
+            colInner[1] + (colOuter[1] - colInner[1]) * Math.pow(t, 0.65),
+            colInner[2] + (colOuter[2] - colInner[2]) * Math.pow(t, 0.65),
+          ];
+          verts.push(px, py, pz, up[0], up[1], up[2], c[0], c[1], c[2], spec);
+        }
+      }
+      const stride = wSeg + 1;
+      for (let j = 0; j < rSeg; j++) {
+        for (let i = 0; i < wSeg; i++) {
+          const a = base + j * stride + i;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          idx.push(a, b, d, a, d, c);
+        }
+      }
+    }
+    return { verts, idx, addTube, addEllipsoid, addPetal };
+  }
+
+  function rebuildOrgansIfNeeded() {
+    const cfg = CONFIGS[state.cfgIdx];
+    const fQ = Math.round(state.flower * 25) / 25;
+    const frQ = Math.round(state.fruit * 25) / 25;
+    const key = cfg.id + "|" + fQ + "|" + frQ;
+    if (key === lastOrganKey) return;
+    lastOrganKey = key;
+
+    const mb = createMeshBuilder();
+    const barkCol = cfg.kind === 1 ? [0.30, 0.24, 0.18] : (cfg.kind === 2 ? [0.68, 0.66, 0.62] : [0.24, 0.15, 0.12]);
+    const petioleCol = [0.34, 0.44, 0.17];
+
+    // 1. Woody twig segment at leaf node (z = -0.64)
+    mb.addTube(
+      [[-0.32, -0.05, -0.74], [-0.14, -0.025, -0.67], [0.0, -0.015, -0.64], [0.16, -0.01, -0.61], [0.34, 0.01, -0.58]],
+      [0.022, 0.021, 0.022, 0.019, 0.015],
+      barkCol, 0.18, 10
+    );
+
+    // 2. Curved petiole connecting twig node (z=-0.64) to leaf base (z=-0.45)
+    mb.addTube(
+      [[0.0, -0.014, -0.64], [0.0, -0.008, -0.58], [0.0, -0.003, -0.52], [0.0, 0.0, -0.445]],
+      [0.013, 0.010, 0.009, 0.011],
+      petioleCol, 0.35, 8
+    );
+
+    // 3. Spring Flowers (species-specific!)
+    if (fQ > 0.02) {
+      const sc = 0.35 + 0.65 * fQ;
+      if (cfg.flowerKind === 0) {
+        // Smooth Cherry: cluster of 3 sculpted 5-petal white-blush cherry blossoms + golden stamens
+        const centers = [
+          { p: [-0.11, 0.085, -0.57], dir: [-0.28, 0.90, 0.32], s: 1.05 * sc },
+          { p: [ 0.12, 0.065, -0.54], dir: [ 0.32, 0.88, 0.34], s: 0.95 * sc },
+          { p: [-0.03, 0.125, -0.66], dir: [-0.08, 0.94, -0.32], s: 0.88 * sc },
+        ];
+        for (const fl of centers) {
+          // Slender pedicel from twig node
+          mb.addTube(
+            [[0.0, -0.012, -0.64], [fl.p[0] * 0.5, fl.p[1] * 0.45, -0.64 + (fl.p[2] + 0.64) * 0.5], fl.p],
+            [0.005, 0.004, 0.005],
+            [0.36, 0.48, 0.18], 0.3, 6
+          );
+          // Calyx & rosy center
+          const up = normalize3(fl.dir);
+          const ref = Math.abs(up[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1];
+          const rAxis = normalize3(cross3(up, ref));
+          const fAxis = cross3(rAxis, up);
+          mb.addEllipsoid(fl.p, 0.018 * fl.s, 0.016 * fl.s, 0.018 * fl.s, [0.88, 0.36, 0.48], 0.45, 8, 10);
+          // 5 notched white-blush petals
+          for (let k = 0; k < 5; k++) {
+            const ang = (k / 5) * Math.PI * 2 + 0.3;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const pDir = [
+              rAxis[0] * ca + fAxis[0] * sa + up[0] * 0.28,
+              rAxis[1] * ca + fAxis[1] * sa + up[1] * 0.28,
+              rAxis[2] * ca + fAxis[2] * sa + up[2] * 0.28,
+            ];
+            mb.addPetal(fl.p, pDir, up, 0.095 * fl.s, 0.048 * fl.s, [0.96, 0.66, 0.76], cfg.flowerCol, 0.52);
+          }
+          // 8 golden-anthered stamens radiating from center
+          for (let s = 0; s < 8; s++) {
+            const ang = (s / 8) * Math.PI * 2 + 0.15;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const tip = [
+              fl.p[0] + (rAxis[0] * ca + fAxis[0] * sa) * 0.032 * fl.s + up[0] * 0.040 * fl.s,
+              fl.p[1] + (rAxis[1] * ca + fAxis[1] * sa) * 0.032 * fl.s + up[1] * 0.040 * fl.s,
+              fl.p[2] + (rAxis[2] * ca + fAxis[2] * sa) * 0.032 * fl.s + up[2] * 0.040 * fl.s,
+            ];
+            mb.addTube([fl.p, tip], [0.0022 * fl.s, 0.0018 * fl.s], [0.95, 0.85, 0.52], 0.4, 5);
+            mb.addEllipsoid(tip, 0.0055 * fl.s, 0.0055 * fl.s, 0.0055 * fl.s, cfg.stamenCol, 0.65, 6, 8);
+          }
+        }
+      } else {
+        // White Oak (yellow-green) or Silver Birch (golden-amber) pendulous catkins
+        const catkins = [
+          { x0: -0.08, z0: -0.65, sway: -0.05, len: 0.28 * sc },
+          { x0:  0.07, z0: -0.62, sway:  0.06, len: 0.25 * sc },
+          { x0: -0.02, z0: -0.67, sway:  0.02, len: 0.22 * sc },
+        ];
+        for (const ck of catkins) {
+          const pts = [], rads = [];
+          const segs = 12;
+          for (let i = 0; i <= segs; i++) {
+            const t = i / segs;
+            pts.push([ck.x0 + ck.sway * t * t, -0.02 - ck.len * t, ck.z0 + 0.03 * Math.sin(t * 3.0)]);
+            rads.push((0.008 + 0.009 * Math.sin(Math.PI * t)) * (0.85 + 0.25 * Math.sin(t * 28.0)));
+          }
+          mb.addTube(pts, rads, cfg.flowerCol, 0.28, 8);
+          for (let i = 2; i < segs; i += 2) {
+            mb.addEllipsoid(pts[i], 0.015 * sc, 0.012 * sc, 0.015 * sc, cfg.stamenCol, 0.35, 6, 8);
+          }
+        }
+      }
+    }
+
+    // 4. Fruiting Bodies (species-specific!)
+    if (frQ > 0.02) {
+      const sc = 0.35 + 0.65 * frQ;
+      if (cfg.fruitKind === 0) {
+        // Smooth Cherry: pair of glossy ruby-crimson cherry drupes hanging on twin pedicels
+        const drupes = [
+          { p: [0.22, -0.115 * sc, -0.56], r: 0.082 * sc },
+          { p: [0.35, -0.145 * sc, -0.49], r: 0.076 * sc },
+        ];
+        for (const dr of drupes) {
+          mb.addTube(
+            [[0.0, -0.014, -0.64], [dr.p[0] * 0.65, dr.p[1] * 0.45, -0.61], [dr.p[0], dr.p[1] + dr.r * 0.78, dr.p[2]]],
+            [0.005, 0.004, 0.005],
+            cfg.fruitCapCol, 0.35, 6
+          );
+          mb.addEllipsoid(dr.p, dr.r * 1.04, dr.r * 0.96, dr.r * 1.02, cfg.fruitCol, 0.96, 14, 18, true);
+        }
+      } else if (cfg.fruitKind === 1) {
+        // White Oak: cupped acorn (scaly woody cupule + glossy warm brown nut)
+        const acBase = [0.25, -0.04, -0.56];
+        mb.addTube([[0.12, -0.012, -0.62], acBase], [0.010, 0.013], barkCol, 0.2, 7);
+        // Scaly cupule cap
+        mb.addEllipsoid([acBase[0], acBase[1] - 0.014 * sc, acBase[2]], 0.076 * sc, 0.052 * sc, 0.076 * sc, cfg.fruitCapCol, 0.14, 12, 16);
+        // Glossy chestnut acorn nut protruding below cupule
+        mb.addEllipsoid([acBase[0], acBase[1] - 0.088 * sc, acBase[2]], 0.062 * sc, 0.092 * sc, 0.062 * sc, cfg.fruitCol, 0.90, 14, 18);
+        // Tiny pointed umbo tip
+        mb.addEllipsoid([acBase[0], acBase[1] - 0.184 * sc, acBase[2]], 0.011 * sc, 0.016 * sc, 0.011 * sc, barkCol, 0.3, 6, 8);
+      } else {
+        // Silver Birch: pendulous cylindrical seed strobile
+        const stBase = [0.085, -0.03, -0.58];
+        mb.addTube([[0.02, -0.014, -0.63], stBase], [0.005, 0.005], barkCol, 0.2, 6);
+        const pts = [], rads = [];
+        for (let i = 0; i <= 10; i++) {
+          const t = i / 10;
+          pts.push([stBase[0] + 0.015 * t, stBase[1] - 0.19 * sc * t, stBase[2]]);
+          rads.push((0.028 * sc) * Math.sin(Math.PI * (0.12 + 0.76 * t)) * (0.88 + 0.16 * Math.sin(t * 32.0)));
+        }
+        mb.addTube(pts, rads, cfg.fruitCol, 0.22, 10);
+      }
+    }
+
+    gl.bindVertexArray(organVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, organVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mb.verts), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 40, 24);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 40, 36);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, organIbo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(mb.idx), gl.DYNAMIC_DRAW);
+    organIndexCount = mb.idx.length;
+  }
+
+  // ---- UI Wiring & Mobile Collapse Rule (<= 900px starts collapsed!) ----
+  const panel = document.getElementById("panel");
+  const toggleBtn = document.getElementById("ctrl-toggle");
+  function setPanelOpen(open) {
+    panel.classList.toggle("collapsed", !open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.textContent = open ? "✕ Close" : "⚙ Controls";
+  }
+  setPanelOpen(window.innerWidth > 900);
+  toggleBtn.addEventListener("click", () => setPanelOpen(panel.classList.contains("collapsed")));
+
+  const slSeason = document.getElementById("sl-season");
+  const slFlower = document.getElementById("sl-flower");
+  const slFruit  = document.getElementById("sl-fruit");
+  const slSun    = document.getElementById("sl-sun");
+  const slDew    = document.getElementById("sl-dew");
+  const chkAnno  = document.getElementById("chk-anno");
+
+  function seasonLabel(s) {
+    if (s < 0.24) return "Spring";
+    if (s < 0.48) return "Summer";
+    if (s < 0.70) return "Fruiting";
+    if (s < 0.89) return "Autumn";
+    return "Winter";
+  }
+
+  function syncSlidersUI() {
+    slSeason.value = state.season;
+    slFlower.value = state.flower;
+    slFruit.value  = state.fruit;
+    slSun.value    = state.sunAngleDeg;
+    slDew.value    = state.dew;
+    chkAnno.checked = state.annoOn;
+    document.getElementById("val-season").textContent = seasonLabel(state.season) + " (" + state.season.toFixed(2) + ")";
+    document.getElementById("val-flower").textContent = Math.round(state.flower * 100) + "%";
+    document.getElementById("val-fruit").textContent  = Math.round(state.fruit * 100) + "%";
+    document.getElementById("val-sun").textContent    = Math.round(state.sunAngleDeg) + "°";
+    document.getElementById("val-dew").textContent    = Math.round(state.dew * 100) + "%";
+    document.getElementById("hud-season").textContent = seasonLabel(state.season);
+  }
+
+  function applyConfig(idx) {
+    state.cfgIdx = idx;
+    const cfg = CONFIGS[idx];
+    state.season = cfg.season;
+    state.flower = cfg.flower;
+    state.fruit  = cfg.fruit;
+    state.dew    = cfg.dew;
+    state.annoOn = cfg.annoDefault;
+    document.getElementById("hud-name").textContent = cfg.name;
+    document.getElementById("hud-species").textContent = cfg.species;
+    document.querySelectorAll("#cfg-btns .pill-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.cfg) === idx));
+    if (idx === 4) {
+      applyCamPreset("macro");
+    }
+    syncSlidersUI();
+  }
+
+  function applyCamPreset(name) {
+    document.querySelectorAll("#cam-btns .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.cam === name));
+    const isNarrow = window.innerWidth <= 520;
+    const distScale = isNarrow ? 1.28 : 1.0;
+    if (name === "hero") {
+      state.yaw = 0.46; state.pitch = 0.64; state.dist = 1.72 * distScale; state.target = [0.0, -0.01, -0.06]; state.sunAngleDeg = 36;
+    } else if (name === "backlit") {
+      state.yaw = 0.16; state.pitch = 0.48; state.dist = 1.58 * distScale; state.target = [0.0, 0.0, -0.02]; state.sunAngleDeg = -166;
+    } else if (name === "macro") {
+      state.yaw = 0.08; state.pitch = 1.22; state.dist = 0.34; state.target = [0.08, 0.01, 0.04]; state.sunAngleDeg = 40;
+    } else if (name === "abaxial") {
+      state.yaw = 0.42; state.pitch = -0.68; state.dist = 1.62 * distScale; state.target = [0.0, 0.0, -0.02]; state.sunAngleDeg = -45;
+    } else if (name === "blossom") {
+      state.season = 0.12; state.flower = 1.0; state.fruit = 0.0;
+      state.yaw = 0.52; state.pitch = 0.44; state.dist = 1.48 * distScale; state.target = [0.0, 0.02, -0.34]; state.sunAngleDeg = 28;
+    } else if (name === "fruiting") {
+      state.season = 0.58; state.flower = 0.0; state.fruit = 1.0;
+      state.yaw = 0.64; state.pitch = 0.34; state.dist = 1.46 * distScale; state.target = [0.10, -0.05, -0.34]; state.sunAngleDeg = 32;
+    }
+    syncSlidersUI();
+  }
+
+  document.getElementById("cfg-btns").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cfg]");
+    if (btn) applyConfig(Number(btn.dataset.cfg));
+  });
+  document.getElementById("layer-btns").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-layer]");
+    if (!btn) return;
+    state.layerMode = Number(btn.dataset.layer);
+    document.querySelectorAll("#layer-btns .pill-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.layer) === state.layerMode));
+  });
+  document.getElementById("cam-btns").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cam]");
+    if (btn) applyCamPreset(btn.dataset.cam);
+  });
+
+  slSeason.addEventListener("input", () => {
+    state.season = Number(slSeason.value);
+    // Naturally suggest spring blossom & summer fruiting when scrubbing season
+    state.flower = Math.exp(-Math.pow((state.season - 0.12) / 0.10, 2.0));
+    state.fruit  = Math.exp(-Math.pow((state.season - 0.58) / 0.12, 2.0));
+    if (state.flower < 0.05) state.flower = 0;
+    if (state.fruit < 0.05) state.fruit = 0;
+    syncSlidersUI();
+  });
+  slFlower.addEventListener("input", () => { state.flower = Number(slFlower.value); syncSlidersUI(); });
+  slFruit.addEventListener("input",  () => { state.fruit  = Number(slFruit.value);  syncSlidersUI(); });
+  slSun.addEventListener("input",    () => { state.sunAngleDeg = Number(slSun.value); syncSlidersUI(); });
+  slDew.addEventListener("input",    () => { state.dew    = Number(slDew.value);    syncSlidersUI(); });
+  chkAnno.addEventListener("change", () => { state.annoOn = chkAnno.checked; });
+
+  // ---- Orbit & Pinch Touch Controls ----
+  const pointers = new Map();
+  let lastPinchDist = 0;
+  let lastTap = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      const now = performance.now();
+      if (now - lastTap < 280) applyCamPreset("hero");
+      lastTap = now;
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      lastPinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      state.yaw -= dx * 0.0075;
+      state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.0075));
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastPinchDist > 0) {
+        state.dist = Math.max(0.24, Math.min(110.0, state.dist * (lastPinchDist / Math.max(10, d))));
+      }
+      lastPinchDist = d;
+    }
+  });
+  function releasePtr(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinchDist = 0; }
+  canvas.addEventListener("pointerup", releasePtr);
+  canvas.addEventListener("pointercancel", releasePtr);
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? 1.10 : 0.91;
+    state.dist = Math.max(0.24, Math.min(110.0, state.dist * factor));
+  }, { passive: false });
+
+  // ---- Resize ----
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // ---- Uniform lookup cache ----
+  function getLocs(prog, names) {
+    const m = {};
+    for (const n of names) m[n] = gl.getUniformLocation(prog, n);
+    return m;
+  }
+  const bgU = getLocs(bgProg, ["uSunDir", "uCamRight", "uCamUp", "uCamFwd", "uAspect", "uSeason"]);
+  const leafU = getLocs(leafProg, [
+    "uViewProj", "uShape0", "uShape1", "uCamPos", "uSunDir", "uLayerMode", "uSeason", "uDew", "uAnnoOn",
+    "uSil0", "uSil1", "uCut0", "uCut1", "uSheenTint", "uBaseGreen", "uDeepGreen", "uWallTint",
+    "uVen0", "uVen1", "uVeinCol", "uSss0", "uSigmaAbs", "uSssCol", "uBite", "uLesion"
+  ]);
+  const orgU = getLocs(organProg, ["uViewProj", "uTime", "uCamPos", "uSunDir", "uSeason"]);
+
+  // ---- Count active Nyquist cellular modes for HUD ----
+  const CELL_K = [120.0, 240.0, 390.0, 580.0, 820.0];
+  function activeModesForDist(distUnits) {
+    const distM = distUnits * 0.125;
+    const fpM = (2.0 * distM * Math.tan(0.45)) / Math.max(360, canvas.height);
+    let count = 0;
+    for (const k of CELL_K) {
+      const x = fpM * k;
+      if (Math.exp(-0.5 * x * x) >= 1.0 / 255.0) count++;
+    }
+    return { distM, fpM, count };
+  }
+
+  // ---- Expose deterministic hook for Playwright verification ----
+  window.__leafLab = {
+    state,
+    applyConfig,
+    applyCamPreset,
+    setLayerMode(m) {
+      state.layerMode = m;
+      document.querySelectorAll("#layer-btns .pill-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.layer) === m));
+    },
+    setPanelOpen,
+    getMetrics() {
+      const m = activeModesForDist(state.dist);
+      return {
+        config: CONFIGS[state.cfgIdx].id,
+        distM: Number(m.distM.toFixed(4)),
+        activeCellularModes: m.count,
+        season: state.season,
+        flower: state.flower,
+        fruit: state.fruit,
+        panelCollapsed: panel.classList.contains("collapsed"),
+      };
+    },
+  };
+
+  // ---- Main Render Loop ----
+  let lastT = performance.now();
+  let smoothMs = 16.6;
+  let hudTick = 0;
+
+  function frame(now) {
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    lastT = now;
+    if (!state.paused) state.time += dt;
+    smoothMs = smoothMs * 0.90 + (dt * 1000) * 0.10;
+
+    resize();
+    rebuildOrgansIfNeeded();
+
+    const w = canvas.width, h = canvas.height;
+    const aspect = w / Math.max(1, h);
+    gl.viewport(0, 0, w, h);
+
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    const eye = [
+      state.target[0] + state.dist * cp * sy,
+      state.target[1] + state.dist * sp,
+      state.target[2] + state.dist * cp * cy,
+    ];
+    const camFwd = normalize3([state.target[0] - eye[0], state.target[1] - eye[1], state.target[2] - eye[2]]);
+    const camRight = normalize3(cross3(camFwd, [0, 1, 0]));
+    const camUp = cross3(camRight, camFwd);
+
+    const sunRad = (state.sunAngleDeg * Math.PI) / 180;
+    const sunDir = normalize3([Math.sin(sunRad) * 0.92, 0.42, Math.cos(sunRad) * 0.92]);
+
+    const proj = mat4Perspective(0.90, aspect, 0.02, 160.0);
+    const view = mat4LookAt(eye, state.target, [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+
+    // 1. Draw sunlit forest bokeh background
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    gl.useProgram(bgProg);
+    gl.uniform3fv(bgU.uSunDir, sunDir);
+    gl.uniform3fv(bgU.uCamRight, camRight);
+    gl.uniform3fv(bgU.uCamUp, camUp);
+    gl.uniform3fv(bgU.uCamFwd, camFwd);
+    gl.uniform1f(bgU.uAspect, aspect);
+    gl.uniform1f(bgU.uSeason, state.season);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    // 2. Draw 3D botanical organs (twig, petiole, blossoms/catkins, drupes/acorn/strobile)
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LESS);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(organProg);
+    gl.uniformMatrix4fv(orgU.uViewProj, false, vp);
+    gl.uniform1f(orgU.uTime, state.time);
+    gl.uniform3fv(orgU.uCamPos, eye);
+    gl.uniform3fv(orgU.uSunDir, sunDir);
+    gl.uniform1f(orgU.uSeason, state.season);
+    gl.bindVertexArray(organVao);
+    gl.drawElements(gl.TRIANGLES, organIndexCount, gl.UNSIGNED_INT, 0);
+
+    // 3. Draw 4-layer biological leaf blade
+    const cfg = CONFIGS[state.cfgIdx];
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(leafProg);
+    gl.uniformMatrix4fv(leafU.uViewProj, false, vp);
+    gl.uniform4f(leafU.uShape0, cfg.kind, cfg.aspect, cfg.arch, cfg.cup);
+    gl.uniform4f(leafU.uShape1, cfg.curl, state.time, state.season, 0.0);
+    gl.uniform3fv(leafU.uCamPos, eye);
+    gl.uniform3fv(leafU.uSunDir, sunDir);
+    gl.uniform1i(leafU.uLayerMode, state.layerMode);
+    gl.uniform1f(leafU.uSeason, state.season);
+    gl.uniform1f(leafU.uDew, state.dew);
+    gl.uniform1i(leafU.uAnnoOn, state.annoOn ? 1 : 0);
+    gl.uniform4f(leafU.uSil0, cfg.kind, cfg.aspect, cfg.serrFreq, cfg.serrDepth);
+    gl.uniform4f(leafU.uSil1, cfg.lobeCount, cfg.lobeDepth, cfg.tipTaper, cfg.baseRound);
+    gl.uniform4f(leafU.uCut0, cfg.waxF0, cfg.waxRough, cfg.adGloss, cfg.abMatte);
+    gl.uniform4f(leafU.uCut1, cfg.epiRelief, cfg.stomaDens, cfg.cellScale, cfg.chloroDens);
+    gl.uniform3fv(leafU.uSheenTint, cfg.sheenTint);
+    gl.uniform3fv(leafU.uBaseGreen, cfg.baseGreen);
+    gl.uniform3fv(leafU.uDeepGreen, cfg.deepGreen);
+    gl.uniform3fv(leafU.uWallTint, cfg.wallTint);
+    gl.uniform4f(leafU.uVen0, cfg.midribW, cfg.secPairs, cfg.secAngle, cfg.secCurve);
+    gl.uniform4f(leafU.uVen1, cfg.tertScale, cfg.abBoost, cfg.baseThick, cfg.midribThick);
+    gl.uniform3fv(leafU.uVeinCol, cfg.veinCol);
+    gl.uniform4f(leafU.uSss0, cfg.veinThick, cfg.backlitGain, 0.0, 0.0);
+    gl.uniform3fv(leafU.uSigmaAbs, cfg.sigmaAbs);
+    gl.uniform3fv(leafU.uSssCol, cfg.sssCol);
+    gl.uniform3fv(leafU.uBite, cfg.bite);
+    gl.uniform3fv(leafU.uLesion, cfg.lesion);
+    gl.bindVertexArray(leafVao);
+    gl.drawElements(gl.TRIANGLES, leafIndexCount, gl.UNSIGNED_INT, 0);
+
+    // Update HUD every 8 frames
+    hudTick++;
+    if (hudTick % 8 === 0) {
+      const fps = Math.round(1000 / Math.max(1, smoothMs));
+      const m = activeModesForDist(state.dist);
+      document.getElementById("hud-fps").textContent = fps + " FPS / " + smoothMs.toFixed(1) + " ms";
+      document.getElementById("hud-dist").textContent = m.distM.toFixed(2) + " m";
+      document.getElementById("hud-modes").textContent = m.count + " / 5";
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  applyConfig(0);
+  applyCamPreset("hero");
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

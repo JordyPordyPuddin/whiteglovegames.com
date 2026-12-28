@@ -99,6 +99,12 @@
     <span class="go">Open lab →</span>
   </a>
 
+  <a class="card" href="./leaf-cellular/">
+    <div class="row"><h2>Multilayer Biological Leaf &amp; Cellular Structures</h2><span class="badge" id="gz-leaf-cellular" data-fallback="19.0 KiB gz">19.0 KiB gz</span></div>
+    <p>4-layer biological optical stack (waxy cuticle + dew → Nyquist-band-limited hexagonal palisade cells &amp; stomata → 4Topo venation → Beer-Lambert backlit SSS) across Smooth Cherry, White Oak, Silver Birch &amp; seasonal blossoms/fruiting bodies.</p>
+    <span class="go">Open lab →</span>
+  </a>
+
   <a class="card legacy" href="/4form-labs/robot/">
     <div class="row"><h2>Harmonic Piston &amp; Chest-Cannon Robot</h2><span class="badge legacy-badge">Legacy pre-4F · Slow on phone</span></div>
     <p>Older harmonic piston rig and the Little Gun Robot. Kept for reference only; it runs slowly on phones.</p>
@@ -109,7 +115,7 @@
 </main>
 <script>
   // Fill gzip badges from the actual transferred size when the browser reports it.
-  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/'], ['ray-carves-t5', '/4form-labs/ray-carves-t5/'], ['spectral-shadows', '/4form-labs/spectral-shadows/']].forEach(async ([k, url]) => {
+  [['modal', '/4form-labs/modal/'], ['leg', '/4form-labs/leg-bend/'], ['reactive', '/4form-labs/reactive/'], ['pbr', '/4form-labs/pbr-conjoined/'], ['cherry', '/4form-labs/cherry-bench/'], ['big-brother', '/4form-labs/big-brother/'], ['modal-levers', '/4form-labs/modal-levers/'], ['spectral-env', '/4form-labs/spectral-env/'], ['ray-carves-t5', '/4form-labs/ray-carves-t5/'], ['spectral-shadows', '/4form-labs/spectral-shadows/'], ['leaf-cellular', '/4form-labs/leaf-cellular/']].forEach(async ([k, url]) => {
     const el = document.getElementById('gz-' + k);
     try {
       const res = await fetch(url, { method: 'HEAD' });
