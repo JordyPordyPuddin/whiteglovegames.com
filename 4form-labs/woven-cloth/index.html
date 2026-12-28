@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a0d">
+<link rel="icon" href="data:,">
+<title>4Form Woven Cloth — White Glove Game Studio</title>
+<style>
+  :root{--bg:#0c0a0d;--panel:rgba(20,16,20,.88);--border:rgba(232,196,140,.22);--text:#f2ece4;--muted:#b6a89a;--accent:#e8b85a;--chip:rgba(255,255,255,.06)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(300px,calc(100vw - 135px));pointer-events:none;z-index:10}
+  #hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  #hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+  #hud .m b{color:#f7d594;font-weight:600}
+  #toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #toggleBtn:hover{border-color:var(--accent);color:var(--accent)}
+  #panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:25;transition:opacity .15s,transform .15s}
+  #panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+  .sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+  .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+  select{width:100%;background:#1c171a;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+  button.b.on,button.b:hover{border-color:var(--accent);background:rgba(232,184,90,.15);color:#ffe3b0}
+  .sw{display:flex;gap:6px}
+  .sw button{flex:1;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+  .sw button.on{border-color:#fff}
+  .sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+  .sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+  .sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+  .note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="t" id="hudTitle">Royal Velvet Brocade</div>
+  <div class="sub" id="hudSub">DEC-193 Pass-2 · Woven Cloth</div>
+  <div class="m">
+    <span>View <b id="hudView">Draped Fold</b></span>
+    <span>Bands <b id="hudBands">–</b></span>
+    <span>TPI <b id="hudTpi">–</b></span>
+    <span>Style <b id="hudStyle">Photoreal</b></span>
+    <span><b id="hudFps">–</b> fps</span>
+  </div>
+</div>
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+<div id="panel">
+  <div class="sec"><div class="lbl">Fabric Preset</div>
+    <select id="preset">
+      <option value="0">Plain Linen (1×1 tabby)</option>
+      <option value="1">Herringbone Wool Twill (2×2)</option>
+      <option value="2" selected>Royal Velvet Brocade</option>
+      <option value="3">Sailcloth Canvas (duck)</option>
+    </select></div>
+  <div class="sec"><div class="lbl">View Mode</div>
+    <div class="grid three" id="views">
+      <button class="b on" data-v="0">Draped Fold</button>
+      <button class="b" data-v="1">Thread Microscope</button>
+      <button class="b" data-v="2">Split Dry / Wet</button>
+    </div></div>
+  <div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+    <div class="sr"><div class="sh"><span>Dampness / Rain</span><span id="vDamp">0%</span></div><input type="range" id="damp" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Wear &amp; Fray</span><span id="vWear">0%</span></div><input type="range" id="wear" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Sun-Fade / Age</span><span id="vFade">0%</span></div><input type="range" id="fade" min="0" max="100" value="0"></div>
+  </div>
+  <div class="sec"><div class="lbl">Faction Tint</div>
+    <div class="sw" id="tints">
+      <button data-t="0" title="Warm Flax" style="background:#d6c299"></button>
+      <button data-t="1" class="on" title="Royal Crimson" style="background:#8f1421"></button>
+      <button data-t="2" title="Forest Emerald" style="background:#1a5c33"></button>
+      <button data-t="3" title="Midnight Navy" style="background:#172152"></button>
+      <button data-t="4" title="Beeswax Gold" style="background:#dba338"></button>
+    </div>
+    <label class="note" style="display:block"><input type="checkbox" id="useTint" checked> Apply faction tint (off = preset natural dye)</label>
+  </div>
+  <div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+    <div class="grid three" id="styles">
+      <button class="b on" data-s="0">Photoreal Base</button>
+      <button class="b" data-s="1">Painterly Oil</button>
+      <button class="b" data-s="2">Storybook Crisp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">Weave Density <b id="vDens">1.00×</b></div>
+    <input type="range" id="dens" min="50" max="200" value="100"></div>
+  <div class="sec"><div class="lbl">Camera</div>
+    <div class="grid three">
+      <button class="b" id="zin">Zoom +</button>
+      <button class="b" id="zout">Zoom −</button>
+      <button class="b" id="reset">Reset</button>
+    </div>
+    <div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Thread Microscope magnifies individual warp/weft crossings, ply twist, pores and velvet pile.</div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+// Presets mirror /workspace/joiner-games/tech/4form-systems/woven_cloth_configs.mjs
+const P = [
+ {name:"Plain Linen",weave:"1×1 tabby · flax slubs · airy pores",code:0,wt:52,ft:50,ww:.80,fw:.80,wp:1,fp_:1,turns:2.6,wc:.55,fc:.50,pore:.34,slub:.42,sheen:.10,expo:2.2,retro:0,trans:.42,rough:.82,spec:.030,base:[.80,.74,.62],shadow:[.46,.41,.33],relief:.00016,hb:0,pile:0,gold:0,wet:.42,spread:.55,wearS:.55},
+ {name:"Herringbone Wool Twill",weave:"2×2 herringbone twill · lofty wool fuzz",code:1,wt:38,ft:34,ww:.92,fw:.92,wp:2,fp_:2,turns:3.1,wc:.42,fc:.40,pore:.08,slub:.10,sheen:.62,expo:3.0,retro:.25,trans:.08,rough:.90,spec:.022,base:[.40,.33,.27],shadow:[.17,.13,.10],relief:.00030,hb:8,pile:0,gold:0,wet:.50,spread:.70,wearS:.70},
+ {name:"Royal Velvet Brocade",weave:"silk-velvet pile · gold-thread filigree border",code:2,wt:72,ft:64,ww:.96,fw:.96,wp:2,fp_:1,turns:3.6,wc:.20,fc:.18,pore:.02,slub:0,sheen:.85,expo:4.2,retro:.90,trans:.03,rough:.70,spec:.045,base:[.46,.07,.12],shadow:[.12,.015,.035],relief:.00022,hb:0,pile:.92,gold:1,wet:.46,spread:.35,wearS:.62},
+ {name:"Sailcloth Canvas",weave:"tight duck · coarse double-ply warp",code:3,wt:24,ft:20,ww:.97,fw:.95,wp:2,fp_:3,turns:2.2,wc:.62,fc:.30,pore:.05,slub:.18,sheen:.14,expo:2.0,retro:0,trans:.16,rough:.86,spec:.026,base:[.86,.82,.72],shadow:[.50,.46,.38],relief:.00042,hb:0,pile:0,gold:0,wet:.55,spread:.80,wearS:1.0}
+];
+const TINTS=[[.84,.76,.60],[.56,.08,.13],[.10,.36,.20],[.09,.13,.32],[.86,.64,.22]];
+const TINT_NAMES=["Warm Flax","Royal Crimson","Forest Emerald","Midnight Navy","Beeswax Gold"];
+const VIEWS=["Draped Fold","Thread Microscope","Split Dry / Wet"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+
+const S={preset:2,view:0,damp:0,wear:0,fade:0,tint:1,useTint:true,style:0,dens:1,yaw:.18,pitch:.04,dist:3.35,ty:-.04};
+const HOME={yaw:.18,pitch:.04,dist:3.35,ty:-.04};
+
+const panel=document.getElementById("panel"),toggle=document.getElementById("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);toggle.setAttribute("aria-expanded",String(o));}
+// Standing mobile rule: collapsed by default on <= 768px
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+
+const canvas=document.getElementById("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){document.getElementById("hudSub").textContent="WebGL2 unavailable";return;}
+
+const VS=`#version 300 es
+in vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+out vec4 oCol;
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal;
+uniform int uPreset,uView,uStyle,uTintOn;
+uniform vec3 uStress; // damp, wear, fade
+uniform vec3 uTint;
+uniform float uDens;
+
+const float NYQ=1.0/255.0;
+float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
+float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float crown(float a,float w){float x=(a-.5)/max(.05,w*.5);return sqrt(max(0.,1.-x*x));}
+
+// preset params
+int CODE;float PU,PV,WW,FW,WP,FPC,TURNS,WCR,FCR,PORE,SLUB,SHEEN,EXPO,RETRO,TRANS,ROUGH,SPEC,RELIEF,HB,PILE,GOLD,WET,SPREAD,WEARS;
+vec3 BASE,SHADOW;
+void loadPreset(){
+  float wt,ft;
+  if(uPreset==0){CODE=0;wt=52.;ft=50.;WW=.80;FW=.80;WP=1.;FPC=1.;TURNS=2.6;WCR=.55;FCR=.50;PORE=.34;SLUB=.42;SHEEN=.10;EXPO=2.2;RETRO=0.;TRANS=.42;ROUGH=.82;SPEC=.030;BASE=vec3(.80,.74,.62);SHADOW=vec3(.46,.41,.33);RELIEF=.00016;HB=0.;PILE=0.;GOLD=0.;WET=.42;SPREAD=.55;WEARS=.55;}
+  else if(uPreset==1){CODE=1;wt=38.;ft=34.;WW=.92;FW=.92;WP=2.;FPC=2.;TURNS=3.1;WCR=.42;FCR=.40;PORE=.08;SLUB=.10;SHEEN=.62;EXPO=3.0;RETRO=.25;TRANS=.08;ROUGH=.90;SPEC=.022;BASE=vec3(.40,.33,.27);SHADOW=vec3(.17,.13,.10);RELIEF=.00030;HB=8.;PILE=0.;GOLD=0.;WET=.50;SPREAD=.70;WEARS=.70;}
+  else if(uPreset==2){CODE=2;wt=72.;ft=64.;WW=.96;FW=.96;WP=2.;FPC=1.;TURNS=3.6;WCR=.20;FCR=.18;PORE=.02;SLUB=0.;SHEEN=.85;EXPO=4.2;RETRO=.90;TRANS=.03;ROUGH=.70;SPEC=.045;BASE=vec3(.46,.07,.12);SHADOW=vec3(.12,.015,.035);RELIEF=.00022;HB=0.;PILE=.92;GOLD=1.;WET=.46;SPREAD=.35;WEARS=.62;}
+  else {CODE=3;wt=24.;ft=20.;WW=.97;FW=.95;WP=2.;FPC=3.;TURNS=2.2;WCR=.62;FCR=.30;PORE=.05;SLUB=.18;SHEEN=.14;EXPO=2.0;RETRO=0.;TRANS=.16;ROUGH=.86;SPEC=.026;BASE=vec3(.86,.82,.72);SHADOW=vec3(.50,.46,.38);RELIEF=.00042;HB=0.;PILE=0.;GOLD=0.;WET=.55;SPREAD=.80;WEARS=1.0;}
+  PU=.0254/(wt*uDens);PV=.0254/(ft*uDens);
+}
+bool warpTop(float i,float j){
+  if(CODE==1){float dir=mod(floor(i/max(1.,HB)),2.)<1.?1.:-1.;return mod(i-dir*j,4.)<2.;}
+  if(CODE==2) return mod(i+2.*j,5.)<1.;
+  return mod(i+j,2.)<1.;
+}
+// returns vec4(height, pore, gold, ply)
+vec4 weave(vec2 uv,float fp){
+  float gY=nyq(fp,6.2831853/min(PU,PV));
+  vec2 f=uv/vec2(PU,PV);vec2 c=floor(f);vec2 a=fract(f);
+  bool top=warpTop(c.x,c.y);
+  float wC=crown(a.x,WW),fC=crown(a.y,FW);
+  float slubW=SLUB*(h21(vec2(c.x,floor(uv.y/.02)),3.1)-.5)*2.;
+  float slubF=SLUB*(h21(vec2(c.y,floor(uv.x/.02)),7.7)-.5)*2.;
+  float hT=top?wC*(1.+.25*slubW)*(.85+.45*WCR):fC*(1.+.25*slubF)*(.85+.45*FCR);
+  float h=max(hT,top?fC*.35:wC*.35);
+  float plyPeriod=PU*WW/max(.5,TURNS);
+  float gP=nyq(fp,6.2831853/plyPeriod);
+  // ply twist runs diagonally ALONG each yarn: warp ply slant across u, advance along v
+  float ply=top?cos(6.2831853*(uv.y/PU*TURNS+(a.x-.5)*WP))*wC:cos(6.2831853*(uv.x/PV*TURNS+(a.y-.5)*FPC))*fC;
+  h+=.10*ply*gP;
+  float gS=gY;
+  if(PILE>0.){
+    float gPi=nyq(fp,6.2831853*2600.);
+    vec2 t=uv*2600.;
+    float tuft=cos(6.2831853*t.x+1.7*h21(floor(t),1.3))*cos(6.2831853*t.y);
+    h=.55+.45*PILE*(.5+.5*tuft)*gPi+.12*h*(1.-PILE*.6);
+    gS=max(gY,gPi);
+  }
+  h=.62+(h-.62)*gS;
+  float pore=pow(max(0.,1.-wC),1.5)*pow(max(0.,1.-fC),1.5)*PORE*6.*gY*(PILE>0.?.1:1.);
+  float gG=nyq(fp,3.1415926/min(PU,PV));
+  float scroll=sin(6.2831853*f.x*.5+1.2*sin(6.2831853*f.y*.25))+.6*cos(6.2831853*f.y*.5);
+  float gold=mix(.18,smoothstep(.55,.95,scroll)*(top?.35:1.),gG);
+  float slub=(top?slubW:slubF)*gY;
+  return vec4(clamp(h,0.,1.),clamp(pore,0.,1.),gold,slub);
+}
+
+// ---- shared 4Form geometry core: draped hanging banner height field ----
+const float BW=.62, TOP=.78, BOT=-.86;
+float foldShape(float x,float t){
+  float ph=x*9.2+1.6*t*sin(x*2.3+.4);
+  float f=.62*sin(ph)+.27*sin(ph*2.+1.1)+.11*sin(x*23.+t*3.);
+  return f;
+}
+float clothZ(vec2 p){
+  float t=clamp((TOP-p.y)/(TOP-BOT),0.,1.);
+  float amp=mix(.014,.215,smoothstep(0.,.9,t));
+  float z=amp*foldShape(p.x,t);
+  z+=.035*t*t*sin(p.x*3.1+.6);
+  // mantle: one corner lifted and swept, asymmetric drape
+  float m=smoothstep(-.1,.62,p.x)*smoothstep(.1,-.86,p.y);
+  z+=.10*m*sin(p.x*4.2+p.y*2.0);
+  // hem curl
+  float hem=smoothstep(BOT+.09,BOT,p.y);
+  z+=hem*.045*(.6+.4*cos(p.x*7.));
+  return z;
+}
+float hemEdge(float x){return BOT+.018*sin(x*5.3)+.010*sin(x*11.7+1.2);}
+
+// Pass-2 woven cloth shading
+vec3 shadeCloth(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float crest,float border,float damp,float wear,float fade,float backFace){
+  vec4 w=weave(uv,fp);
+  float h=w.x;
+  // relief normal from weave height gradient (analytic screen derivatives)
+  float hx=dFdx(h),hy=dFdy(h);
+  vec3 dpx=dFdx(vec3(uv,0.)),dpy=dFdy(vec3(uv,0.));
+  // build tangent frame
+  vec3 T=normalize(cross(abs(N.y)<.95?vec3(0,1,0):vec3(1,0,0),N));
+  vec3 B=cross(N,T);
+  float reliefScale=RELIEF*9000.*(1.-.6*wear);
+  // gradient in screen space -> perturb
+  vec3 Np=normalize(N-(dFdx(vec3(h))*0.+ (hx*normalize(dFdx(gl_FragCoord.xyz)+vec3(1e-5,0,0))+hy*normalize(dFdy(gl_FragCoord.xyz)+vec3(0,1e-5,0))))*reliefScale*.0);
+  // simpler robust tangent-space gradient using uv derivatives
+  vec2 duvdx=dFdx(uv),duvdy=dFdy(uv);
+  float det=duvdx.x*duvdy.y-duvdx.y*duvdy.x;
+  vec2 grad=abs(det)>1e-14?vec2(hx*duvdy.y-hy*duvdx.y,hy*duvdx.x-hx*duvdy.x)/det:vec2(0.);
+  grad=clamp(grad*RELIEF*1.6*(1.-.6*wear),vec2(-1.2),vec2(1.2));
+  Np=normalize(N-T*grad.x-B*grad.y);
+  if(backFace>.5) Np=-Np;
+
+  vec3 dye=uTintOn==1?uTint:BASE;
+  float shade=.45+.55*h;
+  vec3 alb=(uTintOn==1&&CODE==2)?mix(dye*.18,dye,shade):mix(uTintOn==1?dye*.42:SHADOW,dye,shade);
+  alb*=1.+.10*w.w;
+  float goldM=0.;
+  if(GOLD>0.){
+    float borderBand=1.-smoothstep(.128,.16,border);
+    float innerBand=(1.-smoothstep(.205,.225,border))*smoothstep(.185,.195,border);
+    goldM=clamp(borderBand*(.30+.70*w.z)+innerBand*(.25+.75*w.z),0.,1.);
+    alb=mix(alb,vec3(.93,.74,.32),goldM);
+  }
+  // DEC-203 stress
+  float wetDark=1.-damp*WET;
+  float sheenRet=1.-.8*damp;
+  float poreClose=1.-.65*damp*SPREAD;
+  float edge=clamp(1.-border/.06,0.,1.);
+  float thread=clamp(wear*WEARS*(.35+.65*crest),0.,1.);
+  float fray=clamp(wear*WEARS*edge,0.,1.);
+  float dyeFade=clamp(1.-(1.-.55*fade)*(1.-.35*wear),0.,1.);
+  alb*=wetDark;
+  vec3 core=mix(dye,vec3(.85,.82,.74),.6)*wetDark;
+  alb=mix(alb,core,thread*.55);
+  float lum=dot(alb,vec3(.2126,.7152,.0722));
+  alb=mix(alb,vec3(lum),dyeFade);
+  alb+=(vec3(.62,.62,.56)-alb)*.25*dyeFade;
+  if(wear>0.&&CODE!=0){
+    float pill=smoothstep(.78,.95,h21(floor(uv/.0015),9.1));
+    alb=mix(alb,min(vec3(1.),alb*1.25+.05),pill*wear*WEARS*.35*nyq(fp,4200.));
+  }
+  float ndl=max(dot(Np,L),0.);
+  float ndv=max(dot(Np,V),0.);
+  vec3 H=normalize(L+V);
+  float hdv=max(dot(H,V),0.);
+  // wrap diffuse for soft fibers
+  float wrap=max((dot(Np,L)+.35)/1.35,0.);
+  vec3 col=alb*(.16+.84*wrap);
+  // sheen
+  float grazing=pow(1.-ndv,EXPO);
+  float sheen=SHEEN*grazing+SHEEN*RETRO*hdv*hdv*grazing;
+  sheen*=(.6+.4*ndl)*sheenRet*(1.-.5*thread);
+  vec3 sheenTint=mix(vec3(1.),alb,.45);
+  col+=sheenTint*sheen*.9;
+  // velvet pile darkening face-on (light trapped between tufts)
+  if(PILE>0.) col*=mix(.62,1.,pow(1.-ndv,.6)+.0)+ .0;
+  // specular
+  float rough=clamp(ROUGH+.06*fade+.08*wear*WEARS+.03*damp-.25*goldM,0.05,1.);
+  float spec=(SPEC*sheenRet+goldM*.55)*pow(max(dot(Np,H),0.),mix(180.,6.,rough));
+  col+=vec3(1.,.96,.88)*spec*(CODE==2?.6:1.);
+  // backlit transmission through interstitial pores
+  float back=pow(max(dot(-L,V),0.),2.)+max(-dot(Np,L),0.)*.6;
+  float poreN=w.y/max(.05,PORE);
+  float tr=clamp(TRANS*(.25+.75*poreN)*poreClose*(1.+1.2*thread),0.,1.)*back;
+  col+=alb*vec3(1.,.9,.72)*tr*1.6;
+  // thin cloth translucency in folds
+  col+=alb*TRANS*.25*back*poreClose;
+  // fray: lightened fuzzy edge
+  col=mix(col,vec3(lum*1.15+.08),fray*.45*smoothstep(.3,.9,h21(uv*900.,4.2)));
+
+  // DEC-203 creator-config swap
+  float l=dot(col,vec3(.2126,.7152,.0722));
+  if(uStyle==1){
+    float bs=.075;
+    float bq=(uv.x*.55+uv.y*.83)/bs;
+    float stroke=sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1));
+    float gB=nyq(fp,25.1327/bs);
+    float bristle=sin(bq*25.1327+uv.x/bs*.7);
+    col*=1.+.85*(.13*stroke+.045*bristle*gB);
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*.72;
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.12;
+    // impasto ridge highlight on brush crests
+    col+=vec3(.06,.05,.035)*smoothstep(.6,1.,stroke);
+  } else if(uStyle==2){
+    // hue-preserving posterize on luminance (per-channel rounding broke hues)
+    float lq=dot(max(col,vec3(0.)),vec3(.2126,.7152,.0722));
+    col=max(col,vec3(0.))*(mix(lq,floor(clamp(lq,0.,1.)*4.+.5)/4.,.85)/max(lq,1e-4));
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.18;
+    // storybook keeps highlight bands in the cloth hue (no neon crest streaks)
+    float l3=dot(col,vec3(.2126,.7152,.0722));
+    float hi=smoothstep(.42,.72,l3);
+    col=mix(col,mix(vec3(l3),dye,.55)*(.75+.35*l3),hi*.7);
+    float gY=nyq(fp,6.2831853/min(PU,PV));
+    float ink=.0;
+    ink=max(ink,.65*pow(1.-ndv,3.));
+    col*=1.-.75*ink;
+    // inked yarn gaps
+    float gap=1.-smoothstep(.0,.22,h);
+    col*=1.-.35*gap*gY;
+  }
+  return max(col,vec3(0.));
+}
+
+vec3 background(vec2 q){
+  float r=length(q*vec2(.8,1.));
+  vec3 c=mix(vec3(.20,.16,.17),vec3(.055,.045,.06),smoothstep(0.,1.1,r));
+  return c;
+}
+
+void main(){
+  loadPreset();
+  vec2 fc=gl_FragCoord.xy;
+  vec2 q=(fc-.5*uRes)/uRes.y;
+
+  // ---------- Thread Microscope: macro swatch, slightly tilted ----------
+  if(uView==1){
+    float span=.0095; // ~9.5 mm across the view height
+    vec2 uv=q*span;
+    float fp=span/uRes.y*1.5;
+    vec2 f=uv/vec2(PU,PV);
+    vec2 c=floor(f); vec2 a=fract(f);
+    bool top=warpTop(c.x,c.y);
+    float wC=crown(a.x,WW), fC=crown(a.y,FW);
+    float gY=nyq(fp,6.2831853/min(PU,PV));
+    float plyPeriod=PU*WW/max(.5,TURNS);
+    float gP=nyq(fp,6.2831853/plyPeriod);
+    // rounded cylinder shading across each yarn
+    float warpAcross=(a.x-.5)/(WW*.5);
+    float weftAcross=(a.y-.5)/(FW*.5);
+    float warpCyl=sqrt(max(0.,1.-warpAcross*warpAcross));
+    float weftCyl=sqrt(max(0.,1.-weftAcross*weftAcross));
+    // ply twist: diagonal bands along the yarn axis
+    float plyW=.5+.5*cos(6.2831853*(uv.y/plyPeriod + warpAcross*WP*.5));
+    float plyF=.5+.5*cos(6.2831853*(uv.x/plyPeriod + weftAcross*FPC*.5));
+    // flax slubs
+    float slubW=1.+SLUB*.35*(h21(vec2(c.x,floor(uv.y/.018)),3.1)-.5)*2.;
+    float slubF=1.+SLUB*.35*(h21(vec2(c.y,floor(uv.x/.018)),7.7)-.5)*2.;
+    vec3 dye=uTintOn==1?uTint:BASE;
+    vec3 warpCol=dye*slubW;
+    vec3 weftCol=dye*slubF*vec3(.93,.95,1.0)*.92;
+    vec3 yarnCol;
+    float cyl, ply, across, lit;
+    vec3 Ln=normalize(vec3(-.5,.55,.67));
+    if(top){
+      cyl=warpCyl; ply=plyW; across=warpAcross; yarnCol=warpCol;
+      vec3 n=normalize(vec3(across,0.,max(.15,cyl)));
+      lit=.30+.70*max(dot(n,Ln),0.);
+    } else {
+      cyl=weftCyl; ply=plyF; across=weftAcross; yarnCol=weftCol;
+      vec3 n=normalize(vec3(0.,across,max(.15,cyl)));
+      lit=.30+.70*max(dot(n,Ln),0.);
+    }
+    float inYarn=top?step(abs(warpAcross),1.):step(abs(weftAcross),1.);
+    // the under yarn is visible in the gaps beside the top yarn
+    float underCyl=top?weftCyl:warpCyl;
+    vec3 underCol=(top?weftCol:warpCol)*.55;
+    vec3 col=mix(underCol*(.35+.5*underCyl), yarnCol*lit, inYarn*(top?step(abs(warpAcross),1.):step(abs(weftAcross),1.)));
+    // ply twist shading on the visible yarn
+    col*=1.+(.16*ply-.08)*gP*inYarn;
+    // velvet pile: dense upright tufts with retro rim
+    if(PILE>0.){
+      float gPi=nyq(fp,6.2831853*2600.);
+      vec2 t=uv*2600.;
+      float tuft=.5+.5*cos(6.2831853*t.x+1.7*h21(floor(t),1.3))*cos(6.2831853*t.y);
+      col=mix(dye*.45,dye*1.15,tuft)*gPi+dye*.7*(1.-gPi);
+      col+=mix(vec3(1.),dye,.5)*.25;
+    }
+    // interstitial pores: dark holes at cell corners, warm backlight glow
+    float pore=pow(max(0.,1.-wC),1.5)*pow(max(0.,1.-fC),1.5);
+    float poreM=smoothstep(.25,.7,pore)*gY*(PILE>0.?.15:1.);
+    col=mix(col,vec3(.05,.04,.035),poreM*.85);
+    col+=vec3(1.,.86,.6)*poreM*(.25+.75*PORE)*1.2*(1.-uStress.x*.6);
+    // yarn edge contact shadow where top yarn crosses
+    float edgeSh=top?(1.-smoothstep(.80,1.,abs(warpAcross))):(1.-smoothstep(.80,1.,abs(weftAcross)));
+    col*=mix(1.,.78+.22*edgeSh,gY);
+    // relax to mean when unresolved
+    col=mix(dye*.8,col,max(gY,PILE));
+    // stress
+    col*=1.-uStress.x*WET;
+    float lum=dot(col,vec3(.2126,.7152,.0722));
+    float fadeAmt=clamp(1.-(1.-.55*uStress.z)*(1.-.35*uStress.y),0.,1.);
+    col=mix(col,vec3(lum),fadeAmt);
+    if(uStress.y>0.){ float th=uStress.y*WEARS; col=mix(col,mix(dye,vec3(.85,.82,.74),.6)*(1.-uStress.x*WET),th*.35*(1.-cyl*.5)); }
+    if(uStyle==1){
+      float bs=.0022;
+      float bq=(uv.x*.55+uv.y*.83)/bs;
+      col*=1.+.13*sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1));
+      float l2=dot(col,vec3(.2126,.7152,.0722));
+      col=vec3(l2)+(col-vec3(l2))*.8;
+    } else if(uStyle==2){
+      float lq=dot(max(col,vec3(0.)),vec3(.2126,.7152,.0722));
+      col=max(col,vec3(0.))*(mix(lq,floor(clamp(lq,0.,1.)*4.+.5)/4.,.85)/max(lq,1e-4));
+      float l2=dot(col,vec3(.2126,.7152,.0722));
+      col=vec3(l2)+(col-vec3(l2))*1.3;
+      col*=1.-.45*poreM;
+    }
+    col*=1.-.30*smoothstep(.38,.78,length(q));
+    oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+    return;
+  }
+
+  vec2 uv=(fc-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uFwd*uFocal+uRight*uv.x+uUp*uv.y);
+  vec3 ro=uRo;
+  vec3 col=background(q);
+
+  // ray vs banner bounding box
+  vec3 bmin=vec3(-BW-.02,BOT-.04,-.36),bmax=vec3(BW+.02,TOP+.02,.36);
+  vec3 inv=1./rd;
+  vec3 ta=(bmin-ro)*inv,tb=(bmax-ro)*inv;
+  vec3 tsm=min(ta,tb),tsx=max(ta,tb);
+  float t0=max(max(tsm.x,tsm.y),tsm.z),t1=min(min(tsx.x,tsx.y),tsx.z);
+  float tHit=-1.;
+  if(t1>max(t0,0.)){
+    float tA=max(t0,0.);
+    float prevT=tA;
+    float prevF=0.;
+    const int STEPS=72;
+    float dt=(t1-tA)/float(STEPS);
+    vec3 p=ro+rd*tA;
+    prevF=p.z-clothZ(p.xy);
+    for(int i=1;i<=STEPS;i++){
+      float t=tA+dt*float(i);
+      p=ro+rd*t;
+      float f=p.z-clothZ(p.xy);
+      if(f*prevF<0.){
+        float a=prevT,b=t;
+        for(int k=0;k<7;k++){float m=.5*(a+b);vec3 pm=ro+rd*m;float fm=pm.z-clothZ(pm.xy);if(fm*prevF<0.)b=m;else{a=m;prevF=fm;}}
+        tHit=.5*(a+b);break;
+      }
+      prevT=t;prevF=f;
+    }
+  }
+  // rod
+  float rodT=-1.;
+  {
+    vec3 oc=ro-vec3(0.,TOP+.012,0.);
+    float a=dot(rd.yz,rd.yz),b=2.*dot(oc.yz,rd.yz),c=dot(oc.yz,oc.yz)-.016*.016;
+    float disc=b*b-4.*a*c;
+    if(disc>0.){float t=(-b-sqrt(disc))/(2.*a);vec3 p=ro+rd*t;if(t>0.&&abs(p.x)<BW+.12)rodT=t;}
+  }
+  bool clothHit=false;
+  if(tHit>0.){
+    vec3 p=ro+rd*tHit;
+    float wearEdge=uStress.y;
+    float hem=hemEdge(p.x)-wearEdge*.0;
+    // frayed hem: ragged edge eaten by wear
+    float rag=wearEdge*.018*(h21(vec2(floor(p.x*260.),3.),2.2)-.5)*2.;
+    if(abs(p.x)<BW && p.y<TOP && p.y>hem+rag) clothHit=true;
+  }
+  if(rodT>0.&&(!clothHit||rodT<tHit)){
+    vec3 p=ro+rd*rodT;
+    vec3 N=normalize(vec3(0.,p.y-TOP-.012,p.z));
+    vec3 L=normalize(vec3(-.45,.7,.6));
+    float d=max(dot(N,L),0.);
+    vec3 wood=vec3(.30,.19,.10)*(.25+.75*d)+vec3(.5,.4,.25)*pow(max(dot(N,normalize(L-rd)),0.),40.)*.5;
+    col=wood;
+  } else if(clothHit){
+    vec3 p=ro+rd*tHit;
+    float ex=.0015;
+    float zx=(clothZ(p.xy+vec2(ex,0))-clothZ(p.xy-vec2(ex,0)))/(2.*ex);
+    float zy=(clothZ(p.xy+vec2(0,ex))-clothZ(p.xy-vec2(0,ex)))/(2.*ex);
+    vec3 N=normalize(vec3(-zx,-zy,1.));
+    float back=0.;
+    if(dot(N,-rd)<0.){N=-N;back=1.;}
+    vec3 V=-rd;
+    vec3 L=normalize(vec3(-.45,.55,.72));
+    // cloth-tangent UV in meters (arc-length approx)
+    vec2 cuv=vec2(p.x*(1.+.5*zx*zx*.1),p.y);
+    float fp=length(fwidth(p.xy));
+    // fold crest: positive curvature ridges facing camera
+    float zxx=(clothZ(p.xy+vec2(ex,0))+clothZ(p.xy-vec2(ex,0))-2.*clothZ(p.xy))/(ex*ex);
+    float crest=smoothstep(-40.,-140.,zxx*(N.z>0.?1.:-1.));
+    float border=min(min(BW-abs(p.x),TOP-p.y),p.y-hemEdge(p.x))/ (2.*BW);
+    border=clamp(border*2.,0.,1.);
+    float damp=uStress.x;
+    if(uView==2) damp = fc.x>uRes.x*.5?1.:0.;
+    col=shadeCloth(cuv,N,V,L,fp,crest,border,damp,uStress.y,uStress.z,back);
+    // fold self-shadow approximation: valleys darker
+    float valley=smoothstep(60.,160.,zxx);
+    col*=1.-.38*valley;
+    // split divider
+  }
+  if(uView==2 && abs(fc.x-uRes.x*.5)<1.2) col=vec3(.95,.85,.6);
+  col=pow(clamp(col,0.,1.),vec3(1./2.2));
+  oCol=vec4(col,1.);
+}
+`;
+
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uPreset","uView","uStyle","uTintOn","uStress","uTint","uDens"])U[n]=gl.getUniformLocation(prog,n);
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+addEventListener("resize",resize);resize();
+
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function activeBands(){
+  const p=P[S.preset];
+  const pu=.0254/(p.wt*S.dens),pv=.0254/(p.ft*S.dens);
+  const kMax=2*Math.PI/Math.min(pu,pv);
+  const ks=[kMax];
+  if(p.code===1){ks.push(kMax*.5, (2*Math.PI/pu)/p.hb);}
+  ks.push(2*Math.PI/(pu*p.ww/Math.max(.5,p.turns)));
+  if(p.pile>0)ks.push(2*Math.PI*2600);
+  if(p.gold>0)ks.push(kMax*.5);
+  ks.push(kMax);
+  let fp;
+  if(S.view===1) fp=.016/canvas.height;
+  else fp=(2*S.dist/1.9)/canvas.height;
+  return {active:ks.filter(k=>nyq(fp,k)>0).length,total:ks.length,fp};
+}
+
+let frames=0,acc=0,last=performance.now(),dirty=true;
+function draw(){
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const ro=[S.dist*cp*sy,S.ty+S.dist*sp,S.dist*cp*cy];
+  const ta=[0,S.ty,0];
+  let f=[ta[0]-ro[0],ta[1]-ro[1],ta[2]-ro[2]];const fl=Math.hypot(...f);f=f.map(x=>x/fl);
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+  gl.uniform1f(U.uFocal,1.9);
+  gl.uniform1i(U.uPreset,S.preset);gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+  gl.uniform1i(U.uTintOn,S.useTint?1:0);
+  gl.uniform3f(U.uStress,S.damp,S.wear,S.fade);
+  gl.uniform3fv(U.uTint,TINTS[S.tint]);
+  gl.uniform1f(U.uDens,S.dens);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ab=activeBands();
+  document.getElementById("hudBands").textContent=ab.active+"/"+ab.total;
+}
+function loop(now){
+  const dt=now-last;last=now;acc+=dt;frames++;
+  if(acc>400){document.getElementById("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+  resize();draw();
+  requestAnimationFrame(loop);
+}
+
+// UI
+const $=id=>document.getElementById(id);
+function sync(){
+  $("hudTitle").textContent=P[S.preset].name;
+  $("hudSub").textContent=P[S.preset].weave+" · "+(S.useTint?TINT_NAMES[S.tint]+" tint":"natural dye");
+  $("hudView").textContent=VIEWS[S.view];
+  $("hudStyle").textContent=STYLES[S.style];
+  const p=P[S.preset];
+  $("hudTpi").textContent=Math.round(p.wt*S.dens)+"×"+Math.round(p.ft*S.dens);
+  $("vDamp").textContent=Math.round(S.damp*100)+"%";$("vWear").textContent=Math.round(S.wear*100)+"%";$("vFade").textContent=Math.round(S.fade*100)+"%";
+  $("vDens").textContent=S.dens.toFixed(2)+"×";
+  document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+  document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+  document.querySelectorAll("#tints button").forEach(b=>b.classList.toggle("on",+b.dataset.t===S.tint));
+}
+$("preset").onchange=e=>{S.preset=+e.target.value;sync();};
+$("damp").oninput=e=>{S.damp=e.target.value/100;sync();};
+$("wear").oninput=e=>{S.wear=e.target.value/100;sync();};
+$("fade").oninput=e=>{S.fade=e.target.value/100;sync();};
+$("dens").oninput=e=>{S.dens=e.target.value/100;sync();};
+$("useTint").onchange=e=>{S.useTint=e.target.checked;sync();};
+document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+document.querySelectorAll("#tints button").forEach(b=>b.onclick=()=>{S.tint=+b.dataset.t;S.useTint=true;$("useTint").checked=true;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.35,S.dist*.8);};
+$("zout").onclick=()=>{S.dist=Math.min(7,S.dist*1.25);};
+$("reset").onclick=reset;
+
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const [px,py]=ptrs.get(e.pointerId);
+  const dx=e.clientX-px,dy=e.clientY-py;
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.35,Math.min(7,S.dist*pinch/d));pinch=d;moved=true;return;}
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(S.view!==1){S.yaw-=dx*.006;S.pitch=Math.max(-1.1,Math.min(1.1,S.pitch+dy*.006));}
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.35,Math.min(7,S.dist*(1+e.deltaY*.0012)));},{passive:false});
+
+window.__clothLab={
+  state:S,
+  set(o){Object.assign(S,o);$("preset").value=String(S.preset);$("damp").value=String(Math.round(S.damp*100));$("wear").value=String(Math.round(S.wear*100));$("fade").value=String(Math.round(S.fade*100));$("dens").value=String(Math.round(S.dens*100));sync();},
+  panelCollapsed(){return panel.classList.contains("collapsed");},
+  metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+sync();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
