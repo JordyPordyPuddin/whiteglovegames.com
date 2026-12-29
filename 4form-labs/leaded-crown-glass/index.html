@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Leaded Crown Glass — White Glove Game Studio</title>
+<style>
+:root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#b7d5cf;--chip:rgba(255,255,255,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+#hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+#hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+#hud .m b{color:#d5deea;font-weight:600}
+#toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+#panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+#panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+.sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+.lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+button.b.on,button.b:hover{border-color:var(--accent);background:rgba(216,207,180,.16);color:#f2f6fb}
+.sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+.sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+.sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+.note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+#panel.collapsed{visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+<div class="t" id="hudTitle">Clear Crown</div>
+<div class="sub" id="hudSub">DEC-193 Pass-2 · Leaded Crown Glass</div>
+<div class="m">
+<span>View <b id="hudView">Leaded Window</b></span>
+<span>Bands <b id="hudBands">–</b></span>
+<span>Style <b id="hudStyle">Photoreal</b></span>
+<span><b id="hudFps">–</b> fps</span>
+</div>
+</div>
+<button id="toggleBtn" aria-expanded="true" aria-controls="panel">⚙ Controls</button>
+<div id="panel">
+<div class="sec"><div class="lbl">Crown Glass Preset</div><select id="preset" aria-label="Crown Glass Preset"></select></div>
+<div class="sec"><div class="lbl">View Mode</div>
+<div class="grid three" id="views">
+<button class="b on" data-v="0">Leaded Window</button>
+<button class="b" data-v="1">H-Came Microscope</button>
+<button class="b" data-v="2">Split Clean / Aged</button>
+</div></div>
+<div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+<div class="sr"><div class="sh"><span>Grime &amp; Rain Streaks</span><span id="vDirt">0%</span></div><input type="range" id="dirt" aria-label="Grime and rain streaks" min="0" max="100" value="0"></div>
+<div class="sr"><div class="sh"><span>Lead Oxidation &amp; Patina</span><span id="vOx">0%</span></div><input type="range" id="ox" aria-label="Lead oxidation and patina" min="0" max="100" value="0"></div>
+<div class="sr"><div class="sh"><span>Thermal Fracture</span><span id="vCrack">0%</span></div><input type="range" id="crack" aria-label="Thermal fracture" min="0" max="100" value="0"></div>
+</div>
+<div class="sec"><div class="lbl">Glass &amp; Lead</div>
+<div class="sr"><div class="sh"><span>Refraction Distortion</span><span id="vRefr">100%</span></div><input type="range" id="refr" aria-label="Refraction distortion" min="0" max="200" value="100"></div>
+<div class="sr"><div class="sh"><span>Lead Came Width</span><span id="vCame">9.0 mm</span></div><input type="range" id="came" aria-label="Lead came width" min="50" max="170" value="100"></div>
+</div>
+<div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+<div class="grid three" id="styles">
+<button class="b on" data-s="0">Photoreal Base</button>
+<button class="b" data-s="1">Painterly Oil</button>
+<button class="b" data-s="2">Storybook Crisp</button>
+</div></div>
+<div class="sec"><div class="lbl">Ripple &amp; Seed Scale <b id="vGrain">1.00×</b></div>
+<input type="range" id="grain" aria-label="Ripple and seed scale" min="50" max="220" value="100"></div>
+<div class="sec"><div class="lbl">Camera</div>
+<div class="grid three">
+<button class="b" id="zin">Zoom +</button>
+<button class="b" id="zout">Zoom −</button>
+<button class="b" id="reset">Reset</button>
+</div>
+<div class="note" id="viewNote"></div>
+<div class="note"><a href="../" style="color:var(--accent)">← All 4Form labs</a></div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+const FS=`#version 300 es
+precision highp float;
+// ---- DEC-193 Pass-2 Leaded Crown Glass (standalone; consumes Pass-1 hit payload) ----
+uniform vec3 uTint;
+uniform vec4 uA,uB;
+uniform vec3 uStress;
+uniform vec2 uOpt;
+uniform float uGrain;
+uniform int uPattern;
+const vec2 CG_EXT=vec2(.64,.88);
+const float CG_TAU=6.2831853;
+float cgNyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<1./255.?0.:g;}
+float cgHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float cgFresnel(float c){return .04+.96*pow(1.-clamp(c,0.,1.),5.);}
+struct CGPane{vec2 id,c,n;float d,joint,part;};
+void cgTake(inout CGPane p,float d,vec2 n){if(d<p.d){p.d=d;p.n=n;}}
+void cgSeg(inout CGPane p,vec2 uv,vec2 a,vec2 b){
+vec2 ba=b-a,pa=uv-a;vec2 e=pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.);
+float d=length(e);cgTake(p,d,e/max(d,1e-6));
+}
+void cgRadialRing(inout CGPane p,vec2 l,float R){float r=length(l);cgTake(p,abs(r-R),l/max(r,1e-6)*(r<R?-1.:1.));}
+CGPane cgLattice(vec2 uv,bool diamond){
+CGPane p=CGPane(vec2(0),vec2(0),vec2(1,0),10.,10.,0.);
+vec2 sz=vec2(.32,.352),kx=vec2(1./sz.x,0.),ky=vec2(0.,1./sz.y);
+vec2 g=(uv+CG_EXT)/sz;
+if(diamond){kx=vec2(1./.34,1./.46);ky=vec2(-1./.34,1./.46);g=vec2(dot(uv,kx),dot(uv,ky));}
+vec2 id=floor(g),f=fract(g);
+p.id=id;
+vec2 m=id+.5;
+p.c=diamond?vec2((m.x-m.y)*.17,(m.x+m.y)*.23):m*sz-CG_EXT;
+vec2 sg=vec2(f.x<.5?1.:-1.,f.y<.5?1.:-1.);
+vec2 dd=min(f,1.-f)/vec2(length(kx),length(ky));
+cgTake(p,dd.x,sg.x*normalize(kx));cgTake(p,dd.y,sg.y*normalize(ky));
+vec2 df=vec2(f.x<.5?f.x:f.x-1.,f.y<.5?f.y:f.y-1.);
+p.joint=length(diamond?vec2((df.x-df.y)*.17,(df.x+df.y)*.23):df*sz);
+return p;
+}
+CGPane cgPane(vec2 uv){
+CGPane p=cgLattice(uv,uPattern==2);
+if(uPattern==1){
+vec2 l=uv-p.c,al=abs(l);float r=length(l),R=.132;
+vec2 sn=vec2(l.x<0.?-1.:1.,l.y<0.?-1.:1.);
+p.d=10.;cgRadialRing(p,l,R);
+vec2 at=al.x*.176>al.y*.16?vec2(sn.x*R,0.):vec2(0.,sn.y*R);
+p.joint=length(l-at);
+if(r>=R){
+cgSeg(p,uv,p.c+vec2(sn.x*R,0.),p.c+vec2(sn.x*.16,0.));
+cgSeg(p,uv,p.c+vec2(0.,sn.y*R),p.c+vec2(0.,sn.y*.176));
+p.id=p.id+sn*.5+vec2(31.7,17.3);p.c+=sn*vec2(.16,.176);p.part=1.;
+}
+}else if(uPattern==3){
+float r=length(uv);vec2 er=uv/max(r,1e-6);
+float a=atan(uv.y,abs(uv.x)+abs(uv.y)<1e-7?1.:uv.x);
+vec2 B=vec2(.47,.70),av=abs(uv),sn=vec2(uv.x<0.?-1.:1.,uv.y<0.?-1.:1.);
+vec2 q=av-B;float bd=length(max(q,0.))+min(max(q.x,q.y),0.);
+p=CGPane(vec2(0),vec2(0),vec2(1,0),10.,10.,0.);
+vec2 bn;
+if(max(q.x,q.y)<=0.)bn=q.x>q.y?vec2(-sn.x,0.):vec2(0.,-sn.y);
+else bn=normalize(max(q,0.)+vec2(1e-8))*sn;
+cgTake(p,abs(bd),bn);
+if(bd<0.){
+cgRadialRing(p,uv,.135);cgRadialRing(p,uv,.30);cgRadialRing(p,uv,.44);
+if(r<.135){p.id=vec2(90.,90.);p.part=2.;}
+else if(r<.44){
+float ring=r<.30?0.:1.;
+float off=ring*.5;
+float s=a/CG_TAU*8.+off;
+float k=floor(s+.5),cell=floor(s);
+float ang=(k-off)*CG_TAU/8.;
+vec2 dir=vec2(cos(ang),sin(ang));
+float r0=ring<.5?.135:.30,r1=ring<.5?.30:.44;
+cgSeg(p,uv,dir*r0,dir*r1);
+p.joint=min(length(uv-dir*r0),length(uv-dir*r1));
+float mid=(cell+.5-off)*CG_TAU/8.;
+p.c=vec2(cos(mid),sin(mid))*(r0+r1)*.5;
+p.id=vec2(mod(cell,8.)+40.,ring+50.);
+p.part=3.;
+}else{
+vec2 dx=vec2(sn.x,0.),dy=vec2(0.,sn.y);
+cgSeg(p,uv,dx*.44,dx*.47);
+cgSeg(p,uv,dy*.44,dy*.70);
+vec2 dg=normalize(sn);
+cgSeg(p,uv,dg*.44,vec2(sn.x*.47,sn.y*.47));
+cgSeg(p,uv,vec2(0.,sn.y*.47),vec2(sn.x*.47,sn.y*.47));
+bool top=av.y>.47;
+bool vertical=av.y>av.x;
+p.part=4.;
+p.id=vec2(top?3.:vertical?2.:1.,sn.x+2.*sn.y)+vec2(70.);
+p.c=top?vec2(sn.x*.23,sn.y*.58):vertical?vec2(sn.x*.20,sn.y*.40):vec2(sn.x*.44,sn.y*.18);
+p.joint=min(length(av-vec2(.44,0.)),min(length(av-vec2(0.,.44)),min(length(av-dg*.44),length(av-vec2(0.,.47)))));
+}
+}else{
+cgSeg(p,av,B,CG_EXT);
+bool top=av.y>CG_EXT.y-(CG_EXT.x-av.x)*(CG_EXT.y-B.y)/(CG_EXT.x-B.x);
+top=(CG_EXT.x-av.x)/(CG_EXT.x-B.x)>(CG_EXT.y-av.y)/(CG_EXT.y-B.y);
+p.part=5.;
+if(top){
+cgSeg(p,av,vec2(.17,B.y),vec2(.17,CG_EXT.y));
+p.id=vec2(80.+(av.x>.17?sn.x:0.),sn.y);
+p.c=vec2(av.x>.17?sn.x*.36:0.,sn.y*.79);
+p.joint=min(length(av-vec2(.17,B.y)),length(av-B));
+}else{
+cgSeg(p,av,vec2(B.x,.24),vec2(CG_EXT.x,.24));
+p.id=vec2(85.+sn.x,sn.y*(av.y>.24?2.:1.)+8.);
+p.c=vec2(sn.x*.555,sn.y*(av.y>.24?.49:.12));
+p.joint=min(length(av-vec2(B.x,.24)),length(av-B));
+}
+}
+}
+vec2 edge=CG_EXT-abs(uv),sn=vec2(uv.x<0.?1.:-1.,uv.y<0.?1.:-1.);
+cgTake(p,max(0.,edge.x),vec2(sn.x,0.));cgTake(p,max(0.,edge.y),vec2(0.,sn.y));
+p.joint=min(p.joint,length(max(edge,0.))+.006);
+return p;
+}
+// Analytic relief and gradient; radial mode amplitude uses compact C2 support below.
+vec3 cgRelief(vec2 uv,CGPane p,float fp){
+float rnd=cgHash(p.id+2.3);
+vec2 off=uPattern==1?vec2(0.):uPattern==3?vec2(0.):vec2(rnd-.5,cgHash(p.id+8.1)-.5)*.065;
+vec2 d=uv-p.c-off;
+float r=sqrt(dot(d,d)+1e-10);vec2 er=d/r;
+float gs=uGrain;
+float warpPh=dot(vec2(17.,11.),d)+rnd*6.;
+float warp=.65*cos(warpPh);
+vec2 gw=-.65*sin(warpPh)*vec2(17.,11.);
+vec3 h=vec3(0.);
+float br=uPattern==1?.047:uPattern==3?.026:.039;
+if(uA.x>0.&&p.part!=1.){
+float x=r/br;
+if(x<3.){
+// Quintic cutoff makes the bullion and its surrounding collar exactly zero at 3 radii.
+float t=clamp((x-2.),0.,1.);
+float cut=1.-t*t*t*(10.+t*(-15.+6.*t));
+float dc=-30.*t*t*(1.-t)*(1.-t)/br;
+float ex=exp(-x*x*1.65);
+float ring=cos(x*3.6);
+float v=ex*(.85*ring+.15);
+vec2 gv=ex*((-3.3*x/br)*er*(.85*ring+.15)-.85*sin(x*3.6)*3.6/br*er);
+float A=.0042*uA.x*(uPattern==0?(cgHash(p.id+13.7)>.38?1.:.15):1.)*cgNyq(fp,3.6/br);
+h+=A*vec3(v*cut,gv*cut+v*dc*er);
+}
+}
+// Two radial crown modes followed by three directional broad/cylinder modes.
+float decay=exp(-r*2.6);
+for(int i=0;i<5;i++){
+float k,ph;vec2 gp;float amp;
+if(i<2){
+k=i==0?112.:211.;
+ph=k*r*gs+warp*(i==0?1.:1.7)+rnd*2.;
+gp=k*gs*er+gw*(i==0?1.:1.7);
+amp=i==0?.00105:.00038;
+amp*=(1.-uB.w*.9);
+}else{
+vec2 kv=i==2?vec2(24.,39.):i==3?vec2(-47.,61.):vec2(154.,19.);
+vec2 kvs=kv*gs;
+ph=dot(kvs,uv)+rnd*9.+float(i)*1.3;
+gp=kvs;k=length(kv);
+amp=i==2?.00145:i==3?.00075:.00016;
+if(i>1)amp*=1.+uB.w*(i==4?3.:.5);
+}
+float g=cgNyq(fp,k*gs);
+if(g<=0.)continue;
+float A=amp*g*uA.y;
+float e=i<2?decay:1.;
+float c=cos(ph);
+h+=A*vec3(e*c,-sin(ph)*gp*e-(i<2?2.6*e*c*er:vec2(0.)));
+}
+return h;
+}
+vec4 cgSeeds(vec2 uv,float fp,float pitch,float salt){
+float g=cgNyq(fp,CG_TAU/(pitch*.32));
+if(g<=0.)return vec4(0.);
+vec2 z=uv/pitch,id=floor(z),f=fract(z);
+float h=cgHash(id+salt);
+if(h>uA.z*.72)return vec4(0.);
+vec2 c=.30+.40*vec2(cgHash(id+salt+1.7),cgHash(id+salt+4.3));
+float rad=.075+.12*cgHash(id+salt+7.1);
+vec2 ax=vec2(rad,rad*(1.25+.75*cgHash(id+salt+9.2)));
+vec2 e=(f-c)/ax;float d=length(e);
+if(d>1.5)return vec4(0.);
+float body=1.-smoothstep(.72,1.,d);
+float rim=smoothstep(.52,.88,d)*(1.-smoothstep(.88,1.16,d));
+return vec4(body,rim,d<1.?e:vec2(0.))*g;
+}
+float cgCrack(vec2 uv,CGPane p,float fp,float amount){
+if(amount<=.001)return 0.;
+float h=cgHash(p.id+19.4),h2=cgHash(p.id+23.8);
+float threshold=.12+h*.95;
+if(length(p.c-vec2(.16,-.176))<.20)threshold=.12;
+float enabled=smoothstep(threshold,threshold+.08,amount);
+if(enabled<=0.)return 0.;
+vec2 d=uv-p.c-vec2(h-.5,h2-.5)*.055;
+float r=length(d),best=10.;
+float phase=h2*CG_TAU;
+for(int i=0;i<6;i++){
+float fi=float(i);
+float ang=phase+fi*CG_TAU/6.+(cgHash(p.id+vec2(fi,31.))-.5)*.60;
+vec2 dir=vec2(cos(ang),sin(ang));
+float along=dot(d,dir);
+float across=dot(d,vec2(-dir.y,dir.x));
+float reach=(.08+.42*amount)*(.70+.45*cgHash(p.id+vec2(fi+7.,3.)));
+if(along>=0.&&along<=reach){
+float t=along/.032,j=floor(t);
+float jag=mix(cgHash(p.id+vec2(j,fi+50.)),cgHash(p.id+vec2(j+1.,fi+50.)),fract(t))-.5;
+best=min(best,abs(across-jag*.007*smoothstep(0.,.018,along)));
+}
+}
+float a=atan(d.y,abs(d.x)+abs(d.y)<1e-7?1.:d.x);
+float sector=(a-phase)/CG_TAU*6.;
+float local=(fract(sector)-.5)*CG_TAU/6.;
+float rr=.039+.015*h;
+float ringSid=floor(sector);
+float seg=cgHash(p.id+vec2(mod(ringSid,6.),70.));
+float ringD=abs(r-rr/max(cos(local),.5));
+float rings=(1.-smoothstep(.0004,.0012+fp*.6,ringD))*step(.25,seg)*smoothstep(.15,.35,amount);
+float outerD=abs(r-(rr*2.5)/max(cos(local),.5));
+rings=max(rings,(1.-smoothstep(.0004,.0011+fp*.6,outerD))*step(.60,seg)*smoothstep(.45,.75,amount));
+float line=1.-smoothstep(.00045,.0013+fp*.65,best);
+return clamp(max(line,rings*.85)*enabled,0.,1.)*(.35+.65*cgNyq(fp,420.));
+}
+vec3 cgGarden(vec2 p){
+float x=p.x,y=p.y;
+vec3 sky=mix(vec3(.78,.79,.65),vec3(.24,.43,.57),smoothstep(-.05,1.,y));
+float sun=exp(-dot(p-vec2(.30,.40),p-vec2(.30,.40))*5.);
+sky+=vec3(.36,.29,.16)*sun;
+float farHill=.10+.09*cos(x*3.2+.6)+.045*cos(x*7.1+1.4);
+float trees=-.04+.14*cos(x*8.3)+.07*cos(x*17.7+1.)+.035*cos(x*31.+.4);
+float nearHill=-.35+.06*cos(x*4.5+2.)+.035*cos(x*11.);
+vec3 c=sky;
+c=mix(c,vec3(.32,.43,.39),1.-smoothstep(farHill-.012,farHill+.012,y));
+c=mix(c,vec3(.12,.25,.20),1.-smoothstep(trees-.015,trees+.015,y));
+float trunk=1.-smoothstep(.018,.035,abs(mod(x+.68,.57)-.25)+.015*cos(y*8.));
+c=mix(c,vec3(.08,.13,.10),trunk*(1.-smoothstep(.05,.25,y))*.75);
+c=mix(c,vec3(.27,.35,.17),1.-smoothstep(nearHill-.015,nearHill+.015,y));
+// Garden fence gives straight reference lines that reveal wavy refraction.
+float post=1.-smoothstep(.012,.021,abs(mod(x+.12,.19)-.095));
+float rails=max(1.-smoothstep(.009,.016,abs(y+.49)),1.-smoothstep(.009,.016,abs(y+.67)));
+float fy=1.-smoothstep(-.44,-.43,y);
+c=mix(c,vec3(.62,.55,.40),max(post*fy,rails)*.72);
+return c;
+}
+vec3 cgTint(CGPane p){
+if(uPattern!=3){
+float v=cgHash(p.id+4.7);
+vec3 t=uTint*(.91+.09*v);
+return p.part==1.?mix(t,t*vec3(.76,.83,.72),.55):t;
+}
+if(p.part==2.)return vec3(.88,.57,.16);
+if(p.part==3.){
+float k=mod(p.id.x-40.+floor(p.id.y),2.);
+return p.id.y<50.5?(k<.5?vec3(.64,.10,.09):vec3(.85,.51,.13)):(k<.5?vec3(.12,.29,.64):vec3(.13,.48,.37));
+}
+if(p.part==4.)return vec3(.13,.30,.57);
+float k=mod(abs(p.id.x+p.id.y),3.);
+return k<.5?vec3(.68,.16,.11):k<1.5?vec3(.75,.49,.16):vec3(.16,.45,.35);
+}
+float cgPatch(vec2 uv){
+return .5+.20*cos(dot(uv,vec2(13.,9.))+1.2)+.15*cos(dot(uv,vec2(-23.,19.))+.4)+.10*cos(dot(uv,vec2(41.,37.))+2.1);
+}
+vec3 cgLead(vec2 uv,vec3 N,vec3 V,float fp,float dirt,float ox,float solder){
+float fine=cgNyq(fp,310.)*cos(uv.x*310.+cos(uv.y*83.))*cos(uv.y*267.);
+float patchN=clamp(cgPatch(uv*2.7)+.12*fine,0.,1.);
+float bloom=(.18+.40*smoothstep(.40,.80,patchN))*ox;
+vec3 fresh=vec3(.19,.20,.215);
+vec3 grey=mix(vec3(.115,.125,.132),vec3(.36,.37,.355),bloom);
+vec3 alb=mix(fresh,grey,ox*(1.-solder*.35));
+alb=mix(alb,alb*1.30+vec3(.018),solder*.65);
+alb*=1.-dirt*.38*smoothstep(.25,.8,cgPatch(uv*3.1+4.));
+vec3 L=normalize(vec3(-.42,.62,.66));
+float ndl=max(dot(N,L),0.),ndv=max(dot(N,V),0.);
+float rough=clamp(mix(.30,.78,ox)-.18*solder+dirt*.12,.2,.95);
+float sp=pow(max(dot(N,normalize(L+V)),0.),mix(110.,12.,rough));
+vec3 R=reflect(-V,N);
+float env=.5+.5*cos(R.x*3.-R.y*2.+.8);
+return alb*(.20+.72*ndl)+vec3(.65,.67,.68)*(sp*mix(.48,.10,rough)+env*mix(.13,.035,rough))+vec3(.025)*pow(1.-ndv,3.);
+}
+vec3 cgGlass(vec3 pos,vec3 baseN,vec2 uv,vec3 V,float fp,vec3 stress){
+CGPane p=cgPane(uv);
+float dirt=stress.x,ox=stress.y;
+vec3 h=cgRelief(uv,p,fp);
+vec4 s1=cgSeeds(uv+p.id*vec2(.013,.021),fp,.047/uGrain,3.1);
+vec4 s2=cgSeeds(uv+vec2(.17,.09),fp,.023/uGrain,27.4);
+vec4 sd=max(s1,s2*.75);
+float cr=cgCrack(uv,p,fp,stress.z);
+vec3 T=vec3(1.,0.,0.),B=vec3(0.,1.,0.);
+vec2 grad=h.yz;
+vec3 N=normalize(baseN-T*grad.x*2.2-B*grad.y*2.2);
+float ndv=max(dot(N,V),.001);
+vec2 off=-V.xy/max(V.z,.25)*.10;
+vec2 refr=uv+off-grad*(.55*uOpt.x)-sd.zw*.009;
+if(uPattern==1&&p.part==0.){
+vec2 d=uv-p.c;float r=length(d);
+refr-=d*.55*uOpt.x*exp(-dot(d,d)/.0035);
+}
+vec3 transmitted=cgGarden(refr);
+float saturation=1.-min(uTint.r,min(uTint.g,uTint.b))/max(uTint.r,max(uTint.g,uTint.b));
+float light=dot(transmitted,vec3(.2126,.7152,.0722));
+float diffuse=uPattern==3?.48:clamp(saturation*.85,0.,.65);
+transmitted=mix(transmitted,vec3(.18+.95*sqrt(max(light,0.))),diffuse);
+vec3 tint=cgTint(p);if(uPattern==3)tint=pow(tint,vec3(1.45));
+float thick=.78+clamp(h.x/.004,0.,1.6)*.55+(1.-smoothstep(0.,.035,p.d))*.55;
+vec3 absorb=exp(log(max(tint,vec3(.015)))*thick);
+transmitted*=absorb;
+float rippleLight=clamp(.0+dot(vec3(-grad,0.),normalize(vec3(-.42,.62,.66)))*2.6,-.22,.22);
+transmitted*=1.+rippleLight;
+vec3 L=normalize(vec3(-.42,.62,.66));
+float F=cgFresnel(ndv);
+vec3 R=reflect(-V,N);
+float softbox=exp(-pow((R.x+.38+.22*R.y)/.20,2.))*smoothstep(-.8,.1,R.y);
+float strip=exp(-pow((R.x-.30-.35*R.y)/.055,2.));
+vec3 env=mix(vec3(.08,.10,.12),vec3(.65,.72,.76),smoothstep(-.4,.8,R.y));
+env+=vec3(1.25,1.18,1.02)*softbox+vec3(.65)*strip;
+float rough=.08+dirt*.55;
+float spec=pow(max(dot(N,normalize(L+V)),0.),mix(240.,28.,rough));
+vec3 col=transmitted*(1.-F)+env*(F+.045*(1.-dirt*.6))+vec3(spec)*mix(.65,.12,dirt);
+// Seeds have a dark refractive rim and a small bright internal highlight.
+col=mix(col,col*.40+vec3(.015),clamp(sd.y*.85,0.,.9));
+col+=vec3(.18,.19,.16)*sd.x*smoothstep(.1,.8,-sd.z*.6+sd.w*.7)*.65;
+float inner=cgHash(p.id+2.3);
+vec2 center=p.c+(uPattern==1||uPattern==3?vec2(0.):vec2(inner-.5,cgHash(p.id+8.1)-.5)*.065);
+float rr=length(uv-center);
+float br=uPattern==1?.047:uPattern==3?.026:.039;
+float bull=uA.x*(p.part==1.?0.:uPattern==0?(cgHash(p.id+13.7)>.38?1.:.15):1.);
+float core=1.-smoothstep(br*.05,br*.23,rr);
+col=mix(col,col*vec3(.72,.68,.57),core*min(bull,1.)*.55);
+float collar=exp(-pow((rr-br*.92)/(br*.16),2.));
+col*=1.-.14*collar*min(bull,1.2);
+// Grime accumulates along the lead and in vertical rain streaks.
+float streak=.5+.5*cos(uv.x*71.+1.8*cos(uv.x*23.)+.8*cos(uv.y*4.));
+streak*=.65+.35*cos(uv.x*137.+uv.y*2.);
+float edge=exp(-p.d/.032);
+float patches=smoothstep(.25,.78,cgPatch(uv));
+float grime=clamp(dirt*(.36+.49*patches+.36*edge+.20*streak),0.,.94);
+vec3 dust=mix(vec3(.065,.055,.038),vec3(.19,.165,.115),patches);
+col=mix(col,dust*(.65+.35*max(dot(baseN,L),0.)),grime);
+col=mix(col,col*.16,cr*.88);
+float crackGlint=cgCrack(uv+vec2(.0015,-.0012),p,fp,stress.z);
+col+=vec3(.72,.76,.73)*max(0.,crackGlint-cr*.65)*.65;
+col*=1.-.32*(1.-smoothstep(.004,.018,p.d));
+float hw=.0045*uOpt.y;
+float aa=max(fp*.65,.00025);
+float lead=1.-smoothstep(hw-aa,hw+aa,p.d);
+float jr=.0125*sqrt(uOpt.y);
+float solder=1.-smoothstep(jr-aa,jr+aa,p.joint);
+// Solder only where a joint lies on the lead network.
+solder*=1.-smoothstep(jr*.65,jr,p.d);
+lead=max(lead,solder);
+if(lead>0.){
+float t=clamp(p.d/max(hw,.001),0.,1.);
+vec2 ln=p.n*(.18+.72*t*t);
+vec3 LN=normalize(baseN+vec3(ln,0.));
+vec3 lc=cgLead(uv,LN,V,fp,dirt,ox,solder);
+col=mix(col,lc,lead);
+}
+return max(col,vec3(0.));
+}
+// ---- End standalone Leaded Crown Glass Pass-2 module ----
+// ---- Lab Pass-1: analytic window slab and presentation views ----
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal,uShift;
+uniform int uView,uStyle;
+out vec4 oCol;
+float cgBox(vec2 p,vec2 c,vec2 b){vec2 d=abs(p-c)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+vec3 cgStyle(vec3 col,vec2 uv,float fp){
+if(uStyle==1){
+float bq=dot(uv,vec2(.55,.83))/.035+.22*cos(dot(uv,vec2(31.,-22.)));
+float stroke=sin(bq*CG_TAU)*cgNyq(fp,CG_TAU/.035);
+col*=1.+.12*stroke;
+float l=dot(col,vec3(.2126,.7152,.0722));
+col=mix(vec3(l),col,1.08)*vec3(1.03,1.,.96);
+}else if(uStyle==2){
+float l=max(dot(col,vec3(.2126,.7152,.0722)),0.);
+float b=clamp(l,0.,1.)*5.;
+float quant=(floor(b)+smoothstep(.3,.7,fract(b)))/5.;
+col*=mix(l,max(quant,l*.55),.8)/max(l,1e-4);
+col=mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,1.16);
+}
+return max(col,vec3(0.));
+}
+vec3 microscope(vec2 q,vec3 stress){
+float span=.026;
+vec2 m=q*span;float fp=span/uRes.y,aa=fp*.8;
+vec3 col=mix(vec3(.055,.06,.065),vec3(.025,.029,.034),smoothstep(-.6,.6,q.x));
+// Grid at 2 mm intervals for scale.
+vec2 gd=abs(fract(m/.002+.5)-.5)*.002;
+col+=vec3(.018)*(1.-smoothstep(0.,aa*1.5,min(gd.x,gd.y)));
+float yy=abs(m.y);
+float wave=uA.y*.00020*cos(yy*420.);
+float glass=max(.00105-yy,abs(m.x-wave)-.00155);
+float cement=cgBox(m,vec2(0.),vec2(.003,.004));
+cement=max(cement,.0006-yy);
+if(cement<aa)col=mix(col,vec3(.10,.095,.075),1.-smoothstep(-aa,aa,cement));
+if(glass<aa){
+vec3 tint=uTint;
+vec3 gc=mix(tint*.30,tint*.72,.5+.5*cos(m.x*650.));
+gc=mix(gc,vec3(.13,.115,.085),stress.x*.55);
+vec2 sg=vec2(m.x,mod(m.y+.004,.007)-.0035);
+float bubble=length(sg/vec2(.00028,.00065));
+gc=mix(gc,gc+vec3(.25), (1.-smoothstep(.6,1.,bubble))*step(.35,uA.z));
+float rim=1.-smoothstep(0.,aa*2.5,abs(glass));
+gc+=vec3(.28,.32,.30)*rim;
+col=mix(col,gc,1.-smoothstep(-aa,aa,glass));
+}
+float front=cgBox(m,vec2(.003,0.),vec2(.00055,.004));
+float back=cgBox(m,vec2(-.003,0.),vec2(.00055,.004));
+float web=cgBox(m,vec2(0.),vec2(.003,.00065));
+float lead=min(min(front,back),web)-.00010;
+if(lead<aa){
+vec3 lc=cgLead(vec2(m.y*12.,m.x*12.),normalize(vec3(-.18,.25,.95)),vec3(0,0,1),fp*12.,stress.x,stress.y,0.);
+lc*=1.35+.15*cos((m.x+m.y)*1800.);
+float rim=1.-smoothstep(0.,aa*2.5,abs(lead));
+lc=mix(lc,vec3(.55,.56,.54)*(1.-stress.x*.3),rim*.65);
+col=mix(col,lc,1.-smoothstep(-aa,aa,lead));
+}
+return col;
+}
+void main(){
+vec2 fc=gl_FragCoord.xy;
+vec2 screen=(fc-.5*uRes)/uRes.y;
+vec2 q=screen-vec2(uShift,0.);
+vec3 stress=uStress;
+if(uView==2){
+if(q.x>0.)stress=vec3(1.,1.,stress.z);
+else stress=vec3(0.,.12,stress.z);
+}
+vec3 col;
+if(uView==1){
+col=microscope(q,stress);
+col=cgStyle(col,q*.026, .026/uRes.y);
+}else{
+vec3 rd=normalize(uFwd*uFocal+uRight*q.x+uUp*q.y);
+col=mix(vec3(.075,.068,.058),vec3(.018,.021,.025),smoothstep(0.,1.15,length(screen*vec2(.8,1.))));
+vec3 halfSize=vec3(.68,.92,.018);
+vec3 safe=vec3(abs(rd.x)<1e-6?1e-6:rd.x,abs(rd.y)<1e-6?1e-6:rd.y,abs(rd.z)<1e-6?1e-6:rd.z);
+vec3 t0=(-halfSize-uRo)/safe,t1=(halfSize-uRo)/safe;
+vec3 lo=min(t0,t1),hi=max(t0,t1);
+float tn=max(max(lo.x,lo.y),lo.z),tf=min(min(hi.x,hi.y),hi.z);
+// Soft contact shadow below the sample.
+if(abs(rd.y)>1e-5){
+float tg=(-1.015-uRo.y)/rd.y;
+if(tg>0.){
+vec3 gp=uRo+rd*tg;
+float sh=exp(-pow(gp.x/.85,2.)-pow((gp.z+.04)/.23,2.));
+col*=1.-.65*sh;
+}
+}
+if(tn>0.&&tf>=tn){
+vec3 p=uRo+rd*tn,V=-rd;
+vec3 N;
+if(lo.z>=lo.x&&lo.z>=lo.y)N=vec3(0.,0.,-sign(rd.z));
+else if(lo.x>=lo.y)N=vec3(-sign(rd.x),0.,0.);
+else N=vec3(0.,-sign(rd.y),0.);
+float fp=tn/(uFocal*uRes.y)/max(abs(dot(rd,N)),.18);
+if(N.z>.5&&abs(p.x)<CG_EXT.x&&abs(p.y)<CG_EXT.y){
+col=cgGlass(p,N,p.xy,V,fp,stress);
+}else{
+// Outer lead border; side faces reveal the paired front and back flanges.
+vec2 edgeUV=N.z>.5||N.z<-.5?p.xy:vec2(N.x!=0.?p.y:p.x,p.z);
+vec3 LN=N;
+if(abs(N.z)>.5){
+vec2 e=vec2(.68,.92)-abs(p.xy);
+float across=min(e.x,e.y);
+if(across<.009)LN=normalize(N+vec3((e.x<e.y?vec2(sign(p.x),0.):vec2(0.,sign(p.y))),0.)*.6);
+else if(across>.031)LN=normalize(N-vec3((e.x<e.y?vec2(sign(p.x),0.):vec2(0.,sign(p.y))),0.)*.5);
+}else{
+float groove=1.-smoothstep(.006,.011,abs(p.z));
+LN=normalize(N+vec3(0.,0.,p.z*12.));
+col=cgLead(edgeUV,LN,V,fp,stress.x,stress.y,0.)*(1.-.55*groove);
+}
+if(abs(N.z)>.5){
+col=cgLead(edgeUV,LN,V,fp,stress.x,stress.y,0.);
+vec2 corner=abs(abs(p.xy)-vec2(.66,.90));
+float sj=1.-smoothstep(.016,.024,length(corner));
+col=mix(col,cgLead(edgeUV,N,V,fp,stress.x,stress.y,1.),sj);
+}
+}
+col=cgStyle(col,p.xy,fp);
+}
+if(uView==2&&abs(q.x)<1.2/uRes.y)col=vec3(.72,.70,.62);
+}
+oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+const P=/*CROWN_PRESETS_START*/[
+{id:"clear_crown",name:"Clear Crown",craft:"faint iron-green crown glass · soft ripples and seeds",use:"Cottages, manor houses and clear leaded windows",pattern:0,tint:[.82,.94,.87],bull:.65,ripple:.75,seeds:.45,dirt:.04,ox:.60,crack:0,cylinder:0},
+{id:"bullseye_roundel",name:"Bullseye Roundel",craft:"spun crown discs · thick bullions in circular lead",use:"Tavern windows, stairwells and period roundels",pattern:1,tint:[.84,.91,.76],bull:1.35,ripple:1.05,seeds:.60,dirt:.08,ox:.70,crack:0,cylinder:0},
+{id:"forest_glass",name:"Green Forest Glass",craft:"wood-ash potash glass · deep green and many bubbles",use:"Old cottages, forest chapels and rustic lanterns",pattern:0,tint:[.34,.68,.39],bull:.75,ripple:1.35,seeds:1.05,dirt:.16,ox:.82,crack:0,cylinder:0},
+{id:"honey_amber",name:"Honey Amber",craft:"warm honey transmission · thick amber bullions",use:"Libraries, warm interiors and lantern glazing",pattern:0,tint:[.88,.55,.19],bull:.90,ripple:.90,seeds:.65,dirt:.08,ox:.55,crack:0,cylinder:0},
+{id:"aged_dirty",name:"Aged & Dirty",craft:"rain streaks · edge grime and carbonate-grey lead",use:"Abandoned buildings, crypts and neglected estates",pattern:0,tint:[.72,.79,.61],bull:.70,ripple:1.,seeds:.80,dirt:.82,ox:1,crack:.08,cylinder:0},
+{id:"cracked_pane",name:"Cracked Pane",craft:"impact fractures · radial cracks and broken rings",use:"Storm-damaged windows and storytelling set dressing",pattern:0,tint:[.79,.91,.89],bull:.60,ripple:.75,seeds:.45,dirt:.20,ox:.85,crack:.78,cylinder:0},
+{id:"diamond_quarry",name:"Diamond-Quarry Window",craft:"diamond quarries · diagonal cames and soldered crossings",use:"Tudor houses, guild halls and castle glazing",pattern:2,tint:[.86,.91,.77],bull:.28,ripple:.85,seeds:.60,dirt:.10,ox:.72,crack:0,cylinder:.35},
+{id:"stained_panel",name:"Stained-Color Panel",craft:"rose medallion · ruby, cobalt, amber and green panes",use:"Chapels, temples and decorative interior panels",pattern:3,tint:[.82,.65,.35],bull:.45,ripple:.85,seeds:.55,dirt:.08,ox:.78,crack:0,cylinder:0},
+{id:"cylinder_broad",name:"Cylinder-Blown Broad Glass",craft:"flattened blown cylinders · long draw lines and seeds",use:"Later flat-pane windows without crown bullions",pattern:0,tint:[.88,.94,.91],bull:0,ripple:1.05,seeds:.85,dirt:.05,ox:.30,crack:0,cylinder:1},
+{id:"amethyst_mana",name:"Amethyst Mana Glass",craft:"manganese amethyst · violet crown glass",use:"Arcane studies, observatories and magical reliquaries",pattern:1,tint:[.57,.32,.76],bull:1.15,ripple:1.15,seeds:.70,dirt:.06,ox:.55,crack:0,cylinder:0}
+]/*CROWN_PRESETS_END*/;
+const VIEWS=["Leaded Window","H-Came Microscope","Split Clean / Aged"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const HOME={yaw:-.24,pitch:.08,dist:3.95};
+const S={preset:0,view:0,dirt:.04,ox:.60,crack:0,refr:1,came:1,style:0,grain:1,...HOME};
+const $=id=>document.getElementById(id);
+const panel=$("panel"),toggle=$("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);panel.inert=!o;toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=$("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){$("hudSub").textContent="WebGL2 unavailable";return;}
+const VS="#version 300 es\nin vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}";
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){throw new Error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uShift","uView","uStyle","uStress","uGrain","uTint","uA","uB","uOpt","uPattern"])U[n]=gl.getUniformLocation(prog,n);
+let dirty=true;
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);dirty=true;}}
+addEventListener("resize",resize);resize();
+let narrow=innerWidth<=768;addEventListener("resize",()=>{const n=innerWidth<=768;if(n!==narrow){narrow=n;setOpen(!n);}});
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function cameraDist(){
+const aspect=canvas.width/canvas.height;
+// Fit the full window vertically on desktop and horizontally on narrow screens.
+const usable=innerWidth>768?Math.max(.5,(innerWidth-330)/innerHeight):aspect;
+const halfH=1.06;
+const halfW=.68*1.14;
+const fit=Math.max(halfH,halfW/usable)*2.*1.85;
+return S.dist/HOME.dist*fit;
+}
+function activeBands(){
+let fp=S.view===1?.026/canvas.height:(cameraDist()/1.85)/canvas.height;
+const ks=[45,112,211,2*Math.PI/.047,2*Math.PI/(.047*.32),2*Math.PI/(.023*.32),310];
+const active=ks.filter((k,i)=>nyq(fp,i===6?k:k*S.grain)>0).length;
+return {active,total:ks.length,fp};
+}
+let frames=0,acc=0,last=performance.now();
+function draw(){
+const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+const dist=cameraDist();
+const ro=[dist*cp*sy,dist*sp,dist*cp*cy];
+let f=ro.map(x=>-x/dist);
+let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+const p=P[S.preset];
+gl.uniform2f(U.uRes,canvas.width,canvas.height);
+gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+gl.uniform1f(U.uFocal,1.85);
+gl.uniform1f(U.uShift,innerWidth>768?-Math.min(.20,165/innerHeight):0);
+gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+gl.uniform3f(U.uStress,S.dirt,S.ox,S.crack);
+gl.uniform1f(U.uGrain,S.grain);
+gl.uniform3fv(U.uTint,p.tint);
+gl.uniform4f(U.uA,p.bull,p.ripple,p.seeds,0);
+gl.uniform4f(U.uB,0,0,0,p.cylinder);
+gl.uniform2f(U.uOpt,S.refr,S.came);
+gl.uniform1i(U.uPattern,p.pattern);
+gl.drawArrays(gl.TRIANGLES,0,3);
+const ab=activeBands();$("hudBands").textContent=ab.active+"/"+ab.total;
+dirty=false;
+}
+function loop(now){
+const dt=now-last;last=now;acc+=dt;frames++;
+if(acc>400){$("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+resize();if(dirty)draw();
+requestAnimationFrame(loop);
+}
+const controls={dirt:[100],ox:[100],crack:[100],refr:[100],came:[100],grain:[100]};
+P.forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p.name;$("preset").appendChild(o);});
+function sync(){
+$("hudTitle").textContent=P[S.preset].name;
+$("hudSub").textContent=P[S.preset].craft;
+$("hudView").textContent=VIEWS[S.view];
+$("hudStyle").textContent=STYLES[S.style];
+for(const k of Object.keys(controls)){
+$(k).value=String(Math.round(S[k]*100));
+$("v"+k[0].toUpperCase()+k.slice(1)).textContent=k==="grain"?S[k].toFixed(2)+"×":k==="came"?(S[k]*9.0).toFixed(1)+" mm":Math.round(S[k]*100)+"%";
+}
+$("preset").value=String(S.preset);
+document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+$("viewNote").textContent=S.view===1?"Cross-section: 2 mm grid. Back is left, front is right. Two lead flanges and a central web form the H-came; glass ends enter cement-filled channels.":S.view===2?"Left: clean glass and lightly oxidized lead. Right: full grime and oxidized grey patina. Drag to orbit · scroll / pinch to zoom.":"Drag to orbit · scroll / pinch to zoom · double-tap to reset camera. The garden behind the glass reveals ripple and bullion refraction.";
+dirty=true;
+}
+function selectPreset(i){S.preset=i;const p=P[i];Object.assign(S,{dirt:p.dirt,ox:p.ox,crack:p.crack});sync();}
+$("preset").onchange=e=>selectPreset(+e.target.value);
+for(const k of Object.keys(controls))$(k).oninput=e=>{S[k]=e.target.value/100;sync();};
+document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(1.1,S.dist*.8);dirty=true;};
+$("zout").onclick=()=>{S.dist=Math.min(12,S.dist*1.25);dirty=true;};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+if(!ptrs.has(e.pointerId))return;
+const [px,py]=ptrs.get(e.pointerId);
+const dx=e.clientX-px,dy=e.clientY-py;
+ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(1.1,Math.min(12,S.dist*pinch/d));pinch=d;moved=true;}
+else{
+if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+if(S.view!==1){S.yaw=Math.max(-1.25,Math.min(1.25,S.yaw-dx*.006));S.pitch=Math.max(-.6,Math.min(1.05,S.pitch+dy*.006));}
+}
+dirty=true;
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(1.1,Math.min(12,S.dist*(1+e.deltaY*.0012)));dirty=true;},{passive:false});
+window.__crownLab={
+state:S,presets:P,
+set(o){if(o.preset!==undefined)selectPreset(o.preset);Object.assign(S,o);sync();draw();},
+panelCollapsed(){return panel.classList.contains("collapsed");},
+render:draw,
+metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+const qp=new URLSearchParams(location.search).get("preset");
+selectPreset(Math.max(0,P.findIndex(p=>p.id===qp)));
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
