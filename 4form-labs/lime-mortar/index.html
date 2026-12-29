@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Lime Mortar &amp; Grout — White Glove Game Studio</title>
+<style>
+  :root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#d8cfb4;--chip:rgba(255,255,255,.06)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+  #hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  #hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+  #hud .m b{color:#d5deea;font-weight:600}
+  #toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+  #panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+  #panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+  .sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+  .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+  select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+  button.b.on,button.b:hover{border-color:var(--accent);background:rgba(216,207,180,.16);color:#f2f6fb}
+  .sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+  .sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+  .sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+  .note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="t" id="hudTitle">Fresh Lime Putty</div>
+  <div class="sub" id="hudSub">DEC-193 Pass-2 · Lime Mortar &amp; Grout</div>
+  <div class="m">
+    <span>View <b id="hudView">Wall Joints</b></span>
+    <span>Bands <b id="hudBands">–</b></span>
+    <span>Style <b id="hudStyle">Photoreal</b></span>
+    <span><b id="hudFps">–</b> fps</span>
+  </div>
+</div>
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+<div id="panel">
+  <div class="sec"><div class="lbl">Mortar / Grout Preset</div>
+    <select id="preset">
+      <option value="0" selected>Fresh Lime Putty</option>
+      <option value="1">Weathered Hot Lime</option>
+      <option value="2">Struck Weathered Joint</option>
+      <option value="3">Tuckpointed Ribbon</option>
+      <option value="4">Crumbling Raked Joint</option>
+      <option value="5">Sanded Tile Grout</option>
+    </select></div>
+  <div class="sec"><div class="lbl">View Mode</div>
+    <div class="grid three" id="views">
+      <button class="b on" data-v="0">Wall Joints</button>
+      <button class="b" data-v="1">Joint Profile Microscope</button>
+      <button class="b" data-v="2">Split Dry / Damp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+    <div class="sr"><div class="sh"><span>Capillary Water Wicking &amp; Damp Darkening</span><span id="vWick">0%</span></div><input type="range" id="wick" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Erosion / Joint Recession &amp; Crumbling</span><span id="vEro">10%</span></div><input type="range" id="ero" min="0" max="100" value="10"></div>
+    <div class="sr"><div class="sh"><span>Moss &amp; Lichen Colonization in shade</span><span id="vMoss">0%</span></div><input type="range" id="moss" min="0" max="100" value="0"></div>
+  </div>
+  <div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+    <div class="grid three" id="styles">
+      <button class="b on" data-s="0">Photoreal Base</button>
+      <button class="b" data-s="1">Painterly Oil</button>
+      <button class="b" data-s="2">Storybook Crisp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">Grain Scale <b id="vGrain">1.00×</b></div>
+    <input type="range" id="grain" min="50" max="220" value="100"></div>
+  <div class="sec"><div class="lbl">Camera</div>
+    <div class="grid three">
+      <button class="b" id="zin">Zoom +</button>
+      <button class="b" id="zout">Zoom −</button>
+      <button class="b" id="reset">Reset</button>
+    </div>
+    <div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Sand grains, lime nodules, aggregate, voids, cracks and moss patches are hash-jittered so nothing falls on a regular grid.</div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const P=[
+ {name:"Fresh Lime Putty",craft:"bright creamy fine-sand lime · slightly recessed"},
+ {name:"Weathered Hot Lime",craft:"lime nodules & inclusions · sandy, eroded"},
+ {name:"Struck Weathered Joint",craft:"sloped struck profile · sheds water"},
+ {name:"Tuckpointed Ribbon",craft:"fine raised ribbon · crisp edges"},
+ {name:"Crumbling Raked Joint",craft:"deep recession · voids, sand loss"},
+ {name:"Sanded Tile Grout",craft:"dense fine cementitious grout · lightly stained"}
+];
+const VIEWS=["Wall Joints","Joint Profile Microscope","Split Dry / Damp"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const S={preset:0,view:0,wick:0,ero:.10,moss:0,style:0,grain:1,yaw:.62,pitch:.10,dist:3.35};
+const HOME={yaw:.62,pitch:.10,dist:3.35};
+const panel=document.getElementById("panel"),toggle=document.getElementById("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=document.getElementById("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){document.getElementById("hudSub").textContent="WebGL2 unavailable";return;}
+const VS="#version 300 es\nin vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}";
+const FS=`#version 300 es
+precision highp float;
+out vec4 oCol;
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal,uGrain;
+uniform int uPreset,uView,uStyle;
+uniform vec3 uStress;
+
+const float NYQ=1.0/255.0;
+const float BASE=-.94;
+float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
+float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p,float s){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  float a=h21(i,s),b=h21(i+vec2(1,0),s),c=h21(i+vec2(0,1),s),d=h21(i+vec2(1,1),s);
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p,float s){float v=0.,a=.5,n=0.;for(int i=0;i<4;i++){v+=a*vn(p,s+float(i)*3.7);n+=a;p*=2.03;a*=.5;}return v/n;}
+
+float CODE,TILE,CH,BL,JW,PROF,REC,RW,RR,EROG,SP,SS,NP,NS,NZ,AP,AGS,VP,VS,CRS,POR,WICKG,RISE,MOSSG,STAING,ROUGH,F0,MG;
+vec3 MORT,MDARK,SAND,NODC,AGGC,VOIDC,DAMPC,MOSSC,LICHC,STONE,RIBC;
+void loadPreset(){
+  CODE=float(uPreset);TILE=0.;MG=.35;RIBC=vec3(.95,.94,.90);
+  if(uPreset==0){CH=.30;BL=.64;JW=.024;PROF=0.;REC=.0035;RW=0.;RR=0.;SP=.0016;SS=.45;NP=.013;NS=.18;NZ=.30;AP=.006;AGS=.10;VP=.016;VS=.05;CRS=.04;POR=.70;WICKG=.55;RISE=.62;EROG=.45;MOSSG=.55;STAING=.10;ROUGH=.80;F0=.035;
+    MORT=vec3(.88,.85,.76);MDARK=vec3(.66,.62,.53);SAND=vec3(.74,.68,.55);NODC=vec3(.95,.94,.89);AGGC=vec3(.55,.50,.42);VOIDC=vec3(.30,.27,.22);DAMPC=vec3(.46,.42,.35);MOSSC=vec3(.27,.40,.14);LICHC=vec3(.70,.70,.60);STONE=vec3(.70,.68,.64);}
+  else if(uPreset==1){CH=.30;BL=.64;JW=.028;PROF=1.;REC=.0065;RW=0.;RR=0.;SP=.0022;SS=.85;NP=.015;NS=1.;NZ=.40;AP=.0075;AGS=.55;VP=.018;VS=.30;CRS=.30;POR=.80;WICKG=.62;RISE=.70;EROG=.80;MOSSG=.70;STAING=.25;ROUGH=.88;F0=.034;
+    MORT=vec3(.80,.75,.64);MDARK=vec3(.55,.50,.41);SAND=vec3(.70,.61,.45);NODC=vec3(.94,.92,.85);AGGC=vec3(.46,.40,.32);VOIDC=vec3(.26,.23,.19);DAMPC=vec3(.42,.37,.29);MOSSC=vec3(.25,.38,.13);LICHC=vec3(.72,.71,.60);STONE=vec3(.66,.63,.58);}
+  else if(uPreset==2){CH=.30;BL=.64;JW=.022;PROF=2.;REC=.0070;RW=0.;RR=0.;SP=.0018;SS=.55;NP=.014;NS=.35;NZ=.30;AP=.0065;AGS=.25;VP=.017;VS=.12;CRS=.18;POR=.62;WICKG=.50;RISE=.55;EROG=.55;MOSSG=.50;STAING=.20;ROUGH=.78;F0=.036;
+    MORT=vec3(.76,.72,.64);MDARK=vec3(.50,.46,.39);SAND=vec3(.68,.61,.49);NODC=vec3(.90,.88,.81);AGGC=vec3(.48,.43,.36);VOIDC=vec3(.25,.22,.18);DAMPC=vec3(.40,.36,.30);MOSSC=vec3(.25,.38,.13);LICHC=vec3(.70,.69,.59);STONE=vec3(.68,.64,.58);}
+  else if(uPreset==3){CH=.30;BL=.64;JW=.024;PROF=3.;REC=.0030;RW=.0055;RR=-.0004;SP=.0014;SS=.25;NP=.014;NS=.05;NZ=.28;AP=.006;AGS=.05;VP=.017;VS=.02;CRS=.05;POR=.45;WICKG=.42;RISE=.50;EROG=.30;MOSSG=.40;STAING=.10;ROUGH=.70;F0=.036;
+    MORT=vec3(.70,.62,.54);MDARK=vec3(.46,.40,.34);SAND=vec3(.64,.56,.47);NODC=vec3(.90,.88,.82);AGGC=vec3(.46,.40,.34);VOIDC=vec3(.24,.21,.18);DAMPC=vec3(.38,.33,.28);MOSSC=vec3(.25,.38,.13);LICHC=vec3(.70,.69,.60);STONE=vec3(.66,.58,.52);}
+  else if(uPreset==4){CH=.30;BL=.64;JW=.030;PROF=4.;REC=.0210;RW=0.;RR=0.;SP=.0024;SS=.95;NP=.015;NS=.45;NZ=.32;AP=.0080;AGS=.70;VP=.019;VS=1.;CRS=.70;POR=.88;WICKG=.66;RISE=.75;EROG=1.;MOSSG=.85;STAING=.30;ROUGH=.94;F0=.033;
+    MORT=vec3(.66,.61,.52);MDARK=vec3(.36,.32,.26);SAND=vec3(.62,.54,.40);NODC=vec3(.86,.83,.75);AGGC=vec3(.40,.35,.28);VOIDC=vec3(.14,.12,.10);DAMPC=vec3(.32,.28,.22);MOSSC=vec3(.24,.37,.12);LICHC=vec3(.68,.67,.57);STONE=vec3(.64,.61,.56);}
+  else {TILE=1.;MG=1.;CH=.20;BL=.20;JW=.009;PROF=5.;REC=.0016;RW=0.;RR=0.;SP=.0012;SS=.50;NP=.012;NS=0.;NZ=.25;AP=.004;AGS=.18;VP=.014;VS=.06;CRS=.06;POR=.35;WICKG=.30;RISE=.40;EROG=.25;MOSSG=.35;STAING=.60;ROUGH=.62;F0=.038;
+    MORT=vec3(.62,.61,.58);MDARK=vec3(.40,.39,.37);SAND=vec3(.56,.54,.50);NODC=vec3(.80,.79,.76);AGGC=vec3(.40,.39,.37);VOIDC=vec3(.20,.19,.18);DAMPC=vec3(.34,.33,.31);MOSSC=vec3(.26,.38,.15);LICHC=vec3(.66,.66,.62);STONE=vec3(.74,.70,.64);}
+  float gs=max(.25,uGrain);
+  SP/=gs;NP/=gs;AP/=gs;
+}
+
+float blockLen(float course,float idx){
+  if(TILE>.5)return BL;
+  float h=h21(vec2(course*1.37+.5,idx*2.11+.25),8.2);
+  float h2=h21(vec2(idx*.73+1.5,course*1.91+.75),3.3);
+  float skew=pow(.55*h+.45*h2,1.35);
+  return max(BL*.36,BL*(.50+1.3*skew*1.25));
+}
+void locate(vec2 uv,out float mortar,out float s,out float edgeDist,out float isBed,out float course,out float index,out float tone,out float along){
+  course=floor(uv.y/CH);
+  float vLocal=uv.y-course*CH;
+  float distBed=min(vLocal,CH-vLocal);
+  float distHead,headS;
+  if(TILE>.5){
+    float x=uv.x+8.;
+    index=floor(x/BL);
+    float lx=x-index*BL;
+    distHead=min(lx,BL-lx);
+    headS=lx<BL*.5?-lx:BL-lx;
+  }else{
+    float stag=h21(vec2(course*1.13+.3,4.7),5.9)*BL*1.9;
+    float x=uv.x+stag+8.;
+    float pos=0.,len=BL,start=0.;
+    index=0.;
+    for(int i=0;i<48;i++){
+      len=blockLen(course,float(i));
+      if(x<pos+len){index=float(i);start=pos;break;}
+      pos+=len;index=float(i);start=pos;
+    }
+    float lx=x-start;
+    distHead=min(lx,max(0.,len-lx));
+    headS=lx<len*.5?-lx:len-lx;
+  }
+  edgeDist=min(distBed,distHead);
+  isBed=distBed<=distHead?1.:0.;
+  float hw=JW*.5;
+  float signedD=isBed>.5?(vLocal<CH*.5?-distBed:distBed):headS;
+  s=clamp(signedD/hw,-1.5,1.5);
+  mortar=1.-smoothstep(hw*.80,hw*1.08,edgeDist);
+  tone=h21(vec2(course*2.3+.1,index*1.7+.4),2.4);
+  along=isBed>.5?uv.x:uv.y;
+}
+
+float profile(float t,float erosion,float along,float isBed){
+  float tt=clamp(t,-1.,1.),edge=abs(tt);
+  float recess=REC*(1.+.9*erosion*EROG);
+  float d=0.;
+  if(PROF<.5) d=-recess*(.72+.28*(1.-tt*tt));
+  else if(PROF<1.5){
+    float irr=(fbm(vec2(along/.05,tt*1.3),7.1)-.5)*.9+(fbm(vec2(along/.017,tt*2.),7.9)-.5)*.4;
+    d=-recess*(.55+.45*(1.-tt*tt))*(1.+.55*irr)-erosion*EROG*.002*(.5+.5*irr);
+  }else if(PROF<2.5){
+    float slope=isBed>.5?(.5-.5*tt):(.5+.5*tt*.35);
+    d=-recess*(.12+.88*slope);
+  }else if(PROF<3.5){
+    float rw=RW/JW;
+    float ribbon=1.-smoothstep(rw*.55,rw,edge);
+    d=-recess*(.85+.15*(1.-tt*tt))+(recess+RR)*ribbon*(1.-.6*erosion*EROG);
+  }else if(PROF<4.5){
+    float irr=(fbm(vec2(along/.04,tt),8.3)-.5)*.8;
+    float floorW=smoothstep(1.,.86,edge);
+    d=-recess*(.55+.45*floorW)*(1.+.22*irr)-erosion*EROG*.004*floorW;
+  }else d=-recess*(.35+.65*(1.-tt*tt));
+  return d;
+}
+
+vec2 jitter(vec2 uv,float pitch,float seed,float emptyBelow,float rMin,float rMax){
+  vec2 g=uv/pitch;vec2 cell=floor(g);float best=0.,id=0.;
+  for(int oy=-1;oy<=1;oy++)for(int ox=-1;ox<=1;ox++){
+    vec2 c=cell+vec2(float(ox),float(oy));
+    if(h21(c,seed)<emptyBelow)continue;
+    vec2 j=vec2(.10+.80*h21(c,seed+1.3),.10+.80*h21(c,seed+2.7));
+    float rr=rMin+(rMax-rMin)*h21(c,seed+4.1);
+    float d=length(g-(c+j))/max(1e-4,rr);
+    if(d<1.){float bowl=1.-d*d;float soft=bowl*bowl;if(soft>best){best=soft;id=h21(c,seed+5.9);}}
+  }
+  return vec2(best,id);
+}
+
+float groutModes(vec2 uv,float fp){
+  vec4 m[5]=vec4[5](vec4(0.,88.,.34,0.),vec4(112.,0.,.28,1.57),vec4(148.,92.,.16,.71),vec4(-186.,134.,.11,2.13),vec4(268.,172.,.08,1.05));
+  float d=0.;
+  for(int i=0;i<5;i++){
+    float g=nyq(fp,length(m[i].xy));
+    if(g<=0.)continue;
+    d+=m[i].z*g*(.5+.5*cos(dot(m[i].xy,uv)+m[i].w));
+  }
+  return d;
+}
+
+float capillary(float v,float w){
+  if(w<=0.)return 0.;
+  float hM=max(0.,v-BASE);
+  float rise=RISE*(.35+.65*w);
+  return clamp(w*(.92*exp(-pow(hM/rise,1.6))+.10*w*exp(-hM/(rise*2.4))),0.,1.);
+}
+
+struct JF{float mortar;float s;float edgeDist;float isBed;float course;float index;float tone;float along;};
+JF getJ(vec2 uv){JF j;locate(uv,j.mortar,j.s,j.edgeDist,j.isBed,j.course,j.index,j.tone,j.along);return j;}
+
+float heightAt(vec2 uv,float erosion,float fp){
+  JF j=getJ(uv);
+  if(j.mortar<.01)return 0.;
+  float d=profile(j.s,erosion,j.along,j.isBed);
+  float dens=fbm(uv/.12,21.3);
+  float nod=0.;
+  if(NS>.02){vec2 n=jitter(uv,NP,22.7+CODE,.30+.35*(1.-dens),NZ*.6,NZ*1.25);nod=n.x*NS*nyq(fp,6.2831853/(NP*NZ*2.2));}
+  vec2 vd=jitter(uv,VP,43.1+CODE,.45,.18,.40);
+  return j.mortar*(d+nod*.0009-vd.x*VS*.003);
+}
+
+vec3 shadeMortar(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float wick,float erosion,float moss,float shade,float sideFace){
+  JF j=getJ(uv);
+  float mortar=j.mortar;
+  float dens=fbm(uv/.12,21.3);
+  vec2 ga=jitter(uv,SP,12.5+CODE,.25,.22,.46);
+  vec2 gb=jitter(uv+vec2(.37*SP,-.21*SP),SP*.62,15.1+CODE,.35,.22,.45);
+  float sg=nyq(fp,6.2831853/SP);
+  float grain=max(ga.x,gb.x*.8)*SS*sg;
+  float gd=ga.y<.45?ga.x*sg:0., glt=ga.y>=.45?ga.x*sg:0.;
+  vec2 nd=jitter(uv,NP,22.7+CODE,.30+.35*(1.-dens),NZ*.6,NZ*1.25);
+  float nod=NS>.02?nd.x*NS*nyq(fp,6.2831853/(NP*NZ*2.2)):0.;
+  vec2 ag=jitter(uv,AP,31.9+CODE,.40,.20,.42);
+  float agg=ag.x*AGS*nyq(fp,6.2831853/AP);
+  float cluster=fbm(uv/vec2(.15,.11),41.7);
+  vec2 vd=jitter(uv,VP,43.1+CODE,.42+.30*(1.-cluster),.18,.40);
+  float voids=vd.x*VS*(.55+.45*erosion)*nyq(fp,6.2831853/(VP*.6))*smoothstep(.30,.62,cluster+.1);
+  float crack=0.;
+  if(CRS>.01){
+    float warp=(fbm(vec2(j.along/.06,j.course*.7+3.),51.3+CODE)-.5)*.9;
+    float line=abs(j.s-warp*.6);
+    float segLen=.035+.06*h21(vec2(floor(j.along/.08),j.course),53.9);
+    float seg=j.along/segLen+h21(vec2(j.course,j.index),55.1)*3.;
+    float si=floor(seg),sf=seg-si;
+    float on=h21(vec2(si,j.course*3.1+(j.isBed>.5?0.:7.)),57.7+CODE)>.45?1.:0.;
+    float run=smoothstep(0.,.12,sf)*(1.-smoothstep(.86,1.,sf));
+    float w=.10+.08*h21(vec2(si,1.7),59.3);
+    crack=(1.-smoothstep(w*.4,w,line))*on*run*CRS*nyq(fp,6.2831853/.0035);
+  }
+  float modes=groutModes(uv,fp);
+  float prof=profile(j.s,erosion,j.along,j.isBed);
+  float eroAmt=clamp(erosion*EROG,0.,1.);
+  float sandLoss=eroAmt*(.4+.6*fbm(uv/.05,71.9));
+
+  vec3 alb;
+  float ribbon=0.;
+  if(mortar>.02){
+    float tone=(fbm(vec2(j.along/.09,j.course*1.7),73.1+CODE)-.5)*.16;
+    alb=mix(MDARK,MORT,clamp(.70+tone+.25*glt*SS-.25*gd*SS,0.,1.));
+    alb=mix(alb,SAND,clamp(grain*.55+sandLoss*.35*mortar,0.,1.));
+    float nodRim=NS>.02?smoothstep(.02,.22,nod)*(1.-smoothstep(.22,.65,nod)):0.;
+    alb=mix(alb,NODC,clamp(nod*1.0,0.,1.));
+    alb*=1.-.14*nodRim;
+    alb=mix(alb,AGGC,clamp(agg*.8,0.,1.));
+    alb=mix(alb,VOIDC,clamp(voids*.9,0.,1.));
+    alb=mix(alb,VOIDC,clamp(crack*.8,0.,1.));
+    if(PROF>2.5&&PROF<3.5){
+      float rw=RW/JW;
+      ribbon=(1.-smoothstep(rw*.55,rw,abs(j.s)))*mortar;
+      alb=mix(alb,RIBC,ribbon*.92);
+    }
+    alb*=1.+.10*MG*mortar*(modes-.45);
+    float depthN=clamp(-prof/.018,0.,1.);
+    alb*=1.-.30*depthN*mortar;
+    alb=mix(alb,STONE,1.-mortar);
+  }else{
+    float g=(fbm(uv/.03,75.7)-.5)*.06;
+    alb=STONE*(1.+g)*(.97+.06*j.tone);
+  }
+  float rise=capillary(uv.y,wick);
+  float damp=clamp(rise*(.22+.78*mortar)*(.55+.45*POR)*1.25,0.,1.);
+  alb=mix(alb,DAMPC,damp*.78);
+  alb*=1.-.46*damp;
+  if(STAING>0.){
+    float stN=smoothstep(.52,.78,fbm(uv/.06,77.3));
+    alb*=1.-STAING*.35*stN*mortar;
+  }
+  float mossAmt=0.,lich=0.;
+  if(moss>0.){
+    float patchN=fbm(uv/vec2(.07,.05),63.7+CODE)*.7+fbm(uv/vec2(.023,.02),65.9)*.3;
+    float ptch=smoothstep(.46,.66,patchN);
+    float shadeGate=smoothstep(.42,.62,shade);
+    float dampGate=smoothstep(.06,.30,capillary(uv.y,wick));
+    float jointOnly=smoothstep(.08,.45,mortar);
+    mossAmt=clamp(moss*MOSSG*(.35*smoothstep(.40,.62,patchN)+ptch)*shadeGate*dampGate*jointOnly*2.1,0.,1.);
+    float lichN=fbm(uv/vec2(.05,.05)+4.,67.3);
+    lich=clamp(moss*.5*smoothstep(.55,.75,lichN)*shadeGate*jointOnly,0.,1.);
+  }
+  alb=mix(alb,MOSSC,mossAmt*.95);
+  alb=mix(alb,LICHC,lich*.6);
+
+  float e=max(fp*1.1,.00025);
+  float h=heightAt(uv,erosion,fp)+mossAmt*.0015-voids*.003*mortar;
+  float hx=heightAt(uv+vec2(e,0.),erosion,fp)-h;
+  float hy=heightAt(uv+vec2(0.,e),erosion,fp)-h;
+  vec2 grad=clamp(vec2(hx,hy)/e,vec2(-2.2),vec2(2.2));
+  vec3 T,B;
+  if(sideFace>.5){T=vec3(0,0,-1);B=vec3(0,1,0);}else{T=vec3(1,0,0);B=vec3(0,1,0);}
+  vec3 Np=normalize(N-T*grad.x-B*grad.y);
+
+  float ndl=max(dot(Np,L),0.);
+  float ndv=max(dot(Np,V),0.);
+  vec3 H=normalize(L+V);
+  float ndh=max(dot(Np,H),0.);
+  float rough=mortar>.5?ROUGH:.72;
+  rough+=.05*grain+.06*eroAmt*mortar-.22*damp+.05*mossAmt;
+  rough=clamp(rough,.04,1.);
+  float fres=F0+(1.-F0)*pow(1.-ndv,5.);
+  float spec=pow(ndh,mix(48.,8.,rough))*(1.-rough*.55);
+  float depthN=clamp(-prof/.018,0.,1.);
+  float ao=1.-mortar*(.22*depthN+.25*voids+.12*crack);
+  vec3 col=alb*(.20+.74*ndl+.08*max(Np.y,0.))*ao;
+  col+=vec3(spec)*mix(.3,1.,fres*8.)*ao;
+  float lip=(1.-smoothstep(JW*.5,JW*.5+.004,j.edgeDist))*(1.-mortar);
+  col*=1.-lip*.10*depthN;
+
+  if(uStyle==1){
+    float bs=.05;
+    float wob=(fbm(uv/(bs*2.2),97.)-.5)*1.4;
+    float bq=(uv.x*.55+uv.y*.83)/bs+wob;
+    float stroke=sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1+wob));
+    float gB=nyq(fp,25.1327/bs);
+    float bristle=sin(bq*25.1327+uv.x/bs*.7);
+    col*=1.+.85*(.11*stroke+.04*bristle*gB);
+    float l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*.80;
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.10;
+  } else if(uStyle==2){
+    col=max(col,vec3(0.));
+    float lq=dot(col,vec3(.2126,.7152,.0722));
+    float lqs=clamp(lq,0.,1.);
+    float qb=lqs*4.;float qi=floor(qb);float qf=qb-qi;
+    float q=(qi+smoothstep(.35,.65,qf))/4.;
+    q=max(q,lqs*.55);
+    col*=mix(lqs,q,.85)/max(lqs,1e-4);
+    float l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.16;
+    float ink=.45*pow(1.-ndv,3.);
+    col*=1.-.42*ink;
+  }
+  return max(col,vec3(0.));
+}
+
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+float mapWall(vec3 p){
+  float front=sdBox(p-vec3(-.22,0.,0.),vec3(1.08,.94,.085));
+  float side=sdBox(p-vec3(.84,0.,-.46),vec3(.085,.94,.50));
+  float d=min(front,side);
+  float plinth=sdBox(p-vec3(-.05,-1.00,-.16),vec3(1.32,.07,.70));
+  return min(d,plinth);
+}
+vec3 calcN(vec3 p){
+  vec2 e=vec2(.0012,0.);
+  return normalize(vec3(
+    mapWall(p+e.xyy)-mapWall(p-e.xyy),
+    mapWall(p+e.yxy)-mapWall(p-e.yxy),
+    mapWall(p+e.yyx)-mapWall(p-e.yyx)));
+}
+vec3 background(vec2 q){
+  float r=length(q*vec2(.85,1.));
+  return mix(vec3(.20,.19,.17),vec3(.045,.042,.040),smoothstep(0.,1.2,r));
+}
+
+vec3 microscope(vec2 q,float wick,float erosion,float moss){
+  float span=.075;
+  float depth=q.x*span+.020;
+  float y=q.y*span;
+  float fp=span/uRes.y;
+  float hw=JW*.5;
+  float arrisR=min(JW*.18,.0022);
+  vec3 bg=mix(vec3(.16,.155,.15),vec3(.07,.068,.066),smoothstep(-.5,.6,q.x));
+  float t=clamp(y/hw,-1.5,1.5);
+  float pd=profile(t,erosion,.37,1.);
+  float mortarFront=-pd;
+  bool inJoint=abs(y)<hw;
+  float ay=abs(y)-hw;
+  float faceX=0.;
+  if(!inJoint && ay<arrisR){faceX=arrisR-sqrt(max(0.,arrisR*arrisR-(arrisR-ay)*(arrisR-ay)));}
+  vec3 col;
+  if(depth<(inJoint?mortarFront:faceX)) return bg;
+  if(!inJoint){
+    vec2 su=vec2(depth,y);
+    float g=(fbm(su/.006,75.7)-.5)*.10+(fbm(su/.02,12.)-.5)*.08;
+    col=STONE*(1.+g);
+    float edge=smoothstep(.0,.004,ay);
+    col*=.86+.14*edge;
+    col*=.78+.22*smoothstep(.012,-.002,depth);
+    return col;
+  }
+  vec2 mu=vec2(depth,y)+vec2(.3,.11);
+  float dens=fbm(mu/.12,21.3);
+  vec2 ga=jitter(mu,SP,12.5+CODE,.25,.22,.46);
+  vec2 gb=jitter(mu+vec2(.37*SP,-.21*SP),SP*.62,15.1+CODE,.35,.22,.45);
+  float grain=max(ga.x,gb.x*.8)*SS;
+  vec2 gc=jitter(mu*1.0+vec2(.11,.29),SP*.55,17.3+CODE,.2,.2,.45);
+  grain=max(grain,gc.x*SS*.7);
+  vec2 nd=jitter(mu,NP*.8,22.7+CODE,.22+.30*(1.-dens),NZ*.8,NZ*1.6);
+  float nod=nd.x*NS;
+  vec2 ag=jitter(mu,AP,31.9+CODE,.40,.20,.42);
+  float agg=ag.x*AGS;
+  float cluster=fbm(mu/vec2(.15,.11),41.7);
+  vec2 vd=jitter(mu,VP,43.1+CODE,.42+.30*(1.-cluster),.18,.40);
+  float voids=vd.x*VS*(.55+.45*erosion)*smoothstep(.30,.62,cluster+.1);
+  float tone=(fbm(mu/.03,73.1+CODE)-.5)*.18;
+  col=mix(MDARK,MORT,clamp(.72+tone,0.,1.));
+  col=mix(col,SAND,clamp(grain*.75,0.,1.));
+  col*=1.-.10*gc.x*SS;
+  float nodRim=NS>.02?smoothstep(.02,.25,nod)*(1.-smoothstep(.25,.7,nod)):0.;
+  col=mix(col,NODC,clamp(nod*1.0,0.,1.));
+  col*=1.-.16*nodRim;
+  col=mix(col,AGGC,clamp(agg*1.0,0.,1.));
+  col=mix(col,VOIDC,clamp(voids*.92,0.,1.));
+  if(PROF>2.5&&PROF<3.5){
+    float rw=RW/JW;
+    float inRib=(1.-smoothstep(rw*.55,rw,abs(t)))*(1.-smoothstep(mortarFront+.0025,mortarFront+.0045,depth));
+    col=mix(col,RIBC,inRib*.9);
+  }
+  float side=smoothstep(hw*.55,hw*1.0,abs(y));
+  col*=1.-.22*side*smoothstep(mortarFront+.010,mortarFront,depth)*clamp(-pd/.012,0.,1.);
+  col*=.80+.20*smoothstep(mortarFront+.012,mortarFront,depth);
+  float damp=clamp(wick*.6*POR,0.,1.);
+  col=mix(col,DAMPC,damp*.5);col*=1.-.25*damp;
+  if(moss>0.&&wick>0.){
+    float ptch=smoothstep(.46,.66,fbm(vec2(y/.01,depth/.02),63.7+CODE));
+    col=mix(col,MOSSC,moss*MOSSG*ptch*.7*smoothstep(mortarFront+.003,mortarFront,depth));
+  }
+  float surf=1.-smoothstep(0.,fp*2.2,depth-mortarFront);
+  col*=1.-.25*surf;
+  return col;
+}
+
+void main(){
+  loadPreset();
+  vec2 fc=gl_FragCoord.xy;
+  vec2 q=(fc-.5*uRes)/uRes.y;
+  float wick=uStress.x, erosion=uStress.y, moss=uStress.z;
+
+  if(uView==1){
+    vec3 col=microscope(q,wick,erosion,moss);
+    if(uStyle==1){float l=dot(col,vec3(.2126,.7152,.0722));col=vec3(l)+(col-vec3(l))*.9;}
+    oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+    return;
+  }
+
+  vec2 uv=(fc-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uFwd*uFocal+uRight*uv.x+uUp*uv.y);
+  vec3 ro=uRo;
+  vec3 col=background(q);
+  float t=0.;
+  float hit=-1.;
+  for(int i=0;i<96;i++){
+    vec3 p=ro+rd*t;
+    float d=mapWall(p);
+    if(d<.0006){hit=t;break;}
+    t+=d*.78;
+    if(t>8.) break;
+  }
+  if(hit>0.){
+    vec3 p=ro+rd*hit;
+    vec3 N=calcN(p);
+    vec3 V=-rd;
+    vec3 L=normalize(vec3(-.42,.62,.66));
+    vec2 luv;
+    float sideFace=0.;
+    if(abs(N.z)>=abs(N.x) && abs(N.z)>=abs(N.y)){
+      luv=vec2(p.x,p.y);
+    } else if(abs(N.x)>abs(N.y)){
+      luv=vec2(.86+(.085-p.z),p.y);
+      sideFace=1.;
+    } else {
+      luv=vec2(p.x,p.z);
+    }
+    float fp=length(fwidth(p));
+    if(uView==2){
+      if(fc.x>uRes.x*.5){wick=max(wick,.95);moss=max(moss,.90);erosion=max(erosion,.20);}
+      else {wick=0.;moss=0.;}
+    }
+    float shade=sideFace>.5?.85:.30;
+    shade+=.30*(1.-smoothstep(0.,1.3,p.y-BASE));
+    shade+=(fbm(luv/vec2(.35,.35),61.1)-.5)*.25;
+    if(uView==2 && fc.x>uRes.x*.5) shade=max(shade,.66);
+    shade=clamp(shade,0.,1.);
+    if(p.y<-.905) col=mix(vec3(.34,.32,.28),vec3(.50,.47,.41),.35+.45*max(dot(N,L),0.));
+    else col=shadeMortar(luv,N,V,L,fp,wick,erosion,moss,shade,sideFace);
+    if(sideFace>.5) col*=.80;
+  }
+  if(uView==2 && abs(fc.x-uRes.x*.5)<1.2) col=vec3(.86,.82,.74);
+  oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uPreset","uView","uStyle","uStress","uGrain"])U[n]=gl.getUniformLocation(prog,n);
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+addEventListener("resize",resize);resize();
+
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function activeBands(){
+  let fp=S.view===1?.075/canvas.height:(2*S.dist/1.85)/canvas.height;
+  const ks=[2*Math.PI/.30,2*Math.PI/.024,2*Math.PI/.07,2*Math.PI/.012,2*Math.PI/.013,2*Math.PI/.0018,88];
+  const active=ks.filter(k=>nyq(fp,k/S.grain)>0).length;
+  return {active,total:ks.length,fp};
+}
+let frames=0,acc=0,last=performance.now();
+function draw(){
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const ro=[S.dist*cp*sy+.15,S.dist*sp,S.dist*cp*cy];
+  const ta=[.05,-.02,-.05];
+  let f=[ta[0]-ro[0],ta[1]-ro[1],ta[2]-ro[2]];const fl=Math.hypot(...f);f=f.map(x=>x/fl);
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+  gl.uniform1f(U.uFocal,1.85);
+  gl.uniform1i(U.uPreset,S.preset);gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+  gl.uniform3f(U.uStress,S.wick,S.ero,S.moss);
+  gl.uniform1f(U.uGrain,S.grain);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ab=activeBands();
+  document.getElementById("hudBands").textContent=ab.active+"/"+ab.total;
+}
+function loop(now){
+  const dt=now-last;last=now;acc+=dt;frames++;
+  if(acc>400){document.getElementById("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+  resize();draw();
+  requestAnimationFrame(loop);
+}
+const $=id=>document.getElementById(id);
+function sync(){
+  $("hudTitle").textContent=P[S.preset].name;
+  $("hudSub").textContent=P[S.preset].craft;
+  $("hudView").textContent=VIEWS[S.view];
+  $("hudStyle").textContent=STYLES[S.style];
+  $("vWick").textContent=Math.round(S.wick*100)+"%";
+  $("vEro").textContent=Math.round(S.ero*100)+"%";
+  $("vMoss").textContent=Math.round(S.moss*100)+"%";
+  $("vGrain").textContent=S.grain.toFixed(2)+"×";
+  $("preset").value=String(S.preset);
+  document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+  document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+}
+$("preset").onchange=e=>{S.preset=+e.target.value;sync();};
+$("wick").oninput=e=>{S.wick=e.target.value/100;sync();};
+$("ero").oninput=e=>{S.ero=e.target.value/100;sync();};
+$("moss").oninput=e=>{S.moss=e.target.value/100;sync();};
+$("grain").oninput=e=>{S.grain=e.target.value/100;sync();};
+document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.5,S.dist*.8);};
+$("zout").onclick=()=>{S.dist=Math.min(7,S.dist*1.25);};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const [px,py]=ptrs.get(e.pointerId);
+  const dx=e.clientX-px,dy=e.clientY-py;
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.5,Math.min(7,S.dist*pinch/d));pinch=d;moved=true;return;}
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(S.view!==1){S.yaw-=dx*.006;S.pitch=Math.max(-.4,Math.min(1.05,S.pitch+dy*.006));}
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.5,Math.min(7,S.dist*(1+e.deltaY*.0012)));},{passive:false});
+window.__limeLab={
+  state:S,
+  set(o){Object.assign(S,o);$("wick").value=String(Math.round(S.wick*100));$("ero").value=String(Math.round(S.ero*100));$("moss").value=String(Math.round(S.moss*100));$("grain").value=String(Math.round(S.grain*100));sync();},
+  panelCollapsed(){return panel.classList.contains("collapsed");},
+  metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+sync();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
