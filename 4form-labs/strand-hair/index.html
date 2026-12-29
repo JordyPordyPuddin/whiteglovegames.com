@@ -97,7 +97,7 @@ return o;
 float shKK(vec3 T,vec3 H,float e){float d=dot(T,H);return pow(sqrt(max(0.,1.-d*d)),e);}
 vec3 shShift(vec3 T,vec3 N,float a){return normalize(T+N*a);}
 float shLong(float x,float w){return exp(-.5*x*x/(w*w))/w;}
-vec4 shStrands(vec3 p,vec3 n,vec4 s,float fp,float curl,float freq,float clump,float dens,float braid,float frizz,out vec3 T,out float clumpShade,out float braidShade,out float tip,out float tuck){
+vec4 shStrands(vec3 p,vec3 n,vec4 s,float fp,float curl,float freq,float clump,float dens,float braid,float frizz,out vec3 T,out float clumpShade,out float braidShade,out float tip){
 vec3 K=normalize(vec3((s.w-.5)*.5,1.,-.28));
 float mu=clamp(dot(n,K),-1.,1.);
 float theta=acos(mu);
@@ -110,7 +110,6 @@ float v=theta;
 vec2 fl=shFlow(phi,v,s,fp);
 float u=phi+fl.x*.9;
 float ph=(shNoise(u*2.6+s.x*3.,s,8.)*1.4+shNoise(u*5.3+s.y*3.,s,9.)*.6)*SH_TAU;
-float uLock=u;
 float gK=shNyq(fp,freq*2.07);
 float swing=curl*gK*(sin(v*freq+ph+fl.y*3.)+.35*sin(v*freq*2.07+ph*1.7));
 float dSwing=curl*gK*freq*cos(v*freq+ph+fl.y*3.);
@@ -147,29 +146,6 @@ T=normalize(mix(T,T+side*dir*.35*shNyq(fp,40.),back));
 clumpShade=mix(clumpShade,mix(.42,1.12,edge)*(.85+.15*prof),back);
 }
 tip=smoothstep(.6,2.4,v);
-tuck=0.;
-float amt=smoothstep(.62,.78,curl);
-amt*=(1.-step(.5,braid))*(1.-step(.5,uC.y));
-if(amt>.001&&curl*freq>.01){
-float seg=v*freq/3.14159*.5+(shNoise(uLock*1.9+s.z*4.,s,10.)-.5)*1.3;
-float lid=floor(uLock*NC/SH_TAU*.8+(shNoise(uLock*1.3,s,11.)-.5)*.6)+floor(seg)*.37;
-vec3 L=shRand(vec3(lid*1.713+s.x*5.3,floor(seg)*.911+s.y*3.1,lid*.377+s.z*7.9));
-vec3 L2=shRand(vec3(lid*.613+s.z*2.3,floor(seg)*1.317+s.x*8.1,lid*2.11+s.y*1.7));
-float hc=(v*freq+ph+fl.y*3.)/3.14159;
-float hi=floor(hc),hf=fract(hc);
-vec3 A=shRand(vec3(lid*.419+hi*1.37+s.y*2.9,hi*.733+s.x*6.1,lid*1.91+hi*.293+s.z*4.3));
-float exit=.5+.13+(L.x-.5)*.22+(A.x-.5)*.12;
-float len=mix(.045,.085,L.y)*(.85+.3*A.y);
-float dl=(hf-exit)/len;
-float line=1.-smoothstep(.45,1.,abs(dl));
-float lw=u*NC/SH_TAU*.8;
-float lf=fract(lw+(L.z-.5)*.7+(A.z-.5)*.3)-.5;
-float wid=mix(.38,.52,L2.x);
-line*=1.-smoothstep(wid*.45,wid,abs(lf));
-float dk=mix(.65,1.,L2.y)*step(.04,A.z);
-float gT=shNyq(fp,freq/3.14159*2.2)*shNyq(fp,NC*.5*1.3);
-tuck=min(1.,line*dk*amt*gT*mix(1.,1.35,smoothstep(.8,.95,curl)));
-}
 return vec4(strand,v,sid,sf);
 }
 vec3 shHair(SHHit hit,vec3 V,vec2 screen,vec4 stress){
@@ -178,8 +154,8 @@ float wet=stress.x,oil=stress.y,sun=stress.z,frizz=stress.w;
 float curl=uA.x,freq=uA.y,clump=uA.z,dens=uA.w;
 float mel=uB.x,shift=uB.y,shine=uB.z;
 float braid=uC.x,paint=uC.y;
-vec3 T;float clumpShade,braidShade,tip,tuck;
-vec4 sd=shStrands(p,N,s,fp,curl,freq,clump,dens,braid,frizz,T,clumpShade,braidShade,tip,tuck);
+vec3 T;float clumpShade,braidShade,tip;
+vec4 sd=shStrands(p,N,s,fp,curl,freq,clump,dens,braid,frizz,T,clumpShade,braidShade,tip);
 float sid=sd.z,sf=sd.w;
 float strandK=SH_TAU*mix(16.,24.,s.x)*mix(6.,9.,s.z)*dens*uGrain/max(sin(acos(clamp(dot(N,normalize(vec3((s.w-.5)*.5,1.,-.28))),-1.,1.))),.25);
 float gS=shNyq(fp,strandK),gC=shNyq(fp,strandK/8.);
@@ -197,7 +173,6 @@ alb=mix(alb,alb*vec3(1.12,1.02,.9)+.015,step(.86,r.z)*.7*gS);
 alb*=mix(1.,.55+.45*body,gS);
 alb*=mix(1.,clumpShade,gC);
 alb*=1.-.35*gap*gS;
-alb*=1.-.85*tuck;
 float v=sd.y;
 alb*=mix(.72,1.,smoothstep(0.,.5,v));
 float fade=sun*(.35+.65*tip);
@@ -221,14 +196,12 @@ specCol+=trt*P2*.9*shine*glint*(1.-.45*curl);
 specCol+=vec3(shKK(shShift(T,Ns,sh1),H2,e1))*.2*shine+trt*shKK(shShift(T,Ns,sh2),H2,e2)*.2;
 specCol*=1.+wet*1.1+oil*.9;
 specCol*=mix(.35,1.,gC);
-specCol*=1.-tuck;
 float kd=sqrt(max(0.,1.-pow(dot(T,L1),2.)))*.75+sqrt(max(0.,1.-pow(dot(T,L2),2.)))*.2;
 kd*=mix(.6,1.,mix(1.,clumpShade,gC));
 float trans=pow(max(0.,dot(-L1,V)),2.)*(1.-mel)*.6;
 vec3 col=alb*(.18+kd*.8)+alb*trans*vec3(1.,.85,.6);
 col+=specCol*.42*(.3+.7*max(dot(Ns,H1),0.));
 col*=mix(.8,1.,mix(1.,clumpShade,gC));
-col*=1.-.75*tuck;
 if(paint>.5){
 float l=dot(col,vec3(.3,.55,.15));
 float band=floor(l*5.+.5)/5.;
