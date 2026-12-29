@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Beer Bottle Glass — White Glove Game Studio</title>
+<style>
+:root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#e5bb7d;--chip:rgba(255,255,255,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+#hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+#hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+#hud .m b{color:#d5deea;font-weight:600}
+#toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+#panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+#panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+.sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+.lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+button.b.on,button.b:hover{border-color:var(--accent);background:rgba(216,207,180,.16);color:#f2f6fb}
+.sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+.sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+.sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+.note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+#seed{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font:inherit}
+#panel.collapsed{visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+<div class="t" id="hudTitle">Classic Amber Brown</div>
+<div class="sub" id="hudSub">Molded bottle glass</div>
+<div class="m"><span>View <b id="hudView"></b></span><span>Bands <b id="hudBands">–</b></span><span>Style <b id="hudStyle"></b></span><span>Seed <b id="hudSeed">67</b></span></div>
+</div>
+<button id="toggleBtn" aria-expanded="true" aria-controls="panel">⚙ Controls</button>
+<div id="panel">
+<div class="sec"><div class="lbl">Beer Bottle Preset</div><select id="preset" aria-label="Beer Bottle Preset"></select></div>
+<div class="sec"><div class="lbl">View Mode</div><div class="grid" id="views"></div></div>
+<div class="sec"><div class="lbl">Bottle Seed</div><div class="grid"><input id="seed" type="number" min="0" max="99999" step="1" aria-label="Bottle seed" value="67"><button class="b" id="nextSeed">Next bottle</button></div></div>
+<div class="sec"><div class="lbl">DEC-203 Environmental Stress</div><div id="stressControls"></div></div>
+<div class="sec"><div class="lbl">Bottle Glass</div><div id="glassControls"></div></div>
+<div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+<div class="grid three" id="styles"><button class="b on" data-s="0">Photoreal Base</button><button class="b" data-s="1">Painterly Oil</button><button class="b" data-s="2">Storybook Crisp</button></div></div>
+<div class="sec"><div class="lbl">Camera</div>
+<div class="grid three"><button class="b" id="zin">Zoom +</button><button class="b" id="zout">Zoom −</button><button class="b" id="reset">Reset</button></div>
+<div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset.</div>
+<div class="note"><a href="../" style="color:var(--accent)">← All 4Form labs</a></div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+const FS=`#version 300 es
+precision highp float;
+// ---- DEC-193 Pass-2 Beer Bottle Glass (standalone; consumes Pass-1 hit payload) ----
+uniform vec3 uTint;
+uniform vec4 uA,uB,uShape;
+uniform vec3 uStress;
+uniform vec2 uOpt;
+uniform float uGrain;
+uniform int uKnurl;
+const float BB_TAU=6.2831853;
+struct BBHit{vec3 p,n;vec4 seed;float fp;int part;};
+vec3 bbMask=vec3(0.);
+float bbNyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<1./255.?0.:g;}
+vec3 bbRand(vec3 p){p=fract(p*.1031+vec3(.11,.37,.73));p+=dot(p,p.zyx+31.32);return fract((p.xxy+p.yzz)*p.zyx);}
+float bbFresnel(float c){return .04+.96*pow(1.-clamp(c,0.,1.),5.);}
+float bbAngle(vec2 p){return atan(p.y,abs(p.x)+abs(p.y)<1e-7?1.:p.x);}
+float bbLine(float d,float w,float fp){float a=max(w,fp*.75);return (1.-smoothstep(max(0.,w-fp*.65),a+fp*.65,abs(d)))*min(1.,(w+.0008)/a);}
+float bbCut(float x){float t=clamp(x-2.,0.,1.);return 1.-t*t*t*(10.+t*(-15.+6.*t));}
+vec4 bbRelief(vec3 p,vec4 s,float fp){
+const float ks[6]=float[6](13.7,19.3,27.9,36.1,48.7,69.9);
+const float am[6]=float[6](.0036,.0030,.0026,.0021,.0015,.0009);
+vec4 h=vec4(0.);
+for(int i=0;i<6;i++){
+float fi=float(i);
+vec3 a=bbRand(s.xyz+vec3(fi*3.17+1.3,fi*.73+4.1,fi*1.91+8.7));
+vec3 b=bbRand(s.zxy+vec3(fi*1.37+12.9,fi*2.71+2.3,fi*.47+19.4));
+float k=ks[i]*(.72+.56*a.x)*uGrain;
+float g=bbNyq(fp,k);
+if(g<=0.)continue;
+float az=a.y*BB_TAU;
+vec3 dir=normalize(vec3(cos(az),(b.x-.5)*(2.4+.8*uB.w),sin(az)));
+vec3 c=vec3((b.y-.5)*1.05,mix(-1.35,1.15,b.z),(a.z-.5)*1.05);
+if(i==0)c=vec3(s.w*.28-.14,-1.25,.10*(a.x-.5));
+vec3 d=p-c;
+float sigma=.38+.48*b.y;
+float q=dot(d,d)/(2.*sigma*sigma);
+float e=.18+.82*exp(-q);
+vec3 ge=-.82*exp(-q)*d/(sigma*sigma);
+float ph,rad=length(d.xz)+.0001;
+vec3 gp;
+if(i==0){ph=k*rad+a.z*BB_TAU;gp=k*vec3(d.x,0.,d.z)/rad;}
+else{vec3 wv=vec3(dir.z,1.3,-dir.x)*(2.1+3.*b.x);
+float w=dot(p,wv)+b.y*BB_TAU;
+ph=k*dot(dir,p)+a.z*BB_TAU+1.4*cos(w);
+gp=k*dir-1.4*sin(w)*wv;}
+float A=am[i]*(.45+1.1*fract(a.x*7.31+b.z*3.17))*g*uA.y;
+float cph=cos(ph);
+h+=A*vec4(e*cph,ge*cph-e*sin(ph)*gp);
+}
+return h;
+}
+float bbPatch(vec3 p,vec4 s,float fp){
+vec3 a=bbRand(s.yzx+3.3),b=bbRand(s.xzy+9.1);
+float v=.5+.24*cos(dot(p,vec3(5.1,3.7,6.3)+a*2.)+a.x*BB_TAU)*bbNyq(fp,10.)
++.16*cos(dot(p,vec3(-9.7,7.9,4.3)+b*3.)+b.y*BB_TAU)*bbNyq(fp,16.)
++.10*cos(dot(p,vec3(17.3,-13.1,15.7))+a.z*BB_TAU)*bbNyq(fp,29.);
+return v;
+}
+vec4 bbDots(vec3 pos,vec2 uv,vec2 scale,vec4 s,float salt,float density,float fp,float size,float stretch,float wrap){
+float pitch=1./max(scale.y,.001);
+float g=bbNyq(fp,BB_TAU/(pitch*.55));
+if(g<=0.||density<=0.)return vec4(0.);
+vec3 a=bbRand(s.xyz+vec3(salt,salt*.37+1.7,salt*1.3+3.1));
+vec2 z=uv*scale;
+if(wrap<=0.)z+=a.xy*37.;
+float cluster=bbPatch(pos*1.7+vec3(a.x,a.z,a.y)*2.,s.wxyz,fp);
+if(wrap>0.)z+=vec2(.55*sin(z.y*.43+a.x*BB_TAU+cos(uv.x*3.+a.y*6.)),.55*cos(sin(uv.x*2.+a.z*6.)*1.5+z.y*.37+a.y*BB_TAU));
+else z+=vec2(.58*sin(z.y*.41+a.y*BB_TAU),.58*cos(z.x*.47+a.z*BB_TAU));
+if(wrap>0.)z+=vec2(.30*cos(z.y*.71+a.z*BB_TAU+cos(uv.x*2.+a.y*6.)),
+.30*cos(cos(uv.x*3.+a.x*6.)*1.7+sin(uv.x*2.-a.z*6.)+z.y*.29));
+else z+=.30*cos(z.yx*.71+a.zx*BB_TAU+.8*cos(z*.23+a.xy*6.));
+vec2 id=floor(z),f=fract(z);
+if(wrap>0.)id.x=mod(id.x,wrap);
+vec3 b=bbRand(vec3(id,salt)+s.xyz*17.13);
+vec3 c=bbRand(vec3(id+vec2(7.3,2.9),salt+5.7)+s.zxy*11.7);
+float cl=smoothstep(.25,.78,cluster);
+if(c.x>clamp(density*(.035+1.85*cl*cl*cl+ .25*cl),0.,.94))return vec4(0.);
+float rad=size*(.50+.65*c.y+.75*c.y*c.y*c.y);
+vec2 ax=min(vec2(rad*(.85+.3*c.z),rad*stretch),vec2(.32));
+vec2 margin=ax+vec2(.02);
+vec2 e=(f-mix(margin,1.-margin,b.xy))/ax;
+float d=length(e);
+if(d>=1.)return vec4(0.);
+return vec4(1.-d*d,d,e)*g;
+}
+float bbSeg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}
+float bbCode(vec2 q,vec4 s,float fp){
+float w=.046,h=.036;
+vec2 l=q/vec2(w,h);
+if(abs(l.x)>4.6||abs(l.y)>1.6)return 0.;
+float cell=clamp(floor((l.x+4.)/2.),0.,3.);
+vec2 v=vec2(l.x-(-3.+2.*cell),l.y);
+vec3 r=bbRand(s.yzx+vec3(cell*4.7+21.1,3.8,cell+6.2));
+int digit=int(floor(r.x*10.));
+const int FONT[10]=int[10](63,6,91,79,102,109,125,7,127,111);
+const vec4 SEG[7]=vec4[7](vec4(-.58,1.,.58,1.),vec4(.58,1.,.58,0.),vec4(.58,0.,.58,-1.),vec4(-.58,-1.,.58,-1.),vec4(-.58,0.,-.58,-1.),vec4(-.58,1.,-.58,0.),vec4(-.58,0.,.58,0.));
+int bits=FONT[digit];
+float d=10.;
+for(int j=0;j<7;j++)if(((bits>>j)&1)!=0)d=min(d,bbSeg(v*vec2(w,h),SEG[j].xy*vec2(w,h)*.94,SEG[j].zw*vec2(w,h)*.94));
+return bbLine(d,.0052,fp);
+}
+float bbSpot(float d,float rad,float fp){
+float g=bbNyq(fp,3.14159/max(rad,.001));
+if(g<=0.)return 0.;
+float x=d/rad;
+return x<1.?(1.-x*x)*(1.-x*x)*g:0.;
+}
+vec3 bbBackdrop(vec2 q){
+vec3 c=mix(vec3(.19,.20,.20),vec3(.62,.61,.55),smoothstep(-1.4,1.1,q.y));
+float broad=.5+.5*cos(q.x*2.15+.7+.35*cos(q.y*1.3));
+c*=.72+.38*broad;
+float panel=smoothstep(.42,.47,cos(q.x*3.6-.8));
+c=mix(c,vec3(.88,.84,.73),panel*.48);
+float dark=1.-smoothstep(.018,.045,abs(q.x+.52+.08*q.y));
+float dark2=1.-smoothstep(.012,.035,abs(q.x-.38-.04*q.y));
+float shelf=1.-smoothstep(.012,.035,abs(q.y+.30+.035*cos(q.x*1.7)));
+float shelf2=1.-smoothstep(.010,.030,abs(q.y-.48-.025*q.x));
+c=mix(c,vec3(.075,.085,.09),max(max(dark,dark2),.8*max(shelf,shelf2))*.78);
+return c;
+}
+vec3 bbEnv(vec3 R,float rough){
+vec3 e=mix(vec3(.055,.06,.065),vec3(.42,.45,.47),smoothstep(-.65,.85,R.y));
+float w1=mix(.12,.40,rough),w2=mix(.045,.25,rough);
+float k1=exp(-pow((R.x+.53+.12*R.y)/w1,2.))*smoothstep(-.85,-.35,R.y);
+float k2=exp(-pow((R.x-.68-.10*R.y)/w2,2.))*smoothstep(-.7,-.2,R.y);
+float top=exp(-dot(R.xz-vec2(-.1,.25),R.xz-vec2(-.1,.25))*mix(5.,1.8,rough))*smoothstep(.1,.8,abs(R.y));
+e+=vec3(2.2,2.12,1.95)*k1*mix(1.,.38,rough);
+e+=vec3(1.25,1.35,1.45)*k2*mix(1.,.35,rough);
+e+=vec3(.75,.72,.65)*top;
+return e;
+}
+vec3 bbGlass(BBHit hit,vec3 V,vec2 screen,vec3 stress){
+vec3 p=hit.p,baseN=hit.n;vec4 s=hit.seed;float fp=hit.fp;
+bool base=hit.part==1;
+float r=length(p.xz),R=uShape.y;
+vec2 er=p.xz/max(r,1e-6);
+float th=bbAngle(p.xz);
+vec3 sv=bbRand(s.xyz+31.7),tv=bbRand(s.zyx+47.3);
+vec4 rel=bbRelief(p,s,fp);
+vec3 grad=rel.yzw;
+float detail=uOpt.y;
+float patchv=bbPatch(p,s,fp);
+float seamA=1.02+(sv.x-.5)*1.35;
+vec2 sd=vec2(cos(seamA),sin(seamA));
+float seamDist=dot(p.xz,vec2(-sd.y,sd.x));
+seamDist+=.003*cos(p.y*8.3+tv.x*BB_TAU)+.0018*cos(p.y*19.7+tv.y*BB_TAU);
+float seam=bbLine(seamDist,.0034,fp);
+float joint=base?bbLine(r-R*.875,.0032,fp):bbLine(p.y+1.25,.0030,fp);
+if(base)seam*=smoothstep(R*.55,R*.68,r);
+float seamAll=max(seam,joint*(base?.65:.8))*detail;
+vec3 seamDir=vec3(-sd.y,sd.x,0.).xzy;
+grad+=seamDir*(-seamDist/.000045)*seam*(.0012)*detail;
+float heel=p.y+1.35;
+float warp=.32*cos(th*2.+sv.y*BB_TAU)+.23*cos(th*3.+tv.z*BB_TAU)+.16*cos(th*5.+sv.z*BB_TAU);
+float heelMarks=0.;
+float heelBand=base?smoothstep(R*.66,R*.70,r)*(1.-smoothstep(R*.855,R*.88,r))
+:smoothstep(.025,.045,heel)*(1.-smoothstep(.19,.225,heel));
+if(heelBand>0.){
+for(int row=0;row<2;row++){
+float fr=float(row);
+float count=float(43+int(tv.x*13.)+row*5);
+float u=(th+sv.z*BB_TAU+warp/count*5.)/BB_TAU*count+fr*.47;
+float id=mod(floor(u),count);
+vec3 b=bbRand(vec3(id,fr+3.,s.w*91.)+s.xyz*13.7);
+float density=.68+.30*cos(th+tv.x*BB_TAU)+.18*cos(th*3.-sv.x*BB_TAU);
+float across=base?(r/R-.715-fr*.085)/.032:(heel-.075-fr*.083)/.030;
+float along=(fract(u)-.5-(b.x-.5)*.25);
+if(uKnurl==0){
+vec2 e=vec2(along/(.25+.12*b.y),(across-(b.z-.5)*.55)/(.65+.35*b.x));
+float dotv=bbSpot(length(e),1.,fp/(base?.012:.018));
+dotv*=step(b.z*.55,density*.75);
+heelMarks=max(heelMarks,dotv*(.55+.45*b.y));
+vec3 tangent=vec3(-er.y,0.,er.x);
+vec3 crossDir=base?vec3(er.x,0.,er.y):vec3(0.,1.,0.);
+grad-=heelBand*detail*.95*dotv*(tangent*e.x+crossDir*e.y);
+}else{
+float freq=count/max(r,.2);
+float g=bbNyq(fp,freq);
+float ph=BB_TAU*(fract(u)+across*(.10+.32*b.x)*(tv.y<.5?-1.:1.));
+float len=1.-smoothstep(.35+.45*b.z,1.25,abs(across+(b.y-.5)*.6));
+float group=.35+.65*smoothstep(.25,.7,patchv+.18*cos(th*2.+tv.x*BB_TAU));
+float ridge=pow(.5+.5*cos(ph),3.)*len*group;
+heelMarks=max(heelMarks,ridge*g*(.40+.60*b.y));
+vec3 tangent=vec3(-er.y,0.,er.x);
+grad-=tangent*heelBand*detail*.30*sin(ph)*g*len*group*(.40+.60*b.y);
+}
+}
+}
+heelMarks*=heelBand*detail;
+float emboss=0.;
+vec2 bullC=vec2((sv.y<.5?-1.:1.)*(.065+.065*tv.y),-.075-.045*abs(sv.y-.5));
+vec2 bd=p.xz-bullC;
+float br=length(bd);
+float bullR=.105+.035*tv.z;
+float bull=0.;
+if(base){
+float ringR=R*(.615+.018*(sv.x-.5))+.0025*cos(th*3.+tv.x*BB_TAU);
+float rd=r-ringR;
+emboss=bbSpot(abs(rd),.012,fp);
+grad-=vec3(er.x,0.,er.y)*rd/.012*.85*emboss*detail;
+float inner=bbSpot(abs(r-R*.565),.0055,fp);
+emboss=max(emboss,inner*.7);
+vec2 cq=vec2(p.x,p.z)-vec2((sv.z-.5)*.035,.125);
+float code=bbCode(cq,s,fp);
+float codeX=bbCode(cq+vec2(.003,0.),s,fp),codeY=bbCode(cq+vec2(0.,.003),s,fp);
+if(abs(cq.x)<.22&&abs(cq.y)<.07)grad+=vec3(codeX-code,0.,codeY-code)*1.25*detail;
+emboss=max(emboss,code);
+float bx=br/bullR;
+if(bx<3.){
+float env=exp(-bx*bx*.85)*bbCut(bx);
+bull=env*uA.x;
+vec2 bg=env*(-1.7*bx/bullR)*bd/max(br,1e-6);
+float rk=19.+7.*sv.z;
+float g=bbNyq(fp,rk);
+float wave=cos(br*rk+tv.x*BB_TAU);
+grad+=vec3(bg.x,0.,bg.y)*.036*uA.x;
+grad+=vec3(bd.x,0.,bd.y)/max(br,1e-6)*(-sin(br*rk+tv.x*BB_TAU))*rk*.0022*env*g*uA.x;
+bull*=.78+.22*wave*g;
+}
+}
+float scuff=0.;
+float bands=0.;
+if(base){
+float rr=r/R;
+bands=exp(-pow((rr-.73-.025*cos(th*2.+sv.x*6.))/.075,2.))+.35*exp(-pow((rr-.59)/.035,2.));
+}else{
+bands=exp(-pow((heel-.12-.018*cos(th*2.+tv.y*6.))/.105,2.))
++.72*exp(-pow((p.y-.10-.035*cos(th+sv.y*6.))/.10,2.))
++.38*exp(-pow((p.y-.83)/.055,2.));
+}
+float wear=stress.x;
+if(wear>0.){
+float coord=base?r:p.y;
+float wander=.009*cos(th*3.+sv.z*BB_TAU)+.005*cos(th*7.+tv.x*BB_TAU);
+float c1=(coord+wander)*155.+2.2*cos(th*2.+sv.y*BB_TAU);
+float c2=(coord-wander)*267.+1.7*cos(th*5.-tv.z*BB_TAU);
+float l1=pow(.5+.5*cos(c1),6.)*bbNyq(fp,155.);
+float l2=pow(.5+.5*cos(c2),9.)*bbNyq(fp,267.);
+float broken=smoothstep(.30,.72,patchv+.13*cos(th*4.+coord*23.+tv.y*BB_TAU));
+float fine=bbDots(p,base?p.xz:vec2(th,p.y),base?vec2(48.):vec2(110./BB_TAU,44.),s,8.3,.65,fp,.25,1.3,base?0.:110.).x;
+scuff=clamp(wear*(bands*(.20+.72*broken+.65*l1+.45*l2+.55*fine)+.12*fine*broken),0.,1.);
+grad.x+=scuff*.08*cos(c1)*bbNyq(fp,155.);
+}
+float wrap=round(BB_TAU*R*18.);
+vec2 uv=base?p.xz:vec2(th,p.y);
+vec2 sc=base?vec2(18.*uGrain):vec2(round(wrap*uGrain)/BB_TAU,18.*uGrain);
+float wr=base?0.:round(wrap*uGrain);
+vec4 bub=bbDots(p,uv,sc,s,2.1,uA.z,fp,.20,1.35+uB.w*.7,wr);
+vec2 sc2=base?vec2(37.*uGrain):vec2(round(BB_TAU*R*37.*uGrain)/BB_TAU,37.*uGrain);
+vec4 bub2=bbDots(p+vec3(.13),uv,sc2,s,5.6,uA.z*.8,fp,.17,1.2,base?0.:round(BB_TAU*R*37.*uGrain));
+float wet=stress.z;
+vec4 drop=vec4(0.),mist=vec4(0.);
+if(wet>0.){
+float wc=round(BB_TAU*R*12.);
+drop=bbDots(p,uv,base?vec2(12.):vec2(wc/BB_TAU,9.),s,11.2,wet*.95,fp,.28,1.25,base?0.:wc);
+float mc=round(BB_TAU*R*43.);
+mist=bbDots(p,uv,base?vec2(43.):vec2(mc/BB_TAU,43.),s,15.4,wet*.8,fp,.23,1.,base?0.:mc);
+}
+vec2 localGrad=bub.zw*.30+bub2.zw*.20+drop.zw*1.35+mist.zw*.8;
+vec3 T=base?vec3(1.,0.,0.):vec3(-er.y,0.,er.x);
+vec3 B=base?vec3(0.,0.,1.):vec3(0.,1.,0.);
+vec3 total=grad+T*localGrad.x+B*localGrad.y;
+total-=baseN*dot(total,baseN);
+vec3 N=normalize(baseN-total);
+float ndv=clamp(dot(N,V),.001,1.);
+float cosBase=clamp(dot(baseN,V),0.,1.);
+float frost=uB.x;
+float dirt=stress.y;
+float path;
+if(base){
+float outer=smoothstep(.45,.94,r/R);
+path=.85+.30*(1.-smoothstep(0.,.85,r/R))+1.75*outer*outer;
+path+=bull*1.05+.38*exp(-pow((r/R-.73)/.035,2.));
+}else{
+path=.65+.38/sqrt(.10+.90*cosBase*cosBase);
+path+=.85*exp(-max(heel,0.)/.16);
+path+=.45*smoothstep(1.05,1.30,p.y);
+}
+path*=uB.y;
+path+=rel.x*24.+emboss*.20*detail+heelMarks*.22;
+path=max(path,.12);
+vec3 refr=refract(-V,N,1./1.5);
+vec2 bend=vec2(dot(N-baseN,T),dot(N-baseN,B));
+vec2 off;
+if(base){
+off=-baseN.xz*.55+(N.xz-baseN.xz)*-.35;
+off+=vec2(p.x,-p.z)*-.32;
+}else{
+off=vec2(-p.x*.72+refr.x*.32,refr.y*.16);
+}
+off+=bend*vec2(.30,.30);
+vec2 transUV=screen+off*uOpt.x*(base?1.:.72);
+vec3 behind=bbBackdrop(transUV);
+vec3 soft=vec3(.48,.48,.44);
+behind=mix(behind,soft+behind*.20,clamp(frost*.88+dirt*.35,0.,.94));
+vec3 absorption=exp(log(max(uTint,vec3(.002)))*path);
+vec3 transmitted=behind*absorption;
+float glow=exp(-pow((r/R-.25)/.7,2.));
+transmitted+=uTint*uTint*(base?.13:.075)*(.55+.45*glow)*(1.-frost*.5);
+vec3 L=normalize(vec3(-.45,.65,.62));
+vec3 Rv=reflect(-V,N);
+float rough=clamp(frost*.85+dirt*.35+scuff*.55,0.,1.);
+rough*=1.-clamp(drop.x+mist.x,0.,1.)*.85;
+vec3 env=bbEnv(Rv,rough);
+float F=bbFresnel(ndv);
+float spec=pow(max(dot(N,normalize(L+V)),0.),mix(320.,24.,rough));
+float backSpec=pow(max(dot(N,normalize(normalize(vec3(.5,-.7,-.55))+V)),0.),mix(240.,20.,rough));
+vec3 col=transmitted*(1.-F)+env*(F*(base?.58:.85)+mix(.065,.035,rough))+vec3(spec+backSpec*.8)*mix(.75,.15,rough);
+float rim=pow(1.-cosBase,3.);
+if(!base&&heel<.07&&V.y<-.15){
+float thickEdge=(1.-smoothstep(.035,.07,heel))*smoothstep(.15,.55,-V.y);
+col=mix(col,transmitted*mix(vec3(.72),uTint,.55)+env*F*.12,thickEdge*.88);
+}
+col*=1.-(base?.68:.52)*rim*(1.-frost*.45);
+col+=uTint*rim*.12;
+if(frost>0.){
+float diffuse=.58+.42*max(dot(N,L),0.);
+vec3 frostCol=mix(uTint,sqrt(uTint),.45)*(.43+.35*diffuse);
+frostCol*=.90+.18*patchv;
+col=mix(col,frostCol+env*F*.65,frost*.72*(1.-.55*drop.x));
+}
+for(int j=0;j<2;j++){
+vec4 b=j==0?bub:bub2;
+if(b.x>0.){
+float edge=smoothstep(.30,.72,b.y)*(1.-smoothstep(.88,1.,b.y))*step(.001,b.x);
+float present=clamp(b.x*8.,0.,1.);
+col=mix(col,col*.32,edge*.8);
+col+=vec3(.65,.66,.60)*present*smoothstep(.15,.75,-b.z*.65+b.w*.75)*.55;
+col+= (uTint+.12)*b.x*.10;
+}
+}
+if(wet>0.){
+for(int j=0;j<2;j++){
+vec4 b=j==0?drop:mist;
+if(b.x>0.){
+float body=clamp(b.x*10.,0.,1.);
+float edge=smoothstep(.35,.85,b.y)*body;
+col=mix(col,col*.40,edge*.85);
+col+=vec3(.90,.94,.95)*body*(pow(max(0.,-b.z*.55+b.w*.75),3.)*1.5+.08);
+col+=mix(uTint,vec3(1.),.5)*body*smoothstep(.1,.8,b.z*.4-b.w*.6)*.22;
+}
+}
+}
+float moldLight=clamp(dot(total,vec3(.55,-.7,.3))*-1.6,-.45,.65);
+col*=1.+moldLight;
+col+=mix(uTint,vec3(.82),.35)*(emboss*.24*detail+heelMarks*.13+seamAll*.12);
+vec3 worn=mix(vec3(.43,.42,.38),sqrt(uTint)*.65,.38)*(.75+.35*patchv);
+col=mix(col,worn,scuff*.78);
+float grime=clamp(dirt*(.18+.62*smoothstep(.28,.75,patchv)+.25*bands),0.,.85);
+col=mix(col,vec3(.075,.065,.045)*(.7+.6*patchv),grime);
+if(hit.part==2){
+float mouth=1.-smoothstep(.075,.091,r);
+col=mix(col*(1.15)+uTint*.08,vec3(.018,.016,.014)+uTint*.025,mouth);
+}
+float label=1.;
+if(base)label=2.;
+if(scuff>.38||frost>.5)label=3.;
+if(drop.x>.15||mist.x>.15)label=4.;
+if(emboss>.4||seamAll>.5||heelMarks>.4)label=5.;
+bbMask=vec3(0.,label/255.,1.);
+return max(col,vec3(0.));
+}
+// ---- End standalone Beer Bottle Glass Pass-2 module ----
+// ---- Lab Pass-1: analytic bottle carrier and presentation views ----
+uniform vec2 uRes;
+uniform vec4 uRect[3];
+uniform vec3 uRo[3],uFwd[3],uRight[3],uUp[3];
+uniform vec4 uInst[3];
+uniform int uCount,uView,uStyle;
+out vec4 oCol;
+const float Y0=-1.35,Y1=1.35;
+float bbPunt(vec2 xz,out vec2 g){
+float R=uShape.y*.73;
+vec2 c=vec2(0.);
+float q=dot(xz-c,xz-c)/(R*R);
+if(q>=1.){g=vec2(0.);return 0.;}
+float d=uShape.x*(1.-q)*(1.-q);
+g=-4.*uShape.x*(1.-q)*(xz-c)/(R*R);
+return d;
+}
+vec2 bbProfile(float y){
+float R=uShape.y,h=y-Y0;
+float neck=.145;
+if(h<.065){
+float k=clamp((.065-h)/.065,0.,1.);
+float s=sqrt(max(.001,1.-k*k));
+return vec2(R-.055+.055*s,.055*k/s/.065);
+}
+if(y<.02)return vec2(R,0.);
+if(y<.64){
+float t=(y-.02)/.62;
+float sm=t*t*(3.-2.*t);
+return vec2(mix(R,neck,sm),(neck-R)*6.*t*(1.-t)/.62);
+}
+float rad=neck-.012*clamp((y-.64)/.45,0.,1.);
+float der=y<1.09?-.012/.45:0.;
+float a=exp(-pow((y-1.12)/.025,2.));
+float b=smoothstep(1.235,1.255,y)*(1.-smoothstep(1.335,1.35,y));
+rad+=.025*a+.041*b;
+der+=-.025*a*2.*(y-1.12)/(.025*.025);
+return vec2(rad,der);
+}
+vec3 bbStyle(vec3 col,vec2 uv,float fp){
+if(uStyle==1){
+float bq=dot(uv+.025*cos(uv.yx*vec2(23.,17.)),vec2(.55,.83))/.035+.65*cos(dot(uv,vec2(31.,-22.)));
+col*=1.+.10*sin(bq*BB_TAU)*bbNyq(fp,340.);
+float l=dot(col,vec3(.2126,.7152,.0722));
+col=mix(vec3(l),col,1.08)*vec3(1.03,1.,.96);
+}else if(uStyle==2){
+float l=max(dot(col,vec3(.2126,.7152,.0722)),0.);
+float b=clamp(l,0.,1.)*5.;
+float quant=(floor(b)+smoothstep(.3,.7,fract(b)))/5.;
+col*=mix(l,max(quant,l*.55),.8)/max(l,1e-4);
+col=mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,1.16);
+}
+return max(col,vec3(0.));
+}
+float bbOuter(vec3 p){return length(p.xz)-bbProfile(p.y).x;}
+float bbLower(vec3 p){vec2 g;return p.y-Y0-bbPunt(p.xz,g);}
+bool bbTrace(vec3 o,vec3 d,out float hitT,out vec3 n,out int part){
+hitT=1e5;n=vec3(0.);part=0;
+float bound=uShape.y+.002;
+float a=dot(d.xz,d.xz),b=dot(o.xz,d.xz),c=dot(o.xz,o.xz)-bound*bound;
+float lo=0.,hi=100.;
+if(a<1e-8){if(c>0.)return false;}
+else{
+float disc=b*b-a*c;if(disc<0.)return false;
+float sq=sqrt(disc);lo=max(lo,(-b-sq)/a);hi=min(hi,(-b+sq)/a);
+}
+if(abs(d.y)>1e-7){
+float t0=(Y0-o.y)/d.y,t1=(Y1-o.y)/d.y;
+lo=max(lo,min(t0,t1));hi=min(hi,max(t0,t1));
+}else if(o.y<Y0||o.y>Y1)return false;
+if(hi<lo)return false;
+const int NS=11;
+const float cuts[12]=float[12](-1.35,-1.285,-1.05,.02,.17,.32,.47,.64,1.075,1.17,1.225,1.35);
+bool found=false;
+for(int j=0;j<NS;j++){
+int k=d.y<0.?NS-1-j:j;
+float ya=cuts[k],yb=cuts[k+1];
+float s0=lo,s1=hi;
+if(abs(d.y)>1e-7){
+float t0=(ya-o.y)/d.y,t1=(yb-o.y)/d.y;
+s0=max(s0,min(t0,t1));s1=min(s1,max(t0,t1));
+}else if(o.y<ya||o.y>yb)continue;
+if(s1<s0)continue;
+vec2 p0=bbProfile(ya),p1=bbProfile(yb);
+float m=(p1.x-p0.x)/(yb-ya);
+float rr=p0.x+m*(o.y-ya),dr=m*d.y;
+if(k==8||k==9){
+}
+float qa=dot(d.xz,d.xz)-dr*dr;
+float qb=2.*(dot(o.xz,d.xz)-rr*dr);
+float qc=dot(o.xz,o.xz)-rr*rr;
+float enter=1e5;
+if(qc+s0*(qb+s0*qa)<=0.)enter=s0;
+else{
+float root=1e5;
+if(abs(qa)<1e-7){
+if(abs(qb)>1e-7){float t=-qc/qb;if(t>=s0&&t<=s1)root=t;}
+}else{
+float disc=qb*qb-4.*qa*qc;
+if(disc>=0.){
+float sq=sqrt(disc);
+float t0=(-qb-sq)/(2.*qa),t1=(-qb+sq)/(2.*qa);
+float mn=min(t0,t1),mx=max(t0,t1);
+if(mn>=s0-1e-5&&mn<=s1+1e-5)root=max(mn,s0);
+else if(mx>=s0-1e-5&&mx<=s1+1e-5)root=max(mx,s0);
+}
+}
+enter=root;
+}
+if(k>=8){
+enter=1e5;
+float prev=s0;
+if(bbOuter(o+d*s0)<=0.)enter=s0;
+else{
+for(int z=1;z<=10;z++){
+float t=mix(s0,s1,float(z)/10.);
+if(bbOuter(o+d*t)<=0.){
+float l=prev,h=t;
+for(int w=0;w<5;w++){float mid=.5*(l+h);if(bbOuter(o+d*mid)>0.)l=mid;else h=mid;}
+enter=.5*(l+h);break;
+}
+prev=t;
+}
+}
+}
+if(enter>hi||enter>1e4)continue;
+vec3 p=o+d*enter;
+float t=enter;
+part=0;
+if(k<=1){
+if(bbLower(p)< -1e-5){
+bool cross=false;float prev=enter;
+for(int z=1;z<=12;z++){
+float tt=mix(enter,s1,float(z)/12.);
+vec3 pp=o+d*tt;
+if(bbLower(pp)>=0.){
+float l=prev,h=tt;
+for(int w=0;w<6;w++){float mid=.5*(l+h);if(bbLower(o+d*mid)<0.)l=mid;else h=mid;}
+t=.5*(l+h);cross=true;break;
+}
+prev=tt;
+}
+if(!cross)continue;
+p=o+d*t;
+if(bbOuter(p)>.003)continue;
+}
+}
+hitT=t;found=true;
+vec2 pg;float pu=bbPunt(p.xz,pg);
+float lower=p.y-Y0-pu;
+vec2 pr=bbProfile(p.y);
+float radial=length(p.xz);
+if(p.y>Y1-.0008){n=vec3(0.,1.,0.);part=2;}
+else if(lower<.0012){n=normalize(vec3(pg.x,-1.,pg.y));part=1;}
+else{
+float deriv=pr.y;
+if(k==10||k==8){
+float e=.001;
+deriv=(bbProfile(p.y+e).x-bbProfile(p.y-e).x)/(2.*e);
+}
+n=normalize(vec3(p.x/max(radial,1e-6),-deriv,p.z/max(radial,1e-6)));
+part=0;
+}
+break;
+}
+return found;
+}
+void main(){
+vec2 fc=gl_FragCoord.xy;
+int pan=-1;
+for(int i=0;i<3;i++){
+if(i<uCount){
+vec4 rc=uRect[i];
+if(fc.x>=rc.x&&fc.y>=rc.y&&fc.x<rc.x+rc.z&&fc.y<rc.y+rc.w)pan=i;
+}
+}
+vec3 col=vec3(.035);
+if(pan>=0){
+vec4 rc=uRect[pan];
+vec2 q=(fc-rc.xy-.5*rc.zw)/rc.w;
+vec3 o=uRo[pan],d=normalize(uFwd[pan]*1.85+uRight[pan]*q.x+uUp[pan]*q.y);
+vec2 screen=q;
+col=bbBackdrop(screen*.95)*.68;
+float t;vec3 n;int part;
+if(bbTrace(o,d,t,n,part)){
+vec3 p=o+d*t;
+float fp=length(t)*1./(1.85*rc.w)/max(abs(dot(d,n)),.22);
+BBHit hit=BBHit(p,n,uInst[pan],fp,part);
+col=bbGlass(hit,-d,screen,uStress);
+col=bbStyle(col,p.xy+p.z*.3,fp);
+}else{
+vec2 sh=q-vec2(.035,-.035);
+float shadow=uFwd[pan].y>.65?exp(-dot(sh,sh)*7.):exp(-dot(sh/vec2(.18,.36),sh/vec2(.18,.36)));
+col*=1.-.25*shadow;
+}
+}
+else if(uCount>0){
+vec4 top=uRect[0];
+for(int i=1;i<3;i++)if(i<uCount&&uRect[i].y>top.y)top=uRect[i];
+if(fc.y>=top.y+top.w)col=bbBackdrop((fc-top.xy-.5*top.zw)/top.w*.95)*.68;
+}
+oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+const P=/*BOTTLE_PRESETS_START*/[
+{id:"classic_amber",name:"Classic Amber Brown",craft:"molded amber glass · thick punt and irregular heel stipple",use:"Classic tavern beer bottles and tabletop props",tint:[.70,.275,.030],bull:1,wave:.85,bubbles:.12,frost:0,thick:1,wet:0,vintage:0,wear:.20,dirt:.02,punt:.22,radius:.44,knurl:0},
+{id:"bottle_green",name:"Bottle Green",craft:"emerald green molded glass · warped heel knurling",use:"Pilsner bottles, cider and bar shelves",tint:[.16,.62,.29],bull:.9,wave:.8,bubbles:.10,frost:0,thick:1,wet:0,vintage:0,wear:.16,dirt:.02,punt:.19,radius:.42,knurl:1},
+{id:"flint_clear",name:"Flint Clear",craft:"clear soda-lime glass · transparent thick base",use:"Clear craft bottles and water dispensers",tint:[.91,.97,.94],bull:1.1,wave:1.05,bubbles:.08,frost:0,thick:.9,wet:0,vintage:0,wear:.10,dirt:0,punt:.25,radius:.44,knurl:0},
+{id:"cobalt",name:"Cobalt Blue",craft:"deep cobalt glass · dark blue heel",use:"Specialty brews and collectible bottles",tint:[.065,.22,.88],bull:1,wave:.9,bubbles:.12,frost:0,thick:1,wet:0,vintage:0,wear:.14,dirt:.02,punt:.21,radius:.43,knurl:1},
+{id:"vintage_blown",name:"Vintage Bubbly Hand-Blown",craft:"wide hand-blown aqua glass · trapped bubbles and deep punt",use:"Historic taverns, cellars and antique collections",tint:[.48,.80,.70],bull:1.45,wave:1.65,bubbles:1,frost:.03,thick:.8,wet:0,vintage:1,wear:.32,dirt:.10,punt:.28,radius:.49,knurl:0},
+{id:"scuffed_returnable",name:"Heavily Scuffed Returnable",craft:"amber returnable · pale abrasion rings from repeated trips",use:"Crate returns and well-used pubs",tint:[.68,.28,.045],bull:.85,wave:.8,bubbles:.16,frost:.08,thick:1,wet:0,vintage:0,wear:1,dirt:.22,punt:.18,radius:.44,knurl:0},
+{id:"sea_frosted",name:"Sea-Glass Frosted",craft:"etched sea-green glass · soft diffuse surface",use:"Beach finds and frosted specialty drinks",tint:[.36,.73,.62],bull:.8,wave:1.15,bubbles:.22,frost:.88,thick:1,wet:0,vintage:.3,wear:.38,dirt:.03,punt:.17,radius:.45,knurl:1},
+{id:"wet_condensation",name:"Cold & Condensed",craft:"chilled amber bottle · clustered water beads",use:"Freshly opened drinks and coolers",tint:[.72,.29,.038],bull:1,wave:.8,bubbles:.10,frost:0,thick:1,wet:1,vintage:0,wear:.12,dirt:0,punt:.22,radius:.44,knurl:1},
+{id:"olive_dark",name:"Dark Olive",craft:"deep olive bottle glass · heavy base and knurled heel",use:"Dark ales and abbey beers",tint:[.32,.35,.075],bull:1.15,wave:1,bubbles:.20,frost:0,thick:1.15,wet:0,vintage:.4,wear:.28,dirt:.06,punt:.27,radius:.46,knurl:1},
+{id:"amethyst_violet",name:"Amethyst Violet",craft:"sun-purpled manganese glass · violet molded bottle",use:"Collector shelves, potions and fantasy taverns",tint:[.57,.25,.72],bull:1.2,wave:1.1,bubbles:.35,frost:.02,thick:1,wet:0,vintage:.5,wear:.22,dirt:.04,punt:.23,radius:.43,knurl:0}
+]/*BOTTLE_PRESETS_END*/;
+const VIEWS=["Bottle & Base","Base from Below","3/4 Bottle","Seeded Set"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const HOME={yaw:0,pitch:0,dist:1};
+const S={preset:0,view:0,seed:67,wear:.2,dirt:.02,wet:0,refr:1,detail:1,style:0,grain:1,...HOME};
+const $=id=>document.getElementById(id);
+const panel=$("panel"),toggle=$("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);panel.inert=!o;toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=$("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){$("hudSub").textContent="WebGL2 unavailable";return;}
+const VS="#version 300 es\nin vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}";
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){throw new Error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const loc=gl.getAttribLocation(prog,"aP");
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};
+for(let i=0,n=gl.getProgramParameter(prog,gl.ACTIVE_UNIFORMS);i<n;i++){const name=gl.getActiveUniform(prog,i).name.replace(/\[0\]$/,"");U[name]=gl.getUniformLocation(prog,name);}
+let dirty=true;
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);dirty=true;}}
+addEventListener("resize",resize);resize();
+let narrow=innerWidth<=768;addEventListener("resize",()=>{const n=innerWidth<=768;if(n!==narrow){narrow=n;setOpen(!n);}});
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function instanceSeed(preset=S.preset,seed=S.seed,instance=0){
+let h=2166136261;
+const str=P[preset].id+":"+String(seed)+":"+String(instance);
+for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+const out=[];
+for(let i=0;i<4;i++){h+=0x9e3779b9;let t=h;t=Math.imul(t^t>>>16,t|1);t^=t+Math.imul(t^t>>>7,t|61);out.push(((t^t>>>14)>>>0)/4294967296);}
+return out;
+}
+const MODES=[13.7,19.3,27.9,36.1,48.7,69.9];
+function layout(){
+const w=canvas.width,h=canvas.height,ratio=w/innerWidth;
+const right=innerWidth>768?Math.min(330*ratio,w*.34):0;
+const aw=Math.max(1,w-right);
+const available=innerWidth<=768?Math.max(1,h-Math.round(($("hud").getBoundingClientRect().bottom+4)*ratio)):h;
+let specs;
+if(S.view===0){
+if(aw/available<.85)specs=[[0,available*.47,aw,available*.53,false,0],[0,0,aw,available*.47,true,0]];
+else specs=[[0,0,aw*.47,available,false,0],[aw*.47,0,aw*.53,available,true,0]];
+}else if(S.view===1||S.view===2)specs=[[0,0,aw,available,S.view===1,0]];
+else{
+if(aw/available<.85)specs=[0,1,2].map(i=>[0,available*(2-i)/3,aw,available/3,i===1,i]);
+else specs=[0,1,2].map(i=>[aw*i/3,0,aw/3,available,i===1,i]);
+}
+return specs.map(([x,y,pw,ph,base,instance])=>{
+x=Math.round(x);y=Math.round(y);pw=Math.max(1,Math.round(pw));ph=Math.max(1,Math.round(ph));
+const yaw=(base?0:-.48)+S.yaw;
+const pitch=base?Math.min(-.12,-Math.PI/2+S.pitch):Math.max(-1.45,Math.min(1.45,.20+S.pitch));
+const cp=Math.cos(pitch),sp=Math.sin(pitch);
+const tilt=base?Math.min(1,Math.max(0,S.pitch)/.8):0;
+const halfH=base?.53+1.02*tilt:1.55,halfW=base?.53+.09*tilt:.62;
+const fit=Math.max(halfH,halfW/(pw/ph))*2*1.85;
+const dist=(fit+(base?1.28-.83*tilt:.45))*S.dist;
+const shift=base?0:.16;
+const ro=[dist*cp*Math.sin(yaw),dist*sp+shift,dist*cp*Math.cos(yaw)];
+const f=ro.map((v,i)=>(i===1?shift-v:-v)/dist),r=[Math.cos(yaw),0,-Math.sin(yaw)];
+const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+return {rect:[x,y,pw,ph],ro,f,r,u,base,instance,dist};
+});
+}
+function activeBands(){
+const l=layout()[0],fp=l.dist/(1.85*l.rect[3]);
+return {active:MODES.filter(k=>nyq(fp,k*S.grain)>0).length,total:MODES.length,fp};
+}
+function draw(){
+const p=P[S.preset],l=layout();
+gl.viewport(0,0,canvas.width,canvas.height);
+gl.uniform2f(U.uRes,canvas.width,canvas.height);
+gl.uniform1i(U.uCount,l.length);
+gl.uniform4fv(U.uRect,l.flatMap(v=>v.rect));
+gl.uniform3fv(U.uRo,l.flatMap(v=>v.ro));
+gl.uniform3fv(U.uFwd,l.flatMap(v=>v.f));
+gl.uniform3fv(U.uRight,l.flatMap(v=>v.r));
+gl.uniform3fv(U.uUp,l.flatMap(v=>v.u));
+gl.uniform4fv(U.uInst,l.flatMap(v=>instanceSeed(S.preset,S.seed,v.instance)));
+gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+gl.uniform3f(U.uStress,S.wear,S.dirt,S.wet);
+gl.uniform1f(U.uGrain,S.grain);
+gl.uniform3fv(U.uTint,p.tint);
+gl.uniform4f(U.uA,p.bull,p.wave,p.bubbles,0);
+gl.uniform4f(U.uB,p.frost,p.thick,0,p.vintage);
+gl.uniform4f(U.uShape,p.punt,p.radius,0,0);
+gl.uniform2f(U.uOpt,S.refr,S.detail);
+gl.uniform1i(U.uKnurl,p.knurl);
+gl.drawArrays(gl.TRIANGLES,0,3);
+const ab=activeBands();$("hudBands").textContent=ab.active+"/"+ab.total;
+dirty=false;
+}
+function loop(){resize();if(dirty)draw();requestAnimationFrame(loop);}
+const controls=[["wear","Heel & Use Scuffs",0,100],["dirt","Grime",0,100],["wet","Condensation",0,100],["refr","Refraction Distortion",0,200],["detail","Molded Detail",0,200],["grain","Ripple & Bubble Scale",50,220]];
+controls.forEach(([k,label,min,max],i)=>{
+const row=document.createElement("div");row.className="sr";
+row.innerHTML='<div class="sh"><span></span><span id="v-'+k+'"></span></div><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" value="0">';
+row.querySelector("span").textContent=label;
+row.querySelector("input").setAttribute("aria-label",label);
+$(i<3?"stressControls":"glassControls").appendChild(row);
+$(k).oninput=e=>{S[k]=e.target.value/100;sync();};
+});
+P.forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p.name;$("preset").appendChild(o);});
+VIEWS.forEach((v,i)=>{const b=document.createElement("button");b.className="b";b.dataset.v=String(i);b.textContent=v;b.onclick=()=>{S.view=i;reset();};$("views").appendChild(b);});
+function sync(){
+$("hudTitle").textContent=P[S.preset].name;
+$("hudSub").textContent=P[S.preset].craft;
+$("hudView").textContent=VIEWS[S.view];
+$("hudStyle").textContent=STYLES[S.style];
+$("hudSeed").textContent=String(S.seed);
+$("seed").value=String(S.seed);
+for(const [k] of controls){$(k).value=String(Math.round(S[k]*100));$("v-"+k).textContent=k==="grain"?S[k].toFixed(2)+"×":Math.round(S[k]*100)+"%";}
+$("preset").value=String(S.preset);
+document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+dirty=true;
+}
+function selectPreset(i){S.preset=i;const p=P[i];Object.assign(S,{wear:p.wear,dirt:p.dirt,wet:p.wet});sync();}
+$("preset").onchange=e=>selectPreset(+e.target.value);
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+$("nextSeed").onclick=()=>{S.seed=(S.seed+1)%100000;sync();};
+$("seed").onchange=e=>{const n=Math.floor(Number(e.target.value));S.seed=Number.isFinite(n)?Math.max(0,Math.min(99999,n)):67;sync();};
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.35,S.dist*.8);dirty=true;};
+$("zout").onclick=()=>{S.dist=Math.min(5,S.dist*1.25);dirty=true;};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+if(!ptrs.has(e.pointerId))return;
+const [px,py]=ptrs.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;
+ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+if(ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.35,Math.min(5,S.dist*pinch/d));pinch=d;moved=true;}
+else{
+if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+S.yaw-=dx*.006;
+S.pitch=S.view===1?Math.max(0,Math.min(1.35,S.pitch+dy*.006)):Math.max(-1.65,Math.min(1.2,S.pitch+dy*.006));
+}
+dirty=true;
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.35,Math.min(5,S.dist*(1+e.deltaY*.0012)));dirty=true;},{passive:false});
+window.__bottleLab={
+state:S,presets:P,instanceSeed,layout,
+set(o){if(o.preset!==undefined)selectPreset(o.preset);Object.assign(S,o);sync();if(!o.deferred)draw();},
+panelCollapsed(){return panel.classList.contains("collapsed");},
+render:draw,
+metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],seed:S.seed,bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+const params=new URLSearchParams(location.search),qp=params.get("preset");
+if(params.has("seed")){const n=Number(params.get("seed"));if(Number.isFinite(n))S.seed=Math.max(0,Math.min(99999,Math.floor(n)));}
+selectPreset(Math.max(0,P.findIndex(p=>p.id===qp)));
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
