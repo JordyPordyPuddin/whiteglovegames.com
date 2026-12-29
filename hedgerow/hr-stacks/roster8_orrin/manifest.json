@@ -80,10 +80,27 @@
     "edge_margin": 1,
     "keep_thin": 6,
     "despeckle": 4,
+    "face_mode": [],
+    "plant_tip": false,
+    "face_mode_min": 1,
+    "face_mode_iter": 1,
     "features": true,
     "feature_grow": 1,
     "feature_cov": 0.2,
-    "edge_margin_mode": "outline"
+    "edge_margin_mode": "outline",
+    "material_names": [
+      "gnome_skin",
+      "gnome_cheek",
+      "gnome_shirt",
+      "gnome_trim",
+      "gnome_buckle",
+      "gnome_trouser.orrin",
+      "gnome_boot",
+      "gnome_eye",
+      "gnome_nose.orrin",
+      "gnome_beard.orrin",
+      "gnome_hat"
+    ]
   },
   "clean_report": [
     {
