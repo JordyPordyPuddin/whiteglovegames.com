@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Hammered Plate Armor — White Glove Game Studio</title>
+<style>
+  :root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#c9d4e4;--chip:rgba(255,255,255,.06)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+  #hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  #hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+  #hud .m b{color:#d5deea;font-weight:600}
+  #toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+  #panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+  #panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+  .sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+  .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+  select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+  button.b.on,button.b:hover{border-color:var(--accent);background:rgba(168,184,208,.18);color:#f2f6fb}
+  .sw{display:flex;gap:6px}
+  .sw button{flex:1;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+  .sw button.on{border-color:#fff}
+  .sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+  .sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+  .sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+  .note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="t" id="hudTitle">Hand-Planished Munitions Steel</div>
+  <div class="sub" id="hudSub">DEC-193 Pass-2 · Hammered Plate Armor</div>
+  <div class="m">
+    <span>View <b id="hudView">Beveled Plate</b></span>
+    <span>Bands <b id="hudBands">–</b></span>
+    <span>Style <b id="hudStyle">Photoreal</b></span>
+    <span><b id="hudFps">–</b> fps</span>
+  </div>
+</div>
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+<div id="panel">
+  <div class="sec"><div class="lbl">Plate Preset</div>
+    <select id="preset">
+      <option value="0" selected>Hand-Planished Munitions Steel</option>
+      <option value="1">Mirror-Burnished Knightly Plate</option>
+      <option value="2">Heat-Blued / Blackened Parade Steel</option>
+      <option value="3">Fluted Gothic Brushed Steel</option>
+      <option value="4">Gilded &amp; Etched Tournament Plate</option>
+      <option value="5">Hammered Bronze / Cuirass Brass</option>
+    </select></div>
+  <div class="sec"><div class="lbl">View Mode</div>
+    <div class="grid three" id="views">
+      <button class="b on" data-v="0">Beveled Plate</button>
+      <button class="b" data-v="1">Planishing Microscope</button>
+      <button class="b" data-v="2">Split Fresh / Weathered</button>
+    </div></div>
+  <div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+    <div class="sr"><div class="sh"><span>Battle Dings &amp; Edge Scratches</span><span id="vDing">18%</span></div><input type="range" id="ding" min="0" max="100" value="18"></div>
+    <div class="sr"><div class="sh"><span>Rain / Rust &amp; Verdigris Oxidation</span><span id="vOx">0%</span></div><input type="range" id="ox" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Oil Burnish &amp; Patina</span><span id="vOil">10%</span></div><input type="range" id="oil" min="0" max="100" value="10"></div>
+  </div>
+  <div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+    <div class="grid three" id="styles">
+      <button class="b on" data-s="0">Photoreal Base</button>
+      <button class="b" data-s="1">Painterly Oil</button>
+      <button class="b" data-s="2">Storybook Crisp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">Hammer Scale <b id="vGrain">1.00×</b></div>
+    <input type="range" id="grain" min="50" max="220" value="100"></div>
+  <div class="sec"><div class="lbl">Camera</div>
+    <div class="grid three">
+      <button class="b" id="zin">Zoom +</button>
+      <button class="b" id="zout">Zoom −</button>
+      <button class="b" id="reset">Reset</button>
+    </div>
+    <div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Planishing Microscope shows shallow concave hammer dishes, directional brush streaks and micro-scratches.</div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const P=[
+ {name:"Hand-Planished Munitions Steel",craft:"shallow hammer facets · brushed mill finish · crevice soot",hp:.0115,hd:.92,bp:.00042,bs:.34,ba:.12,sp:.00020,ss:.30,fp:.030,fs:0,ep:.012,es:0,gt:0,soot:.62,rough:.40,f0:.56,an:.22,bevel:.55,ew:.55,dg:.85,rust:.70,verd:0,oil:.55,pat:.22,base:[.60,.61,.63],shadow:[.30,.31,.33],edge:[.84,.85,.87],sootC:[.10,.10,.11],rustC:[.40,.22,.13],patC:[.40,.40,.41],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00055},
+ {name:"Mirror-Burnished Knightly Plate",craft:"tight anisotropic mirror · subtle planishing · bright bevel",hp:.0135,hd:.20,bp:.00030,bs:.10,ba:.05,sp:.00018,ss:.16,fp:.030,fs:0,ep:.012,es:0,gt:0,soot:.10,rough:.10,f0:.78,an:.78,bevel:.98,ew:.40,dg:.55,rust:.35,verd:0,oil:.70,pat:.10,base:[.80,.81,.84],shadow:[.46,.48,.52],edge:[.95,.96,.98],sootC:[.16,.16,.18],rustC:[.42,.24,.14],patC:[.62,.62,.64],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00016},
+ {name:"Heat-Blued / Blackened Parade Steel",craft:"indigo-gunmetal temper film · silver edge wear",hp:.0125,hd:.34,bp:.00036,bs:.16,ba:.08,sp:.00019,ss:.22,fp:.030,fs:0,ep:.012,es:0,gt:0,soot:.18,rough:.26,f0:.42,an:.30,bevel:.80,ew:1,dg:.70,rust:.45,verd:0,oil:.60,pat:.14,base:[.15,.19,.36],shadow:[.06,.07,.15],edge:[.86,.87,.89],sootC:[.05,.05,.07],rustC:[.38,.21,.12],patC:[.12,.14,.24],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00022},
+ {name:"Fluted Gothic Brushed Steel",craft:"parallel brushing along flutes · glancing highlight",hp:.0140,hd:.16,bp:.00034,bs:.62,ba:1.5708,sp:.00020,ss:.20,fp:.016,fs:1,ep:.012,es:0,gt:0,soot:.30,rough:.30,f0:.62,an:.86,bevel:.70,ew:.50,dg:.60,rust:.55,verd:0,oil:.55,pat:.16,base:[.66,.67,.70],shadow:[.32,.33,.36],edge:[.88,.89,.91],sootC:[.11,.11,.12],rustC:[.40,.22,.13],patC:[.46,.46,.48],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00070},
+ {name:"Gilded & Etched Tournament Plate",craft:"recessed acid-etched scrollwork · restrained warm gold",hp:.0130,hd:.18,bp:.00038,bs:.14,ba:.06,sp:.00020,ss:.14,fp:.030,fs:0,ep:.046,es:.85,gt:.62,soot:.12,rough:.24,f0:.64,an:.28,bevel:.74,ew:.45,dg:.50,rust:.30,verd:0,oil:.50,pat:.12,base:[.64,.65,.68],shadow:[.30,.31,.34],edge:[.86,.87,.89],sootC:[.12,.11,.10],rustC:[.40,.22,.13],patC:[.48,.46,.42],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00026},
+ {name:"Hammered Bronze / Cuirass Brass",craft:"warm cuprous facets · recessed verdigris under rain",hp:.0105,hd:1,bp:.00046,bs:.18,ba:.20,sp:.00022,ss:.24,fp:.030,fs:0,ep:.012,es:0,gt:0,soot:.22,rough:.36,f0:.70,an:.18,bevel:.60,ew:.50,dg:.75,rust:.10,verd:.72,oil:.62,pat:.28,base:[.74,.52,.26],shadow:[.40,.25,.11],edge:[.90,.72,.40],sootC:[.16,.11,.06],rustC:[.42,.24,.12],patC:[.46,.32,.16],gold:[.78,.62,.34],etchC:[.16,.14,.13],verdC:[.30,.50,.42],relief:.00062}
+];
+const VIEWS=["Beveled Plate","Planishing Microscope","Split Fresh / Weathered"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const S={preset:0,view:0,ding:.18,ox:0,oil:.10,style:0,grain:1,yaw:.28,pitch:.12,dist:3.15};
+const HOME={yaw:.28,pitch:.12,dist:3.15};
+const panel=document.getElementById("panel"),toggle=document.getElementById("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=document.getElementById("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){document.getElementById("hudSub").textContent="WebGL2 unavailable";return;}
+const VS=`#version 300 es
+in vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+out vec4 oCol;
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal,uGrain;
+uniform int uPreset,uView,uStyle;
+uniform vec3 uStress;
+
+const float NYQ=1.0/255.0;
+float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
+float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+
+float HP,HD,BP,BS,BA,SP,SS,FP,FST,EP,ES,GT,SOOT,ROUGH,F0,AN,BEVEL,EW,DG,RUSTG,VERDG,OILG,PAT,RELIEF;
+vec3 BASE,SHADOW,EDGE,SOOTC,RUSTC,PATC,GOLD,ETCHC,VERDC;
+void loadPreset(){
+  if(uPreset==0){HP=.0115;HD=.92;BP=.00042;BS=.34;BA=.12;SP=.00020;SS=.30;FP=.030;FST=0.;EP=.012;ES=0.;GT=0.;SOOT=.62;ROUGH=.40;F0=.56;AN=.22;BEVEL=.55;EW=.55;DG=.85;RUSTG=.70;VERDG=0.;OILG=.55;PAT=.22;BASE=vec3(.60,.61,.63);SHADOW=vec3(.30,.31,.33);EDGE=vec3(.84,.85,.87);SOOTC=vec3(.10,.10,.11);RUSTC=vec3(.40,.22,.13);PATC=vec3(.40,.40,.41);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00055;}
+  else if(uPreset==1){HP=.0135;HD=.20;BP=.00030;BS=.10;BA=.05;SP=.00018;SS=.16;FP=.030;FST=0.;EP=.012;ES=0.;GT=0.;SOOT=.10;ROUGH=.10;F0=.78;AN=.78;BEVEL=.98;EW=.40;DG=.55;RUSTG=.35;VERDG=0.;OILG=.70;PAT=.10;BASE=vec3(.80,.81,.84);SHADOW=vec3(.46,.48,.52);EDGE=vec3(.95,.96,.98);SOOTC=vec3(.16,.16,.18);RUSTC=vec3(.42,.24,.14);PATC=vec3(.62,.62,.64);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00016;}
+  else if(uPreset==2){HP=.0125;HD=.34;BP=.00036;BS=.16;BA=.08;SP=.00019;SS=.22;FP=.030;FST=0.;EP=.012;ES=0.;GT=0.;SOOT=.18;ROUGH=.26;F0=.42;AN=.30;BEVEL=.80;EW=1.;DG=.70;RUSTG=.45;VERDG=0.;OILG=.60;PAT=.14;BASE=vec3(.15,.19,.36);SHADOW=vec3(.06,.07,.15);EDGE=vec3(.86,.87,.89);SOOTC=vec3(.05,.05,.07);RUSTC=vec3(.38,.21,.12);PATC=vec3(.12,.14,.24);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00022;}
+  else if(uPreset==3){HP=.0140;HD=.16;BP=.00034;BS=.62;BA=1.5708;SP=.00020;SS=.20;FP=.016;FST=1.;EP=.012;ES=0.;GT=0.;SOOT=.30;ROUGH=.30;F0=.62;AN=.86;BEVEL=.70;EW=.50;DG=.60;RUSTG=.55;VERDG=0.;OILG=.55;PAT=.16;BASE=vec3(.66,.67,.70);SHADOW=vec3(.32,.33,.36);EDGE=vec3(.88,.89,.91);SOOTC=vec3(.11,.11,.12);RUSTC=vec3(.40,.22,.13);PATC=vec3(.46,.46,.48);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00070;}
+  else if(uPreset==4){HP=.0130;HD=.18;BP=.00038;BS=.14;BA=.06;SP=.00020;SS=.14;FP=.030;FST=0.;EP=.046;ES=.85;GT=.62;SOOT=.12;ROUGH=.24;F0=.64;AN=.28;BEVEL=.74;EW=.45;DG=.50;RUSTG=.30;VERDG=0.;OILG=.50;PAT=.12;BASE=vec3(.64,.65,.68);SHADOW=vec3(.30,.31,.34);EDGE=vec3(.86,.87,.89);SOOTC=vec3(.12,.11,.10);RUSTC=vec3(.40,.22,.13);PATC=vec3(.48,.46,.42);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00026;}
+  else {HP=.0105;HD=1.;BP=.00046;BS=.18;BA=.20;SP=.00022;SS=.24;FP=.030;FST=0.;EP=.012;ES=0.;GT=0.;SOOT=.22;ROUGH=.36;F0=.70;AN=.18;BEVEL=.60;EW=.50;DG=.75;RUSTG=.10;VERDG=.72;OILG=.62;PAT=.28;BASE=vec3(.74,.52,.26);SHADOW=vec3(.40,.25,.11);EDGE=vec3(.90,.72,.40);SOOTC=vec3(.16,.11,.06);RUSTC=vec3(.42,.24,.12);PATC=vec3(.46,.32,.16);GOLD=vec3(.74,.60,.36);ETCHC=vec3(.16,.14,.13);VERDC=vec3(.30,.50,.42);RELIEF=.00062;}
+  float gs=max(.25,uGrain);
+  HP/=gs;BP/=gs;SP/=gs;FP/=gs;EP/=gs;
+}
+vec3 voro(vec2 uv,float pitch){
+  vec2 g=uv/max(pitch,1e-5);vec2 cell=floor(g);float depth=0.;
+  for(int oy=-1;oy<=1;oy++)for(int ox=-1;ox<=1;ox++){
+    vec2 c=cell+vec2(float(ox),float(oy));
+    vec2 j=vec2(.38+.24*h21(c,1.7),.38+.24*h21(c,4.9));
+    float d=length(g-(c+j));
+    float tt=clamp(d/.40,0.,1.);
+    float bowl=1.-tt*tt;
+    float soft=bowl*bowl*(3.-2.*bowl);
+    depth=max(depth,soft);
+  }
+  return vec3(depth,1.-depth,depth);
+}
+// returns height, dishCenter, brush, scratch, flute, etch, gold
+vec4 plateA(vec2 uv,float fp){
+  float gH=nyq(fp,6.2831853/max(HP,1e-5));
+  vec3 c=voro(uv,HP);
+  float facet=-c.x*HD*gH;
+  return vec4(facet,c.x,c.y,gH);
+}
+vec3 brushS(vec2 uv,float fp){
+  float gB=nyq(fp,6.2831853/max(BP,1e-5));
+  float gS=nyq(fp,6.2831853/max(SP,1e-5));
+  float ca=cos(BA),sa=sin(BA);
+  float across=uv.x*ca+uv.y*sa;
+  float along=-uv.x*sa+uv.y*ca;
+  float brush=sin((across/max(BP,1e-5))*6.2831853+.55*sin((along/max(BP*9.,1e-5))*6.2831853))*BS*gB;
+  float sw=sin((across/max(SP,1e-5))*6.2831853+1.7*sin((along/max(SP*14.,1e-5))*6.2831853));
+  float scratch=pow(abs(sw),8.)*(h21(floor(vec2(along/max(SP*18.,1e-5),across/max(SP,1e-5))),2.2)>.55?1.:0.)*SS*gS;
+  return vec3(brush,scratch,gB);
+}
+float fluteH(vec2 uv,float fp){
+  float g=nyq(fp,6.2831853/max(FP,1e-5));
+  float ridge=.5+.5*cos(fract(uv.x/max(FP,1e-5))*6.2831853);
+  return (ridge-.5)*FST*g;
+}
+vec2 etchG(vec2 uv,float fp){
+  float g=nyq(fp,6.2831853/max(EP,1e-5));
+  float scroll=sin((uv.y/max(EP,1e-5))*6.2831853+1.35*sin((uv.x/max(EP*1.15,1e-5))*6.2831853)+.45*sin((uv.x/max(EP*.55,1e-5))*6.2831853));
+  float band=pow(1.-abs(scroll),1.6);
+  float lip=pow(max(0.,1.-abs(abs(scroll)-.38)/.16),2.);
+  // Confine etching to a few horizontal tournament bands so it reads as
+  // scrollwork rather than an all-over knit.
+  float row=fract(uv.y/max(EP*3.4,1e-5));
+  float bandMask=smoothstep(.08,.18,row)*(1.-smoothstep(.42,.54,row));
+  return vec2(band*ES, lip*GT*(1.-band*.35))*g*bandMask;
+}
+float ward(float ndl,float ndv,float ndh,float th,float bh,float rough,float an){
+  float nl=max(1e-4,ndl), nv=max(1e-4,ndv), nh=max(0.,ndh);
+  float a=clamp(rough,.04,1.);
+  float ax=a*(1.+.85*an), ay=a*(1.-.72*an);
+  float e=(th*th)/(ax*ax)+(bh*bh)/(ay*ay);
+  float lobe=exp(-e/max(1e-4,nh*nh))/max(1e-4,4.*3.14159265*ax*ay*sqrt(nl*nv));
+  return clamp(lobe*.35,0.,1.5);
+}
+vec3 envMetal(vec3 R){
+  float y=R.y;
+  vec3 sky=mix(vec3(.55,.60,.68),vec3(.92,.94,.98),smoothstep(-.1,.8,y));
+  vec3 gnd=vec3(.16,.15,.14);
+  return mix(gnd,sky,smoothstep(-.35,.15,y));
+}
+
+vec3 shadePlate(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float crest,float edge,float ding,float ox,float oil){
+  vec4 hf=plateA(uv,fp);
+  vec3 br=brushS(uv,fp);
+  float fl=fluteH(uv,fp);
+  vec2 eg=etchG(uv,fp);
+  float facet=hf.x, dish=hf.y;
+  float fluteC=(FST>0.)?(0.5-fl/max(FST,.001)):0.;
+  float crevice=clamp(.55*dish*min(1.,HD+.15)+.70*max(fluteC,0.)*FST+.45*eg.x,0.,1.);
+  float edgeWear=clamp(ding*EW*max(edge,crest*.45),0.,1.);
+  float dingAmt=clamp(ding*DG,0.,1.);
+  float rust=clamp(ox*RUSTG*(.25+.75*crevice),0.,1.);
+  float verd=clamp(ox*VERDG*(.18+.82*crevice),0.,1.);
+  float burnish=clamp(oil*OILG*(.35+.65*max(edge,crest)),0.,1.);
+  float patina=clamp(oil*PAT,0.,1.);
+
+  float shade=clamp(.55+.28*facet+.10*br.x+.22*fl,0.,1.);
+  vec3 alb=mix(SHADOW,BASE,shade);
+  float sootAmt=SOOT*dish*(.35+.65*min(1.,HD));
+  alb=mix(alb,SOOTC,clamp(sootAmt*.55,0.,1.));
+  if(ES>0.){
+    alb=mix(alb,ETCHC,clamp(eg.x*.82,0.,1.));
+    alb=mix(alb,GOLD,clamp(eg.y*1.0,0.,1.));
+  }
+  float fleck=dingAmt*(h21(floor(vec2(uv.x/.0032,uv.y/.0024)),7.1)>.78?1.:.25);
+  alb=mix(alb,EDGE,clamp(edgeWear*.85+fleck*.22*(.3+edge),0.,1.));
+  if(dingAmt>0.) alb=min(vec3(1.25),alb+.10*dingAmt*max(br.y,0.));
+  if(rust>0.) alb=mix(alb,RUSTC,clamp(rust*.72,0.,1.));
+  if(verd>0.) alb=mix(alb,VERDC,clamp(verd*.88,0.,1.));
+  alb=mix(alb,PATC,clamp(patina*.7,0.,1.));
+  alb=alb*(1.-.06*oil)+.015*burnish;
+
+  float h=facet+fl+.18*br.x-.55*eg.x;
+  float hx=dFdx(h), hy=dFdy(h);
+  vec2 duvdx=dFdx(uv), duvdy=dFdy(uv);
+  float det=duvdx.x*duvdy.y-duvdx.y*duvdy.x;
+  vec2 grad=abs(det)>1e-14?vec2(hx*duvdy.y-hy*duvdx.y, hy*duvdx.x-hx*duvdy.x)/det:vec2(0.);
+  grad=clamp(grad*RELIEF*1.35,vec2(-.85),vec2(.85));
+  vec3 T=normalize(cross(abs(N.y)<.95?vec3(0,1,0):vec3(1,0,0),N));
+  vec3 B=cross(N,T);
+  vec3 Np=normalize(N-T*grad.x-B*grad.y);
+
+  float ndl=max(dot(Np,L),0.);
+  float ndv=max(dot(Np,V),0.);
+  vec3 H=normalize(L+V);
+  float ndh=max(dot(Np,H),0.);
+  // brush tangent in plate frame, lifted to world via T/B
+  vec3 Tb=normalize(T*cos(BA)+B*sin(BA));
+  vec3 Bb=normalize(cross(Np,Tb));
+  float rough=clamp(ROUGH+.10*ding*(1.-edgeWear)-.08*edgeWear+.16*max(rust,verd)-.14*burnish+.05*sootAmt+.04*abs(br.x),.04,1.);
+  float w=ward(ndl,ndv,ndh,dot(Tb,H),dot(Bb,H),rough,AN);
+  float fres=F0+(1.-F0)*pow(1.-ndv,5.);
+  vec3 R=reflect(-V,Np);
+  vec3 col=alb*(.06+.16*ndl);
+  col+=alb*envMetal(R)*(.28+.72*fres)*mix(.55,1.15,1.-rough);
+  col+=alb*w*(.55+.45*ndl);
+  col+=EDGE*edgeWear*.18;
+  col+=mix(alb,EDGE,.4)*BEVEL*edge*pow(1.-ndv,1.4)*.35;
+  // rivet/edge already in masks; crest ridge highlight
+  col+=alb*crest*.08;
+  // Keep restrained gold trim and recessed verdigris readable through the metal reflection.
+  if(ES>0.) col=mix(col,GOLD*(.55+.45*ndl),clamp(eg.y*.85,0.,1.));
+  if(verd>0.) col=mix(col,VERDC*(.45+.55*ndl),clamp(verd*.55,0.,1.));
+
+  float l=dot(col,vec3(.2126,.7152,.0722));
+  if(uStyle==1){
+    float bs=.016;
+    float bq=(uv.x*.55+uv.y*.83)/bs;
+    float stroke=sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1));
+    float gB=nyq(fp,25.1327/bs);
+    float bristle=sin(bq*25.1327+uv.x/bs*.7);
+    col*=1.+.85*(.11*stroke+.04*bristle*gB);
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*.78;
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.10;
+  } else if(uStyle==2){
+    col=max(col,vec3(0.));
+    float lq=dot(col,vec3(.2126,.7152,.0722));
+    float q=floor(clamp(lq,0.,1.)*4.+.5)/4.;
+    col*=mix(lq,q,.85)/max(lq,1e-4);
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.12;
+    float ink=.45*pow(1.-ndv,3.);
+    col*=1.-.42*ink;
+  }
+  return max(col,vec3(0.));
+}
+
+float sdRoundBox2(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float sdExtrude(float d2,float z,float h,float bevel){
+  vec2 w=vec2(d2+bevel,abs(z)-h+bevel);
+  return min(max(w.x,w.y),0.)+length(max(w,0.))-bevel;
+}
+float plateOutline(vec2 p){
+  // pauldron / breastplate: broad shoulders, rounded lower edge
+  float top=sdRoundBox2(p-vec2(0.,.06),vec2(.70,.62),.20);
+  float low=sdRoundBox2(p-vec2(0.,-.16),vec2(.52,.42),.26);
+  return min(top,low);
+}
+float domeZ(vec2 p){return .20*p.x*p.x+.10*p.y*p.y;}
+float ridgeZ(vec2 p){
+  float across=exp(-pow(p.x/.055,2.));
+  float along=smoothstep(-.62,-.28,p.y)*smoothstep(.70,.28,p.y);
+  return .072*across*along;
+}
+float rivet(vec3 p,vec2 c){
+  vec3 q=p; q.z+=domeZ(q.xy);
+  return length(q-vec3(c,.046))- .028;
+}
+float mapPlate(vec3 p){
+  vec3 q=p; q.z+=domeZ(q.xy);
+  q.z-=ridgeZ(q.xy);
+  float d=sdExtrude(plateOutline(q.xy),q.z,.034,.016);
+  // rolled rim sits slightly proud
+  float rim=abs(plateOutline(q.xy)+.018);
+  float rimD=sdExtrude(rim-.010,q.z-.010,.018,.008);
+  d=min(d,rimD);
+  d=min(d,rivet(p,vec2(-.52,.42)));
+  d=min(d,rivet(p,vec2(.52,.42)));
+  d=min(d,rivet(p,vec2(-.46,-.40)));
+  d=min(d,rivet(p,vec2(.46,-.40)));
+  d=min(d,rivet(p,vec2(0.,.52)));
+  return d;
+}
+vec3 calcN(vec3 p){
+  vec2 e=vec2(.0014,0.);
+  return normalize(vec3(
+    mapPlate(p+e.xyy)-mapPlate(p-e.xyy),
+    mapPlate(p+e.yxy)-mapPlate(p-e.yxy),
+    mapPlate(p+e.yyx)-mapPlate(p-e.yyx)));
+}
+vec3 background(vec2 q){
+  float r=length(q*vec2(.85,1.));
+  return mix(vec3(.18,.20,.24),vec3(.035,.040,.050),smoothstep(0.,1.15,r));
+}
+
+void main(){
+  loadPreset();
+  vec2 fc=gl_FragCoord.xy;
+  vec2 q=(fc-.5*uRes)/uRes.y;
+
+  if(uView==1){
+    float span=.052;
+    vec2 uv=q*span+vec2(.012,.006);
+    float fp=span/uRes.y;
+    vec4 hf=plateA(uv,fp);
+    vec3 br=brushS(uv,fp);
+    float fl=fluteH(uv,fp);
+    vec2 eg=etchG(uv,fp);
+    float e=max(HP*.04,fp);
+    float hx=(plateA(uv+vec2(e,0.),fp).x-plateA(uv-vec2(e,0.),fp).x)/(2.*e);
+    float hy=(plateA(uv+vec2(0.,e),fp).x-plateA(uv-vec2(0.,e),fp).x)/(2.*e);
+    vec3 N=normalize(vec3(-hx*HP*.28,-hy*HP*.28,1.));
+    vec3 L=normalize(vec3(-.48,.42,.76));
+    vec3 V=vec3(0.,0.,1.);
+    float dish=hf.y;
+    float shade=clamp(.62+.38*(hf.x/max(HD,.05))+.10*br.x,0.,1.);
+    vec3 alb=mix(SHADOW,BASE,shade);
+    alb=mix(alb,SOOTC,clamp(SOOT*dish*.45,0.,1.));
+    alb*=1.+.08*br.x;
+    alb=mix(alb,EDGE,clamp(br.y*.35,0.,1.));
+    if(FST>0.) alb*=.82+.36*(fl/max(FST,.001)+.5);
+    if(ES>0.){alb=mix(alb,ETCHC,clamp(eg.x*.85,0.,1.));alb=mix(alb,GOLD,clamp(eg.y*1.0,0.,1.));}
+    float ding=uStress.x, ox=uStress.y, oil=uStress.z;
+    float crevice=dish;
+    if(ox>0.){
+      alb=mix(alb,RUSTC,clamp(ox*RUSTG*crevice*.7,0.,1.));
+      alb=mix(alb,VERDC,clamp(ox*VERDG*crevice*.65,0.,1.));
+    }
+    float ndl=max(dot(N,L),0.);
+    vec3 H=normalize(L+V);
+    float rough=clamp(ROUGH-.12*oil,.04,1.);
+    float spec=ward(ndl,max(dot(N,V),0.),max(dot(N,H),0.),.08,.04,rough,AN);
+    vec3 col=alb*(.18+.55*ndl);
+    col+=alb*spec*.85;
+    col+=alb*envMetal(reflect(-V,N))*.22*(1.-rough);
+    if(uStyle==1){
+      float bs=.0042;
+      float bq=(uv.x*.55+uv.y*.83)/bs;
+      col*=1.+.10*sin(bq*6.2831853);
+      float l2=dot(col,vec3(.2126,.7152,.0722));
+      col=vec3(l2)+(col-vec3(l2))*.84;
+    } else if(uStyle==2){
+      col=max(col,vec3(0.));
+      float lq=dot(col,vec3(.2126,.7152,.0722));
+      float qq=floor(clamp(lq,0.,1.)*4.+.5)/4.;
+      col*=mix(lq,qq,.85)/max(lq,1e-4);
+    }
+    oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+    return;
+  }
+
+  vec2 uv=(fc-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uFwd*uFocal+uRight*uv.x+uUp*uv.y);
+  vec3 ro=uRo;
+  vec3 col=background(q);
+  float t=0.;
+  float hit=-1.;
+  for(int i=0;i<90;i++){
+    vec3 p=ro+rd*t;
+    float d=mapPlate(p);
+    if(d<.0007){hit=t;break;}
+    t+=d*.82;
+    if(t>7.) break;
+  }
+  if(hit>0.){
+    vec3 p=ro+rd*hit;
+    vec3 N=calcN(p);
+    vec3 V=-rd;
+    vec3 L=normalize(vec3(-.46,.58,.68));
+    vec3 qq=p; qq.z+=domeZ(qq.xy);
+    float edgeD=-plateOutline(qq.xy);
+    float edge=1.-smoothstep(0.,.040,edgeD);
+    float crest=clamp(ridgeZ(qq.xy)/.072,0.,1.);
+    // rivet crowns catch edge wear
+    float rv=min(min(length(qq.xy-vec2(-.52,.42)),length(qq.xy-vec2(.52,.42))),min(length(qq.xy-vec2(-.46,-.40)),length(qq.xy-vec2(.46,-.40))));
+    rv=min(rv,length(qq.xy-vec2(0.,.52)));
+    crest=max(crest,1.-smoothstep(.012,.030,rv));
+    float fp=length(fwidth(p))*.20;
+    float ding=uStress.x, ox=uStress.y, oil=uStress.z;
+    if(uView==2){
+      if(fc.x>uRes.x*.5){ding=max(ding,.85);ox=max(ox,.80);oil=max(oil,.35);}
+      else {ding=0.;ox=0.;oil=min(oil,.08);}
+    }
+    vec2 luv=vec2(qq.x,qq.y)*.22;
+    col=shadePlate(luv,N,V,L,fp,crest,edge,ding,ox,oil);
+  }
+  if(uView==2 && abs(fc.x-uRes.x*.5)<1.2) col=vec3(.78,.82,.88);
+  oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uPreset","uView","uStyle","uStress","uGrain"])U[n]=gl.getUniformLocation(prog,n);
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+addEventListener("resize",resize);resize();
+
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function activeBands(){
+  const p=P[S.preset], gs=S.grain;
+  const bands=[
+    [2*Math.PI/(p.hp/gs), p.hd>.02],
+    [2*Math.PI/(p.fp/gs), p.fs>.02],
+    [2*Math.PI/(p.ep/gs), p.es>.02],
+    [2*Math.PI/(p.bp/gs), p.bs>.02],
+    [2*Math.PI/(p.sp/gs), p.ss>.02],
+  ];
+  let fp=S.view===1?.052/canvas.height:(2*S.dist/1.85)/canvas.height;
+  const present=bands.filter(b=>b[1]);
+  return {active:present.filter(b=>nyq(fp,b[0])>0).length,total:present.length,fp};
+}
+let frames=0,acc=0,last=performance.now();
+function draw(){
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const ro=[S.dist*cp*sy,S.dist*sp,S.dist*cp*cy];
+  const ta=[0,-.02,.02];
+  let f=[ta[0]-ro[0],ta[1]-ro[1],ta[2]-ro[2]];const fl=Math.hypot(...f);f=f.map(x=>x/fl);
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+  gl.uniform1f(U.uFocal,1.85);
+  gl.uniform1i(U.uPreset,S.preset);gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+  gl.uniform3f(U.uStress,S.ding,S.ox,S.oil);
+  gl.uniform1f(U.uGrain,S.grain);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ab=activeBands();
+  document.getElementById("hudBands").textContent=ab.active+"/"+ab.total;
+}
+function loop(now){
+  const dt=now-last;last=now;acc+=dt;frames++;
+  if(acc>400){document.getElementById("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+  resize();draw();
+  requestAnimationFrame(loop);
+}
+const $=id=>document.getElementById(id);
+function sync(){
+  $("hudTitle").textContent=P[S.preset].name;
+  $("hudSub").textContent=P[S.preset].craft;
+  $("hudView").textContent=VIEWS[S.view];
+  $("hudStyle").textContent=STYLES[S.style];
+  $("vDing").textContent=Math.round(S.ding*100)+"%";
+  $("vOx").textContent=Math.round(S.ox*100)+"%";
+  $("vOil").textContent=Math.round(S.oil*100)+"%";
+  $("vGrain").textContent=S.grain.toFixed(2)+"×";
+  $("preset").value=String(S.preset);
+  document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+  document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+}
+$("preset").onchange=e=>{S.preset=+e.target.value;sync();};
+$("ding").oninput=e=>{S.ding=e.target.value/100;sync();};
+$("ox").oninput=e=>{S.ox=e.target.value/100;sync();};
+$("oil").oninput=e=>{S.oil=e.target.value/100;sync();};
+$("grain").oninput=e=>{S.grain=e.target.value/100;sync();};
+ document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.4,S.dist*.8);};
+$("zout").onclick=()=>{S.dist=Math.min(6.5,S.dist*1.25);};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const [px,py]=ptrs.get(e.pointerId);
+  const dx=e.clientX-px,dy=e.clientY-py;
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.4,Math.min(6.5,S.dist*pinch/d));pinch=d;moved=true;return;}
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(S.view!==1){S.yaw-=dx*.006;S.pitch=Math.max(-1.05,Math.min(1.15,S.pitch+dy*.006));}
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.4,Math.min(6.5,S.dist*(1+e.deltaY*.0012)));},{passive:false});
+window.__plateLab={
+  state:S,
+  set(o){Object.assign(S,o);$("ding").value=String(Math.round(S.ding*100));$("ox").value=String(Math.round(S.ox*100));$("oil").value=String(Math.round(S.oil*100));$("grain").value=String(Math.round(S.grain*100));sync();},
+  panelCollapsed(){return panel.classList.contains("collapsed");},
+  metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+sync();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
