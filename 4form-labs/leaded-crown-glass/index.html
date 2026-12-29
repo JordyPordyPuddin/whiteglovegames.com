@@ -126,7 +126,7 @@ return p;
 CGPane cgPane(vec2 uv){
 CGPane p=cgLattice(uv,uPattern==2);
 if(uPattern==1){
-vec2 l=uv-p.c,al=abs(l);float r=length(l),R=.132;
+vec2 l=uv-p.c,al=abs(l);float r=length(l),R=.132+.009*(cgHash(p.id+61.7)-.5);
 vec2 sn=vec2(l.x<0.?-1.:1.,l.y<0.?-1.:1.);
 p.d=10.;cgRadialRing(p,l,R);
 vec2 at=al.x*.176>al.y*.16?vec2(sn.x*R,0.):vec2(0.,sn.y*R);
@@ -200,69 +200,98 @@ cgTake(p,max(0.,edge.x),vec2(sn.x,0.));cgTake(p,max(0.,edge.y),vec2(0.,sn.y));
 p.joint=min(p.joint,length(max(edge,0.))+.006);
 return p;
 }
-// Analytic relief and gradient; radial mode amplitude uses compact C2 support below.
+vec2 cgRot(vec2 v,vec2 a){return vec2(a.x*v.x-a.y*v.y,a.y*v.x+a.x*v.y);}
+vec3 cgRand(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+vec2 cgCenter(CGPane p){
+vec2 q=cgRand(p.id+vec2(2.3,8.1)).xy-.5;
+vec2 span=uPattern==1?vec2(.076):uPattern==3?vec2(.048):uPattern==2?vec2(.072):vec2(.16,.17);
+return p.c+q*span;
+}
+float cgBullR(CGPane p){return (uPattern==1?.047:uPattern==3?.026:.039)*(.74+.48*cgHash(p.id+17.3));}
+vec2 cgWarp(vec2 d,vec3 v,vec2 q1,vec2 q2){
+return d+vec2(.021*cos(dot(q1,d)+v.y*CG_TAU),.018*sin(dot(q2,d)+v.z*CG_TAU));
+}
+float cgBullRR;
 vec3 cgRelief(vec2 uv,CGPane p,float fp){
-float rnd=cgHash(p.id+2.3);
-vec2 off=uPattern==1?vec2(0.):uPattern==3?vec2(0.):vec2(rnd-.5,cgHash(p.id+8.1)-.5)*.065;
-vec2 d=uv-p.c-off;
-float r=sqrt(dot(d,d)+1e-10);vec2 er=d/r;
+vec2 id=p.id;
+vec3 v=cgRand(id+vec2(11.3,5.7));
+vec2 ro=vec2(cos(v.x*CG_TAU),sin(v.x*CG_TAU));
+vec2 d=uv-cgCenter(p);
+vec2 q1=cgRot(vec2(18.,9.),ro),q2=cgRot(vec2(-11.,25.),ro);
+vec2 z=cgWarp(d,v,q1,q2);
+vec2 jx=vec2(1.,0.)-.021*sin(dot(q1,d)+v.y*CG_TAU)*q1;
+vec2 jy=vec2(0.,1.)+.018*cos(dot(q2,d)+v.z*CG_TAU)*q2;
+float r=sqrt(dot(z,z)+1e-10);vec2 er=z/r;cgBullRR=r;
 float gs=uGrain;
-float warpPh=dot(vec2(17.,11.),d)+rnd*6.;
-float warp=.65*cos(warpPh);
-vec2 gw=-.65*sin(warpPh)*vec2(17.,11.);
 vec3 h=vec3(0.);
-float br=uPattern==1?.047:uPattern==3?.026:.039;
+float br=cgBullR(p);
 if(uA.x>0.&&p.part!=1.){
 float x=r/br;
 if(x<3.){
-// Quintic cutoff makes the bullion and its surrounding collar exactly zero at 3 radii.
 float t=clamp((x-2.),0.,1.);
 float cut=1.-t*t*t*(10.+t*(-15.+6.*t));
 float dc=-30.*t*t*(1.-t)*(1.-t)/br;
 float ex=exp(-x*x*1.65);
 float ring=cos(x*3.6);
-float v=ex*(.85*ring+.15);
+float val=ex*(.85*ring+.15);
 vec2 gv=ex*((-3.3*x/br)*er*(.85*ring+.15)-.85*sin(x*3.6)*3.6/br*er);
-float A=.0042*uA.x*(uPattern==0?(cgHash(p.id+13.7)>.38?1.:.15):1.)*cgNyq(fp,3.6/br);
-h+=A*vec3(v*cut,gv*cut+v*dc*er);
+float A=.0042*uA.x*(uPattern==0?(cgHash(id+13.7)>.38?1.:.15):1.)*(.68+.55*v.z)*cgNyq(fp,3.6/br*length(er.x*jx+er.y*jy));
+h+=A*vec3(val*cut,gv*cut+val*dc*er);
 }
 }
-// Two radial crown modes followed by three directional broad/cylinder modes.
-float decay=exp(-r*2.6);
-for(int i=0;i<5;i++){
-float k,ph;vec2 gp;float amp;
+const float ks[6]=float[6](98.,187.,41.,63.7,89.3,153.1);
+const float am[6]=float[6](.00098,.00034,.00150,.00102,.00060,.00026);
+float dr=4.+5.*v.y;
+float decay=exp(-r*dr);
+float ep=dot(q2,d)*.73+v.x*CG_TAU;
+for(int i=0;i<6;i++){
+float fi=float(i);
+vec3 m=cgRand(id+vec2(3.71,8.13)*(fi+1.)+vec2(fi*2.3,19.1));
+float k=ks[i]*(.76+.48*m.x);
+float ph=m.y*CG_TAU;vec2 gp;float amp=am[i]*(.45+1.05*m.z);
+float e;vec2 ge;
 if(i<2){
-k=i==0?112.:211.;
-ph=k*r*gs+warp*(i==0?1.:1.7)+rnd*2.;
-gp=k*gs*er+gw*(i==0?1.:1.7);
-amp=i==0?.00105:.00038;
-amp*=(1.-uB.w*.9);
+ph+=k*r*gs;
+gp=k*gs*er;
+amp*=1.-uB.w*.9;
+e=decay;ge=-dr*decay*er;
 }else{
-vec2 kv=i==2?vec2(24.,39.):i==3?vec2(-47.,61.):vec2(154.,19.);
-vec2 kvs=kv*gs;
-ph=dot(kvs,uv)+rnd*9.+float(i)*1.3;
-gp=kvs;k=length(kv);
-amp=i==2?.00145:i==3?.00075:.00016;
-if(i>1)amp*=1.+uB.w*(i==4?3.:.5);
+float j=fi-2.;
+float ang=v.x*CG_TAU+j*2.39996+(m.z-.5)*.85;
+if(uB.w>.9)ang=(v.x-.5)*.7+(i==5?0.:i==2?1.48:i==3?1.83:.16)+(m.z-.5)*.35;
+gp=k*gs*vec2(cos(ang),sin(ang));
+ph+=dot(gp,z);
+amp*=1.+uB.w*(i==5?3.:.35);
+float wave=ep+fi*1.618;
+e=.68+.32*cos(wave);
+ge=-.32*sin(wave)*q2*.73;
 }
-float g=cgNyq(fp,k*gs);
+float g=cgNyq(fp,length(gp.x*jx+gp.y*jy)+length(ge));
 if(g<=0.)continue;
-float A=amp*g*uA.y;
-float e=i<2?decay:1.;
 float c=cos(ph);
-h+=A*vec3(e*c,-sin(ph)*gp*e-(i<2?2.6*e*c*er:vec2(0.)));
+h+=amp*g*uA.y*vec3(e*c,-sin(ph)*gp*e+c*ge);
 }
+h.yz=h.y*jx+h.z*jy;
 return h;
 }
-vec4 cgSeeds(vec2 uv,float fp,float pitch,float salt){
+vec4 cgSeeds(vec2 uv,CGPane p,float fp,float pitch,float salt){
 float g=cgNyq(fp,CG_TAU/(pitch*.32));
 if(g<=0.)return vec4(0.);
-vec2 z=uv/pitch,id=floor(z),f=fract(z);
-float h=cgHash(id+salt);
-if(h>uA.z*.72)return vec4(0.);
-vec2 c=.30+.40*vec2(cgHash(id+salt+1.7),cgHash(id+salt+4.3));
-float rad=.075+.12*cgHash(id+salt+7.1);
-vec2 ax=vec2(rad,rad*(1.25+.75*cgHash(id+salt+9.2)));
+vec3 a=cgRand(p.id+vec2(salt,salt+4.7));
+float ang=uB.w>.9?(a.x-.5)*.5:a.x*CG_TAU;
+vec2 ro=vec2(cos(ang),sin(ang)),l=uv-p.c;
+vec2 z=cgRot(l,ro)/pitch+a.yz*43.;
+z+=.34*cos(z.yx*vec2(.53,.71)+a.xy*CG_TAU);
+vec2 id=floor(z),f=fract(z);
+vec3 b=cgRand(id+vec2(salt*1.37,8.2));
+float cluster=.5+.5*cos(dot(l,vec2(17.,-23.))+a.y*CG_TAU+1.3*cos(dot(l,vec2(29.,11.))+a.z*CG_TAU));
+float density=(.10+1.85*cluster*cluster*cluster)*(.45+1.05*a.z);
+if(b.x>min(.90,uA.z*.72*density))return vec4(0.);
+float size=cgHash(id+salt+7.1);
+float rad=.035+.10*size+.075*size*size*size;
+vec2 ax=min(vec2(rad,rad*(1.05+.55*cgHash(id+salt+9.2)+uB.w*.2)),vec2(.255));
+vec2 margin=ax*1.16;
+vec2 c=mix(margin,1.-margin,b.yz);
 vec2 e=(f-c)/ax;float d=length(e);
 if(d>1.5)return vec4(0.);
 float body=1.-smoothstep(.72,1.,d);
@@ -319,7 +348,6 @@ c=mix(c,vec3(.12,.25,.20),1.-smoothstep(trees-.015,trees+.015,y));
 float trunk=1.-smoothstep(.018,.035,abs(mod(x+.68,.57)-.25)+.015*cos(y*8.));
 c=mix(c,vec3(.08,.13,.10),trunk*(1.-smoothstep(.05,.25,y))*.75);
 c=mix(c,vec3(.27,.35,.17),1.-smoothstep(nearHill-.015,nearHill+.015,y));
-// Garden fence gives straight reference lines that reveal wavy refraction.
 float post=1.-smoothstep(.012,.021,abs(mod(x+.12,.19)-.095));
 float rails=max(1.-smoothstep(.009,.016,abs(y+.49)),1.-smoothstep(.009,.016,abs(y+.67)));
 float fy=1.-smoothstep(-.44,-.43,y);
@@ -345,14 +373,15 @@ float cgPatch(vec2 uv){
 return .5+.20*cos(dot(uv,vec2(13.,9.))+1.2)+.15*cos(dot(uv,vec2(-23.,19.))+.4)+.10*cos(dot(uv,vec2(41.,37.))+2.1);
 }
 vec3 cgLead(vec2 uv,vec3 N,vec3 V,float fp,float dirt,float ox,float solder){
-float fine=cgNyq(fp,310.)*cos(uv.x*310.+cos(uv.y*83.))*cos(uv.y*267.);
-float patchN=clamp(cgPatch(uv*2.7)+.12*fine,0.,1.);
+vec2 lw=uv+.018*vec2(cos(dot(uv,vec2(29.,13.))),sin(dot(uv,vec2(-17.,37.))));
+float fine=cgNyq(fp,410.)*cos(dot(lw,vec2(287.,117.))+1.7*cos(dot(lw,vec2(-61.,173.))))*cos(dot(lw,vec2(-93.,251.)));
+float patchN=clamp(cgPatch(lw*2.7+.31*cos(lw.yx*vec2(8.3,11.7)))+.12*fine,0.,1.);
 float bloom=(.18+.40*smoothstep(.40,.80,patchN))*ox;
 vec3 fresh=vec3(.19,.20,.215);
 vec3 grey=mix(vec3(.115,.125,.132),vec3(.36,.37,.355),bloom);
 vec3 alb=mix(fresh,grey,ox*(1.-solder*.35));
 alb=mix(alb,alb*1.30+vec3(.018),solder*.65);
-alb*=1.-dirt*.38*smoothstep(.25,.8,cgPatch(uv*3.1+4.));
+alb*=1.-dirt*.38*smoothstep(.25,.8,cgPatch(lw*3.1+4.+.4*sin(lw.yx*19.)));
 vec3 L=normalize(vec3(-.42,.62,.66));
 float ndl=max(dot(N,L),0.),ndv=max(dot(N,V),0.);
 float rough=clamp(mix(.30,.78,ox)-.18*solder+dirt*.12,.2,.95);
@@ -362,11 +391,15 @@ float env=.5+.5*cos(R.x*3.-R.y*2.+.8);
 return alb*(.20+.72*ndl)+vec3(.65,.67,.68)*(sp*mix(.48,.10,rough)+env*mix(.13,.035,rough))+vec3(.025)*pow(1.-ndv,3.);
 }
 vec3 cgGlass(vec3 pos,vec3 baseN,vec2 uv,vec3 V,float fp,vec3 stress){
-CGPane p=cgPane(uv);
+vec2 frame=clamp((CG_EXT-abs(uv))/.05,0.,1.);
+vec2 hand=vec2(cos(dot(uv,vec2(13.1,7.7))+.7)+.5*cos(dot(uv,vec2(-6.3,21.9))+2.),
+cos(dot(uv,vec2(9.3,-15.7))+1.3)+.5*cos(dot(uv,vec2(18.1,5.3))));
+CGPane p=cgPane(uv+hand*.0038*frame.x*frame.y);
+vec3 pv=cgRand(p.id+vec2(41.3,27.9));
 float dirt=stress.x,ox=stress.y;
 vec3 h=cgRelief(uv,p,fp);
-vec4 s1=cgSeeds(uv+p.id*vec2(.013,.021),fp,.047/uGrain,3.1);
-vec4 s2=cgSeeds(uv+vec2(.17,.09),fp,.023/uGrain,27.4);
+vec4 s1=cgSeeds(uv,p,fp,.047/uGrain,3.1);
+vec4 s2=cgSeeds(uv,p,fp,.023/uGrain,27.4);
 vec4 sd=max(s1,s2*.75);
 float cr=cgCrack(uv,p,fp,stress.z);
 vec3 T=vec3(1.,0.,0.),B=vec3(0.,1.,0.);
@@ -376,7 +409,7 @@ float ndv=max(dot(N,V),.001);
 vec2 off=-V.xy/max(V.z,.25)*.10;
 vec2 refr=uv+off-grad*(.55*uOpt.x)-sd.zw*.009;
 if(uPattern==1&&p.part==0.){
-vec2 d=uv-p.c;float r=length(d);
+vec2 d=uv-cgCenter(p);
 refr-=d*.55*uOpt.x*exp(-dot(d,d)/.0035);
 }
 vec3 transmitted=cgGarden(refr);
@@ -385,7 +418,9 @@ float light=dot(transmitted,vec3(.2126,.7152,.0722));
 float diffuse=uPattern==3?.48:clamp(saturation*.85,0.,.65);
 transmitted=mix(transmitted,vec3(.18+.95*sqrt(max(light,0.))),diffuse);
 vec3 tint=cgTint(p);if(uPattern==3)tint=pow(tint,vec3(1.45));
-float thick=.78+clamp(h.x/.004,0.,1.6)*.55+(1.-smoothstep(0.,.035,p.d))*.55;
+tint=min(tint*(1.+vec3(pv.x-pv.y,0.,pv.z-pv.y)*.12),vec3(1.));
+float thick=(.78+clamp(h.x/.004,0.,1.6)*.55+(1.-smoothstep(0.,.035,p.d))*.55)*(.82+.34*pv.x);
+thick+=dot(uv-p.c,vec2(pv.y-.5,pv.z-.5))*1.1;
 vec3 absorb=exp(log(max(tint,vec3(.015)))*thick);
 transmitted*=absorb;
 float rippleLight=clamp(.0+dot(vec3(-grad,0.),normalize(vec3(-.42,.62,.66)))*2.6,-.22,.22);
@@ -400,36 +435,35 @@ env+=vec3(1.25,1.18,1.02)*softbox+vec3(.65)*strip;
 float rough=.08+dirt*.55;
 float spec=pow(max(dot(N,normalize(L+V)),0.),mix(240.,28.,rough));
 vec3 col=transmitted*(1.-F)+env*(F+.045*(1.-dirt*.6))+vec3(spec)*mix(.65,.12,dirt);
-// Seeds have a dark refractive rim and a small bright internal highlight.
 col=mix(col,col*.40+vec3(.015),clamp(sd.y*.85,0.,.9));
 col+=vec3(.18,.19,.16)*sd.x*smoothstep(.1,.8,-sd.z*.6+sd.w*.7)*.65;
-float inner=cgHash(p.id+2.3);
-vec2 center=p.c+(uPattern==1||uPattern==3?vec2(0.):vec2(inner-.5,cgHash(p.id+8.1)-.5)*.065);
-float rr=length(uv-center);
-float br=uPattern==1?.047:uPattern==3?.026:.039;
-float bull=uA.x*(p.part==1.?0.:uPattern==0?(cgHash(p.id+13.7)>.38?1.:.15):1.);
+float rr=cgBullRR;
+float br=cgBullR(p);
+float bull=uA.x*(p.part==1.?0.:uPattern==0?(cgHash(p.id+13.7)>.38?1.:.15):1.)*(.68+.55*cgRand(p.id+vec2(11.3,5.7)).z);
 float core=1.-smoothstep(br*.05,br*.23,rr);
 col=mix(col,col*vec3(.72,.68,.57),core*min(bull,1.)*.55);
 float collar=exp(-pow((rr-br*.92)/(br*.16),2.));
 col*=1.-.14*collar*min(bull,1.2);
-// Grime accumulates along the lead and in vertical rain streaks.
-float streak=.5+.5*cos(uv.x*71.+1.8*cos(uv.x*23.)+.8*cos(uv.y*4.));
-streak*=.65+.35*cos(uv.x*137.+uv.y*2.);
-float edge=exp(-p.d/.032);
-float patches=smoothstep(.25,.78,cgPatch(uv));
-float grime=clamp(dirt*(.36+.49*patches+.36*edge+.20*streak),0.,.94);
+vec2 gu=uv-p.c;
+float gx=gu.x+.018*cos(gu.y*17.+pv.x*CG_TAU)+.009*cos(gu.y*39.7+pv.y*CG_TAU);
+float streak=.5+.5*cos(gx*(49.+59.*pv.y)+1.8*cos(gx*(17.+15.*pv.z)+pv.x*9.));
+streak=streak*streak*(.35+.65*smoothstep(.25,.7,cgPatch(gu+pv.xy*2.)));
+float patches=smoothstep(.25,.78,cgPatch(cgRot(gu,vec2(cos(pv.z*CG_TAU),sin(pv.z*CG_TAU)))+pv.yz*3.1+hand*.025));
+float edge=exp(-p.d/(.014+.035*patches+.012*pv.y));
+float grime=clamp(dirt*((.22+.22*pv.z)+.57*patches+.36*edge+.23*streak),0.,.94);
 vec3 dust=mix(vec3(.065,.055,.038),vec3(.19,.165,.115),patches);
 col=mix(col,dust*(.65+.35*max(dot(baseN,L),0.)),grime);
 col=mix(col,col*.16,cr*.88);
 float crackGlint=cgCrack(uv+vec2(.0015,-.0012),p,fp,stress.z);
 col+=vec3(.72,.76,.73)*max(0.,crackGlint-cr*.65)*.65;
 col*=1.-.32*(1.-smoothstep(.004,.018,p.d));
-float hw=.0045*uOpt.y;
+float handmade=.5+.28*cos(dot(uv,vec2(31.7,12.3))+1.6*cos(uv.y*23.1))+.22*cos(dot(uv,vec2(-18.9,43.7))+2.);
+float hw=.0045*uOpt.y*(.80+.40*handmade);
 float aa=max(fp*.65,.00025);
 float lead=1.-smoothstep(hw-aa,hw+aa,p.d);
-float jr=.0125*sqrt(uOpt.y);
+float js=.5+.5*cos(dot(uv,vec2(39.1,-27.7))+1.8*cos(dot(uv,vec2(16.3,48.9))+1.1));
+float jr=.0125*sqrt(uOpt.y)*(.72+.53*js);
 float solder=1.-smoothstep(jr-aa,jr+aa,p.joint);
-// Solder only where a joint lies on the lead network.
 solder*=1.-smoothstep(jr*.65,jr,p.d);
 lead=max(lead,solder);
 if(lead>0.){
@@ -451,8 +485,8 @@ out vec4 oCol;
 float cgBox(vec2 p,vec2 c,vec2 b){vec2 d=abs(p-c)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 vec3 cgStyle(vec3 col,vec2 uv,float fp){
 if(uStyle==1){
-float bq=dot(uv,vec2(.55,.83))/.035+.22*cos(dot(uv,vec2(31.,-22.)));
-float stroke=sin(bq*CG_TAU)*cgNyq(fp,CG_TAU/.035);
+float bq=dot(uv+.025*cos(uv.yx*vec2(23.,17.)),vec2(.55,.83))/.035+.65*cos(dot(uv,vec2(31.,-22.)));
+float stroke=sin(bq*CG_TAU)*cgNyq(fp,340.);
 col*=1.+.12*stroke;
 float l=dot(col,vec3(.2126,.7152,.0722));
 col=mix(vec3(l),col,1.08)*vec3(1.03,1.,.96);
@@ -469,7 +503,6 @@ vec3 microscope(vec2 q,vec3 stress){
 float span=.026;
 vec2 m=q*span;float fp=span/uRes.y,aa=fp*.8;
 vec3 col=mix(vec3(.055,.06,.065),vec3(.025,.029,.034),smoothstep(-.6,.6,q.x));
-// Grid at 2 mm intervals for scale.
 vec2 gd=abs(fract(m/.002+.5)-.5)*.002;
 col+=vec3(.018)*(1.-smoothstep(0.,aa*1.5,min(gd.x,gd.y)));
 float yy=abs(m.y);
@@ -482,9 +515,10 @@ if(glass<aa){
 vec3 tint=uTint;
 vec3 gc=mix(tint*.30,tint*.72,.5+.5*cos(m.x*650.));
 gc=mix(gc,vec3(.13,.115,.085),stress.x*.55);
-vec2 sg=vec2(m.x,mod(m.y+.004,.007)-.0035);
-float bubble=length(sg/vec2(.00028,.00065));
-gc=mix(gc,gc+vec3(.25), (1.-smoothstep(.6,1.,bubble))*step(.35,uA.z));
+vec3 mb=cgRand(vec2(floor((m.y+.004)/.007),12.7));
+vec2 sg=vec2(m.x-(mb.x-.5)*.0007,(fract((m.y+.004)/.007)-(.3+.4*mb.y))*.007);
+float bubble=length(sg/(vec2(.00028,.00065)*(.55+.65*mb.z)));
+gc=mix(gc,gc+vec3(.25),(1.-smoothstep(.6,1.,bubble))*step(.35,uA.z)*step(.3,mb.y));
 float rim=1.-smoothstep(0.,aa*2.5,abs(glass));
 gc+=vec3(.28,.32,.30)*rim;
 col=mix(col,gc,1.-smoothstep(-aa,aa,glass));
@@ -523,7 +557,6 @@ vec3 safe=vec3(abs(rd.x)<1e-6?1e-6:rd.x,abs(rd.y)<1e-6?1e-6:rd.y,abs(rd.z)<1e-6?
 vec3 t0=(-halfSize-uRo)/safe,t1=(halfSize-uRo)/safe;
 vec3 lo=min(t0,t1),hi=max(t0,t1);
 float tn=max(max(lo.x,lo.y),lo.z),tf=min(min(hi.x,hi.y),hi.z);
-// Soft contact shadow below the sample.
 if(abs(rd.y)>1e-5){
 float tg=(-1.015-uRo.y)/rd.y;
 if(tg>0.){
@@ -542,7 +575,6 @@ float fp=tn/(uFocal*uRes.y)/max(abs(dot(rd,N)),.18);
 if(N.z>.5&&abs(p.x)<CG_EXT.x&&abs(p.y)<CG_EXT.y){
 col=cgGlass(p,N,p.xy,V,fp,stress);
 }else{
-// Outer lead border; side faces reveal the paired front and back flanges.
 vec2 edgeUV=N.z>.5||N.z<-.5?p.xy:vec2(N.x!=0.?p.y:p.x,p.z);
 vec3 LN=N;
 if(abs(N.z)>.5){
@@ -612,7 +644,6 @@ let narrow=innerWidth<=768;addEventListener("resize",()=>{const n=innerWidth<=76
 function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
 function cameraDist(){
 const aspect=canvas.width/canvas.height;
-// Fit the full window vertically on desktop and horizontally on narrow screens.
 const usable=innerWidth>768?Math.max(.5,(innerWidth-330)/innerHeight):aspect;
 const halfH=1.06;
 const halfW=.68*1.14;
