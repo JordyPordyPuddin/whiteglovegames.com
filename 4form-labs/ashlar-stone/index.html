@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Dressed Ashlar Stone — White Glove Game Studio</title>
+<style>
+  :root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#e0c48a;--chip:rgba(255,255,255,.06)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+  #hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+  #hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+  #hud .m b{color:#d5deea;font-weight:600}
+  #toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+  #panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+  #panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+  .sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+  .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+  select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+  button.b.on,button.b:hover{border-color:var(--accent);background:rgba(224,196,138,.16);color:#f2f6fb}
+  .sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+  .sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+  .sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+  .note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="t" id="hudTitle">Honey Limestone</div>
+  <div class="sub" id="hudSub">DEC-193 Pass-2 · Dressed Ashlar Stone</div>
+  <div class="m">
+    <span>View <b id="hudView">Ashlar Wall</b></span>
+    <span>Bands <b id="hudBands">–</b></span>
+    <span>Style <b id="hudStyle">Photoreal</b></span>
+    <span><b id="hudFps">–</b> fps</span>
+  </div>
+</div>
+<button id="toggleBtn" aria-expanded="true">⚙ Controls</button>
+<div id="panel">
+  <div class="sec"><div class="lbl">Ashlar Preset</div>
+    <select id="preset">
+      <option value="0" selected>Honey Limestone</option>
+      <option value="1">Grey Granite</option>
+      <option value="2">Red Sandstone</option>
+      <option value="3">White Marble</option>
+      <option value="4">Rough Rubble Ashlar</option>
+      <option value="5">Tooled Cathedral Ashlar</option>
+    </select></div>
+  <div class="sec"><div class="lbl">View Mode</div>
+    <div class="grid three" id="views">
+      <button class="b on" data-v="0">Ashlar Wall</button>
+      <button class="b" data-v="1">Tooling Microscope</button>
+      <button class="b" data-v="2">Split Dry / Wet</button>
+    </div></div>
+  <div class="sec"><div class="lbl">DEC-203 Environmental Stress</div>
+    <div class="sr"><div class="sh"><span>Rain / Water-Film Darkening &amp; Clearcoat Pooling</span><span id="vRain">0%</span></div><input type="range" id="rain" min="0" max="100" value="0"></div>
+    <div class="sr"><div class="sh"><span>Weathering &amp; Edge Spalling</span><span id="vWear">12%</span></div><input type="range" id="wear" min="0" max="100" value="12"></div>
+    <div class="sr"><div class="sh"><span>Lichen / Soot Staining</span><span id="vStain">0%</span></div><input type="range" id="stain" min="0" max="100" value="0"></div>
+  </div>
+  <div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+    <div class="grid three" id="styles">
+      <button class="b on" data-s="0">Photoreal Base</button>
+      <button class="b" data-s="1">Painterly Oil</button>
+      <button class="b" data-s="2">Storybook Crisp</button>
+    </div></div>
+  <div class="sec"><div class="lbl">Grain Scale <b id="vGrain">1.00×</b></div>
+    <input type="range" id="grain" min="50" max="220" value="100"></div>
+  <div class="sec"><div class="lbl">Camera</div>
+    <div class="grid three">
+      <button class="b" id="zin">Zoom +</button>
+      <button class="b" id="zout">Zoom −</button>
+      <button class="b" id="reset">Reset</button>
+    </div>
+    <div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Courses stay level; block lengths, head joints, chisel strokes, pores, crystals and spalls are hash-jittered so nothing falls on a regular grid.</div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const P=[
+ {name:"Honey Limestone",craft:"warm oolitic limestone · soft fine pores"},
+ {name:"Grey Granite",craft:"crystalline speckle · mica glints"},
+ {name:"Red Sandstone",craft:"sedimentary bedding bands · fine sand grain"},
+ {name:"White Marble",craft:"irregular grey veins · slight subsurface translucency"},
+ {name:"Rough Rubble Ashlar",craft:"rock-faced / pitched blocks · drafted margins"},
+ {name:"Tooled Cathedral Ashlar",craft:"fine parallel batted chisel tooling · crisp arrises"}
+];
+const VIEWS=["Ashlar Wall","Tooling Microscope","Split Dry / Wet"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const S={preset:0,view:0,rain:0,wear:.12,stain:0,style:0,grain:1,yaw:.62,pitch:.10,dist:3.35};
+const HOME={yaw:.62,pitch:.10,dist:3.35};
+const panel=document.getElementById("panel"),toggle=document.getElementById("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=document.getElementById("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){document.getElementById("hudSub").textContent="WebGL2 unavailable";return;}
+const VS="#version 300 es\nin vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}";
+const FS=`#version 300 es
+precision highp float;
+out vec4 oCol;
+uniform vec2 uRes;
+uniform vec3 uRo,uFwd,uRight,uUp;
+uniform float uFocal,uGrain;
+uniform int uPreset,uView,uStyle;
+uniform vec3 uStress;
+
+const float NYQ=1.0/255.0;
+float nyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<NYQ?0.:g;}
+float h21(vec2 p,float s){p=fract(p*vec2(123.34,456.21)+s*.173);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p,float s){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  float a=h21(i,s),b=h21(i+vec2(1,0),s),c=h21(i+vec2(0,1),s),d=h21(i+vec2(1,1),s);
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p,float s){float v=0.,a=.5,n=0.;for(int i=0;i<4;i++){v+=a*vn(p,s+float(i)*3.7);n+=a;p*=2.03;a*=.5;}return v/n;}
+
+float CH,BL,LJ,MW,MD,MARG,MS,PP,PS,OP,OS,CP,CS,BEDP,BEDS,VEP,VES,CHP,CHS,CHA,ROCK,RP,GP,GS,POR,WET,POOLG,SPG,LICHG,SOOTG,ROUGH,F0,SSS,MICA,TONEV,RELF,CODE;
+vec3 BASE,SHADOW,LIGHT,DARK,MORT,SPALLC,LICH,SOOTC,VEINC;
+void loadPreset(){
+  CODE=float(uPreset);
+  if(uPreset==0){CH=.30;BL=.64;LJ=1.;MW=.010;MD=.006;MARG=.030;MS=.10;PP=.014;PS=1.0;OP=.0065;OS=.55;CP=.0040;CS=.06;BEDP=.050;BEDS=.16;VEP=.090;VES=.05;CHP=.0075;CHS=.22;CHA=.10;ROCK=.10;RP=.060;GP=.0016;GS=.16;POR=.78;WET=.46;POOLG=.55;SPG=.70;LICHG=.62;SOOTG=.55;ROUGH=.74;F0=.040;SSS=.10;MICA=0.;TONEV=.10;RELF=1.;
+    BASE=vec3(.80,.67,.43);SHADOW=vec3(.52,.40,.23);LIGHT=vec3(.90,.81,.60);DARK=vec3(.50,.38,.21);MORT=vec3(.62,.58,.50);SPALLC=vec3(.90,.83,.66);LICH=vec3(.50,.54,.34);SOOTC=vec3(.20,.18,.16);VEINC=vec3(.62,.52,.36);}
+  else if(uPreset==1){CH=.32;BL=.70;LJ=1.;MW=.008;MD=.005;MARG=.028;MS=.08;PP=.0060;PS=.06;OP=.0032;OS=0.;CP=.011;CS=1.;BEDP=.050;BEDS=0.;VEP=.090;VES=0.;CHP=.0060;CHS=.14;CHA=.05;ROCK=.06;RP=.060;GP=.0014;GS=.10;POR=.16;WET=.30;POOLG=.85;SPG=.45;LICHG=.50;SOOTG=.50;ROUGH=.46;F0=.045;SSS=.02;MICA=1.;TONEV=.06;RELF=.7;
+    BASE=vec3(.56,.56,.57);SHADOW=vec3(.30,.30,.32);LIGHT=vec3(.82,.81,.79);DARK=vec3(.13,.13,.14);MORT=vec3(.50,.49,.47);SPALLC=vec3(.74,.74,.75);LICH=vec3(.46,.52,.34);SOOTC=vec3(.14,.14,.15);VEINC=vec3(.40,.40,.42);}
+  else if(uPreset==2){CH=.28;BL=.60;LJ=1.;MW=.011;MD=.006;MARG=.030;MS=.10;PP=.0045;PS=.30;OP=.0030;OS=0.;CP=.0035;CS=.10;BEDP=.042;BEDS=.90;VEP=.090;VES=0.;CHP=.0070;CHS=.20;CHA=.08;ROCK=.08;RP=.060;GP=.0013;GS=.42;POR=.70;WET=.50;POOLG=.50;SPG=.80;LICHG=.55;SOOTG=.60;ROUGH=.80;F0=.038;SSS=.06;MICA=0.;TONEV=.12;RELF=.9;
+    BASE=vec3(.62,.33,.24);SHADOW=vec3(.36,.17,.12);LIGHT=vec3(.76,.50,.38);DARK=vec3(.40,.19,.13);MORT=vec3(.60,.52,.45);SPALLC=vec3(.78,.55,.42);LICH=vec3(.46,.50,.30);SOOTC=vec3(.16,.12,.11);VEINC=vec3(.46,.22,.16);}
+  else if(uPreset==3){CH=.34;BL=.76;LJ=.9;MW=.006;MD=.004;MARG=.026;MS=.05;PP=.0060;PS=.04;OP=.0032;OS=0.;CP=.0030;CS=.22;BEDP=.050;BEDS=0.;VEP=.085;VES=1.;CHP=.0065;CHS=.08;CHA=.04;ROCK=.03;RP=.060;GP=.0015;GS=.08;POR=.10;WET=.22;POOLG=.95;SPG=.40;LICHG=.42;SOOTG=.55;ROUGH=.26;F0=.045;SSS=.55;MICA=.15;TONEV=.04;RELF=.5;
+    BASE=vec3(.90,.89,.86);SHADOW=vec3(.66,.66,.65);LIGHT=vec3(.96,.95,.93);DARK=vec3(.70,.70,.70);MORT=vec3(.70,.69,.66);SPALLC=vec3(.95,.94,.92);LICH=vec3(.52,.56,.38);SOOTC=vec3(.22,.22,.22);VEINC=vec3(.46,.47,.50);}
+  else if(uPreset==4){CH=.30;BL=.56;LJ=1.15;MW=.016;MD=.010;MARG=.034;MS=.85;PP=.0070;PS=.35;OP=.0032;OS=0.;CP=.0040;CS=.18;BEDP=.050;BEDS=.08;VEP=.090;VES=0.;CHP=.0120;CHS=.10;CHA=.30;ROCK=1.;RP=.055;GP=.0018;GS=.26;POR=.66;WET=.44;POOLG=.45;SPG=.75;LICHG=.80;SOOTG=.55;ROUGH=.86;F0=.036;SSS=.04;MICA=.05;TONEV=.16;RELF=1.6;
+    BASE=vec3(.58,.55,.49);SHADOW=vec3(.32,.30,.26);LIGHT=vec3(.74,.71,.64);DARK=vec3(.30,.28,.25);MORT=vec3(.52,.49,.43);SPALLC=vec3(.76,.73,.66);LICH=vec3(.44,.50,.30);SOOTC=vec3(.15,.14,.13);VEINC=vec3(.42,.40,.36);}
+  else {CH=.29;BL=.66;LJ=1.;MW=.007;MD=.005;MARG=.032;MS=.70;PP=.0065;PS=.22;OP=.0032;OS=.10;CP=.0040;CS=.05;BEDP=.050;BEDS=.06;VEP=.090;VES=0.;CHP=.0052;CHS=1.;CHA=0.;ROCK=.02;RP=.060;GP=.0015;GS=.12;POR=.55;WET=.38;POOLG=.60;SPG=.55;LICHG=.50;SOOTG=.60;ROUGH=.66;F0=.040;SSS=.08;MICA=0.;TONEV=.08;RELF=1.;
+    BASE=vec3(.74,.70,.61);SHADOW=vec3(.46,.43,.36);LIGHT=vec3(.86,.83,.74);DARK=vec3(.44,.41,.34);MORT=vec3(.60,.58,.52);SPALLC=vec3(.86,.83,.75);LICH=vec3(.48,.53,.33);SOOTC=vec3(.17,.16,.15);VEINC=vec3(.56,.53,.46);}
+  float gs=max(.25,uGrain);
+  PP/=gs;OP/=gs;CP/=gs;BEDP/=gs;VEP/=gs;CHP/=gs;RP/=gs;GP/=gs;
+}
+
+float blockLen(float course,float idx){
+  float h=h21(vec2(course*1.37+.5,idx*2.11+.25),8.2+CODE*.61);
+  float h2=h21(vec2(idx*.73+1.5,course*1.91+.75),3.3+CODE*.37);
+  float t=.55*h+.45*h2;
+  float skew=pow(t,1.35);
+  float spread=.55+.75*LJ;
+  return max(BL*.32,BL*(.42+spread*skew*1.55));
+}
+// returns mortar, edgeDist, tone, tone2, vLocal, course, index, distBed
+void locate(vec2 uv,out float mortar,out float edgeDist,out float tone,out float tone2,out float vLocal,out float course,out float index,out float distBed){
+  course=floor(uv.y/CH);
+  vLocal=uv.y-course*CH;
+  distBed=min(vLocal,CH-vLocal);
+  float stag=h21(vec2(course*1.13+.3,4.7),5.9+CODE)*BL*1.9;
+  float x=uv.x+stag+8.0;
+  float pos=0.,len=BL,start=0.,idx=0.;
+  for(int i=0;i<48;i++){
+    len=blockLen(course,float(i));
+    if(x<pos+len){idx=float(i);start=pos;break;}
+    pos+=len;idx=float(i);start=pos;
+  }
+  index=idx;
+  float localX=x-start;
+  float distHead=min(localX,max(0.,len-localX));
+  edgeDist=min(distBed,distHead);
+  float hw=MW*.5;
+  mortar=1.-smoothstep(hw*.55,hw*1.35,edgeDist);
+  tone=h21(vec2(course*2.3+.1,idx*1.7+.4),2.4+CODE);
+  tone2=h21(vec2(idx*3.1+.8,course*.9+.2),6.6+CODE);
+}
+
+vec2 jitter(vec2 uv,float pitch,float seed,float emptyBelow,float rMin,float rMax){
+  vec2 g=uv/pitch;vec2 cell=floor(g);float best=0.,id=0.;
+  for(int oy=-1;oy<=1;oy++)for(int ox=-1;ox<=1;ox++){
+    vec2 c=cell+vec2(float(ox),float(oy));
+    if(h21(c,seed)<emptyBelow)continue;
+    vec2 j=vec2(.08+.84*h21(c,seed+1.3),.08+.84*h21(c,seed+2.7));
+    float rr=rMin+(rMax-rMin)*h21(c,seed+4.1);
+    float d=length(g-(c+j))/max(1e-4,rr);
+    if(d<1.){float bowl=1.-d*d;float soft=bowl*bowl;if(soft>best){best=soft;id=h21(c,seed+5.9);}}
+  }
+  return vec2(best,id);
+}
+
+vec3 chiselAt(vec2 uv,float course,float index,float edgeDist,float fp){
+  float pitch=CHP;
+  float gain=nyq(fp,6.2831853/max(pitch,1e-5));
+  float ang=CHA+(h21(vec2(course,index),14.2)-.5)*.22;
+  float ca=cos(ang),sa=sin(ang);
+  float across=-uv.x*sa+uv.y*ca;
+  float along=uv.x*ca+uv.y*sa;
+  float g=across/max(pitch,1e-5)+.55*sin(across/max(pitch,1e-5)*.61+1.3)+.28*sin(along*7.5+course);
+  float i0=floor(g);
+  float groove=0.,ridge=0.;
+  for(int k=-1;k<=1;k++){
+    float c=i0+float(k);
+    float jitter=0.05+.90*h21(vec2(c,course*3.+index),17.4);
+    float center=c+jitter;
+    float width=.22+.26*h21(vec2(c,index),19.8);
+    float d=abs(g-center)/width;
+    if(d<1.6){
+      float segLen=pitch*(9.+22.*h21(vec2(c,1.),23.1));
+      float seg=along/max(segLen,1e-5)+h21(vec2(c,2.),24.7)*3.;
+      float si=floor(seg);float sf=seg-si;
+      float strength=.12+.88*h21(vec2(c,si),26.3+index*.37);
+      float gap=smoothstep(0.,.08,sf)*(1.-smoothstep(.90,1.,sf));
+      float prof=pow(max(0.,1.-d),1.4);
+      float lip=pow(max(0.,1.-abs(d-1.15)/.45),2.);
+      groove=max(groove,prof*strength*gap);
+      ridge=max(ridge,lip*strength*gap*.6);
+    }
+  }
+  float marginFade=MS>.5?smoothstep(MARG*.6,MARG*1.3,edgeDist):1.;
+  float depth=(ridge*.45-groove)*CHS*marginFade;
+  return vec3(depth*gain,groove*CHS*gain*marginFade,ridge*CHS*gain);
+}
+
+float beddingAt(vec2 uv,float tone,float fp){
+  float gain=nyq(fp,6.2831853/max(BEDP,1e-5));
+  float tilt=(tone-.5)*.16;
+  float warp=(fbm(vec2(uv.x/.21,uv.y/.13),41.)-.5)*1.6+(fbm(vec2(uv.x/.07,uv.y/.05),43.)-.5)*.45;
+  float coord=(uv.y+uv.x*tilt)/max(BEDP,1e-5)+warp;
+  float thick=.5+.5*sin(coord*6.2831853+1.3*sin(coord*2.1));
+  float band=pow(thick,1.6);
+  float lam=sin(coord*6.2831853*3.3+warp*2.)*.25;
+  return (band-.45+lam*.3)*BEDS*gain;
+}
+vec2 veinsAt(vec2 uv,float fp){
+  float pitch=VEP;
+  float gain=nyq(fp,6.2831853/max(pitch,1e-5));
+  float wx=fbm(uv/(pitch*1.7),51.)-.5;
+  float wy=fbm(uv/(pitch*1.7)+vec2(5.2,1.3),53.)-.5;
+  float n1=fbm((uv+vec2(wx,wy)*pitch*2.2)/pitch,55.);
+  float ridge=1.-abs(n1*2.-1.);
+  float vein=pow(smoothstep(.78,.995,ridge),1.2);
+  float n2=fbm((uv+vec2(wy,wx)*pitch)/(pitch*.45),57.);
+  float hair=pow(smoothstep(.70,.99,1.-abs(n2*2.-1.)),2.)*.45;
+  float cloud=(fbm(uv/(pitch*2.6),59.)-.5)*.35;
+  return vec2(clamp(vein+hair,0.,1.)*VES*gain,cloud*VES);
+}
+vec2 rockAt(vec2 uv,float tone,float tone2,float edgeDist,float fp){
+  float gain=nyq(fp,6.2831853/max(RP,1e-5));
+  vec2 o=vec2(tone*17.,tone2*13.);
+  float lumps=fbm(uv/RP+o,61.);
+  float chips=fbm(uv/(RP*.38)+o.yx,63.);
+  float face=(lumps-.5)*1.3+(chips-.5)*.55;
+  float margin=smoothstep(MARG*.55,MARG*1.25,edgeDist);
+  float pitched=face*ROCK*(MS>.5?margin:.6+.4*margin);
+  return vec2(pitched*gain,margin);
+}
+
+// shade a wall point. uv in meters. arris is geometric corner proximity.
+vec3 shadeAshlar(vec2 uv,vec3 N,vec3 V,vec3 L,float fp,float arris,float rain,float wear,float stain){
+  float mortar,edgeDist,tone,tone2,vLocal,course,index,distBed;
+  locate(uv,mortar,edgeDist,tone,tone2,vLocal,course,index,distBed);
+  float dens=fbm(uv/.09,11.);
+  vec2 pores=jitter(uv,PP,12.5+CODE,.30+.35*(1.-dens),.16,.46);
+  float pore=pores.x*PS*nyq(fp,6.2831853/max(PP,1e-5))*(.55+.45*dens);
+  vec2 ool=jitter(uv+vec2(.31*OP,.17*OP),OP,21.7+CODE,.42,.22,.48);
+  float oolith=ool.x*OS*nyq(fp,6.2831853/max(OP,1e-5));
+  vec2 ca=jitter(uv,CP,31.1+CODE,.18,.28,.62);
+  vec2 cb=jitter(uv+vec2(.37*CP,-.21*CP),CP*.63,37.9+CODE,.30,.25,.60);
+  vec2 pick=ca.x>=cb.x?ca:cb;
+  float cg=nyq(fp,6.2831853/max(CP,1e-5));
+  float darkC=pick.y<.36?pick.x:0.;
+  float lightC=(pick.y>=.36&&pick.y<=.86)?pick.x:0.;
+  float mica=(pick.y>.86?pick.x:0.)*MICA*cg;
+  vec3 ch=chiselAt(uv,course,index,edgeDist,fp);
+  float bed=beddingAt(uv,tone,fp);
+  vec2 vn2=veinsAt(uv,fp);
+  vec2 rk=rockAt(uv,tone,tone2,edgeDist,fp);
+  float gg=(vn(uv/GP,71.+CODE)-.5)*.7+(vn(uv/vec2(GP*2.3,GP*1.7)+3.1,73.)-.5)*.5;
+  float grain=gg*GS*nyq(fp,6.2831853/max(GP,1e-5));
+
+  vec2 sp=jitter(uv,.034,81.3+CODE,.55,.18,.55);
+  float nearArris=1.-smoothstep(MW*.5,MW*.5+.030,edgeDist);
+  float cluster=fbm(uv/.16,83.);
+  float spallF=clamp(sp.x*(.25+.75*nearArris)*smoothstep(.35,.7,cluster+.15*sp.y),0.,1.)*nyq(fp,6.2831853/.034);
+
+  float lichN=fbm(uv/.11,91.)*.75+fbm(uv/.035,93.)*.25;
+  float lichenM=smoothstep(.52,.74,lichN);
+  float sootM=smoothstep(.48,.78,fbm(uv/vec2(.19,.14)+2.,95.))*(.6+.4*(1.-vLocal/CH));
+
+  float film=clamp(rain*POR*WET*(.75+.5*pore)*(1.-.35*mortar),0.,1.);
+  float surfaceDarken=clamp(rain*WET*(.35+.65*POR),0.,1.);
+  float pool=clamp(rain*POOLG*(.12+.88*mortar),0.,1.);
+  float spallAmt=clamp(wear*SPG*spallF*(1.-mortar*.5),0.,1.);
+  float lichAmt=clamp(stain*LICHG*lichenM*(1.-mortar*.3),0.,1.);
+  float sootAmt=clamp(stain*SOOTG*sootM,0.,1.);
+
+  float toneShift=(tone-.5)*TONEV+(tone2-.5)*TONEV*.5;
+  float shade=clamp(.62+toneShift+.40*grain+.16*bed+.10*rk.x+.08*ch.x+vn2.y,0.,1.);
+  vec3 alb=mix(SHADOW,BASE,shade);
+  alb+=toneShift*.25;
+  alb=mix(alb,DARK,clamp(pore*.85,0.,1.));
+  alb=mix(alb,LIGHT,clamp(oolith*.35,0.,1.));
+  if(CS>.02){
+    alb=mix(alb,DARK,clamp(darkC*CS*cg*1.0,0.,1.));
+    alb=mix(alb,LIGHT,clamp(lightC*CS*cg*.85,0.,1.));
+  }
+  if(VES>.02) alb=mix(alb,VEINC,clamp(vn2.x*1.15,0.,1.));
+  if(BEDS>.02){
+    alb=mix(alb,DARK,clamp(-bed*.35,0.,1.));
+    alb=mix(alb,LIGHT,clamp(bed*.30,0.,1.));
+  }
+  if(MS>.3){
+    float drafted=(1.-rk.y)*(1.-mortar);
+    alb=mix(alb,LIGHT,clamp(drafted*.10*MS,0.,1.));
+  }
+  alb=mix(alb,MORT,clamp(mortar*.92,0.,1.));
+  alb=mix(alb,SPALLC,spallAmt*.75);
+  if(wear>0.) alb*=1.-.06*wear;
+  alb=mix(alb,LICH,lichAmt*.72);
+  alb=mix(alb,SOOTC,sootAmt*.62);
+  float wet=clamp(surfaceDarken+film*.35,0.,1.);
+  alb*=1.-wet*1.15;
+
+  float h=(-mortar*MD - pore*.0012 + ch.x*.0011 + rk.x*.006 + grain*.0004 - spallAmt*.0025 + bed*.0003)*RELF;
+  // arris bevel: dressed edge drops slightly toward the joint, crisp on cathedral
+  float bevel=1.-smoothstep(MW*.5,MW*.5+.010,edgeDist);
+  h-=bevel*.0016*(1.-mortar);
+
+  float hx=dFdx(h),hy=dFdy(h);
+  vec2 duvdx=dFdx(uv),duvdy=dFdy(uv);
+  float det=duvdx.x*duvdy.y-duvdx.y*duvdy.x;
+  vec2 grad=abs(det)>1e-14?vec2(hx*duvdy.y-hy*duvdx.y,hy*duvdx.x-hx*duvdy.x)/det:vec2(0.);
+  grad=clamp(grad*1.15,vec2(-1.1),vec2(1.1));
+  vec3 T=normalize(cross(abs(N.y)<.95?vec3(0,1,0):vec3(1,0,0),N));
+  vec3 B=cross(N,T);
+  // keep gradient in wall tangent: T may not align with u. Use screen-space derivative basis instead.
+  vec3 dpdx=dFdx(vec3(uv,0.)), dpdy=dFdy(vec3(uv,0.));
+  vec3 Np=normalize(N - T*grad.x - B*grad.y);
+
+  float ndl=max(dot(Np,L),0.);
+  float ndv=max(dot(Np,V),0.);
+  vec3 H=normalize(L+V);
+  float ndh=max(dot(Np,H),0.);
+  float rough=ROUGH+.08*pore+.06*abs(rk.x)+.05*wear+.04*lichAmt;
+  rough-=.18*rain*(.4+.6*POR);
+  rough=rough*(1.-.75*pool)+.05*pool;
+  rough=clamp(rough,.04,1.);
+  float fres=F0+(1.-F0)*pow(1.-ndv,5.);
+  float specPow=mix(48.,8.,rough);
+  float spec=pow(ndh,specPow)*(1.-rough*.55);
+  spec+=.55*pool*(1.-rough);
+  spec+=mica*.85*pow(ndl,2.);
+  // clearcoat pooling sheen
+  float coat=pool*pow(ndh,mix(90.,24.,rough))*.8;
+
+  float wrap=ndl*(1.-SSS*.35)+SSS*.35*max(dot(N,L)+.45,0.)/1.45;
+  vec3 col=alb*(.16+.78*wrap);
+  col+=vec3(spec+coat)*mix(.35,1.,fres*8.);
+  col+=alb*SSS*.18*pow(1.-ndv,2.);
+  // mortar cavity darkening
+  col*=1.-mortar*.28;
+  // crisp arris highlight on block edges and the corner quoin
+  float lip=(1.-smoothstep(MW*.45,MW*.45+.008,edgeDist))*(1.-mortar);
+  col+=LIGHT*lip*.10*(.4+ndl);
+  col+=LIGHT*arris*.16*(.35+.65*pow(1.-ndv,1.2));
+
+  if(uStyle==1){
+    float bs=.05;
+    float wob=(fbm(uv/(bs*2.2),97.)-.5)*1.4;
+    float bq=(uv.x*.55+uv.y*.83)/bs+wob;
+    float stroke=sin(bq*6.2831853+.9*sin((uv.x*.83-uv.y*.55)/bs*2.1+wob));
+    float gB=nyq(fp,25.1327/bs);
+    float bristle=sin(bq*25.1327+uv.x/bs*.7);
+    col*=1.+.85*(.11*stroke+.04*bristle*gB);
+    float l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*.80;
+    l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.10;
+  } else if(uStyle==2){
+    col=max(col,vec3(0.));
+    float lq=dot(col,vec3(.2126,.7152,.0722));
+    float q=floor(clamp(lq,0.,1.)*4.+.5)/4.;
+    col*=mix(lq,q,.85)/max(lq,1e-4);
+    float l=dot(col,vec3(.2126,.7152,.0722));
+    col=vec3(l)+(col-vec3(l))*1.16;
+    float ink=.45*pow(1.-ndv,3.);
+    col*=1.-.42*ink;
+  }
+  return max(col,vec3(0.));
+}
+
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+float gCourse;
+float mapWall(vec3 p){
+  float front=sdBox(p-vec3(-.22,0.,0.),vec3(1.08,.94,.085));
+  float side=sdBox(p-vec3(.84,0.,-.46),vec3(.085,.94,.50));
+  float d=min(front,side);
+  // alternating corner quoins project slightly so the arris catches light
+  float course=floor((p.y+.94)/.30);
+  float alt=mod(course,2.);
+  float qx=sdBox(p-vec3(.80,0.,.02),vec3(.10,.145,.12));
+  float qz=sdBox(p-vec3(.78,0.,-.02),vec3(.12,.145,.12));
+  float quoin=alt<.5?qx:qz;
+  // limit quoin vertically to its course band by intersecting with course slab
+  float cy=-.94+(course+.5)*.30;
+  float band=abs(p.y-cy)-.145;
+  quoin=max(quoin,band);
+  d=min(d,quoin-.012);
+  // plinth
+  float plinth=sdBox(p-vec3(-.05,-1.00,-.16),vec3(1.32,.07,.70));
+  d=min(d,plinth);
+  return d;
+}
+vec3 calcN(vec3 p){
+  vec2 e=vec2(.0012,0.);
+  return normalize(vec3(
+    mapWall(p+e.xyy)-mapWall(p-e.xyy),
+    mapWall(p+e.yxy)-mapWall(p-e.yxy),
+    mapWall(p+e.yyx)-mapWall(p-e.yyx)));
+}
+vec3 background(vec2 q){
+  float r=length(q*vec2(.85,1.));
+  return mix(vec3(.20,.19,.17),vec3(.045,.042,.040),smoothstep(0.,1.2,r));
+}
+
+void main(){
+  loadPreset();
+  vec2 fc=gl_FragCoord.xy;
+  vec2 q=(fc-.5*uRes)/uRes.y;
+  float rain=uStress.x, wear=uStress.y, stain=uStress.z;
+
+  if(uView==1){
+    float span=.16;
+    vec2 uv=q*span+vec2(.10,.15);
+    float fp=span/uRes.y;
+    vec3 N=vec3(0,0,1);
+    // relief normal from height samples
+    float e=max(fp*1.2,.00035);
+    // approximate height via mortar/chisel using shade path's relief is heavy; finite difference a compact height
+    float mortar,edgeDist,tone,tone2,vLocal,course,index,distBed;
+    locate(uv,mortar,edgeDist,tone,tone2,vLocal,course,index,distBed);
+    vec3 ch=chiselAt(uv,course,index,edgeDist,fp);
+    vec2 rk=rockAt(uv,tone,tone2,edgeDist,fp);
+    float h=(-mortar*MD+ch.x*.0011+rk.x*.006)*RELF;
+    locate(uv+vec2(e,0),mortar,edgeDist,tone,tone2,vLocal,course,index,distBed);
+    vec3 chx=chiselAt(uv+vec2(e,0),course,index,edgeDist,fp);
+    vec2 rkx=rockAt(uv,tone,tone2,edgeDist,fp);
+    float hx=(-mortar*MD+chx.x*.0011+rkx.x*.006)*RELF;
+    locate(uv+vec2(0,e),mortar,edgeDist,tone,tone2,vLocal,course,index,distBed);
+    vec3 chy=chiselAt(uv+vec2(0,e),course,index,edgeDist,fp);
+    vec2 rky=rockAt(uv,tone,tone2,edgeDist,fp);
+    float hy=(-mortar*MD+chy.x*.0011+rky.x*.006)*RELF;
+    N=normalize(vec3(-(hx-h)/e*.55,-(hy-h)/e*.55,1.));
+    vec3 L=normalize(vec3(-.55,.38,.74));
+    vec3 V=vec3(0,0,1);
+    vec3 col=shadeAshlar(uv,N,V,L,fp,0.,rain,wear,stain);
+    // re-light a bit from the microscope normal by mixing
+    float ndl=max(dot(N,L),0.);
+    col*=.72+.42*ndl;
+    oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+    return;
+  }
+
+  vec2 uv=(fc-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uFwd*uFocal+uRight*uv.x+uUp*uv.y);
+  vec3 ro=uRo;
+  vec3 col=background(q);
+  float t=0.;
+  float hit=-1.;
+  for(int i=0;i<96;i++){
+    vec3 p=ro+rd*t;
+    float d=mapWall(p);
+    if(d<.0006){hit=t;break;}
+    t+=d*.78;
+    if(t>8.) break;
+  }
+  if(hit>0.){
+    vec3 p=ro+rd*hit;
+    vec3 N=calcN(p);
+    vec3 V=-rd;
+    vec3 L=normalize(vec3(-.42,.62,.66));
+    vec2 luv;
+    float arris=0.;
+    if(abs(N.z)>=abs(N.x) && abs(N.z)>=abs(N.y)){
+      luv=vec2(p.x,p.y);
+      arris=1.-smoothstep(0.,.035,abs(p.x-.86));
+    } else if(abs(N.x)>abs(N.y)){
+      luv=vec2(.86+(.085-p.z),p.y);
+      arris=1.-smoothstep(0.,.035,abs(p.z-.085));
+    } else {
+      luv=vec2(p.x,p.z);
+    }
+    float fp=length(fwidth(p));
+    if(uView==2){
+      if(fc.x>uRes.x*.5){rain=max(rain,.95);wear=max(wear,.20);}
+      else {rain=0.;}
+    }
+    if(p.y<-.905) col=mix(vec3(.34,.32,.28),vec3(.50,.47,.41),.35+.45*max(dot(N,L),0.));
+    else col=shadeAshlar(luv,N,V,L,fp,arris,rain,wear,stain);
+    // contact shadow under wall is skipped
+  }
+  if(uView==2 && abs(fc.x-uRes.x*.5)<1.2) col=vec3(.86,.82,.74);
+  oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,"aP");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};for(const n of ["uRes","uRo","uFwd","uRight","uUp","uFocal","uPreset","uView","uStyle","uStress","uGrain"])U[n]=gl.getUniformLocation(prog,n);
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+addEventListener("resize",resize);resize();
+
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+const BANDS=[
+ [.30,1],[.050,1],[.060,1],[.006,1],[.003,1],[.0032,1]
+];
+function activeBands(){
+  let fp=S.view===1?.16/canvas.height:(2*S.dist/1.85)/canvas.height;
+  const ks=[2*Math.PI/.30,2*Math.PI/.05,2*Math.PI/.06,2*Math.PI/.0065,2*Math.PI/.0032];
+  const active=ks.filter(k=>nyq(fp,k/S.grain)>0).length;
+  return {active,total:ks.length,fp};
+}
+let frames=0,acc=0,last=performance.now();
+function draw(){
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const ro=[S.dist*cp*sy+.15,S.dist*sp,S.dist*cp*cy];
+  const ta=[.05,-.02,-.05];
+  let f=[ta[0]-ro[0],ta[1]-ro[1],ta[2]-ro[2]];const fl=Math.hypot(...f);f=f.map(x=>x/fl);
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(x=>x/rl);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform3fv(U.uRo,ro);gl.uniform3fv(U.uFwd,f);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);
+  gl.uniform1f(U.uFocal,1.85);
+  gl.uniform1i(U.uPreset,S.preset);gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+  gl.uniform3f(U.uStress,S.rain,S.wear,S.stain);
+  gl.uniform1f(U.uGrain,S.grain);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ab=activeBands();
+  document.getElementById("hudBands").textContent=ab.active+"/"+ab.total;
+}
+function loop(now){
+  const dt=now-last;last=now;acc+=dt;frames++;
+  if(acc>400){document.getElementById("hudFps").textContent=(1000*frames/acc).toFixed(0);acc=0;frames=0;}
+  resize();draw();
+  requestAnimationFrame(loop);
+}
+const $=id=>document.getElementById(id);
+function sync(){
+  $("hudTitle").textContent=P[S.preset].name;
+  $("hudSub").textContent=P[S.preset].craft;
+  $("hudView").textContent=VIEWS[S.view];
+  $("hudStyle").textContent=STYLES[S.style];
+  $("vRain").textContent=Math.round(S.rain*100)+"%";
+  $("vWear").textContent=Math.round(S.wear*100)+"%";
+  $("vStain").textContent=Math.round(S.stain*100)+"%";
+  $("vGrain").textContent=S.grain.toFixed(2)+"×";
+  $("preset").value=String(S.preset);
+  document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+  document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+}
+$("preset").onchange=e=>{S.preset=+e.target.value;sync();};
+$("rain").oninput=e=>{S.rain=e.target.value/100;sync();};
+$("wear").oninput=e=>{S.wear=e.target.value/100;sync();};
+$("stain").oninput=e=>{S.stain=e.target.value/100;sync();};
+$("grain").oninput=e=>{S.grain=e.target.value/100;sync();};
+document.querySelectorAll("#views .b").forEach(b=>b.onclick=()=>{S.view=+b.dataset.v;sync();});
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.5,S.dist*.8);};
+$("zout").onclick=()=>{S.dist=Math.min(7,S.dist*1.25);};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const [px,py]=ptrs.get(e.pointerId);
+  const dx=e.clientX-px,dy=e.clientY-py;
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.5,Math.min(7,S.dist*pinch/d));pinch=d;moved=true;return;}
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(S.view!==1){S.yaw-=dx*.006;S.pitch=Math.max(-.4,Math.min(1.05,S.pitch+dy*.006));}
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.5,Math.min(7,S.dist*(1+e.deltaY*.0012)));},{passive:false});
+window.__ashlarLab={
+  state:S,
+  set(o){Object.assign(S,o);$("rain").value=String(Math.round(S.rain*100));$("wear").value=String(Math.round(S.wear*100));$("stain").value=String(Math.round(S.stain*100));$("grain").value=String(Math.round(S.grain*100));sync();},
+  panelCollapsed(){return panel.classList.contains("collapsed");},
+  metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+sync();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
