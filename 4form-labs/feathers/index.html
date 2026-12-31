@@ -69,9 +69,12 @@ uniform vec4 uA,uB,uC;
 uniform vec4 uStress;
 uniform vec2 uOpt;
 uniform float uGrain;
+uniform float uFlight;
 const float FE_TAU=6.2831853;
 struct FEHit{vec3 p,n;vec4 seed;float fp;int part;};
 vec3 feMask=vec3(0.);
+float uFlightSoft=0.;
+float uFeatFade=1.;
 vec3 fePlumageDir(vec3 p,vec3 n,vec4 s);
 float feThin(vec3 p,vec3 n);
 vec2 fePlumageUV(vec3 p,vec3 n,vec4 s);
@@ -101,15 +104,16 @@ return o;
 float feKK(vec3 T,vec3 H,float e){float d=dot(T,H);return pow(sqrt(max(0.,1.-d*d)),e);}
 float feVaneWidth(float u,float pointy){
 float w=smoothstep(-.12,.16,u)*(.86+.14*smoothstep(.1,.5,u));
-float tip=mix(sqrt(max(0.,1.-smoothstep(.62,1.0,u)*smoothstep(.62,1.0,u))),1.-smoothstep(.40,1.0,u),pointy);
+float e=clamp((u-.66)/.34,0.,1.);
+float tip=mix(pow(max(0.,1.-e*e*e*e),.25),1.-smoothstep(.40,1.0,u),pointy);
 return w*tip;
 }
-vec4 feShingle(vec2 q,float rowSp,float colSp,float len,float wid,float pointy,float jit,vec4 s,float salt,out float under,out float edgeD){
+vec4 feShingle(vec2 q,float rowSp,float colSp,float len,float wid,float pointy,float jit,float asym,float curl,float barbF,vec4 s,float salt,out float under,out float edgeD,out float sgn,out float barbPh,out float barbEnd){
 float rf=q.y/rowSp;
 float r0=floor(rf);
 float best=-1e3,second=-1e3;
 vec4 outv=vec4(0.,0.,.5,0.);
-under=0.;edgeD=1.;
+under=0.;edgeD=1.;sgn=1.;barbPh=0.;barbEnd=0.;
 for(int j=-3;j<=1;j++){
 float r=r0+float(j);
 float stag=mod(r,2.)*.5;
@@ -126,9 +130,16 @@ float ang=(h2.y-.5)*.30*jit;
 vec2 d=q-base;
 vec2 dl=vec2(d.x*cos(ang)-d.y*sin(ang),d.x*sin(ang)+d.y*cos(ang));
 float u=dl.y/L;
+dl.x-=(h1.x-.5)*curl*L*u*u*uFeatFade;
 float x=dl.x/W;
-float vw=feVaneWidth(u,pointy);
-float inside=step(0.,u)*step(u,1.)*step(abs(x),vw);
+float vw=feVaneWidth(u,pointy)*(x<0.?1.-asym:1.+asym);
+float bph=(dl.y+abs(dl.x)*.55)*barbF/max(len,.01)+h2.z*7.;
+float ends=smoothstep(.35,.95,u)*(.45+.55*smoothstep(.35,.9,abs(x)/max(vw,.05)));
+float sep=smoothstep(.25,.75,.5+.5*sin(bph*FE_TAU));
+vw*=1.-.16*ends*sep*(1.-.6*uFlightSoft)*uFeatFade;
+float partOpen=clamp(uStress.w*.8+uStress.y*.4+(uB.y-.45)*.9,0.,1.);
+vw*=1.-.22*partOpen*smoothstep(.9,.2,u)*uFeatFade;
+float inside=step(-.04,u)*step(u,1.)*step(abs(x),vw);
 if(inside<.5)continue;
 float pr=-base.y/rowSp+(h2.z-.5)*.08;
 float ed=(vw-abs(x))*W;
@@ -136,6 +147,7 @@ if(pr>best){
 second=best;
 under=outv.w;
 outv=vec4(x/max(vw,.05),u,h2.z,1.);
+sgn=x<0.?-1.:1.;barbPh=bph;barbEnd=sep*ends;
 best=pr;
 edgeD=min(ed,min(u*L,(1.-u)*L*.8+.01));
 }else if(pr>second){second=pr;under=1.;}
@@ -143,39 +155,50 @@ edgeD=min(ed,min(u*L,(1.-u)*L*.8+.01));
 }
 return outv;
 }
-float feFringeLen(){return (.022+.07*uA.x)*(.6+.4*uC.x)*(1.-.4*uStress.x)*(1.+.35*uB.y)+.012*uStress.w;}
+float feFringeLen(){return (.034+.085*uA.x)*(.6+.4*uC.x)*(1.-.35*uStress.x)*(1.+.35*uB.y)+.02*uStress.w;}
 float feFringe(vec3 p,vec3 n,vec4 s,float h,float fp,out float tip){
 float fl=feFringeLen();
 float u=clamp(h/max(fl,1e-4),0.,1.);
 vec3 pb=p-n*h;
 vec2 q=fePlumageUV(pb,n,s);
-q.y-=u*fl*1.6;
+q.y-=u*fl*1.2;
 float dens=uGrain*uOpt.y;
-float rowSp=uA.x*3.2*(1.-.55*uA.z);
-float colSp=uA.y*3.2/max(dens,.3);
+float colSp=uA.y*3.2*.27/max(dens,.3)*1.25;
 float cells=1./max(colSp,.01);
 float g=feNyq(fp,cells*FE_TAU*.35);
 float cover=0.;
 tip=0.;
 for(int r=0;r<2;r++){
 float fr=float(r);
-float x=(q.x+q.y*.7)*cells+fr*.5;
+float x=(q.x+q.y*.7)*cells*.8+fr*.5;
+float y=(q.y-q.x*.4)*cells*.6+fr*.31;
 float i0=floor(x);
 for(int k=-1;k<=1;k++){
 float i=i0+float(k);
 vec3 h1=feRand(vec3(i*.713+s.x*11.+2.3+fr*5.1,s.y*7.3+i*.131,s.z*3.9+4.1+fr*2.7));
-float reach=.45+.55*h1.y;
-float c=i+.5+(h1.x-.5)*.6;
-float w=.46*(1.-smoothstep(.35,1.,u/max(reach,.05)));
-w*=1.-.35*smoothstep(.0,.3,u/max(reach,.05))*-1.;
-float m=(1.-smoothstep(w*.55,w,abs(x-c)))*step(u,reach)*step(h1.z,.96);
-if(m>cover){cover=m;tip=u/max(reach,.05);}
+float reach=.40+.60*h1.y;
+float uu=u/max(reach,.05);
+float c=i+.5+(h1.x-.5)*.6+(h1.z-.5)*.5*uu*uu;
+float w=.40*pow(max(0.,1.-smoothstep(.45,1.,uu)),.6);
+float m=(1.-smoothstep(w*.6,w+.001,abs(x-c)))*step(uu,1.)*step(h1.z,.97);
+float bs=.5+.5*sin((y*9.+h1.x*5.)*FE_TAU);
+m*=1.-.35*smoothstep(.5,.95,bs)*smoothstep(.3,.9,uu);
+if(m>cover){cover=m;tip=uu;}
 }
 }
-float fluff=feNoise(vec2(q.x*cells*2.2,q.y*cells*1.3)+s.xy*4.,s)*(.35+.65*uB.y);
-float halo=(1.-smoothstep(.0,.8,u))*(.18+.35*fluff);
-float edge=1.-smoothstep(.85,1.,u);
-return mix(halo,max(cover,halo*.8),g)*edge*step(h,fl)*smoothstep(0.,.003,h);
+float bx=(q.x+q.y*.7)*cells*3.1;
+float bi=floor(bx);
+vec3 hb=feRand(vec3(bi*.577+s.y*5.1,s.z*3.3+bi*.291,s.x*7.7));
+float breach=.18+.42*hb.y;
+float bm=(1.-smoothstep(.22,.46,abs(fract(bx)-.5)))*step(u,breach)*step(hb.z,.85);
+float gb=feNyq(fp,cells*3.1*FE_TAU*.35);
+cover=max(cover,bm*.8*gb);
+float fluff=feNoise(vec2(q.x*cells*2.6,q.y*cells*1.5)+s.xy*4.,s);
+float fluff2=feNoise(vec2(q.x*cells*5.3,q.y*cells*3.1)+s.yx*6.,s.wzyx);
+float downy=.25+.75*uB.y;
+float halo=(1.-smoothstep(.0,.55,u))*(.22+.45*downy*(.5*fluff+.5*fluff2));
+float edge=1.-smoothstep(.88,1.,u);
+return clamp(mix(halo,max(cover,halo*.85),max(g,.25))*mix(.35,1.,g),0.,1.)*edge*step(h,fl)*smoothstep(0.,.003,h);
 }
 vec3 feIrid(float ndv,float id,float amt){
 float ph=(1.-ndv)*.55+id*.30;
@@ -190,8 +213,9 @@ float fLen=uA.x,fWid=uA.y,overlap=uA.z;
 float barbAmt=uB.x,down=uB.y,sheen=uB.z,rimK=uB.w;
 float edgeFall=uC.x,rough=uC.y,paint=uC.z,irid=uC.w;
 vec3 R=feRegion(p,N,s);
-float flight=paint<-1.?0.:0.;
 float wingTail=max(R.x,R.y);
+float flight=uFlight*wingTail;
+uFlightSoft=flight;
 // ---- Direction and flow field over the bird (Pass-1 4Topo plumage frame) ----
 vec3 D=fePlumageDir(p,N,s);
 vec3 side=normalize(cross(N,D)+vec3(1e-5));
@@ -204,15 +228,18 @@ q.x+=(feNoise(q*2.3+s.yz*3.,s.wxyz)-.5)*ruffle*.25;
 D=normalize(D+side*clamp(bend,-.8,.8));
 side=normalize(cross(N,D)+vec3(1e-5));
 // ---- Feather size: plumage units are 3.2 per world unit ----
-float sizeK=mix(1.,1.7,wingTail*step(1.25,fLen+ (uC.y<-1.?1.:0.)));
-float len=fLen*3.2*.78;
-float wid=fWid*3.2*.27/max(dens,.3);
-float rowSp=len*(1.-.50*overlap);
+float len=fLen*3.2*.78*mix(1.,1.8,flight);
+float wid=fWid*3.2*.27/max(dens,.3)*mix(1.,1.25,flight);
+float rowSp=len*(1.-.50*overlap)*mix(1.,1.22,flight);
 float colSp=wid*1.25;
-float jit=1.+ruffle*1.2;
+float jit=(1.+ruffle*1.2)*mix(1.,.35,flight);
 float pointy=0.;
+float asym=.62*flight;
+float curl=(.55+.5*ruffle)*(1.-.85*flight);
 float under,edgeD;
-vec4 F=feShingle(q,rowSp,colSp,len,wid,pointy,jit,s,1.1,under,edgeD);
+uFeatFade=feNyq(fp,(1./max(colSp,.01))*FE_TAU*.30);
+float sgn,barbPh,barbEnd;
+vec4 F=feShingle(q,rowSp,colSp,len,wid,pointy,jit,asym,curl,26.,s,1.1,under,edgeD,sgn,barbPh,barbEnd);
 float ax=F.x,u=F.y,fid=F.z,cov=F.w;
 float cells=1./max(colSp,.01);
 float gF=feNyq(fp,cells*FE_TAU*.30);
@@ -246,6 +273,15 @@ barbShade+=barbule*barbAmt*.05*gL;
 vane*=1.+barbShade;
 vane=mix(vane,rachCol,rach*.55*gB);
 vane*=1.-rach*.10*gB;
+float rachF=(1.-smoothstep(.025,.07,abs(ax)*(1.+asym*sgn)))*(1.-smoothstep(.9,1.,u));
+vane=mix(vane,mix(uTint,vec3(.96,.93,.86),.42),rachF*.48*flight*max(gB,.45));
+float rachGroove=(1.-smoothstep(.05,.11,abs(abs(ax)-.10)))*(1.-smoothstep(.88,1.,u));
+vane*=1.-rachGroove*.10*flight*max(gB,.4);
+vane*=1.-flight*.12*smoothstep(.0,.5,abs(ax))*step(sgn,.0)*0.;
+vane*=1.-flight*.22*step(sgn,-.5)*smoothstep(.05,.7,abs(ax));
+float vaneEdge=smoothstep(.72,.98,abs(ax));
+vane*=1.-flight*vaneEdge*.20*gF;
+vane*=1.+flight*smoothstep(.55,.78,abs(ax))*(1.-smoothstep(.80,.96,abs(ax)))*.06*gF;
 // ---- Overlap shading: shadow under the edge of the feather lying on top, lit rim on the tip ----
 float ePix=max(fp*2.2,.004);
 float edgeBand=1.-smoothstep(0.,.018+ePix,edgeD);
@@ -254,9 +290,28 @@ vane*=1.-edgeBand*relief*(.30+.22*tipSide)*gF;
 float rimLine=(1.-smoothstep(0.,.010+ePix,edgeD-.012))*smoothstep(.004,.012,edgeD);
 vane*=1.+rimLine*tipSide*.16*relief*gF;
 vane*=.90+.20*fid;
+float liftSide=sgn*(fid-.5)*2.;
+float liftAmt=(.10+.16*ruffle)*smoothstep(.25,1.,u)*(1.-flight*.5);
+vane*=1.+liftSide*liftAmt*gF;
+float splitGap=smoothstep(.55,.95,.5+.5*sin(barbPh*FE_TAU))*smoothstep(.55,.98,u)*smoothstep(.45,.95,abs(ax));
+vane*=1.-splitGap*.22*gB;
+vane*=1.+smoothstep(.86,.97,u)*(1.-smoothstep(.97,1.02,u))*.08*gF;
 float gap=(1.-cov)+smoothstep(.25,.0,edgeD)*ruffle*.35;
-vane=mix(vane,downCol*.8,clamp(gap,0.,1.)*.8);
-vane=mix(vane,downCol,baseDown*.35*gF);
+vane=mix(vane,downCol*.8,clamp(gap,0.,1.)*.8*gF);
+float partAmt=clamp(.25+.75*ruffle+.6*down-.2*wet,0.,1.3);
+float baseZone=smoothstep(.42,-.02,u)*cov;
+float fluffStrand=feNoise(vec2(q.x*cells*7.,q.y*cells*2.2)+s.zy*5.,s.yxzw);
+vec3 afterCol=mix(mix(uUnder,uTint,.5),vec3(.9,.86,.76),.22)*(.9+.4*fluffStrand);
+if(down>.8)afterCol=mix(uTint,vec3(1.,.96,.8),.25)*(.88+.3*fluffStrand);
+float after=baseZone*partAmt*(.55+.45*fluffStrand);
+vane=mix(vane,afterCol,clamp(after,0.,.85)*gB);
+float openGap=clamp((1.-cov)+smoothstep(.06,.0,edgeD)*(.3+.7*ruffle),0.,1.);
+float parted=clamp(ruffle*.9+max(down-.4,0.)*1.1,0.,1.)*(1.-.7*wet);
+vec3 gapDown=mix(mix(uUnder,uTint,.35),vec3(.93,.89,.80),.30+.25*down)*(.78+.42*fluffStrand);
+vane=mix(vane,gapDown,openGap*(.30+.55*parted)*gB);
+float baseShow=smoothstep(.55,.05,u)*cov*parted;
+vane=mix(vane,gapDown*(.96+.08*fluffStrand),baseShow*.55*gB);
+vane=mix(vane,downCol,baseDown*.2*gF);
 float fluffy=clamp(down-.45,0.,1.)*1.8;
 vane=mix(vane,mix(vane,downCol,0.5)*(.9+.2*dn2),.0);
 vane=mix(vane,mix(uTint,downCol,.35)*(.88+.24*dn)*(.94+.12*dn2),fluffy*.75);
@@ -513,7 +568,7 @@ const P=/*FEATHERS_PRESETS_START*/[
 {id:"starling",name:"Iridescent Starling",craft:"structural colour · dark plumage, green-purple sheen, pale speckled tips",use:"Starlings and grackles",tint:[.07,.075,.07],under:[.03,.03,.035],fLen:.26,fWid:.14,overlap:.5,dens:1.05,barb:.6,down:.3,sheen:1.1,rim:.8,edge:.55,rough:.3,paint:0,irid:1,wet:0,mat:0,sun:0,wind:0},
 {id:"pigeon_neck",name:"Iridescent Pigeon Neck",craft:"structural colour · grey body, strong green-magenta neck gloss",use:"Rock pigeons and doves",tint:[.40,.42,.47],under:[.20,.21,.24],fLen:.27,fWid:.15,overlap:.5,dens:1,barb:.6,down:.35,sheen:1,rim:.8,edge:.6,rough:.35,paint:0,irid:.85,wet:0,mat:0,sun:0,wind:0},
 {id:"owl_soft",name:"Owl Soft",craft:"soft owl plumage · fluffy loose edges, mottled barring",use:"Owls, nightjars and silent fliers",tint:[.50,.40,.28],under:[.28,.22,.15],fLen:.32,fWid:.18,overlap:.45,dens:.9,barb:.45,down:.8,sheen:.4,rim:1.2,edge:.9,rough:.75,paint:0,irid:0,wet:0,mat:0,sun:0,wind:0},
-{id:"flight_primaries",name:"Flight Primaries",craft:"flight feathers · long stiff vanes on wings and tail, crisp rachis",use:"Wing and tail feathers of flying birds",tint:[.30,.27,.25],under:[.14,.13,.12],fLen:.30,fWid:.14,overlap:.55,dens:1,barb:.9,down:.2,sheen:1,rim:.6,edge:.5,rough:.3,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0},
+{id:"flight_primaries",flight:1,name:"Flight Primaries",craft:"flight feathers · long stiff vanes on wings and tail, crisp rachis",use:"Wing and tail feathers of flying birds",tint:[.30,.27,.25],under:[.14,.13,.12],fLen:.30,fWid:.14,overlap:.55,dens:1,barb:.9,down:.2,sheen:1,rim:.6,edge:.5,rough:.3,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0},
 {id:"ruffled",name:"Ruffled Plumage",craft:"ruffled feathers · lifted and turned vanes, gaps showing down",use:"Birds fluffing, preening or shaking",tint:[.55,.45,.33],under:[.30,.24,.17],fLen:.30,fWid:.15,overlap:.45,dens:1,barb:.65,down:.6,sheen:.7,rim:1,edge:.8,rough:.55,paint:0,irid:0,wet:0,mat:0,sun:0,wind:.8},
 {id:"wet_dark",name:"Wet Dark Plumage",craft:"wet feathers · darkened, stuck-together vanes, glossy streaks",use:"Waterfowl and birds in rain",tint:[.20,.16,.12],under:[.09,.07,.05],fLen:.30,fWid:.15,overlap:.55,dens:1,barb:.6,down:.2,sheen:1.35,rim:.5,edge:.45,rough:.2,paint:0,irid:.2,wet:.85,mat:0,sun:0,wind:0},
 {id:"painted_songbird",name:"Stylized Painted Songbird",craft:"painted plumage · bold storybook feather shapes",use:"Illustrated and storybook birds",tint:[.22,.45,.70],under:[.10,.22,.38],fLen:.32,fWid:.17,overlap:.5,dens:.9,barb:.5,down:.3,sheen:.6,rim:.9,edge:.7,rough:.5,paint:1,irid:0,wet:0,mat:0,sun:0,wind:0}
@@ -613,6 +668,7 @@ gl.uniform4f(U.uA,p.fLen,p.fWid,p.overlap,p.dens);
 gl.uniform4f(U.uB,p.barb,p.down,p.sheen*S.sheen,p.rim*S.rim);
 gl.uniform4f(U.uC,p.edge,p.rough,p.paint,Math.min(1.5,p.irid*S.irid));
 gl.uniform2f(U.uOpt,S.clump,S.grain);
+gl.uniform1f(U.uFlight,p.flight||0);
 gl.drawArrays(gl.TRIANGLES,0,3);
 const ab=activeBands();$("hudBands").textContent=ab.active+"/"+ab.total;
 dirty=false;
