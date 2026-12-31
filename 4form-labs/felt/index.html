@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:,">
+<title>4Form Felt — White Glove Game Studio</title>
+<style>
+:root{--bg:#0c0e12;--panel:rgba(16,19,26,.9);--border:rgba(168,184,208,.26);--text:#eef2f6;--muted:#9aa6b6;--accent:#d9b48a;--chip:rgba(255,255,255,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:8px 11px;backdrop-filter:blur(10px);font-size:11.5px;line-height:1.38;max-width:min(310px,calc(100vw - 135px));pointer-events:none;z-index:10}
+#hud .t{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .sub{color:var(--muted);font-size:10.5px;margin-bottom:4px}
+#hud .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums}
+#hud .m b{color:#d5deea;font-weight:600}
+#toggleBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+#panel{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(312px,calc(100vw - 20px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 13px;z-index:25;transition:opacity .15s,transform .15s}
+#panel.collapsed{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98)}
+.sec{margin-bottom:11px}.sec:last-child{margin-bottom:0}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+.lbl b{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
+select{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:600;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+button.b{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 7px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+button.b.on,button.b:hover{border-color:var(--accent);background:rgba(216,207,180,.16);color:#f2f6fb}
+.sr{margin-bottom:8px}.sr:last-child{margin-bottom:0}
+.sh{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
+.sh span:last-child{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+.note{font-size:10.6px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.35}
+#seed{width:100%;background:#151922;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font:inherit}
+#panel.collapsed{visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+<div class="t" id="hudTitle">Short Sleek Brown</div>
+<div class="sub" id="hudSub">Wool craft felt</div>
+<div class="m"><span>View <b id="hudView"></b></span><span>Bands <b id="hudBands">–</b></span><span>Style <b id="hudStyle"></b></span><span>Seed <b id="hudSeed">69</b></span></div>
+</div>
+<button id="toggleBtn" aria-expanded="true" aria-controls="panel">⚙ Controls</button>
+<div id="panel">
+<div class="sec"><div class="lbl">Felt Preset</div><select id="preset" aria-label="Felt Preset"></select></div>
+<div class="sec"><div class="lbl">View Mode</div><div class="grid" id="views"></div></div>
+<div class="sec"><div class="lbl">Felt Seed</div><div class="grid"><input id="seed" type="number" min="0" max="99999" step="1" aria-label="Felt seed" value="69"><button class="b" id="nextSeed">Next piece</button></div></div>
+<div class="sec"><div class="lbl">DEC-203 Environmental Stress</div><div id="stressControls"></div></div>
+<div class="sec"><div class="lbl">Felt</div><div id="furControls"></div></div>
+<div class="sec"><div class="lbl">Creator Style Swap (DEC-203)</div>
+<div class="grid three" id="styles"><button class="b on" data-s="0">Photoreal Base</button><button class="b" data-s="1">Painterly Oil</button><button class="b" data-s="2">Storybook Crisp</button></div></div>
+<div class="sec"><div class="lbl">Camera</div>
+<div class="grid three"><button class="b" id="zin">Zoom +</button><button class="b" id="zout">Zoom −</button><button class="b" id="reset">Reset</button></div>
+<div class="note">Drag to orbit · scroll / pinch to zoom · double-tap to reset. Felt only, on a plush gnome body with a gnome-hat cone. Hair, fur and feathers are separate materials.</div>
+<div class="note"><a href="../" style="color:var(--accent)">← All 4Form labs</a></div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+const FS=`#version 300 es
+precision highp float;
+// ---- DEC-193 Pass-2 Felt (standalone; consumes Pass-1 hit payload) ----
+uniform vec3 uTint,uUnder;
+uniform vec4 uA,uB,uC;
+uniform vec4 uStress;
+uniform vec2 uOpt;
+uniform float uGrain;
+uniform float uFlight;
+const float FE_TAU=6.2831853;
+struct FEHit{vec3 p,n;vec4 seed;float fp;int part;};
+vec3 feMask=vec3(0.);
+float feBody(vec3 p,vec4 s);
+vec3 feRegion(vec3 p,vec3 n,vec4 s);
+float feNyq(float fp,float k){float x=max(0.,fp)*abs(k);float g=exp(-.5*x*x);return g<1./255.?0.:g;}
+vec3 feRand(vec3 p){p=fract(p*.1031+vec3(.11,.37,.73));p+=dot(p,p.zyx+31.32);return fract((p.xxy+p.yzz)*p.zyx);}
+float feHash3(vec3 c,vec4 s){return feRand(c+s.xyz*17.3+s.w*5.1).x;}
+float feNoise3(vec3 x,vec4 s){
+vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+float n000=feHash3(i,s),n100=feHash3(i+vec3(1,0,0),s),n010=feHash3(i+vec3(0,1,0),s),n110=feHash3(i+vec3(1,1,0),s);
+float n001=feHash3(i+vec3(0,0,1),s),n101=feHash3(i+vec3(1,0,1),s),n011=feHash3(i+vec3(0,1,1),s),n111=feHash3(i+vec3(1,1,1),s);
+return mix(mix(mix(n000,n100,f.x),mix(n010,n110,f.x),f.y),mix(mix(n001,n101,f.x),mix(n011,n111,f.x),f.y),f.z);
+}
+const float FE_K[6]=float[6](2.3,3.7,5.9,8.3,12.1,17.3);
+float feFlow(vec3 p,vec4 s,float fp){
+float o=0.;
+for(int i=0;i<6;i++){
+float fi=float(i);
+vec3 a=feRand(s.xyz+vec3(fi*2.71+1.3,fi*.91+4.7,fi*1.37+8.1));
+vec3 b=feRand(s.yzw+vec3(fi*1.13+5.3,fi*2.17+2.9,fi*.77+6.1));
+float k=FE_K[i]*(.8+.4*a.x);
+float g=feNyq(fp,k*1.6);
+if(g<=0.)continue;
+vec3 dir=normalize(a-.5+vec3(1e-3));
+vec3 dir2=normalize(b-.5+vec3(1e-3));
+float amp=(.5/(1.+fi*.45))*(.6+.8*a.y)*g;
+o+=amp*sin(k*dot(p,dir)*3.2+a.z*FE_TAU)*cos(k*.73*dot(p,dir2)*3.2+b.z*FE_TAU);
+}
+return o;
+}
+// ---- Matted fibres, no weave: short fibre segments with random orientation ----
+float feFibres(vec3 p,vec3 n,float freq,float len,vec4 s,float salt,out float tone){
+vec3 q=p*freq;
+vec3 base=floor(q);
+float best=0.;tone=0.;
+for(int k=0;k<27;k++){
+vec3 o=vec3(float(k%3)-1.,float((k/3)%3)-1.,float(k/9)-1.);
+vec3 c=base+o;
+vec3 h1=feRand(c*.731+salt*3.1+s.xyz*11.);
+vec3 h2=feRand(c*.917+salt*1.7+s.yzw*7.3);
+vec3 centre=c+.15+.7*h1;
+vec3 d=q-centre;
+vec3 dir=normalize(h2-.5+vec3(1e-3));
+dir=dir-n*dot(dir,n);
+if(length(dir)<1e-3)continue;
+dir=normalize(dir);
+float along=dot(d,dir);
+vec3 perp=d-dir*along-n*dot(d,n)*.35;
+float across=length(perp);
+float L=len*(.7+.6*h1.z);
+float seg=(1.-smoothstep(L*.75,L,abs(along)));
+float w=.11+.05*h2.z;
+float f=seg*(1.-smoothstep(w*.4,w,across));
+if(f>best){best=f;tone=(h2.x-.5)*2.;}
+}
+return best;
+}
+float feCurve(vec3 p,vec4 s){
+float e=.018;
+float c=feBody(p,s);
+float lap=feBody(p+vec3(e,0,0),s)+feBody(p-vec3(e,0,0),s)+feBody(p+vec3(0,e,0),s)+feBody(p-vec3(0,e,0),s)+feBody(p+vec3(0,0,e),s)+feBody(p-vec3(0,0,e),s)-6.*c;
+return lap/(e*e);
+}
+float feFringeLen(){return (.012+.020*uA.y)*(.7+.3*uC.x)*(1.-.45*uStress.x)*(1.-.35*uFlight)+.004*uStress.w*(1.-uStress.x);}
+float feFringe(vec3 p,vec3 n,vec4 s,float h,float fp,out float tip){
+float fl=feFringeLen();
+float u=clamp(h/max(fl,1e-4),0.,1.);
+vec3 pb=p-n*h;
+float dens=uGrain*uOpt.y;
+float g=feNyq(fp,dens*110.);
+float gs=feNyq(fp,dens*45.);
+float fuzz=feNoise3(pb*dens*60.+s.xyz*3.,s);
+float fuzz2=feNoise3(pb*dens*32.+s.yzx*5.,s.wxyz);
+float reach=.35+.65*fuzz2;
+float body=(1.-smoothstep(reach*.25,reach,u))*smoothstep(.28,.62,fuzz)*1.15;
+float stray=step(.90,feNoise3(pb*dens*45.+s.zxy*9.,s))*(1.-smoothstep(.6,1.,u))*uB.x;
+tip=u;
+float cover=max(body,stray*.8);
+cover=mix(cover*.85,cover,g*.6+gs*.4);
+float edge=1.-smoothstep(.85,1.,u);
+return clamp(cover,0.,1.)*edge*step(h,fl)*smoothstep(0.,.0015,h);
+}
+vec3 feFeathers(FEHit hit,vec3 V,vec4 stress){
+vec3 N=hit.n,p=hit.p;float fp=hit.fp;vec4 s=hit.seed;
+float wet=stress.x,mat=stress.y,sun=stress.z,wind=stress.w;
+float relief=uOpt.x,dens=uGrain*uOpt.y;
+float fibreScale=uA.x,fuzz=uA.y,stitch=uA.z,firm=uA.w;
+float stray=uB.x,pill=uB.y,sheen=uB.z,rimK=uB.w;
+float edgeFall=uC.x,rough=uC.y,paint=uC.z,wear=uC.w;
+vec3 R=feRegion(p,N,s);
+float stiff=uFlight*R.x;
+// ---- Mottle: soft low-contrast patches from the seeded modes ----
+float mott=feFlow(p,s,fp);
+// ---- Dense fine fuzz ----
+float gFine=feNyq(fp,dens*140.);
+float gFib=feNyq(fp,dens*48.);
+float gMid=feNyq(fp,dens*40.);
+float fine=feNoise3(p*dens*70.+s.xyz*2.,s)-.5;
+float fine2=feNoise3(p*dens*90.+s.yzx*4.,s.wxyz)-.5;
+float tone1,tone2;
+float fib=feFibres(p,N,dens*22.,.44,s,1.3,tone1);
+float fib2=feFibres(p,N,dens*14.,.48,s,4.7,tone2);
+// ---- Surface colour ----
+vec3 col0=uTint;
+col0=mix(col0,uUnder,clamp(.5+.5*mott,0.,1.)*.38);
+col0*=1.+mott*.06;
+float fibreTone=(fib-.45)*tone1*.5+(fib2-.45)*tone2*.35;
+vec3 felt=col0*(1.+fibreTone*.85*gFib*(.6+.4*fuzz));
+felt*=1.+(fine*.22+fine2*.16)*gFine*(.5+.5*fuzz);
+felt*=1.+(fib-.5)*.28*gFib;
+// ---- Stray surface fibres: sparse, random, slightly lighter ----
+float ts;
+float strays=feFibres(p,N,dens*16.,.9,s,8.9,ts);
+float strayMask=smoothstep(.45,.85,strays)*step(.55,feHash3(floor(p*dens*16.)*.37+3.,s));
+felt=mix(felt,mix(uTint,vec3(.95,.93,.88),.35),strayMask*stray*.55*gMid);
+// ---- Pilling and wear ----
+float pillN=feNoise3(p*dens*60.+s.zyx*6.,s);
+float pills=smoothstep(.70,.80,pillN)*pill;
+felt=mix(felt,mix(felt,vec3(dot(felt,vec3(.3,.55,.15)))*1.25+.04,0.55),pills*.7*gMid);
+float wearN=feNoise3(p*9.+s.xyz*3.,s);
+float worn=smoothstep(.55,.8,wearN)*wear;
+felt=mix(felt,mix(felt,vec3(dot(felt,vec3(.3,.55,.15))),.35)*1.08,worn);
+// ---- Blanket stitch along the hat brim and a seam around the body ----
+vec3 lp=(p-vec3(0.,.62,0.))/1.55+vec3(0.,.62,0.);
+float ang=atan(lp.x,lp.z);
+float brimBand=1.-smoothstep(.012,.03,abs(lp.y-.755));
+float seamBand=1.-smoothstep(.008,.02,abs(lp.y-.30));
+seamBand*=1.-R.x;
+float st=fract(ang*22./FE_TAU);
+float stitchY=clamp((lp.y-.735)/.045,0.,1.);
+float stitchMark=smoothstep(.10,.02,abs(st-(.15+.7*stitchY)))*smoothstep(.0,.15,stitchY)*smoothstep(1.,.85,stitchY);
+float blanket=max(brimBand,seamBand*.6)*stitchMark*stitch;
+felt=mix(felt,mix(uTint,vec3(.96,.92,.82),.55),blanket*.75*gMid);
+float stitchHole=max(brimBand,seamBand*.6)*(1.-stitchMark)*stitch;
+felt*=1.-stitchHole*.10*gMid;
+// ---- Folds and edges: slightly compressed ----
+float curv=feCurve(p,s);
+float fold=smoothstep(.5,3.5,-curv);
+float ndv=clamp(dot(N,V),0.,1.);
+float edge=pow(1.-ndv,2.2);
+felt*=1.-fold*(.10+.06*relief);
+felt*=1.-edge*edgeFall*.16;
+felt*=1.-stiff*.03;
+// ---- Stress: wet darkens and flattens fuzz, matting presses fibres, sun fade lightens, wind lifts stray fibres ----
+felt*=1.-wet*.38;
+float lum=dot(felt,vec3(.3,.55,.15));
+felt=mix(vec3(lum),felt,1.+wet*.10);
+felt=mix(felt,vec3(lum),mat*.18);
+felt*=1.-mat*.04;
+float fade=sun;
+felt=mix(felt,mix(vec3(lum),vec3(.74,.68,.56),.35)*1.06,fade*.55);
+felt=mix(felt,mix(uTint,vec3(.95,.93,.88),.3),smoothstep(.5,.9,strays)*wind*.12*gMid);
+vec3 avg=mix(uTint,uUnder,.12);
+felt=mix(avg,felt,mix(.72,1.,gMid));
+// ---- Lighting: soft and diffuse, no sheen ----
+vec3 L1=normalize(vec3(-.45,.75,.6)),L2=normalize(vec3(.6,.3,-.6));
+float kd=.5+.5*max(dot(N,L1),0.);
+float wrap=.5+.5*dot(N,L1);
+kd=mix(kd,wrap,.55);
+float fill=.5+.5*max(dot(N,L2),0.);
+vec3 col=felt*(.30+kd*.62+fill*.12);
+col+=felt*sheen*.015*(1.-wet*.5);
+float rim=pow(1.-ndv,3.5);
+vec3 rimCol=mix(uTint,vec3(1.,.97,.92),.35);
+col+=rimCol*rim*rimK*.10*(1.-wet*.4)*(1.-stiff*.4);
+if(paint>.5){
+float l=dot(col,vec3(.3,.55,.15));
+float band=floor(l*5.+.5)/5.;
+col=mix(col,felt*(.4+1.15*band),paint*.75);
+col=mix(vec3(dot(col,vec3(.3,.55,.15))),col,1.22);
+}
+feMask=vec3(fib*gFib,fract(pillN),1.);
+return col;
+}
+// ---- End standalone Felt Pass-2 module ----
+// ---- Lab Pass-1: analytic gnome test carrier (plush blob body and gnome-hat cone), 4Topo felt frame and presentation views ----
+uniform vec2 uRes;
+uniform vec4 uRect[3];
+uniform vec3 uRo[3],uFwd[3],uRight[3],uUp[3];
+uniform vec4 uInst[3];
+uniform int uCount,uView,uStyle;
+out vec4 oCol;
+float feEll(vec3 p,vec3 c,vec3 r){vec3 q=(p-c)/r;float k0=length(q),k1=length(q/r);return k0*(k0-1.)/max(k1,1e-4);}
+float feCap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float feSmin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float feCone(vec3 p,vec3 a,vec3 b,float r1,float r2){
+vec3 ba=b-a,pa=p-a;
+float baba=dot(ba,ba),paba=dot(pa,ba);
+float rr=mix(r1,r2,clamp(paba/baba,0.,1.));
+float side=length(pa-ba*paba/baba)-rr;
+float cap=abs(paba/baba-.5)-.5;
+return max(side*baba/max(length(vec2(baba,(r1-r2))),1e-4),cap*length(ba));
+}
+vec3 feLocal(vec3 p){return (p-vec3(0.,.62,0.))/1.55+vec3(0.,.62,0.);}
+float feBody(vec3 p,vec4 s){
+p=feLocal(p);
+float bw=.40+.025*(s.x-.5),bh=.36+.02*(s.y-.5);
+vec3 q=p;
+float d=feEll(q,vec3(0.,.46,0.),vec3(bw,bh,bw*.92));
+d=feSmin(d,feEll(q,vec3(0.,.40,.14),vec3(bw*.86,bh*.78,bw*.72)),.12);
+for(int i=0;i<2;i++){
+float sx=i==0?1.:-1.;
+d=feSmin(d,feCap(q,vec3(sx*(bw-.06),.50,.06),vec3(sx*(bw+.10),.30,.12),.085),.05);
+d=feSmin(d,feEll(q,vec3(sx*(bw+.12),.27,.14),vec3(.075,.07,.075)),.04);
+}
+for(int i=0;i<2;i++){
+float sx=i==0?1.:-1.;
+d=feSmin(d,feEll(q,vec3(sx*.15,.10,.16),vec3(.10,.07,.15)),.04);
+}
+float baseY=.74,tipY=1.52+.05*(s.z-.5);
+float hy=clamp((q.y-baseY)/(tipY-baseY),0.,1.2);
+float bend=.16*hy*hy+.05*(s.w-.5)*hy*hy;
+vec3 hp=q-vec3(bend*.2,0.,-bend);
+float rad=mix(.46,.018,clamp(hy,0.,1.));
+float cone=max(length(hp.xz)-rad,max(baseY-hp.y,hp.y-tipY));
+float brim=length(vec2(length(hp.xz)-.44,hp.y-baseY))-.035;
+cone=min(cone,brim);
+d=feSmin(d,cone,.035);
+return d*1.55;
+}
+vec3 feNormal(vec3 p,vec4 s){
+vec2 e=vec2(.0015,0.);
+return normalize(vec3(feBody(p+e.xyy,s)-feBody(p-e.xyy,s),feBody(p+e.yxy,s)-feBody(p-e.yxy,s),feBody(p+e.yyx,s)-feBody(p-e.yyx,s)));
+}
+bool feTrace(vec3 o,vec3 d,vec4 s,out float t){
+t=.05;
+for(int i=0;i<110;i++){
+float h=feBody(o+d*t,s);
+if(h<.0008)return true;
+t+=h*.75;
+if(t>14.)return false;
+}
+return false;
+}
+vec3 feRegion(vec3 p,vec3 n,vec4 s){
+p=feLocal(p);
+float hat=smoothstep(.72,.80,p.y);
+float brim=(1.-smoothstep(.74,.82,p.y))*smoothstep(.66,.72,p.y);
+return vec3(hat,brim,1.-hat);
+}
+vec2 fePlumageUV(vec3 p,vec3 n,vec4 s){
+p=feLocal(p);
+vec3 a=abs(n);
+vec2 uv=a.y>max(a.x,a.z)?p.xz:(a.x>a.z?p.zy:p.xy);
+return uv*3.2;
+}
+vec3 fePlumageDir(vec3 p,vec3 n,vec4 s){
+vec3 c=floor(p*9.+s.xyz*3.);
+vec3 h=fract(sin(c*vec3(12.9898,78.233,37.719)+s.w*5.) *43758.5453);
+float ang=h.x*6.2831853;
+vec3 t=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.)));
+vec3 b=cross(n,t);
+return normalize(t*cos(ang)+b*sin(ang));
+}
+float feThin(vec3 p,vec3 n){return 0.;}
+vec3 feSkin(vec3 n,vec3 V){return vec3(.4);}
+vec3 feStyle(vec3 col,vec2 uv,float fp){
+if(uStyle==1){
+float bq=dot(uv+.025*cos(uv.yx*vec2(23.,17.)),vec2(.55,.83))/.035+.65*cos(dot(uv,vec2(31.,-22.)));
+col*=1.+.08*sin(bq*FE_TAU)*feNyq(fp,340.);
+float l=dot(col,vec3(.2126,.7152,.0722));
+col=mix(vec3(l),col,1.08)*vec3(1.03,1.,.96);
+}else if(uStyle==2){
+float l=max(dot(col,vec3(.2126,.7152,.0722)),0.);
+float b=clamp(l,0.,1.)*5.;
+float quant=(floor(b)+smoothstep(.3,.7,fract(b)))/5.;
+col*=mix(l,max(quant,l*.55),.8)/max(l,1e-4);
+col=mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,1.16);
+}
+return max(col,vec3(0.));
+}
+vec3 feBackdrop(vec2 q){
+float r=length(q);
+return mix(vec3(.21,.20,.21),vec3(.07,.07,.085),smoothstep(.1,1.1,r));
+}
+vec3 feFlowColor(vec3 T,vec3 n){
+vec3 t=normalize(T-n*dot(T,n)+vec3(1e-5));
+return .5+.5*vec3(t.x,t.y,t.z);
+}
+bool feFringeTrace(vec3 o,vec3 d,vec4 s,out float t){
+float fl=feFringeLen();
+t=.05;
+for(int i=0;i<120;i++){
+vec3 p=o+d*t;
+float h=feBody(p,s);
+if(h<fl)return h>0.;
+t+=max((h-fl)*.45,.0015);
+if(t>14.)return false;
+}
+return false;
+}
+void main(){
+vec2 fc=gl_FragCoord.xy;
+int pan=-1;
+for(int i=0;i<3;i++){
+if(i<uCount){
+vec4 rc=uRect[i];
+if(fc.x>=rc.x&&fc.y>=rc.y&&fc.x<rc.x+rc.z&&fc.y<rc.y+rc.w)pan=i;
+}
+}
+vec3 col=vec3(.035);
+if(pan>=0){
+vec4 rc=uRect[pan];
+vec2 q=(fc-rc.xy-.5*rc.zw)/rc.w;
+vec3 o=uRo[pan],d=normalize(uFwd[pan]*1.85+uRight[pan]*q.x+uUp[pan]*q.y);
+col=feBackdrop(q*.95)*.8;
+float t;
+if(feTrace(o,d,uInst[pan],t)){
+vec3 p=o+d*t,n=feNormal(p,uInst[pan]);
+float fp=length(t)*1./(1.85*rc.w)/max(abs(dot(d,n)),.22);
+if(uView==1)fp*=.3;
+FEHit hit=FEHit(p,n,uInst[pan],fp,0);
+float thin=feThin(p,n);
+if(thin>.92)col=feSkin(n,-d);
+else if(uView==2){
+vec3 T=fePlumageDir(p,n,uInst[pan]);
+col=feFlowColor(T,n)*(.55+.45*max(dot(n,normalize(vec3(-.45,.75,.6))),0.));
+}else col=feFeathers(hit,-d,uStress);
+col=feStyle(col,p.xy+p.z*.3,fp);
+}else if(uView!=2&&feFringeTrace(o,d,uInst[pan],t)){
+float fl=feFringeLen();
+float fp=length(t)/(1.85*rc.w);
+float best=0.,bestTip=0.;
+vec3 bestB=o+d*t,bestN=vec3(0.,1.,0.);
+float tt=t;
+for(int k=0;k<28;k++){
+vec3 sp=o+d*tt;
+float h=feBody(sp,uInst[pan]);
+if(h<=.0008)break;
+if(h<fl){
+vec3 sn=feNormal(sp,uInst[pan]);
+float tip;
+float cov=feFringe(sp,sn,uInst[pan],h,fp,tip);
+if(cov>best){best=cov;bestTip=tip;bestB=sp-sn*h;bestN=sn;}
+}
+tt+=max(fl*.09,.0015);
+if(tt>t+fl*6.+.2)break;
+}
+if(best>.01){
+FEHit hit=FEHit(bestB,bestN,uInst[pan],fp,0);
+vec3 base=feFeathers(hit,-d,uStress);
+vec3 fc2=base*mix(1.02,1.22,bestTip);
+fc2=feStyle(fc2,bestB.xy+bestB.z*.3,fp);
+col=mix(col,fc2,clamp(best,0.,1.));
+}
+}else{
+vec2 sh=q-vec2(.03,-.55);
+col*=1.-.22*exp(-dot(sh/vec2(.8,.1),sh/vec2(.8,.1)));
+}
+}
+oCol=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+`;
+const P=/*FELT_PRESETS_START*/[
+{id:"wool_craft",name:"Wool Craft Felt",craft:"wool craft felt · dense fine fuzz, random fibres, soft mottling",use:"Craft sheets, gnome tunics and small props",tint:[.62,.50,.36],under:[.48,.37,.25],fLen:.5,fWid:.55,overlap:.35,dens:1,barb:.35,down:.15,sheen:1,rim:.6,edge:.6,rough:.8,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0},
+{id:"needle_felted",name:"Needle-Felted Wool",craft:"needle-felted wool · plush gnome body, soft matted fibres, stray wisps",use:"Plush gnome bodies and beards",tint:[.70,.58,.44],under:[.52,.41,.29],fLen:.55,fWid:.85,overlap:.2,dens:.95,barb:.7,down:.2,sheen:1,rim:.8,edge:.5,rough:.9,paint:0,irid:.05,wet:0,mat:0,sun:0,wind:.1},
+{id:"pressed_hat",stiff:1,name:"Pressed Hat Felt",craft:"pressed hat felt · stiff firm gnome-hat cone, compressed surface, stitched brim",use:"Stiff cone-shaped gnome hats",tint:[.40,.45,.55],under:[.28,.32,.40],fLen:.45,fWid:.3,overlap:.8,dens:1.1,barb:.2,down:.05,sheen:1,rim:.35,edge:.8,rough:.7,paint:0,irid:.05,wet:0,mat:0,sun:0,wind:0},
+{id:"boiled_wool",name:"Boiled Fulled Wool",craft:"boiled or fulled wool · dense, tightened fibres, low fuzz",use:"Fulled gnome garments and thick felt",tint:[.46,.40,.34],under:[.32,.27,.22],fLen:.4,fWid:.35,overlap:.25,dens:1.15,barb:.25,down:.1,sheen:1,rim:.4,edge:.7,rough:.75,paint:0,irid:.05,wet:0,mat:0,sun:0,wind:0},
+{id:"acrylic_craft",name:"Acrylic Craft Felt",craft:"synthetic acrylic craft felt · even bright fibres, flatter mottling",use:"Craft-felt cut-outs and trims",tint:[.78,.32,.36],under:[.60,.22,.26],fLen:.45,fWid:.4,overlap:.3,dens:1.05,barb:.2,down:.05,sheen:1,rim:.45,edge:.55,rough:.65,paint:0,irid:.05,wet:0,mat:0,sun:0,wind:0},
+{id:"worn_pilled",name:"Worn Pilled Felt",craft:"worn felt · pills, faded patches and loose surface fibres",use:"Old gnome hats and well-handled felt",tint:[.55,.48,.40],under:[.40,.34,.28],fLen:.5,fWid:.6,overlap:.4,dens:1,barb:.6,down:.85,sheen:1,rim:.6,edge:.6,rough:.85,paint:0,irid:.8,wet:0,mat:.2,sun:.25,wind:.1},
+{id:"wet_felt",name:"Wet Felt",craft:"wet felt · darkened, flattened fuzz, fibres stuck down",use:"Felt caught in rain",tint:[.30,.34,.30],under:[.18,.21,.18],fLen:.45,fWid:.3,overlap:.3,dens:1,barb:.15,down:.05,sheen:1,rim:.3,edge:.6,rough:.6,paint:0,irid:.05,wet:.85,mat:0,sun:0,wind:0},
+{id:"forest_green",name:"Forest Green Felt",craft:"dyed wool felt · deep forest green, soft mottling",use:"Gnome tunics, capes and hats",tint:[.16,.32,.20],under:[.09,.20,.12],fLen:.5,fWid:.55,overlap:.45,dens:1,barb:.35,down:.15,sheen:1,rim:.55,edge:.6,rough:.8,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0},
+{id:"berry_red",name:"Berry Red Felt",craft:"dyed wool felt · berry red, fine fuzz, stitched edge",use:"Gnome hats and festive trims",tint:[.55,.14,.18],under:[.36,.08,.11],fLen:.5,fWid:.55,overlap:.7,dens:1,barb:.35,down:.15,sheen:1,rim:.55,edge:.6,rough:.8,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0},
+{id:"moss",name:"Moss Felt",craft:"dyed wool felt · muted moss green, soft plush body",use:"Mossy gnome clothing and woodland props",tint:[.42,.46,.24],under:[.28,.31,.15],fLen:.52,fWid:.7,overlap:.3,dens:.95,barb:.5,down:.2,sheen:1,rim:.7,edge:.55,rough:.85,paint:0,irid:.1,wet:0,mat:0,sun:0,wind:0}
+]/*FELT_PRESETS_END*/;
+const VIEWS=["Side & Front","Felt Microscope","Fibre Field","Seeded Set"];
+const STYLES=["Photoreal","Painterly Oil","Storybook Crisp"];
+const HOME={yaw:0,pitch:0,dist:1};
+const S={preset:0,view:0,seed:69,wet:0,mat:0,sun:0,wind:0,sheen:1,clump:1,rim:1,irid:1,style:0,grain:1,...HOME};
+const $=id=>document.getElementById(id);
+const panel=$("panel"),toggle=$("toggleBtn");
+function setOpen(o){panel.classList.toggle("collapsed",!o);panel.inert=!o;toggle.setAttribute("aria-expanded",String(o));}
+setOpen(window.innerWidth>768);
+toggle.addEventListener("click",()=>setOpen(panel.classList.contains("collapsed")));
+const canvas=$("gl");
+const gl=canvas.getContext("webgl2",{antialias:false,powerPreference:"high-performance",preserveDrawingBuffer:true});
+if(!gl){$("hudSub").textContent="WebGL2 unavailable";return;}
+const VS="#version 300 es\nin vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}";
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(s);console.error("shader: "+m);throw new Error(m);}return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){throw new Error("link: "+gl.getProgramInfoLog(prog));}
+gl.useProgram(prog);
+const loc=gl.getAttribLocation(prog,"aP");
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};
+for(let i=0,n=gl.getProgramParameter(prog,gl.ACTIVE_UNIFORMS);i<n;i++){const name=gl.getActiveUniform(prog,i).name.replace(/\[0\]$/,"");U[name]=gl.getUniformLocation(prog,name);}
+let dirty=true;
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);dirty=true;}}
+addEventListener("resize",resize);resize();
+let narrow=innerWidth<=768;addEventListener("resize",()=>{const n=innerWidth<=768;if(n!==narrow){narrow=n;setOpen(!n);}});
+function nyq(fp,k){const x=Math.max(0,fp)*Math.abs(k);const g=Math.exp(-.5*x*x);return g<1/255?0:g;}
+function instanceSeed(preset=S.preset,seed=S.seed,instance=0){
+let h=2166136261;
+const str=P[preset].id+":"+String(seed)+":"+String(instance);
+for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+const out=[];
+for(let i=0;i<4;i++){h+=0x9e3779b9;let t=h;t=Math.imul(t^t>>>16,t|1);t^=t+Math.imul(t^t>>>7,t|61);out.push(((t^t>>>14)>>>0)/4294967296);}
+return out;
+}
+const MODES=[2.3,3.7,5.9,8.3,12.1,17.3];
+function layout(){
+const w=canvas.width,h=canvas.height,ratio=w/innerWidth;
+const right=innerWidth>768?Math.min(330*ratio,w*.34):0;
+const aw=Math.max(1,w-right);
+const available=innerWidth<=768?Math.max(1,h-Math.round(($("hud").getBoundingClientRect().bottom+4)*ratio)):h;
+let specs;
+if(S.view===0){
+if(aw/available<1.1)specs=[[0,available*.5,aw,available*.5,Math.PI*.5,0],[0,0,aw,available*.5,0,0]];
+else specs=[[0,0,aw*.56,available,Math.PI*.5,0],[aw*.56,0,aw*.44,available,0,0]];
+}else if(S.view===1||S.view===2)specs=[[0,0,aw,available,S.view===2?.9:1.15,0]];
+else{
+if(aw/available<.85)specs=[0,1,2].map(i=>[0,available*(2-i)/3,aw,available/3,.95,i]);
+else specs=[0,1,2].map(i=>[aw*i/3,0,aw/3,available,.95,i]);
+}
+return specs.map(([x,y,pw,ph,turn,instance])=>{
+x=Math.round(x);y=Math.round(y);pw=Math.max(1,Math.round(pw));ph=Math.max(1,Math.round(ph));
+const yaw=turn+S.yaw;
+const pitch=Math.max(-1.2,Math.min(1.3,.08+S.pitch));
+const cp=Math.cos(pitch),sp=Math.sin(pitch);
+const micro=S.view===1;
+const halfH=micro?.32:.98,halfW=micro?.32:1.62;
+const fit=Math.max(halfH,halfW/(pw/ph))*2*1.85;
+const dist=(fit+.3)*S.dist;
+const shift=micro?.72:.62;
+const tz=micro?.55:0;
+const ro=[dist*cp*Math.sin(yaw),dist*sp+shift,dist*cp*Math.cos(yaw)+tz];
+const f=ro.map((v,i)=>(i===1?shift-v:i===2?tz-v:-v)/dist),r=[Math.cos(yaw),0,-Math.sin(yaw)];
+const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+return {rect:[x,y,pw,ph],ro,f,r,u,instance,dist};
+});
+}
+function activeBands(){
+const l=layout()[0],fp=l.dist/(1.85*l.rect[3]);
+return {active:MODES.filter(k=>nyq(fp,k*S.grain)>0).length,total:MODES.length,fp};
+}
+function draw(){
+const p=P[S.preset],l=layout();
+gl.viewport(0,0,canvas.width,canvas.height);
+gl.uniform2f(U.uRes,canvas.width,canvas.height);
+gl.uniform1i(U.uCount,l.length);
+gl.uniform4fv(U.uRect,l.flatMap(v=>v.rect));
+gl.uniform3fv(U.uRo,l.flatMap(v=>v.ro));
+gl.uniform3fv(U.uFwd,l.flatMap(v=>v.f));
+gl.uniform3fv(U.uRight,l.flatMap(v=>v.r));
+gl.uniform3fv(U.uUp,l.flatMap(v=>v.u));
+gl.uniform4fv(U.uInst,l.flatMap(v=>instanceSeed(S.preset,S.seed,v.instance)));
+gl.uniform1i(U.uView,S.view);gl.uniform1i(U.uStyle,S.style);
+gl.uniform4f(U.uStress,S.wet,S.mat,S.sun,S.wind);
+gl.uniform1f(U.uGrain,S.grain);
+gl.uniform3fv(U.uTint,p.tint);
+gl.uniform3fv(U.uUnder,p.under);
+gl.uniform4f(U.uA,p.fLen,p.fWid,p.overlap,p.dens);
+gl.uniform4f(U.uB,p.barb,p.down,p.sheen*S.sheen,p.rim*S.rim);
+gl.uniform4f(U.uC,p.edge,p.rough,p.paint,Math.min(1.5,p.irid*S.irid));
+gl.uniform2f(U.uOpt,S.clump,S.grain);
+gl.uniform1f(U.uFlight,p.stiff||0);
+gl.drawArrays(gl.TRIANGLES,0,3);
+const ab=activeBands();$("hudBands").textContent=ab.active+"/"+ab.total;
+dirty=false;
+}
+function loop(){resize();if(dirty)draw();requestAnimationFrame(loop);}
+const controls=[["wet","Wetness",0,100],["mat","Matting",0,100],["sun","Sun Fade",0,100],["wind","Wind Ruffle",0,100],["sheen","Sheen Strength",0,200],["clump","Felt Relief",0,200],["rim","Rim & Edge Halo",0,200],["irid","Wear & Pilling",0,150],["grain","Fibre Density",50,200]];
+controls.forEach(([k,label,min,max],i)=>{
+const row=document.createElement("div");row.className="sr";
+row.innerHTML='<div class="sh"><span></span><span id="v-'+k+'"></span></div><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" value="0">';
+row.querySelector("span").textContent=label;
+row.querySelector("input").setAttribute("aria-label",label);
+$(i<4?"stressControls":"furControls").appendChild(row);
+$(k).oninput=e=>{S[k]=e.target.value/100;sync();};
+});
+P.forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p.name;$("preset").appendChild(o);});
+VIEWS.forEach((v,i)=>{const b=document.createElement("button");b.className="b";b.dataset.v=String(i);b.textContent=v;b.onclick=()=>{S.view=i;reset();};$("views").appendChild(b);});
+function sync(){
+$("hudTitle").textContent=P[S.preset].name;
+$("hudSub").textContent=P[S.preset].craft;
+$("hudView").textContent=VIEWS[S.view];
+$("hudStyle").textContent=STYLES[S.style];
+$("hudSeed").textContent=String(S.seed);
+$("seed").value=String(S.seed);
+for(const [k] of controls){$(k).value=String(Math.round(S[k]*100));$("v-"+k).textContent=(k==="grain"||k==="irid")?S[k].toFixed(2)+"×":Math.round(S[k]*100)+"%";}
+$("preset").value=String(S.preset);
+document.querySelectorAll("#views .b").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.view));
+document.querySelectorAll("#styles .b").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.style));
+dirty=true;
+}
+function selectPreset(i){S.preset=i;const p=P[i];Object.assign(S,{wet:p.wet,mat:p.mat,sun:p.sun,wind:p.wind});sync();}
+$("preset").onchange=e=>selectPreset(+e.target.value);
+document.querySelectorAll("#styles .b").forEach(b=>b.onclick=()=>{S.style=+b.dataset.s;sync();});
+$("nextSeed").onclick=()=>{S.seed=(S.seed+1)%100000;sync();};
+$("seed").onchange=e=>{const n=Math.floor(Number(e.target.value));S.seed=Number.isFinite(n)?Math.max(0,Math.min(99999,n)):69;sync();};
+function reset(){Object.assign(S,HOME);sync();}
+$("zin").onclick=()=>{S.dist=Math.max(.35,S.dist*.8);dirty=true;};
+$("zout").onclick=()=>{S.dist=Math.min(5,S.dist*1.25);dirty=true;};
+$("reset").onclick=reset;
+const ptrs=new Map();let pinch=0,moved=false,lastTap=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;});
+canvas.addEventListener("pointermove",e=>{
+if(!ptrs.has(e.pointerId))return;
+const [px,py]=ptrs.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;
+ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+if(ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch>0)S.dist=Math.max(.35,Math.min(5,S.dist*pinch/d));pinch=d;moved=true;}
+else{
+if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+S.yaw-=dx*.006;
+S.pitch=Math.max(-1.2,Math.min(1.3,S.pitch+dy*.006));
+}
+dirty=true;
+});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;const now=performance.now();if(!moved){if(now-lastTap<320)reset();lastTap=now;}}
+canvas.addEventListener("pointerup",endPtr);canvas.addEventListener("pointercancel",endPtr);
+canvas.addEventListener("wheel",e=>{e.preventDefault();S.dist=Math.max(.35,Math.min(5,S.dist*(1+e.deltaY*.0012)));dirty=true;},{passive:false});
+window.__feltLab={
+state:S,presets:P,instanceSeed,layout,
+set(o){if(o.preset!==undefined)selectPreset(o.preset);Object.assign(S,o);sync();if(!o.deferred)draw();},
+panelCollapsed(){return panel.classList.contains("collapsed");},
+render:draw,
+metrics(){const ab=activeBands();return {preset:P[S.preset].name,view:VIEWS[S.view],style:STYLES[S.style],seed:S.seed,bands:ab.active+"/"+ab.total,fp:ab.fp,dist:S.dist,panelCollapsed:panel.classList.contains("collapsed"),glError:gl.getError()};}
+};
+const params=new URLSearchParams(location.search),qp=params.get("preset");
+if(params.has("seed")){const n=Number(params.get("seed"));if(Number.isFinite(n))S.seed=Math.max(0,Math.min(99999,Math.floor(n)));}
+selectPreset(Math.max(0,P.findIndex(p=>p.id===qp)));
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
