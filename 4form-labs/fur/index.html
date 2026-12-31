@@ -99,26 +99,63 @@ return o;
 }
 float fuKK(vec3 T,vec3 H,float e){float d=dot(T,H);return pow(sqrt(max(0.,1.-d*d)),e);}
 vec3 fuShift(vec3 T,vec3 N,float a){return normalize(T+N*a);}
-vec3 fuHairs(vec2 q,float dens,float len,float width,float drift,vec4 s,float salt,out float tone){
-float x=q.x*dens;
-float i0=floor(x);
-float cover=0.,bf=.5,bid=0.;
-tone=0.;
-for(int k=-1;k<=1;k++){
-float i=i0+float(k);
-vec3 h=fuRand(vec3(i*.713+salt*3.1+s.x*11.,s.y*7.3+i*.131,s.z*3.9+salt));
-float L=len*(.7+.6*h.y);
-float t=q.y/L+h.z*7.3+i*.37;
-float seg=floor(t),ph=fract(t);
-vec3 g=fuRand(vec3(i*.371+salt*1.7+seg*.913,seg*.577+s.x*3.1,s.z*5.3+salt*2.3));
-float c=i+.5+(h.x-.5)*.5+(g.x-.5)*.35+drift*sin(q.y*(1.3+h.y)+h.z*FU_TAU)*.25;
-float w=width*(1.-.75*smoothstep(.35,1.,ph))*(.75+.5*g.y);
-float d=abs(x-c);
-float m=(1.-smoothstep(w*.55,w,d))*smoothstep(0.,.08,ph)*(1.-smoothstep(.9,1.,ph));
-m*=step(g.z,.92);
-if(m>cover){cover=m;bf=clamp(.5+(x-c)/(2.*max(w,.05)),0.,1.);bid=g.y;tone=ph;}
+vec3 fuHairs(vec2 q,float dens,float len,float width,float tilt,vec4 s,float salt,out float tone){
+float cellY=len*1.35;
+vec2 g=vec2(q.x*dens,q.y/cellY);
+vec2 c0=floor(g);
+float cover=0.,bf=.5,bid=.5;
+tone=.5;
+for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+vec2 c=c0+vec2(float(i),float(j));
+vec3 h1=fuRand(vec3(c.x*.731+salt*3.1+s.x*11.,c.y*.917+s.y*7.3,s.z*3.9+salt+c.x*.113));
+vec3 h2=fuRand(vec3(c.y*.577+salt*1.7+s.z*5.3,c.x*.371+s.x*3.1+c.y*.213,s.y*2.3+salt*2.3));
+vec2 cen=c+.5+(vec2(h1.x,h1.y)-.5)*.8;
+vec2 d=(g-cen)*vec2(1./dens,cellY);
+float tl=(h2.x-.5)*tilt;
+vec2 dl=vec2(d.x-d.y*tl,d.y);
+float L=len*(.55+.75*h1.z);
+float u=dl.y/L+.5;
+float w=width/dens*(.7+.6*h2.y)*1.15;
+float taper=1.-.7*smoothstep(.45,1.,u);
+float ax=abs(dl.x);
+float m=(1.-smoothstep(w*.35,w*taper+.0001,ax))*smoothstep(0.,.12,u)*(1.-smoothstep(.86,1.,u));
+m*=step(h2.z,.9);
+if(m>cover){cover=m;bf=clamp(.5+dl.x/(2.*max(w,.0005)),0.,1.);bid=h2.y;tone=clamp(u,0.,1.);}
 }
 return vec3(bf,bid,cover);
+}
+float fuFringeLen(){return (.016+.075*uA.y)*(.55+.45*uC.x)*(1.-.45*uStress.x)*(1.+.25*uStress.w);}
+float fuFringe(vec3 p,vec3 n,vec4 s,float h,float fp,out float tip){
+float fl=fuFringeLen();
+float u=clamp(h/max(fl,1e-4),0.,1.);
+vec3 pb=p-n*h;
+vec2 q=fuCoatUV(pb,n,s);
+q.y-=u*fl*2.2;
+float dens=uA.w*uGrain*34.;
+float g=fuNyq(fp,dens*FU_TAU*.45);
+float cover=0.;
+tip=0.;
+for(int r=0;r<2;r++){
+float fr=float(r);
+float x=(q.x+q.y*.85)*dens+fr*.5;
+float y=q.y*dens*.55+fr*.37;
+float i0=floor(x);
+for(int k=-1;k<=1;k++){
+float i=i0+float(k);
+vec3 h1=fuRand(vec3(i*.713+s.x*11.+2.3+fr*5.1,s.y*7.3+i*.131,s.z*3.9+4.1+fr*2.7));
+float reach=.4+.6*h1.y;
+reach*=1.-.45*fuThin(pb,n);
+reach*=mix(.7,1.,smoothstep(.0,.35,uA.y));
+float c=i+.5+(h1.x-.5)*.7;
+float w=.30*(1.-.9*smoothstep(.1,1.,u/max(reach,.05)));
+float m=(1.-smoothstep(w*.3,w,abs(x-c)))*step(u,reach)*step(h1.z,.94);
+m*=.75+.25*sin(y*FU_TAU+h1.x*FU_TAU);
+if(m>cover){cover=m;tip=u/max(reach,.05);}
+}
+}
+float halo=(1.-smoothstep(.0,.7,u))*.22;
+float edge=1.-smoothstep(.82,1.,u);
+return mix(halo,cover,g)*edge*step(h,fl)*smoothstep(0.,.004,h);
 }
 vec3 fuFur(FUHit hit,vec3 V,vec4 stress){
 vec3 N=hit.n,p=hit.p;float fp=hit.fp;vec4 s=hit.seed;
@@ -132,89 +169,85 @@ vec3 side=normalize(cross(N,D)+vec3(1e-5));
 vec2 q=fuCoatUV(p,N,s);
 vec2 fl=fuFlow(q,s,fp);
 float bend=fl.x*2.2+wind*(fuNoise(q*1.3+s.xy*5.,s)-.5)*1.6;
-q.x+=fl.x*.7;
+q+=fl*.35;
 D=normalize(D+side*clamp(bend,-.8,.8));
 side=normalize(cross(N,D)+vec3(1e-5));
 // ---- Partings: seeded lines where the coat splits and shows the darker undercoat ----
 float pn=fuNoise(vec2(q.x*.55,q.y*.22)+s.yz*3.,s.yzwx);
 float pd=abs(pn-.5);
 float parting=part*smoothstep(.045,.0,pd)*fuNyq(fp,60.);
-// ---- Clumping: guard and undercoat pulled toward clump centres ----
+// ---- Clumping: soft tufts, broken along the flow so they never form bands ----
 float NC=mix(5.5,8.5,s.x);
-float cw=q.x*NC/FU_TAU*2.+(fuNoise(vec2(q.x*.7,q.y*.35)+s.xy*4.,s)-.5)*1.6;
-float cid=floor(cw),cf=fract(cw);
+float tuftN=fuNoise(vec2(q.x*NC*.62,q.y*NC*.40)+s.zx*3.,s.zyxw);
+float tuftN2=fuNoise(vec2(q.x*NC*1.25,q.y*NC*.85)+s.xy*5.,s.yxzw);
+float tuftN3=fuNoise(vec2(q.x*NC*2.4,q.y*NC*1.7)+s.yz*7.,s.zyxw);
 float pull=clamp(clump,0.,1.3);
-float cc=.5+(cf-.5)*(1.-.5*clamp(pull,0.,1.));
-float tuft=fuNoise(vec2(cid*.9,q.y*1.6)+s.zx*3.,s.zyxw);
-float clumpEdge=smoothstep(.3,0.,min(cf,1.-cf))*(.45+.9*tuft);
-float clumpShade=1.-(.12+.16*pull)*clumpEdge;
-float clumpId=fuHash(vec2(cid,floor(q.y*.8)),s);
+float tuftMix=tuftN*.55+tuftN2*.3+tuftN3*.15;
+float gC=fuNyq(fp,NC*1.6);
+float clumpShade=1.+(.16+.12*pull)*(tuftMix-.5)*2.*mix(.45,1.,gC);
+clumpShade*=1.-(.10+.08*pull)*smoothstep(.62,.3,tuftN2)*mix(.5,1.,gC);
+float clumpId=tuftN;
 // ---- Density falloff at edges: silhouette, and thin zones from the carrier ----
-float ndv=max(dot(N,V),0.);
+float ndv=clamp(dot(N,V),0.,1.);
 float sil=pow(1.-ndv,2.2);
 float thin=fuThin(p,N);
 float density=clamp(1.-edgeFall*sil*.85-thin,0.,1.);
-// ---- Undercoat: dense, short, soft ----
+// ---- Undercoat: dense, short, soft, low contrast ----
 float uDens=dens*40.;
 float gU=fuNyq(fp,uDens*FU_TAU*.5);
 float uTip;
-vec3 U=fuHairs(vec2(q.x+(cc-.5)*.25*pull,q.y),uDens,underLen*1.1,.5,.3,s,1.3,uTip);
-float uCov=U.z*gU;
-vec3 underAlb=uUnder*mix(.62,1.12,smoothstep(0.,.85,uTip));
-underAlb*=mix(1.,.78+.4*U.y,gU);
-underAlb=mix(uUnder*.5,underAlb,mix(.55,max(uCov,.35),gU));
-// ---- Guard hairs: longer, sparser, tapered, lying over the undercoat ----
-float gDens=dens*mix(12.,17.,s.z);
+vec3 U=fuHairs(q,uDens*1.15,underLen*.42,.7,.25,s,1.3,uTip);
+float soft=fuNoise(q*vec2(uDens*.5,uDens*.22)+s.xy*9.,s.zwxy);
+vec3 underAlb=mix(uUnder,uTint,.35);
+underAlb*=1.+gU*((.15*U.z-.06)*(.75+.5*U.y)+.04*(soft-.5));
+underAlb*=1.-gU*.05*(1.-U.z)*smoothstep(.0,.3,U.z);
+underAlb*=mix(.93,1.05,smoothstep(0.,1.,uTip)*gU*U.z);
+// ---- Guard hairs: sparse, short, brighter tips lying over the undercoat ----
+float gDens=dens*mix(16.,22.,s.z);
 float gG=fuNyq(fp,gDens*FU_TAU*.5);
-float gC=fuNyq(fp,NC*2.2);
 float gTip;
-vec3 Gh=fuHairs(vec2(q.x+(cc-.5)*.45*pull,q.y),gDens,guardLen*1.3,.42,.5,s.wxyz,5.7,gTip);
-float guard=Gh.z*gG*step(Gh.y,guardAmt*1.05)*mix(.3,1.,density);
-float guardTone=.6+.9*Gh.y;
+vec3 Gh=fuHairs(q+vec2(.37,.61),gDens*1.1,guardLen*1.1,.20,.3,s.wxyz,5.7,gTip);
+float sparse=step(Gh.y,guardAmt*.8)*mix(.3,1.,density);
+float guard=Gh.z*gG*sparse*(.45+.55*smoothstep(.1,.9,gTip));
+float guardTone=1.15+.45*Gh.y;
 // ---- Combine ----
-vec3 alb=mix(underAlb,uTint*guardTone*1.2,guard*.9);
-alb*=1.-.22*gG*(1.-Gh.z)*step(Gh.y,guardAmt*1.05);
+vec3 alb=mix(underAlb,mix(uTint,vec3(1.,.96,.88),.15)*guardTone,guard*.45);
+alb*=1.-.08*gG*(1.-Gh.z)*step(Gh.y,guardAmt*.8)*smoothstep(.0,.5,gTip);
 alb*=mix(1.,clumpShade,gC);
-alb=mix(alb,uUnder*.55,parting*.8);
-float root=mix(.7,1.,smoothstep(0.,.35,U.z));
-alb*=mix(1.,root,gU);
+alb=mix(alb,uUnder*.7,parting*.6);
 alb*=1.-wet*.45;
 float lum=dot(alb,vec3(.3,.55,.15));
 alb=mix(vec3(lum),alb,1.+wet*.2);
-float fade=sun*(.3+.7*smoothstep(.3,1.,Gh.z));
+float fade=sun*(.3+.7*smoothstep(.3,1.,gTip)*Gh.z);
 alb=mix(alb,mix(vec3(lum),vec3(.72,.6,.42),.4)*1.1,fade*.7);
 alb*=1.-mat*.12;
 alb=mix(alb*mix(.55,.8,guard),alb,smoothstep(0.,.55,density));
 // ---- Lighting: wrapped diffuse, Kajiya-Kay guard sheen, rim/sheen halo ----
 vec3 L1=normalize(vec3(-.45,.75,.6)),L2=normalize(vec3(.6,.3,-.6));
 vec3 H1=normalize(L1+V),H2=normalize(L2+V);
-float h=(Gh.x-.5)*2.;
-vec3 Ns=normalize(N+side*h*.6*gG);
-float e1=mix(90.,34.,rough)*(1.-mat*.5);
-float P1=fuKK(fuShift(D,Ns,-.06),H1,e1);
-float P2=fuKK(fuShift(D,Ns,-.16),H1,e1*.22);
+float e1=mix(70.,26.,rough)*(1.-mat*.5);
+float P1=fuKK(fuShift(D,N,-.06),H1,e1);
+float P2=fuKK(fuShift(D,N,-.16),H1,e1*.22);
 vec3 trt=mix(alb*2.,sqrt(max(alb,vec3(0.)))*.7,.4);
-float kd=sqrt(max(0.,1.-pow(dot(D,L1),2.)))*.7+sqrt(max(0.,1.-pow(dot(D,L2),2.)))*.2;
-kd=kd*.6+.4*max(dot(N,L1),0.)*.6;
-float ao=mix(.55,1.,density)*mix(1.,clumpShade,gC);
-vec3 col=alb*(.2+kd*.85)*ao;
-vec3 spec=(vec3(P1)*.5+trt*P2*.55)*sheen*(.35+.65*guard+.25*gU*(1.-abs(U.x-.5)*2.));
+float kd=.55+.45*max(dot(N,L1),0.);
+kd*=.85+.15*sqrt(max(0.,1.-pow(dot(D,L1),2.)));
+float ao=mix(.7,1.,density)*mix(1.,clumpShade,gC);
+vec3 col=alb*(.22+kd*.8)*ao;
+float sheenBreak=mix(1.,.7+.3*guard+.15*U.z*gU,max(gG,gU));
+vec3 spec=(vec3(P1)*.35+trt*P2*.45)*sheen*sheenBreak;
 spec*=1.+wet*1.6;
-spec*=mix(.4,1.,gC)*(1.-mat*.6)*(1.-parting*.7);
-col+=spec*.5;
+spec*=(1.-mat*.6)*(1.-parting*.7);
+col+=spec*.45;
 float back=pow(max(0.,dot(-L2,V)),1.5)*.6+pow(max(0.,dot(-L1,V)),2.)*.4;
 float rim=pow(1.-ndv,3.);
 vec3 rimCol=mix(uTint,vec3(1.,.95,.85),.45);
-float tipBreak=mix(1.,.55+.45*guard+.3*(1.-abs(U.x-.5)*2.)*gU,max(gG,gU));
-float fringe=mix(.45,1.25,fuNoise(vec2(q.x*9.,q.y*2.2)+s.xy,s));
-col+=rimCol*rim*rimK*(.35+.65*back)*tipBreak*fringe*(1.-wet*.35)*mix(.6,1.,density);
-col+=rimCol*pow(1.-ndv,6.)*rimK*.6*fringe*edgeFall;
-col+=rimCol*sil*edgeFall*.12*(1.-thin);
+float tipBreak=mix(1.,.6+.4*guard+.2*U.z*gU,max(gG,gU));
+col+=rimCol*rim*rimK*(.3+.6*back)*tipBreak*(1.-wet*.35)*mix(.6,1.,density)*.8;
+col+=rimCol*sil*edgeFall*.10*(1.-thin);
 if(paint>.5){
 float l=dot(col,vec3(.3,.55,.15));
 float band=floor(l*5.+.5)/5.;
 col=mix(col,alb*(.4+1.15*band),paint*.75);
-col*=1.-.3*clumpEdge*gC;
 col=mix(vec3(dot(col,vec3(.3,.55,.15))),col,1.22);
 }
 fuMask=vec3(parting>.3?1.:0.,fract(clumpId*.37+Gh.y*.1),1.);
@@ -333,6 +366,18 @@ vec3 fuFlowColor(vec3 T,vec3 n){
 vec3 t=normalize(T-n*dot(T,n)+vec3(1e-5));
 return .5+.5*vec3(t.x,t.y,t.z);
 }
+bool fuFringeTrace(vec3 o,vec3 d,vec4 s,out float t){
+float fl=fuFringeLen();
+t=.05;
+for(int i=0;i<120;i++){
+vec3 p=o+d*t;
+float h=fuBody(p,s);
+if(h<fl)return h>0.;
+t+=max((h-fl)*.45,.0015);
+if(t>14.)return false;
+}
+return false;
+}
 void main(){
 vec2 fc=gl_FragCoord.xy;
 int pan=-1;
@@ -349,6 +394,7 @@ vec2 q=(fc-rc.xy-.5*rc.zw)/rc.w;
 vec3 o=uRo[pan],d=normalize(uFwd[pan]*1.85+uRight[pan]*q.x+uUp[pan]*q.y);
 col=fuBackdrop(q*.95)*.8;
 float t;
+float fpF=0.;
 if(fuTrace(o,d,uInst[pan],t)){
 vec3 p=o+d*t,n=fuNormal(p,uInst[pan]);
 float fp=length(t)*1./(1.85*rc.w)/max(abs(dot(d,n)),.22);
@@ -364,6 +410,33 @@ qq.x+=fuFlow(qq,uInst[pan],fp).x*1.4;
 col=fuFlowColor(normalize(T+side*clamp(fuFlow(qq,uInst[pan],fp).x*2.2,-.8,.8)),n)*(.55+.45*max(dot(n,normalize(vec3(-.45,.75,.6))),0.));
 }else col=fuFur(hit,-d,uStress);
 col=fuStyle(col,p.xy+p.z*.3,fp);
+}else if(uView!=2&&fuFringeTrace(o,d,uInst[pan],t)){
+float fl=fuFringeLen();
+float fp=length(t)/(1.85*rc.w);
+float best=0.,bestTip=0.,bestH=0.;
+vec3 bestP=o+d*t,bestN=vec3(0.,1.,0.),bestB=bestP;
+float tt=t;
+for(int k=0;k<28;k++){
+vec3 sp=o+d*tt;
+float h=fuBody(sp,uInst[pan]);
+if(h<=.0008)break;
+if(h<fl){
+vec3 sn=fuNormal(sp,uInst[pan]);
+float tip;
+float cov=fuFringe(sp,sn,uInst[pan],h,fp,tip);
+if(cov>best){best=cov;bestTip=tip;bestP=sp;bestN=sn;bestH=h;bestB=sp-sn*h;}
+}
+tt+=max(fl*.09,.0015);
+if(tt>t+fl*6.+.2)break;
+}
+vec3 bg=col;
+if(best>.01){
+FUHit hit=FUHit(bestB,bestN,uInst[pan],fp,0);
+vec3 base=fuFur(hit,-d,uStress);
+vec3 fc=base*mix(.95,1.5,bestTip)+vec3(.06,.055,.045)*bestTip;
+fc=fuStyle(fc,bestB.xy+bestB.z*.3,fp);
+col=mix(bg,fc,clamp(best,0.,1.));
+}
 }else{
 vec2 sh=q-vec2(.03,-.55);
 col*=1.-.22*exp(-dot(sh/vec2(.8,.1),sh/vec2(.8,.1)));
