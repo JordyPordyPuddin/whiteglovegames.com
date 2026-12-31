@@ -1,98 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>White Glove Games</title>
-  <meta name="description" content="White Glove Games">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/wgb/fonts/wgb-display.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="./assets/wgb/glove.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="./assets/site.css">
-  <link rel="stylesheet" href="./assets/wgb/home.css">
-  <link rel="stylesheet" href="./assets/wgb/banner.css">
-  <link rel="stylesheet" href="./assets/wgb/carousel.css">
-  <link rel="stylesheet" href="./assets/wgb/launch.css">
-  <meta property="og:title" content="White Glove Games">
-  <meta property="og:description" content="White Glove Games">
-  <meta property="og:image" content="https://whiteglovegames.com/assets/img/hero_legacy.jpg">
-</head>
-<body class="home">
-  <a class="skip" href="#games">Skip to the games</a>
-  <main id="main">
-    <section class="wgb" aria-label="White Glove Games">
-      <div class="wgb-backdrop"></div>
-      <div class="wgb-stage">
-        <canvas class="wgb-desk" aria-hidden="true"></canvas>
-        <div class="wgb-glove" aria-hidden="true">
-          <div class="wgb-glove-mover">
-            <img src="./assets/wgb/glove.webp" alt="" width="542" height="962" decoding="async" draggable="false">
-            <span class="wgb-twinkle"><i class="ray h"></i><i class="ray v"></i><i class="ray d1"></i><i class="ray d2"></i><i class="core"></i></span>
-          </div>
-        </div>
-        <h1 class="wgb-title" aria-label="White Glove Games">
-          <span class="wgb-line" aria-hidden="true"><span class="wgb-line-mover">White Glove</span></span>
-          <span class="wgb-line" aria-hidden="true"><span class="wgb-line-mover">Games</span></span>
-        </h1>
-      </div>
-    </section>
-    <section class="wgc" id="games" aria-roledescription="carousel" aria-label="Games">
-      <div class="wgc-viewport" tabindex="0" aria-live="polite">
-        <ul class="wgc-track">
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 3, AuroraVeil 1.0" data-game="legacy">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/hero_legacy.webp">
-            <img src="./assets/img/hero_legacy.jpg" alt="AuroraVeil 1.0" width="1920" height="1080" draggable="false">
-          </picture>
-          <span class="wgc-gleam" aria-hidden="true"></span>
-          <span class="wgc-mark wg-plaque">1.0</span>
-          <div class="wgc-actions">
-            <a class="wgc-btn" href="./auroraveil/">AuroraVeil</a>
-            <a class="wgc-btn play" href="./table/?game=auroraveil">Play Now</a>
-          </div>
-        </li>
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 3, KingMaker, under construction" data-game="kingmaker">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/hero_kingmaker.webp">
-            <img src="./assets/img/hero_kingmaker.jpg" alt="KingMaker, under construction" width="1920" height="1080" fetchpriority="low" draggable="false">
-          </picture>
-          <span class="wgc-mark wg-tag">Under construction</span>
-          <div class="wgc-actions">
-            <a class="wgc-btn" href="./kingmaker/">KingMaker</a>
-            <a class="wgc-btn play" href="./table/?game=kingmaker">Play Now</a>
-          </div>
-        </li>
-        <li class="wgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 3, HedgeRow, under construction" data-game="hedgerow">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/hero_hedgerow.webp">
-            <img src="./assets/img/hero_hedgerow.jpg" alt="HedgeRow, under construction" width="1920" height="1080" fetchpriority="low" draggable="false">
-          </picture>
-          <span class="wgc-mark wg-tag">Under construction</span>
-          <div class="wgc-actions">
-            <a class="wgc-btn" href="./hedgerow/">HedgeRow</a>
-            <a class="wgc-btn play" href="./table/?game=hedgerow">Play Now</a>
-          </div>
-        </li>
-        </ul>
-      </div>
-      <button class="wgc-arrow wgc-prev" type="button" aria-label="Previous game">&#8249;</button>
-      <button class="wgc-arrow wgc-next" type="button" aria-label="Next game">&#8250;</button>
-      <div class="wgc-dots" role="tablist" aria-label="Choose a game"><button class="wgc-dot" type="button" role="tab" aria-label="AuroraVeil 1.0" aria-selected="true"></button><button class="wgc-dot" type="button" role="tab" aria-label="KingMaker, under construction" aria-selected="false"></button><button class="wgc-dot" type="button" role="tab" aria-label="HedgeRow, under construction" aria-selected="false"></button></div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <p>© 2026 White Glove Games.</p>
-      <p><a href="./about/">About</a> · <a href="./contact/">Contact</a> · <a href="./privacy/">Privacy Policy</a> · <a href="./kingmaker/rules/">KingMaker Rules</a> · <a href="./hedgerow/rules/">HedgeRow Rules</a> · <a href="./auroraveil/rules/">AuroraVeil Rules</a></p>
-    </div>
-  </footer>
-  <script type="module">
-    import { initBanner } from "./assets/wgb/banner.js";
-    import { initCarousel } from "./assets/wgb/carousel.js";
-    import { initLaunchCarousel } from "./assets/wgb/launch.js";
-    initBanner(document.querySelector(".wgb"));
-    initCarousel(document.querySelector(".wgc"));
-    initLaunchCarousel(document.querySelector(".wgc"));
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>White Glove Games</title>
+    <meta name="description" content="White Glove Games" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="White Glove" />
+    <link rel="manifest" href="/table/manifest.webmanifest" />
+    <link rel="icon" href="/table/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/table/assets/index-CivlCqmh.js"></script>
+    <link rel="stylesheet" crossorigin href="/table/assets/index-bJZKZXem.css">
+  </head>
+  <body>
+    <div id="wg-ui"></div>
+  </body>
 </html>

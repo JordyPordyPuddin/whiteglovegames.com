@@ -241,6 +241,7 @@ function pageShell({ title, description, relRoot, blogAssetRoot, bodyHtml, noind
   <link rel="alternate" type="application/rss+xml" title="${escHtml(blogCfg.title)}" href="${relRoot}blog/rss.xml">
   <meta property="og:title" content="${escHtml(title)}">
   <meta property="og:description" content="${escHtml(description)}">
+  <link rel="stylesheet" href="/assets/topbar.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -273,6 +274,7 @@ ${bodyHtml}
     </div>
   </footer>
   <script src="${relRoot}assets/site.js" defer></script>
+  <script src="/assets/topbar.js" defer></script>
 </body>
 </html>
 `;
@@ -498,19 +500,3 @@ ${listHtml}`;
     pageShell({
       title: `${blogCfg.title} | White Glove Games`,
       description: blogCfg.description,
-      relRoot: "../",
-      blogAssetRoot: "./assets/",
-      bodyHtml: indexBody,
-    }),
-    "utf8"
-  );
-
-  // 5. Write blog/rss.xml
-  fs.writeFileSync(path.join(OUT_DIR, "rss.xml"), buildRss(published), "utf8");
-
-  console.log(`Built blog: ${published.length} published, ${drafts.length} draft(s), ${tagMap.size} tag(s).`);
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  build();
-}
